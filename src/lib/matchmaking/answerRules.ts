@@ -90,7 +90,7 @@ export function wishesFit(seeker: Answers, seekerGender: 'male' | 'female', targ
 }
 
 // ── life plans: both sides' answers must not pull in opposite directions ─────
-const TORAH_RANK: Record<string, number> = { 'קביעות עיתים': 1, 'חצי עובד חצי לומד': 2, 'לימוד בכולל': 3 }
+const TORAH_RANK: Record<string, number> = { 'קביעת עיתים': 1, 'קביעות עיתים': 1, 'חצי עובד חצי לומד': 2, 'לימוד בכולל': 3 }
 const KIDS_RANK: Record<string, number> = { '1 עד 2': 1, '3 עד 4': 2, '5 עד 6': 3, '7 עד 8': 4 }
 
 function livePlaceKey(s: string): 'israel' | 'abroad' | 'flex' | '' {

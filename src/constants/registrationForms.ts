@@ -333,13 +333,13 @@ function newQuestions(gender: 'male' | 'female'): Record<string, TallyField[]> {
       { id: 'outings', label: 'יציאות', type: 'select', multi: true, required: true, options: ['מסעדות', 'טיולים', 'בבית', 'תרבות ומוזיקה', 'לא מרבים'] },
       { id: 'hobbies', label: 'תחביבים', hint: 'אפשר לבחור כמה שרוצים, ולהוסיף משלכם', type: 'select', multi: true, custom: true, required: true, options: ['ספורט', 'קריאה', 'מוזיקה', 'בישול', 'טיולים', 'יצירה', 'התנדבות', 'לימוד', 'צילום', 'גינון'] },
       { id: 'money', label: g(gender, 'איך אתה מתנהל עם כסף?', 'איך את מתנהלת עם כסף?'), type: 'select', required: true, options: ['חסכוני', 'מאוזן', 'נוח', 'לא חשוב'] },
-      { id: 'torahAfter', label: g(gender, 'לימוד תורה אחרי החתונה', 'לימוד התורה של בן הזוג אחרי החתונה'), type: 'select', required: true, options: ['קביעות עיתים', 'חצי עובד חצי לומד', 'לימוד בכולל', 'לא רלוונטי'] },
-      { id: 'livePlace', label: g(gender, 'איפה תרצה לגור אחרי החתונה?', 'איפה תרצי לגור אחרי החתונה?'), type: 'select', required: true, options: ['בעיר מגורי', 'קרוב לעיר מגורי', 'בישראל', 'בחו"ל', 'עדיפות בישראל, אבל פתוח לשמוע גם בחו"ל'] },
+      { id: 'torahAfter', label: g(gender, 'לימוד תורה אחרי החתונה', 'לימוד התורה של בן הזוג אחרי החתונה'), type: 'select', required: true, options: ['קביעת עיתים', 'חצי עובד חצי לומד', 'לימוד בכולל', 'לא רלוונטי'] },
+      { id: 'livePlace', label: g(gender, 'איפה תרצה לגור אחרי החתונה?', 'איפה תרצי לגור אחרי החתונה?'), type: 'select', required: true, options: ['בעיר מגוריי', 'קרוב לעיר מגוריי', 'בישראל', 'בחו"ל', g(gender, 'עדיפות בישראל, אבל פתוח לשמוע גם בחו"ל', 'עדיפות בישראל, אבל פתוחה לשמוע גם בחו"ל')] },
       { id: 'homeValues', label: 'מה הכי חשוב לך בבית שלכם?', type: 'select', multi: true, required: true, options: ['שקט', 'אירוח', 'מסורת', 'צחוק ואווירה', 'סדר'] },
       { id: 'kidsWanted', label: 'כמה ילדים בערך?', type: 'select', required: true, options: ['1 עד 2', '3 עד 4', '5 עד 6', '7 עד 8', "כמה שה' ייתן", 'מעדיפ/ה לא לענות'] },
     ],
     personality: [
-      { id: 'personalityMix', label: 'מה יותר מתאר אותך?', type: 'select', multi: true, required: true, options: ['מוחצן', 'מופנם', 'מסודר', 'ספונטני', 'רציני', 'מצחיק', 'שקט', 'חברותי'] },
+      { id: 'personalityMix', label: 'מה יותר מתאר אותך?', type: 'select', multi: true, required: true, options: gender === 'male' ? ['מוחצן', 'מופנם', 'מסודר', 'ספונטני', 'רציני', 'מצחיק', 'שקט', 'חברותי'] : ['מוחצנת', 'מופנמת', 'מסודרת', 'ספונטנית', 'רצינית', 'מצחיקה', 'שקטה', 'חברותית'] },
     ],
     more: [
       { id: 'friendsWords', label: g(gender, 'איך חברים היו מתארים אותך בשלוש מילים?', 'איך חברות היו מתארות אותך בשלוש מילים?'), type: 'text', required: true },
