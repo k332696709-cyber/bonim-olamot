@@ -91,7 +91,22 @@ function sanitizePrefs(raw: unknown, cities: string[]): Prefs {
   return { city, minAge: num(p.minAge), maxAge: num(p.maxAge), styleShift: shift, groups: sanitizeGroups(p.groups), notGroups: sanitizeGroups(p.notGroups) }
 }
 
+
+// Best-effort per-instance rate limit (serverless instances do not share memory).
+const hits = new Map<string, number[]>()
+function limited(ip: string, perMinute: number) {
+  const now = Date.now()
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < 60_000)
+  recent.push(now)
+  hits.set(ip, recent)
+  if (hits.size > 500) hits.clear()
+  return recent.length > perMinute
+}
+
 export async function POST(req: NextRequest) {
+  const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown'
+  if (limited(ip, 30)) return NextResponse.json({ error: 'rate_limited' }, { status: 429 })
+
   let body: AssistantRequest
   try {
     body = await req.json()

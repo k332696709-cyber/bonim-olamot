@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
+import { createClient } from '@supabase/supabase-js'
 import { notifyOwner } from '@/lib/server/notify'
 import { verifyTurnstile, TURNSTILE_FAILED_MESSAGE } from '@/lib/server/turnstile'
 
@@ -50,12 +50,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ message: 'מספר הטלפון אינו תקין.' }, { status: 422 })
   }
 
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
     return NextResponse.json({ message: 'שליחת ההודעה אינה זמינה כרגע.' }, { status: 503 })
   }
 
   try {
-    const supabase = createClient()
+    // The service role writes the message: the public (anon) role can no longer insert here directly.
+    const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false, autoRefreshToken: false } })
     // contact_messages is not in the generated Database types.
     const { error } = await (supabase as any)
       .from('contact_messages')

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { createClient } from '@supabase/supabase-js'
 import {
   TRAIT_OPTIONS_MALE, TRAIT_OPTIONS_FEMALE, RELATIONSHIP_VALUES_MALE, RELATIONSHIP_VALUES_FEMALE, BRINGS_MALE, BRINGS_FEMALE,
 } from '@/constants/formOptions'
@@ -73,8 +74,34 @@ function generateStructuredBullets(body: SummaryRequest): string[] {
   return bullets.slice(0, 4)
 }
 
+
+// Best-effort per-instance rate limit (serverless instances do not share memory).
+const hits = new Map<string, number[]>()
+function limited(ip: string, perMinute: number) {
+  const now = Date.now()
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < 60_000)
+  recent.push(now)
+  hits.set(ip, recent)
+  if (hits.size > 500) hits.clear()
+  return recent.length > perMinute
+}
+
 export async function POST(req: NextRequest) {
-  const body: SummaryRequest = await req.json()
+  // Only a signed-in matchmaker may use this (it can spend the AI quota).
+  const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown'
+  if (limited(ip, 40)) return NextResponse.json({ bullets: [], error: 'rate_limited' }, { status: 429 })
+  const token = req.headers.get('authorization')?.replace(/^Bearers+/i, '')
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY
+  if (!token || !url || !key) return NextResponse.json({ bullets: [], error: 'unauthorized' }, { status: 401 })
+  const admin = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } }) as any
+  const { data: caller } = await admin.auth.getUser(token)
+  if (!caller?.user) return NextResponse.json({ bullets: [], error: 'unauthorized' }, { status: 401 })
+  const { data: staff } = await admin.from('matchmakers').select('id').eq('user_id', caller.user.id).maybeSingle()
+  if (!staff) return NextResponse.json({ bullets: [], error: 'forbidden' }, { status: 403 })
+
+  let body: SummaryRequest
+  try { body = await req.json() } catch { return NextResponse.json({ bullets: [], error: 'bad_request' }, { status: 400 }) }
 
   const apiKey = process.env.ANTHROPIC_API_KEY
 

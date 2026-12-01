@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient as createAdminClient } from '@supabase/supabase-js'
-import { createClient } from '@/lib/supabase/server'
 import { registerFields, isFieldVisible, MAX_PHOTO_BYTES, MAX_PHOTOS, validateField, type RegistrationForm } from '@/constants/registrationForms'
 import { notifyOwner } from '@/lib/server/notify'
 import { findRegistration } from '@/lib/server/photos'
@@ -131,7 +130,8 @@ export async function handleRegistration(req: NextRequest, form: RegistrationFor
     createdHere = !bearer
 
     // 2. Photos + registration row.
-    const supabase = createClient()
+    // The service role writes the photos: the public (anon) role can no longer upload to the bucket.
+    const supabase = admin
     const paths: string[] = []
     for (const file of photos) {
       const ext = (file.name.split('.').pop() ?? 'jpg').replace(/[^a-z0-9]/gi, '').slice(0, 5) || 'jpg'

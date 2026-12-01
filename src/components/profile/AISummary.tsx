@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import type { MaleProfile, FemaleProfile } from '@/types/registration'
 import { getT } from '@/lib/i18n/translations'
+import { createClient } from '@/lib/supabase/client'
 import { ResumeText } from './ResumeText'
 
 interface AISummaryProps {
@@ -21,9 +22,9 @@ export function AISummary({ profile, gender, locale = 'he' }: AISummaryProps) {
     let cancelled = false
     setLoading(true)
 
-    fetch('/api/ai/summary', {
+    createClient().auth.getSession().then(({ data: sess }) => fetch('/api/ai/summary', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${sess.session?.access_token ?? ''}` },
       body: JSON.stringify({
         aboutMe:            profile.aboutMe,
         aboutPartner:       profile.aboutPartner,
@@ -36,7 +37,7 @@ export function AISummary({ profile, gender, locale = 'he' }: AISummaryProps) {
         brings:             profile.brings,
         doesntSuit:         profile.doesntSuit,
       }),
-    })
+    }))
       .then((r) => r.json())
       .then((data) => {
         if (!cancelled) {
