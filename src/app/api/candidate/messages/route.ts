@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { clean, serviceClient } from '@/lib/server/messages'
 import { sendMail } from '@/lib/server/notify'
+import { findRegistration } from '@/lib/server/photos'
 
 export const runtime = 'nodejs'
 
@@ -40,24 +41,37 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({ threads: list, unread })
 }
 
-/** The candidate answers in a conversation a matchmaker started. Body: { matchmakerId, body }. */
+/** The candidate answers in a conversation a matchmaker started (Body: { matchmakerId, body }), or writes to the matchmaker of one of their matches (Body: { matchId, body }). */
 export async function POST(req: NextRequest) {
   const w = await whoIs(req)
   if ('error' in w) return w.error
-  let body: { matchmakerId?: string; body?: string }
+  let body: { matchmakerId?: string; matchId?: string; body?: string }
   try {
     body = await req.json()
   } catch {
     return NextResponse.json({ message: 'בקשה לא תקינה.' }, { status: 400 })
   }
-  const matchmakerId = String(body.matchmakerId ?? '')
   const text = clean(body.body)
-  if (!/^[0-9a-f-]{36}$/i.test(matchmakerId) || !text) return NextResponse.json({ message: 'נא לכתוב הודעה.' }, { status: 422 })
+  let matchmakerId = String(body.matchmakerId ?? '')
+  if (!text) return NextResponse.json({ message: 'נא לכתוב הודעה.' }, { status: 422 })
 
-  // A candidate answers; they cannot start a conversation with a matchmaker.
-  const { data: started } = await w.admin
-    .from('candidate_messages').select('id').eq('candidate_user_id', w.userId).eq('matchmaker_id', matchmakerId).eq('from_candidate', false).limit(1)
-  if (!started || started.length === 0) return NextResponse.json({ message: 'אפשר להשיב רק להודעה ששדכן/ית שלח/ה.' }, { status: 403 })
+  if (body.matchId) {
+    // Writing to the matchmaker who opened one of the candidate's own matches.
+    const matchId = String(body.matchId)
+    if (!/^[0-9a-f-]{36}$/i.test(matchId)) return NextResponse.json({ message: 'בקשה לא תקינה.' }, { status: 400 })
+    const found = await findRegistration(w.admin, w.userId)
+    const pid = found?.reg.profile_id
+    const { data: match } = await w.admin.from('matches').select('female_id, male_id, matchmaker_id, co_matchmaker_id').eq('id', matchId).maybeSingle()
+    if (!pid || !match || (match.female_id !== pid && match.male_id !== pid)) return NextResponse.json({ message: 'ההצעה לא נמצאה.' }, { status: 404 })
+    matchmakerId = match.matchmaker_id ?? match.co_matchmaker_id ?? ''
+    if (!matchmakerId) return NextResponse.json({ message: 'עדיין אין שדכן/ית שמטפל/ת בהצעה הזאת.' }, { status: 409 })
+  } else {
+    if (!/^[0-9a-f-]{36}$/i.test(matchmakerId)) return NextResponse.json({ message: 'נא לכתוב הודעה.' }, { status: 422 })
+    // Otherwise a candidate answers in a conversation a matchmaker started.
+    const { data: started } = await w.admin
+      .from('candidate_messages').select('id').eq('candidate_user_id', w.userId).eq('matchmaker_id', matchmakerId).eq('from_candidate', false).limit(1)
+    if (!started || started.length === 0) return NextResponse.json({ message: 'אפשר להשיב רק להודעה ששדכן/ית שלח/ה.' }, { status: 403 })
+  }
 
   const { error } = await w.admin
     .from('candidate_messages').insert({ candidate_user_id: w.userId, matchmaker_id: matchmakerId, from_candidate: true, body: text })

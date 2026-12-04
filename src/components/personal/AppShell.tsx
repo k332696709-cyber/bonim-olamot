@@ -38,8 +38,8 @@ const ICONS: Record<AppTab, JSX.Element> = {
  * personal area.
  */
 export function AppShell({
-  he, locale, tab, onTab, unread = 0, children,
-}: { he: boolean; locale: string; tab: AppTab; onTab: (t: AppTab) => void; unread?: number; children: React.ReactNode }) {
+  he, locale, tab, onTab, unread = 0, receivedNew = false, children,
+}: { he: boolean; locale: string; tab: AppTab; onTab: (t: AppTab) => void; unread?: number; receivedNew?: boolean; children: React.ReactNode }) {
   const scroller = useRef<HTMLDivElement>(null)
   useEffect(() => { scroller.current?.scrollTo({ top: 0 }) }, [tab])
   useEffect(() => {
@@ -81,6 +81,12 @@ export function AppShell({
                 >
                   <span className="relative">
                     {ICONS[t.id]}
+                    {t.id === 'received' && receivedNew && (
+                      <span className="absolute -top-0.5 -end-1.5 flex h-3 w-3" aria-label={he ? 'יש הצעה חדשה' : 'New proposal'}>
+                        <span className="absolute inline-flex h-full w-full rounded-full bg-burgundy-400 opacity-75 animate-ping" />
+                        <span className="relative inline-flex h-3 w-3 rounded-full bg-burgundy-500" />
+                      </span>
+                    )}
                     {t.id === 'messages' && unread > 0 && (
                       <span className="absolute -top-1 -end-2 min-w-[18px] h-[18px] px-1 rounded-full bg-burgundy-500 text-white text-[10px] font-bold flex items-center justify-center">{unread}</span>
                     )}

@@ -35,6 +35,57 @@ async function authed(path: string, init: RequestInit = {}) {
   })
 }
 
+function AskMatchmaker({ matchId, name, he }: { matchId: string; name: string; he: boolean }) {
+  const [open, setOpen] = useState(false)
+  const [text, setText] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [note, setNote] = useState('')
+
+  const send = async () => {
+    if (!text.trim()) return
+    setBusy(true)
+    setNote('')
+    try {
+      const res = await authed('/api/candidate/messages', { method: 'POST', body: JSON.stringify({ matchId, body: text }) })
+      const json = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(json?.message ?? 'bad')
+      setText('')
+      setOpen(false)
+      setNote(he ? `ההודעה נשלחה${name ? ` ל${name}` : ''}. התשובה תופיע בלשונית "הודעות".` : 'Message sent. The answer will appear in the Messages tab.')
+    } catch (e) {
+      setNote(e instanceof Error && e.message !== 'bad' ? e.message : he ? 'השליחה נכשלה. נסו שוב.' : 'Sending failed. Try again.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-2">
+      {!open && (
+        <button type="button" onClick={() => { setOpen(true); setNote('') }} className="self-start text-sm font-semibold text-navy-500 underline">
+          {he ? 'שאלה? לכתוב לשדכן/ית' : 'Question? Write to the matchmaker'}
+        </button>
+      )}
+      {open && (
+        <div className="flex flex-col gap-2">
+          <textarea
+            value={text} onChange={(e) => setText(e.target.value)} rows={3} maxLength={2000} autoFocus
+            placeholder={he ? 'כתבו את השאלה שלכם...' : 'Write your question…'}
+            className="rounded-2xl border border-navy-100 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-navy-300"
+          />
+          <div className="flex items-center gap-3">
+            <button type="button" disabled={busy || !text.trim()} onClick={send} className="h-11 px-6 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-40 text-white text-sm font-bold">
+              {busy ? (he ? 'שולח...' : 'Sending…') : he ? 'שליחה' : 'Send'}
+            </button>
+            <button type="button" onClick={() => setOpen(false)} className="text-sm text-navy-500 underline">{he ? 'ביטול' : 'Cancel'}</button>
+          </div>
+        </div>
+      )}
+      {note && <p className="text-sm text-navy-600" role="status">{note}</p>}
+    </div>
+  )
+}
+
 function MatchmakerInfo({ m, title }: { m: MatchmakerCard; title: string }) {
   return (
     <div className="rounded-2xl bg-navy-50 px-5 py-4 flex flex-col gap-1.5">
@@ -173,9 +224,7 @@ export function ReceivedList({ locale }: { locale: string }) {
             </div>
           )}
 
-          <Link href={`/${locale}/contact`} className="self-start text-sm font-semibold text-navy-500 underline">
-            {he ? 'שאלה? לדבר עם שדכנית' : 'Question? Talk to a matchmaker'}
-          </Link>
+          <AskMatchmaker matchId={r.matchId} name={r.matchmaker?.name ?? ''} he={he} />
         </article>
       ))}
     </section>

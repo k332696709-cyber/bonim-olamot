@@ -63,7 +63,38 @@ export function CandidateArea({ locale }: { locale: string }) {
     } catch { /* no badge */ }
   }
   useEffect(() => { refreshUnread() }, [])
-  const goTab = (t: AppTab) => { window.history.replaceState(null, '', `#${t}`); setTab(t) }
+  // A dot on "proposals I received" while there is a proposal the candidate has not opened yet, or a fee waiting for confirmation.
+  const [receivedNew, setReceivedNew] = useState(false)
+  const receivedIds = useRef<string[]>([])
+  const SEEN_KEY = 'received-seen'
+  const markReceivedSeen = () => {
+    try { localStorage.setItem(SEEN_KEY, JSON.stringify(receivedIds.current)) } catch { /* ignore */ }
+    setReceivedNew(false)
+  }
+  useEffect(() => {
+    ;(async () => {
+      try {
+        const { data } = await createClient().auth.getSession()
+        if (!data.session) return
+        const res = await fetch('/api/candidate/received', { headers: { Authorization: `Bearer ${data.session.access_token}` } })
+        if (!res.ok) return
+        const list: { matchId: string; fee: { acknowledged: boolean } | null }[] = (await res.json()).received ?? []
+        receivedIds.current = list.map((r) => r.matchId)
+        let seen: string[] = []
+        try { seen = JSON.parse(localStorage.getItem(SEEN_KEY) ?? '[]') } catch { /* none */ }
+        const unseen = list.some((r) => !seen.includes(r.matchId))
+        const waitingFee = list.some((r) => r.fee && !r.fee.acknowledged)
+        if (window.location.hash === '#received') markReceivedSeen()
+        else setReceivedNew(unseen || waitingFee)
+      } catch { /* no dot */ }
+    })()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const goTab = (t: AppTab) => {
+    window.history.replaceState(null, '', `#${t}`)
+    setTab(t)
+    if (t === 'received') markReceivedSeen()
+  }
 
   useEffect(() => {
     let alive = true
@@ -94,7 +125,7 @@ export function CandidateArea({ locale }: { locale: string }) {
   )
 
   const app = (content: React.ReactNode) => (
-    <AppShell he={he} locale={locale} tab={tab} onTab={goTab} unread={unread}>{content}</AppShell>
+    <AppShell he={he} locale={locale} tab={tab} onTab={goTab} unread={unread} receivedNew={receivedNew}>{content}</AppShell>
   )
 
   if (!state) return shell(<p className="text-center text-navy-400 py-10">{he ? 'טוען...' : 'Loading…'}</p>)
