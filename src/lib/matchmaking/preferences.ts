@@ -112,7 +112,7 @@ export function citiesRejected(a: Record<string, string>): Set<string> {
   return out
 }
 
-const cityIs = (city: string, set: Set<string>) => {
+export const cityIs = (city: string, set: Set<string>) => {
   const c = normCity(city ?? '')
   return !!c && Array.from(set).some((x) => c === x || c.includes(x))
 }

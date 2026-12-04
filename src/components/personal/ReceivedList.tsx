@@ -154,17 +154,20 @@ export function ReceivedList({ locale }: { locale: string }) {
             <div className="rounded-2xl border border-burgundy-200 bg-burgundy-50/40 px-5 py-4 flex flex-col gap-2">
               <p className="text-xs font-semibold text-burgundy-600">{he ? 'דמי שידוך להצעה הזאת' : 'Matchmaking fee for this proposal'}</p>
               <p className="text-2xl font-bold text-navy-800" dir="ltr">{Number(r.fee.amount).toLocaleString('he-IL')} ₪</p>
-              <p className="text-sm text-navy-600">
-                {he ? 'הסכום משולם רק לאחר סגירת האירוסין, ולא בשלבים קודמים.' : 'Paid only after the engagement, not before.'}
+              <p className="text-sm text-navy-700">
+                {he ? 'השדכן/ית מצא עבורך שידוך שנראה מתאים, נשלח אליך סכום שצריך לאשר על מנת להתקדם עד לסגירת הווארט בעז"ה.' : 'The matchmaker found a match that looks suitable. An amount is sent for you to confirm, in order to move forward until the engagement, God willing.'}
+              </p>
+              <p className="text-xs text-navy-500">
+                {he ? 'הסכום הוא רק לאישור בתחילת הדרך, התשלום - עד שבוע לאחר סגירת ווארט/אירוסין.' : 'The amount is only for confirmation at the start. Payment is due within a week after the engagement.'}
               </p>
               {r.fee.acknowledged ? (
-                <p className="text-sm font-semibold text-green-700">{he ? '✓ אישרת שראית את הסכום' : '✓ You confirmed you saw the amount'}</p>
+                <p className="text-sm font-semibold text-green-700">{he ? '✓ אישרת את הסכום' : '✓ You confirmed the amount'}</p>
               ) : (
                 <button
                   type="button" disabled={busy === r.matchId} onClick={() => acknowledge(r.matchId)}
                   className="self-start h-11 px-6 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-sm font-bold"
                 >
-                  {he ? 'ראיתי ואני מאשר/ת' : 'I saw it and confirm'}
+                  {he ? 'מאשר/ת את הסכום' : 'I confirm the amount'}
                 </button>
               )}
             </div>

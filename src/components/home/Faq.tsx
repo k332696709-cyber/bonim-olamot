@@ -38,7 +38,7 @@ const ITEMS: { q: [string, string]; a: [string, string] }[] = [
   },
   {
     q: ['כמה עולים דמי השידוך, ומתי משלמים?', 'What is the matchmaking fee, and when is it paid?'],
-    a: ['דמי השידוך נקבעים על ידי השדכן/ית ונשלחים אליכם מראש. הם משולמים רק אחרי האירוסין.', 'The fee is set by the matchmaker and sent to you in advance. It is paid only after the engagement.'],
+    a: ['דמי השידוך נקבעים על ידי השדכן/ית ונשלחים אליכם לאישור בתחילת הדרך. התשלום עצמו עד שבוע אחרי סגירת הווארט או האירוסין.', 'The fee is set by the matchmaker and sent to you for confirmation at the start. Payment itself is due within a week after the engagement.'],
   },
   {
     q: ['האם אפשר למחוק את החשבון?', 'Can I delete my account?'],

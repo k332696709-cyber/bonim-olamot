@@ -10,7 +10,7 @@ import { NotesThread } from './NotesThread'
 import { FullResumeButton } from './FullResumeButton'
 import { AISummary } from './AISummary'
 import { CandidateMessages } from './CandidateMessages'
-import { CompatibilityPanel } from './CompatibilityPanel'
+import { OpenMatchPanel } from './OpenMatchPanel'
 import { useLockIdentity, canActOnLock } from '@/lib/matchmaker/lockContext'
 import {
   MALE_STYLE_OPTIONS,
@@ -178,14 +178,20 @@ export function MaleProfileCard({ profile, locale = 'he', femaleCandidates, inAc
       <div className="bg-white rounded-2xl shadow-card border border-gray-100 px-6 py-5">
         <h2 className="font-semibold text-navy-500 mb-4 text-base">{T.profile.recordManagement}</h2>
         <div className="flex flex-wrap items-start gap-4 justify-between">
-          <LockIndicator
-            lockedAt={lockedAt}
-            lockedBy={lockedBy}
-            locale={locale}
-            canUnlock={canUnlock}
-            onLock={!lockedAt ? handleLock : undefined}
-            onUnlock={lockedAt ? handleUnlock : undefined}
-          />
+          {inActiveMatch ? (
+            <p className="rounded-xl bg-burgundy-50 border border-burgundy-200 text-burgundy-600 text-sm font-semibold px-4 py-3">
+              המיועד באמצע שידוך
+            </p>
+          ) : (
+            <LockIndicator
+              lockedAt={lockedAt}
+              lockedBy={lockedBy}
+              locale={locale}
+              canUnlock={canUnlock}
+              onLock={!lockedAt ? handleLock : undefined}
+              onUnlock={lockedAt ? handleUnlock : undefined}
+            />
+          )}
           <FullResumeButton profileId={profile.id} locale={locale} gender="male" />
         </div>
       </div>
@@ -199,12 +205,7 @@ export function MaleProfileCard({ profile, locale = 'he', femaleCandidates, inAc
       </div>
 
       {/* Compatibility Engine */}
-      <CompatibilityPanel
-        currentProfile={profile}
-        currentGender="male"
-        candidates={femaleCandidates}
-        locale={locale}
-      />
+      <OpenMatchPanel profileId={profile.id} gender="male" name={profile.firstName} />
     </div>
   )
 }

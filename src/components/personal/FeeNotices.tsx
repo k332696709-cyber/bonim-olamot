@@ -61,8 +61,11 @@ export function FeeNotices({ he }: { he: boolean }) {
       <h2 className="text-xl font-bold text-navy-800 mb-1">{he ? 'עדכון מהשדכן/ית' : 'An update from your matchmaker'}</h2>
       <p className="text-sm text-navy-500 mb-4">
         {he
-          ? 'הסכום משולם רק לאחר סגירת האירוסין, ולא בשלבים קודמים.'
-          : 'The amount is paid only after the engagement is finalized, and not at earlier stages.'}
+          ? 'השדכן/ית מצא עבורך שידוך שנראה מתאים, נשלח אליך סכום שצריך לאשר על מנת להתקדם עד לסגירת הווארט בעז"ה.'
+          : 'The matchmaker found a match that looks suitable. An amount is sent for you to confirm, in order to move forward until the engagement, God willing.'}
+      </p>
+      <p className="text-xs text-navy-500 -mt-3 mb-4">
+        {he ? 'הסכום הוא רק לאישור בתחילת הדרך, התשלום - עד שבוע לאחר סגירת ווארט/אירוסין.' : 'The amount is only for confirmation at the start. Payment is due within a week after the engagement.'}
       </p>
       <div className="flex flex-col gap-3">
         {fees.map((f) => (
@@ -78,7 +81,7 @@ export function FeeNotices({ he }: { he: boolean }) {
             </div>
             {f.acknowledged ? (
               <span className="rounded-full bg-green-50 border border-green-200 text-green-700 text-sm font-semibold px-5 py-2.5 text-center">
-                {he ? '✓ אישרתי שקראתי' : '✓ Confirmed'}
+                {he ? '✓ אישרתי את הסכום' : '✓ Confirmed'}
               </span>
             ) : (
               <button
@@ -87,7 +90,7 @@ export function FeeNotices({ he }: { he: boolean }) {
                 disabled={busy === f.id}
                 className="h-11 px-6 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-sm font-bold"
               >
-                {busy === f.id ? (he ? 'שומר...' : 'Saving…') : (he ? 'קראתי ומאשר/ת' : 'I have read this')}
+                {busy === f.id ? (he ? 'שומר...' : 'Saving…') : (he ? 'מאשר/ת את הסכום' : 'I confirm the amount')}
               </button>
             )}
           </div>

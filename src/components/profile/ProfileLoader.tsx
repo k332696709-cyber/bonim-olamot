@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { ProfileCard } from '@/components/profile/ProfileCard'
-import { CompatibilityPanel } from '@/components/profile/CompatibilityPanel'
+import { OpenMatchPanel } from '@/components/profile/OpenMatchPanel'
 import { MaleProfileCard } from '@/components/profile/MaleProfileCard'
 import { MOCK_FEMALE_PROFILES, MOCK_MALE_PROFILES } from '@/constants/mockProfiles'
 import { createClient } from '@/lib/supabase/client'
@@ -128,12 +128,7 @@ export function ProfileLoader({ locale, id }: { locale: string; id: string }) {
       {gender === 'female' ? (
         <>
           <ProfileCard profile={profile as FemaleProfile} locale={locale} inActiveMatch={inActiveMatch} />
-          <CompatibilityPanel
-            currentProfile={profile as FemaleProfile}
-            currentGender="female"
-            candidates={candidates as MaleProfile[]}
-            locale={locale}
-          />
+          <OpenMatchPanel profileId={profile.id} gender="female" name={(profile as FemaleProfile).firstName} />
         </>
       ) : (
         <MaleProfileCard profile={profile as MaleProfile} locale={locale} femaleCandidates={candidates as FemaleProfile[]} inActiveMatch={inActiveMatch} />

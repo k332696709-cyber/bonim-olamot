@@ -331,7 +331,12 @@ export function ProfilesTable({ profiles, gender, locale = 'he', activeIds }: Pr
 
                   {/* Lock column */}
                   <td className="px-4 py-3.5 whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
-                    {lockedByOther ? (
+                    {activeIds?.has(profile.id) ? (
+                      /* In a match: nobody can start work or lock */
+                      <span className="inline-flex items-center rounded-full bg-burgundy-50 text-burgundy-600 text-xs font-semibold px-3 py-1">
+                        {gender === 'female' ? 'באמצע שידוך' : 'באמצע שידוך'}
+                      </span>
+                    ) : lockedByOther ? (
                       /* Locked by someone else — show blocked badge */
                       <LockedByOtherBadge
                         lockedBy={rs.lockedBy!}

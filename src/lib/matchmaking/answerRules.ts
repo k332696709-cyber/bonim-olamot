@@ -47,46 +47,52 @@ const TECH_RANK = ['אין אינטרנט', 'מסונן לצורכי', 'מסונ
 const LIVING_RANK = ['פשוט וצנוע', 'מסודר ונוח', 'נוח עם פינוקים', 'רחב']
 const rankOf = (list: string[], v: string): number => list.findIndex((k) => v.includes(k))
 
-/** The seeker's wishes against the target's own answers. Anything not answered by either is skipped. */
-export function wishesFit(seeker: Answers, seekerGender: 'male' | 'female', target: Answers): boolean {
+/** What the seeker wished for that the target is not (style, clothing, head covering or hat, technology, living standard). */
+export function wishViolations(seeker: Answers, seekerGender: 'male' | 'female', target: Answers): ('style' | 'clothing' | 'headcover' | 'hat' | 'tech' | 'living')[] {
+  const out: ('style' | 'clothing' | 'headcover' | 'hat' | 'tech' | 'living')[] = []
   // Style: exact match on the kinds of style they chose.
   const sStyle = choices(seeker.styleSought)
   const tStyle = choices(target.styleSelf)
   if (sStyle.length && tStyle.length && !hasOther(seeker.styleSought)) {
     const wanted = new Set(sStyle.map(styleKey))
-    if (!tStyle.some((x) => wanted.has(styleKey(x)))) return false
+    if (!tStyle.some((x) => wanted.has(styleKey(x)))) out.push('style')
   }
 
   if (seekerGender === 'male') {
     // Clothing: a level next to the wanted one is accepted.
     const sC = choices(seeker.clothingHer).map((x) => WOMAN_CLOTHING.indexOf(x)).filter((n) => n >= 0)
     const tC = choices(target.clothingSelf).map((x) => WOMAN_CLOTHING.indexOf(x)).filter((n) => n >= 0)
-    if (sC.length && tC.length && !hasOther(seeker.clothingHer) && !tC.some((t) => sC.some((s) => Math.abs(s - t) <= 1))) return false
+    if (sC.length && tC.length && !hasOther(seeker.clothingHer) && !tC.some((t) => sC.some((s) => Math.abs(s - t) <= 1))) out.push('clothing')
 
     // Head covering: wig / kerchief, "no preference" fits all.
     const sH = choices(seeker.headcoverHer).map(headcoverKey)
     const tH = choices(target.headcoverSelf).map(headcoverKey)
-    if (sH.length && tH.length && !hasOther(seeker.headcoverHer) && !sH.includes('any') && !tH.includes('any') && !tH.some((t) => sH.includes(t))) return false
+    if (sH.length && tH.length && !hasOther(seeker.headcoverHer) && !sH.includes('any') && !tH.includes('any') && !tH.some((t) => sH.includes(t))) out.push('headcover')
   } else {
     const sC = choices(seeker.clothingHim).map(manClothingRank)
     const tC = choices(target.clothingSelf).map(manClothingRank)
-    if (sC.length && tC.length && !hasOther(seeker.clothingHim) && !tC.some((t) => sC.some((s) => Math.abs(s - t) <= 1))) return false
+    if (sC.length && tC.length && !hasOther(seeker.clothingHim) && !tC.some((t) => sC.some((s) => Math.abs(s - t) <= 1))) out.push('clothing')
 
     const sHat = choices(seeker.hatHim).map(hatKey)
     const tHat = choices(target.hatAfterWedding).map(hatKey)
-    if (sHat.length && tHat.length && !hasOther(seeker.hatHim) && !tHat.some((t) => sHat.includes(t))) return false
+    if (sHat.length && tHat.length && !hasOther(seeker.hatHim) && !tHat.some((t) => sHat.includes(t))) out.push('hat')
   }
 
   // Technology and living standard: the target's level must be one the seeker accepts.
   const techWish = choices(seekerGender === 'male' ? seeker.techHer : seeker.techHim).map((x) => rankOf(TECH_RANK, x)).filter((n) => n >= 0)
   const techSelf = rankOf(TECH_RANK, target.techSelf ?? '')
-  if (techWish.length && techSelf >= 0 && !techWish.includes(techSelf)) return false
+  if (techWish.length && techSelf >= 0 && !techWish.includes(techSelf)) out.push('tech')
 
   const livWish = choices(seekerGender === 'male' ? seeker.livingHer : seeker.livingHim).map((x) => rankOf(LIVING_RANK, x)).filter((n) => n >= 0)
   const livSelf = rankOf(LIVING_RANK, target.livingSelf ?? '')
-  if (livWish.length && livSelf >= 0 && !livWish.includes(livSelf)) return false
+  if (livWish.length && livSelf >= 0 && !livWish.includes(livSelf)) out.push('living')
 
-  return true
+  return out
+}
+
+/** The seeker's wishes against the target's own answers. Anything not answered by either is skipped. */
+export function wishesFit(seeker: Answers, seekerGender: 'male' | 'female', target: Answers): boolean {
+  return wishViolations(seeker, seekerGender, target).length === 0
 }
 
 // ── life plans: both sides' answers must not pull in opposite directions ─────
@@ -101,17 +107,23 @@ function livePlaceKey(s: string): 'israel' | 'abroad' | 'flex' | '' {
   return 'israel'
 }
 
-export function plansFit(a: Answers, b: Answers): boolean {
+/** Life plans that pull in opposite directions: Torah study after the wedding, number of children, where to live. */
+export function planViolations(a: Answers, b: Answers): ('torah' | 'kids' | 'place')[] {
+  const out: ('torah' | 'kids' | 'place')[] = []
   const ta = TORAH_RANK[(a.torahAfter ?? '').trim()]
   const tb = TORAH_RANK[(b.torahAfter ?? '').trim()]
-  if (ta && tb && Math.abs(ta - tb) >= 2) return false
+  if (ta && tb && Math.abs(ta - tb) >= 2) out.push('torah')
 
   const ka = KIDS_RANK[(a.kidsWanted ?? '').trim()]
   const kb = KIDS_RANK[(b.kidsWanted ?? '').trim()]
-  if (ka && kb && Math.abs(ka - kb) >= 2) return false
+  if (ka && kb && Math.abs(ka - kb) >= 2) out.push('kids')
 
   const la = livePlaceKey((a.livePlace ?? '').trim())
   const lb = livePlaceKey((b.livePlace ?? '').trim())
-  if ((la === 'israel' && lb === 'abroad') || (la === 'abroad' && lb === 'israel')) return false
-  return true
+  if ((la === 'israel' && lb === 'abroad') || (la === 'abroad' && lb === 'israel')) out.push('place')
+  return out
+}
+
+export function plansFit(a: Answers, b: Answers): boolean {
+  return planViolations(a, b).length === 0
 }
