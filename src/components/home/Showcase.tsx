@@ -168,8 +168,8 @@ export function Showcase({ locale }: { locale: string }) {
       badge: he ? 'העוזר החכם' : 'Smart assistant',
       title: he ? ['ספרו מה מחפשים. ', 'העוזר ימצא.'] : ['Tell us what you look for. ', 'The assistant finds.'],
       text: he
-        ? 'אחרי ההרשמה, העוזר החכם מציע הצעות שמתאימות לבקשות שלכם. הפרטים אנונימיים עד שהשדכנים מחברים.'
-        : 'After sign-up, the smart assistant suggests matches for what you describe. Details stay anonymous until a matchmaker connects you.',
+        ? 'אחרי ההרשמה, העוזר החכם מציע הצעות שמתאימות לבקשות שלכם. פרטי הקשר מוסתרים עד שהשדכנים מחברים.'
+        : 'After sign-up, the smart assistant suggests matches for what you describe. Contact details stay hidden until a matchmaker connects you.',
       cta: { label: he ? 'לעוזר החכם' : 'Open the assistant', href: `/${locale}/smart-match` },
       mock: (_h, _l, loc) => <SmartAssistantMockup locale={loc} />,
     },

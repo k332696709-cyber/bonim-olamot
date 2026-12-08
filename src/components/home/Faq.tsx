@@ -6,7 +6,7 @@ import { Reveal } from './Reveal'
 const ITEMS: { q: [string, string]; a: [string, string] }[] = [
   {
     q: ['האם כולם רואים את הפרטים שלי?', 'Can everyone see my details?'],
-    a: ['לא. הפרטים המלאים נראים לשדכנים בלבד. מועמדים אחרים רואים רק פרטים אנונימיים, ורק את מה שנחוץ להתאמה.', 'No. Your full details are visible to matchmakers only. Other candidates see anonymous details, and only what the match needs.'],
+    a: ['לא. הפרטים המלאים נראים לשדכנים בלבד. מועמדים אחרים רואים רק מה שנחוץ להתאמה, ובלי טלפון, מייל ותאריך לידה.', 'No. Your full details are visible to matchmakers only. Other candidates see only what the match needs, without phone, email or date of birth.'],
   },
   {
     q: ['כמה עולה ההרשמה?', 'How much does registration cost?'],

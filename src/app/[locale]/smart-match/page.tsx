@@ -16,7 +16,7 @@ export default function SmartMatchPage({ params: { locale } }: { params: { local
         subtitle={isHe
           ? 'המערכת מדרגת הצעות לפי התאמה, והעוזר החכם מדייק אותן לפי מה שחשוב לך. כשיש עניין הדדי, שדכנית נכנסת לתמונה.'
           : 'The system ranks suggestions by compatibility and the smart assistant refines them to what matters to you. When interest is mutual, a matchmaker steps in.'}
-        chips={isHe ? ['התאמה 94%', 'עניין הדדי', 'פרטים אנונימיים', 'הצעה חדשה'] : ['94% match', 'Mutual interest', 'Anonymous details', 'New suggestion']}
+        chips={isHe ? ['התאמה 94%', 'עניין הדדי', 'בלי טלפון ומייל', 'הצעה חדשה'] : ['94% match', 'Mutual interest', 'No phone or email', 'New suggestion']}
         className="mb-10"
       />
       <SmartMatchClient locale={locale} />
