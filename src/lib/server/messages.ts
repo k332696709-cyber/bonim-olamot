@@ -47,14 +47,14 @@ export async function candidateOfProfile(admin: any, profileId: string) {
 }
 
 /** Tells the candidate there is a message: always by email, by SMS only if they switched it on. */
-export async function notifyCandidateOfMessage(c: { email: string; phone: string; sms: boolean }, who: string) {
+export async function notifyCandidateOfMessage(c: { email: string; phone: string; sms: boolean }, who: string, mg: 'male' | 'female' = 'male') {
   const site = process.env.NEXT_PUBLIC_SITE_URL || 'https://bonim-olamot-zoco.vercel.app'
   if (c.email) {
-    await sendMail(c.email, 'הודעה חדשה מהשדכן/ית', [`${who || 'השדכן/ית'} כתב/ה לך הודעה באתר.`, 'אפשר להיכנס, לקרוא ולהשיב.'], '/he/personal#messages')
+    await sendMail(c.email, 'הודעה חדשה מהשדכן או מהשדכנית', [`${who || (mg === 'female' ? 'השדכנית' : 'השדכן')} ${mg === 'female' ? 'כתבה' : 'כתב'} לך הודעה באתר.`, 'אפשר להיכנס, לקרוא ולהשיב.'], '/he/personal#messages')
   }
   if (c.sms) {
     const n = toSmsNumber(c.phone)
-    if (n) await sendSms(n, `בונים עולמות: ${who || 'השדכן/ית'} כתב/ה לך הודעה. ${site}/he/personal#messages`)
+    if (n) await sendSms(n, `בונים עולמות: ${who || (mg === 'female' ? 'השדכנית' : 'השדכן')} ${mg === 'female' ? 'כתבה' : 'כתב'} לך הודעה. ${site}/he/personal#messages`)
   }
 }
 

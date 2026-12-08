@@ -10,7 +10,7 @@ import {
 } from '@/constants/formOptions'
 import { applyPrefs, describePrefs, isMale, type AnyProfile, type Prefs, type Proposal } from '@/lib/matchmaking/assistant'
 import { loadPrefs, savePrefs } from '@/lib/matchmaking/prefsStore'
-import { PASS_REASONS } from '@/constants/passReasons'
+import { PASS_REASONS, passReasonLabel } from '@/constants/passReasons'
 
 type Status = 'interested' | 'mutual' | 'passed'
 type LiveProposal = Proposal & { state: 'none' | Status; busy?: boolean }
@@ -93,6 +93,8 @@ export function ProposalsList({ locale, me }: { locale: string; me: AnyProfile }
     }
   }
 
+  // The viewer's gender: texts addressed to them use the matching forms.
+  const vg: 'male' | 'female' = isMale(me) ? 'male' : 'female'
   const styleOpts = isMale(me) ? FEMALE_STYLE_OPTIONS : MALE_STYLE_OPTIONS
   const traitOpts = isMale(me) ? TRAIT_OPTIONS_FEMALE : TRAIT_OPTIONS_MALE
   const filterText = describePrefs(prefs, he)
@@ -116,14 +118,14 @@ export function ProposalsList({ locale, me }: { locale: string; me: AnyProfile }
                   className={`flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm text-start ${reason === r.code ? 'border-navy-800 bg-navy-50 font-semibold' : 'border-navy-100 hover:border-navy-300'}`}
                 >
                   <span className={`w-5 h-5 shrink-0 rounded-full border-2 flex items-center justify-center ${reason === r.code ? 'border-navy-800 bg-navy-800 text-white text-xs' : 'border-navy-300'}`}>{reason === r.code ? '✓' : ''}</span>
-                  {he ? r.he : r.en}
+                  {he ? passReasonLabel(r.code, r.he, passFor.gender, vg) : r.en}
                 </button>
               ))}
             </div>
             {reason && (
               <textarea
                 value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} rows={2}
-                placeholder={reason === 'other' ? (he ? 'כתבו למה (חובה)' : 'Explain why (required)') : (he ? 'אפשר להוסיף פרטים (לא חובה)' : 'Add details (optional)')}
+                placeholder={reason === 'other' ? (he ? (vg === 'female' ? 'כתבי למה (חובה)' : 'כתוב למה (חובה)') : 'Explain why (required)') : (he ? 'אפשר להוסיף פרטים (לא חובה)' : 'Add details (optional)')}
                 className="rounded-2xl border border-navy-100 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-navy-300"
               />
             )}
@@ -175,7 +177,9 @@ export function ProposalsList({ locale, me }: { locale: string; me: AnyProfile }
       {interestedInMe > 0 && (
         <div className="rounded-2xl bg-burgundy-500 text-white px-5 py-4 text-sm font-semibold">
           {he
-            ? (interestedInMe === 1 ? 'יש מי שמתעניין/ת בך! עברו על ההצעות, ואם גם אתם מעוניינים, לחצו "מעוניין/ת".' : `יש ${interestedInMe} מתעניינים בך! עברו על ההצעות, ואם גם אתם מעוניינים, לחצו "מעוניין/ת".`)
+            ? (interestedInMe === 1
+              ? (vg === 'female' ? 'יש מי שמתעניין בך! עברי על ההצעות, ואם גם את מעוניינת, לחצי "מעוניינת".' : 'יש מי שמתעניינת בך! עבור על ההצעות, ואם גם אתה מעוניין, לחץ "מעוניין".')
+              : (vg === 'female' ? `יש ${interestedInMe} מתעניינים בך! עברי על ההצעות, ואם גם את מעוניינת, לחצי "מעוניינת".` : `יש ${interestedInMe} מתעניינות בך! עבור על ההצעות, ואם גם אתה מעוניין, לחץ "מעוניין".`))
             : (interestedInMe === 1 ? 'Someone is interested in you! Go through the suggestions and press "Interested" if you are too.' : `${interestedInMe} people are interested in you! Go through the suggestions and press "Interested" if you are too.`)}
         </div>
       )}
@@ -288,7 +292,7 @@ export function ProposalsList({ locale, me }: { locale: string; me: AnyProfile }
             {!st && (p.busy || meBusy) && (
               <p className="rounded-full bg-[#f1f1f1] text-navy-500 text-sm px-5 py-3 text-center">
                 {meBusy
-                  ? (he ? 'את/ה באמצע תהליך שידוך, ולכן אי אפשר לסמן עניין כרגע.' : 'You are in the middle of a match, so you cannot show interest right now.')
+                  ? (he ? (vg === 'female' ? 'את באמצע תהליך שידוך, ולכן אי אפשר לסמן עניין כרגע.' : 'אתה באמצע תהליך שידוך, ולכן אי אפשר לסמן עניין כרגע.') : 'You are in the middle of a match, so you cannot show interest right now.')
                   : (he ? (p.gender === 'female' ? 'המיועדת באמצע תהליך, ולכן אי אפשר לסמן עניין כרגע.' : 'המיועד באמצע תהליך, ולכן אי אפשר לסמן עניין כרגע.') : 'This person is in the middle of a process, so interest cannot be sent right now.')}
               </p>
             )}
@@ -298,7 +302,7 @@ export function ProposalsList({ locale, me }: { locale: string; me: AnyProfile }
                   onClick={() => record(p, 'interested')}
                   className="flex-1 h-12 rounded-full bg-burgundy-500 hover:bg-burgundy-600 text-white font-bold text-sm transition-colors"
                 >
-                  {he ? 'מעוניין/ת' : 'Interested'}
+                  {he ? (vg === 'female' ? 'מעוניינת' : 'מעוניין') : 'Interested'}
                 </button>
                 <button
                   onClick={() => { setPassFor(p); setReason(''); setNote('') }}

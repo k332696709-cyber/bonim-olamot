@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
+import { pick, useViewerGender } from '@/lib/i18n/gender'
 
 interface Fee {
   id: string
@@ -24,6 +25,7 @@ async function authed(path: string, init: RequestInit = {}) {
  * they saw the amount; the matchmaker sees that confirmation. Renders nothing when there are none.
  */
 export function FeeNotices({ he }: { he: boolean }) {
+  const vg = useViewerGender()
   const [fees, setFees] = useState<Fee[]>([])
   const [busy, setBusy] = useState<string | null>(null)
   const [error, setError] = useState('')
@@ -58,10 +60,10 @@ export function FeeNotices({ he }: { he: boolean }) {
   return (
     <div className="rounded-[32px] bg-white shadow-card p-6 sm:p-8">
       <p className="text-xs font-semibold tracking-widest text-burgundy-500 mb-1">{he ? 'דמי שידוך' : 'MATCHMAKING FEE'}</p>
-      <h2 className="text-xl font-bold text-navy-800 mb-1">{he ? 'עדכון מהשדכן/ית' : 'An update from your matchmaker'}</h2>
+      <h2 className="text-xl font-bold text-navy-800 mb-1">{he ? 'עדכון מהשדכן או מהשדכנית' : 'An update from your matchmaker'}</h2>
       <p className="text-sm text-navy-500 mb-4">
         {he
-          ? 'השדכן/ית מצא עבורך שידוך שנראה מתאים, נשלח אליך סכום שצריך לאשר על מנת להתקדם עד לסגירת הווארט בעז"ה.'
+          ? 'השדכן או השדכנית מצא עבורך שידוך שנראה מתאים, נשלח אליך סכום שצריך לאשר על מנת להתקדם עד לסגירת הווארט בעז"ה.'
           : 'The matchmaker found a match that looks suitable. An amount is sent for you to confirm, in order to move forward until the engagement, God willing.'}
       </p>
       <p className="text-xs text-navy-500 -mt-3 mb-4">
@@ -90,7 +92,7 @@ export function FeeNotices({ he }: { he: boolean }) {
                 disabled={busy === f.id}
                 className="h-11 px-6 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-sm font-bold"
               >
-                {busy === f.id ? (he ? 'שומר...' : 'Saving…') : (he ? 'מאשר/ת את הסכום' : 'I confirm the amount')}
+                {busy === f.id ? (he ? 'שומר...' : 'Saving…') : (he ? pick(vg, 'מאשר את הסכום', 'מאשרת את הסכום') : 'I confirm the amount')}
               </button>
             )}
           </div>

@@ -58,11 +58,11 @@ export default function ColleaguesPage({ params: { locale } }: { params: { local
         <h1 className="text-3xl sm:text-4xl font-bold mb-3">{he ? 'צוות השדכנים' : 'The matchmakers'}</h1>
         <p className="text-navy-100 max-w-2xl mx-auto">
           {he
-            ? 'מי עוד פועל באתר ובמה הוא מתמחה, כדי שאפשר יהיה לשתף פעולה. אפשר להוסיף שדכן/ית נוסף/ת לשידוך מתוך מעקב השידוכים.'
+            ? 'מי עוד פועל באתר ובמה הוא מתמחה, כדי שאפשר יהיה לשתף פעולה. אפשר להוסיף שותף או שותפה לשידוך מתוך מעקב השידוכים.'
             : 'Who else works on the site and what they handle, so you can cooperate. You can add another matchmaker to a match from the match tracker.'}
         </p>
         <p className="text-navy-300 text-xs mt-3">
-          {he ? 'הנתונים והסטטיסטיקות של כל שדכן/ית אינם מוצגים לאחרים.' : 'Each matchmaker’s activity and statistics are not shown to others.'}
+          {he ? 'הנתונים והסטטיסטיקות של כל שדכן או שדכנית אינם מוצגים לאחרים.' : 'Each matchmaker’s activity and statistics are not shown to others.'}
         </p>
       </div>
 

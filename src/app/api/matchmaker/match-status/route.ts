@@ -35,7 +35,7 @@ export async function PATCH(req: NextRequest) {
   const { data: match } = await admin.from('matches').select('id, matchmaker_id, co_matchmaker_id').eq('id', matchId).maybeSingle()
   if (!match) return NextResponse.json({ message: 'השידוך לא נמצא.' }, { status: 404 })
   const mine = match.matchmaker_id === mm.id || match.co_matchmaker_id === mm.id
-  if (!mm.is_admin && !mine) return NextResponse.json({ message: 'השידוך הזה מטופל על ידי שדכן/ית אחר/ת.' }, { status: 403 })
+  if (!mm.is_admin && !mine) return NextResponse.json({ message: 'השידוך הזה מטופל על ידי שדכן אחר או שדכנית אחרת.' }, { status: 403 })
 
   // A match that came from a matchmaker's private pool: when it comes down, the person goes back to that
   // private pool (their profile and the match are removed from the site).

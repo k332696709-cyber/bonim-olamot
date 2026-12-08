@@ -95,7 +95,7 @@ export default function LoginPage({ params: { locale } }: { params: { locale: st
 
       await supabase.auth.signOut()
       setError(isHe
-        ? 'החשבון עדיין לא אושר. אם נרשמת כשדכן/ית, הבקשה ממתינה לאישור מנהל המערכת.'
+        ? 'החשבון עדיין לא אושר. אם נרשמת כשדכן או כשדכנית, הבקשה ממתינה לאישור מנהל המערכת.'
         : 'This account is not approved yet. If you applied as a matchmaker, your request is waiting for the administrator.')
       return
 

@@ -788,8 +788,8 @@ export function TallyRegistrationForm({
               onChange={(e) => { setConsent(e.target.checked); if (e.target.checked) setErrors((er) => ({ ...er, consent: '' })) }}
             />
             <span className="text-sm text-navy-700 leading-relaxed">
-              קראתי ואני מסכים/ה ל<Link href="/he/privacy" target="_blank" className="underline text-navy-800">מדיניות הפרטיות</Link> ול<Link href="/he/terms" target="_blank" className="underline text-navy-800">תקנון</Link>,
-              ומאשר/ת מסירת המידע שמילאתי, כולל מידע רגיש (מצב רפואי/נפשי ומצב ההורים) ותמונה, לצורך שידוך בלבד. אישרתי שיש לי הסכמה של האנשים שפרטיהם מסרתי לבירורים. אני מסכים/ה לקבל עדכונים על הצעות במייל, ובמסרון או בשיחה אם הפעלתי זאת. <span className="text-burgundy-500">*</span>
+              קראתי ואני {form.gender === 'female' ? 'מסכימה' : 'מסכים'} ל<Link href="/he/privacy" target="_blank" className="underline text-navy-800">מדיניות הפרטיות</Link> ול<Link href="/he/terms" target="_blank" className="underline text-navy-800">תקנון</Link>,
+              ו{form.gender === 'female' ? 'מאשרת' : 'מאשר'} מסירת המידע שמילאתי, כולל מידע רגיש (מצב רפואי/נפשי ומצב ההורים) ותמונה, לצורך שידוך בלבד. אישרתי שיש לי הסכמה של האנשים שפרטיהם מסרתי לבירורים. אני {form.gender === 'female' ? 'מסכימה' : 'מסכים'} לקבל עדכונים על הצעות במייל, ובמסרון או בשיחה אם הפעלתי זאת. <span className="text-burgundy-500">*</span>
             </span>
           </label>
           {errors.consent && <p className="text-sm text-burgundy-500 mt-2" role="alert">{errors.consent}</p>}

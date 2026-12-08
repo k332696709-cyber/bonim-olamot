@@ -60,7 +60,7 @@ export function PricingPlans({ selected, onChange, locale = 'he', gender = 'fema
             <div>
               <p className="font-bold text-navy-600 text-lg">{p.freePlan}</p>
               <p className="text-2xl font-serif font-bold text-navy-500 mt-0.5">
-                ₪0
+                0 {'ש"ח'}
                 <span className="text-sm font-normal text-gray-400 ms-1">{p.freePrice}</span>
               </p>
             </div>
@@ -99,7 +99,7 @@ export function PricingPlans({ selected, onChange, locale = 'he', gender = 'fema
             <div>
               <p className="font-bold text-burgundy-600 text-lg">{p.premiumPlan}</p>
               <div className="mt-0.5">
-                <p className="text-2xl font-serif font-bold text-burgundy-500">3 × ₪250</p>
+                <p className="text-2xl font-serif font-bold text-burgundy-500">3 × 250 {'ש"ח'}</p>
                 <p className="text-sm text-burgundy-400 font-medium">{p.premiumTotal}</p>
                 <p className="text-xs text-gray-400 mt-0.5">{p.premiumPayments}</p>
               </div>

@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase/client'
 import { compressImage, MAX_UPLOAD_BYTES } from '@/lib/images/compress'
 import type { CandidatePhoto } from '@/lib/auth/candidate'
 import { PhotoViewer } from '@/components/ui/PhotoViewer'
+import { pick, useViewerGender } from '@/lib/i18n/gender'
 
 const SLOTS = [0, 1, 2, 3, 4]
 
@@ -19,6 +20,7 @@ const STATUS = {
  * by one. Click a box to add or replace a photo; the first box is the main photo.
  */
 export function PhotoSlots({ photos, he, onChanged }: { photos: CandidatePhoto[]; he: boolean; onChanged: () => void | Promise<void> }) {
+  const vg = useViewerGender()
   const [busy, setBusy] = useState<number | null>(null)
   const [msg, setMsg] = useState('')
   const [viewAt, setViewAt] = useState<number | null>(null)
@@ -97,7 +99,7 @@ export function PhotoSlots({ photos, he, onChanged }: { photos: CandidatePhoto[]
       </div>
       <p className="text-xs text-navy-400 mb-3">
         {he
-          ? 'כל תמונה נבדקת בנפרד. עד שתאושר, רק את/ה רואה אותה. אפשר לבחור איזו תמונה תהיה הראשית.'
+          ? `כל תמונה נבדקת בנפרד. עד שתאושר, ${pick(vg, 'רק אתה רואה אותה', 'רק את רואה אותה')}. אפשר לבחור איזו תמונה תהיה הראשית.`
           : 'Each photo is reviewed separately. Until approved, only you can see it. You choose which photo is the main one.'}
       </p>
       <div className="grid grid-cols-3 sm:grid-cols-5 gap-3">

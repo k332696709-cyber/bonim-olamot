@@ -74,7 +74,7 @@ function ReviewForm({
     <form onSubmit={handleSubmit} className="flex flex-col gap-3 pt-4 border-t border-gray-100" dir={isHe ? 'rtl' : 'ltr'}>
       <p className="text-sm font-bold text-navy-700">{isHe ? 'הוספת ביקורת' : 'Add a review'}</p>
       <p className="text-[11px] text-gray-400 -mt-2">
-        {isHe ? 'הביקורת מופיעה בלי שם, רק כ"בחור" או "בחורה". אפשר לכתוב ביקורת אחת לכל מקום, וכתיבה חוזרת מעדכנת אותה.' : 'Your review appears without a name, only as a man or a woman. One review per place; writing again updates it.'}
+        {isHe ? 'הביקורת מופיעה בלי שם, רק כ"מיועד" או "מיועדת". אפשר לכתוב ביקורת אחת לכל מקום, וכתיבה חוזרת מעדכנת אותה.' : 'Your review appears without a name, only as a man or a woman. One review per place; writing again updates it.'}
       </p>
       <div className="flex items-center gap-2">
         <span className="text-xs text-gray-500 shrink-0">{isHe ? 'דירוג:' : 'Rating:'}</span>

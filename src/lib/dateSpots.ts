@@ -24,12 +24,13 @@ export interface DateSpotRow {
   created_at: string
 }
 
-/** "₪40–70" from a typed range; falls back to the old ₪ levels. */
+/** "40–70 ש"ח" from a typed range; the old three-level price becomes a word. */
 export function formatPrice(min: number | null | undefined, max: number | null | undefined, legacy?: string | null): string | undefined {
-  if (min != null && max != null) return min === max ? `₪${min}` : `₪${min}–${max}`
-  if (min != null) return `מ-₪${min}`
-  if (max != null) return `עד ₪${max}`
-  return legacy ?? undefined
+  if (min != null && max != null) return min === max ? `${min} ש"ח` : `${min}–${max} ש"ח`
+  if (min != null) return `מ-${min} ש"ח`
+  if (max != null) return `עד ${max} ש"ח`
+  const levels: Record<string, string> = { '₪': 'זול', '₪₪': 'בינוני', '₪₪₪': 'יקר' }
+  return legacy ? (levels[legacy] ?? legacy) : undefined
 }
 
 export function rowToSpot(r: DateSpotRow): DateSpot {

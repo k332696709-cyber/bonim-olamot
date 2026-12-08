@@ -70,7 +70,7 @@ export async function loadNotifications(locale: string): Promise<{ audience: Aud
       if (regs > 0) items.push({ id: `regs:${regs}`, href: L('/matchmaker/registrations'), text: he ? plural(regs, 'הרשמה חדשה', '{n} הרשמות חדשות') : `${regs} new registrations` })
     } else {
       const fresh = await count('profiles', (q) => q.gt('created_at', since))
-      if (fresh > 0) items.push({ id: `profiles:${fresh}`, href: L('/matchmaker'), text: he ? plural(fresh, 'מועמד/ת חדש/ה בלוח', '{n} מועמדים חדשים בלוח') : `${fresh} new candidates on the board` })
+      if (fresh > 0) items.push({ id: `profiles:${fresh}`, href: L('/matchmaker'), text: he ? plural(fresh, 'מועמד או מועמדת חדשים בלוח', '{n} מועמדים חדשים בלוח') : `${fresh} new candidates on the board` })
     }
     return { audience: isAdmin ? 'admin' : 'matchmaker', items }
   }

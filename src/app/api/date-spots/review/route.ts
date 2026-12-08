@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
   const { data: spot } = await admin.from('date_spots').select('id').eq('id', spotId).eq('is_published', true).maybeSingle()
   if (!spot) return NextResponse.json({ message: 'המקום לא נמצא.' }, { status: 404 })
 
-  const label = found.gender === 'female' ? 'בחורה' : 'בחור'
+  const label = found.gender === 'female' ? 'מיועדת' : 'מיועד'
   const { data: existing } = await admin
     .from('date_spot_reviews').select('id').eq('spot_id', spotId).eq('candidate_user_id', caller.user.id).maybeSingle()
 

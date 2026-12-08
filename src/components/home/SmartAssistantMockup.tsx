@@ -43,7 +43,7 @@ export function SmartAssistantMockup({ locale }: { locale: string }) {
             <p className="font-bold leading-tight">{he ? 'העוזר החכם' : 'Smart assistant'}</p>
             <p className="text-xs text-navy-200 flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
-              {he ? 'מחובר/ת' : 'Online'}
+              {he ? 'מחובר' : 'Online'}
             </p>
           </div>
           <span className="text-[10px] font-semibold bg-white/10 rounded-full px-3 py-1">{he ? 'הדמיה' : 'Preview'}</span>

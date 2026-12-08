@@ -137,7 +137,7 @@ export function CandidateArea({ locale }: { locale: string }) {
         <div className="w-16 h-16 mx-auto rounded-full bg-navy-800 text-white flex items-center justify-center text-2xl mb-5">✓</div>
         {isStaff ? (
           <>
-            <h2 className="text-xl font-bold text-navy-800 mb-2">{he ? 'אתה מחובר כשדכן/ית או מנהל' : 'You are signed in as a matchmaker or admin'}</h2>
+            <h2 className="text-xl font-bold text-navy-800 mb-2">{he ? 'החשבון הזה הוא של שדכן, שדכנית או מנהל' : 'You are signed in as a matchmaker or admin'}</h2>
             <Link href={`/${locale}/matchmaker`} className="inline-flex mt-4 h-12 items-center px-8 rounded-full bg-burgundy-500 hover:bg-burgundy-600 text-white text-sm font-bold">
               {he ? 'לאזור השדכנים' : 'Go to the matchmakers’ area'}
             </Link>
@@ -335,7 +335,7 @@ export function CandidateArea({ locale }: { locale: string }) {
       )}
       {p?.aboutPartner && (
         <div className="rounded-[32px] bg-white shadow-card p-6 sm:p-8">
-          <h3 className="font-bold text-navy-800 mb-2">{he ? 'מה אני מחפש/ת' : 'What I am looking for'}</h3>
+          <h3 className="font-bold text-navy-800 mb-2">{he ? (state.gender === 'female' ? 'מה אני מחפשת' : 'מה אני מחפש') : 'What I am looking for'}</h3>
           <p className="whitespace-pre-wrap break-words text-sm text-navy-700 leading-relaxed">{p.aboutPartner}</p>
         </div>
       )}

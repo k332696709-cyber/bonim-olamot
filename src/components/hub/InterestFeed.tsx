@@ -105,7 +105,7 @@ export function InterestFeed({
         <h2 className="text-xl font-bold text-navy-800">{he ? 'התעניינויות של מועמדים' : 'Candidate interest'}</h2>
         <p className="text-sm text-navy-400">
           {he
-            ? 'מי לחץ "מעוניין/ת" במי בעוזר החכם. עניין הדדי מסומן, ואפשר לפתוח שידוך ולקדם אותו.'
+            ? 'מי לחץ "מעוניין" או "מעוניינת" במי בעוזר החכם. עניין הדדי מסומן, ואפשר לפתוח שידוך ולקדם אותו.'
             : 'Who pressed "interested" in whom in the smart assistant. Mutual interest is marked; open a match to move it forward.'}
           {mutualCount > 0 && <span className="font-semibold text-burgundy-600">{he ? ` ${mutualCount} הדדיים.` : ` ${mutualCount} mutual.`}</span>}
         </p>
@@ -121,7 +121,7 @@ export function InterestFeed({
               <li key={`${key}-${i.at}`} className="rounded-2xl border border-navy-100 px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-3">
                 <div className="flex-1 min-w-0 text-sm flex flex-wrap items-center gap-x-2 gap-y-1">
                   {person(i.from)}
-                  <span className="text-navy-400">{i.mutual ? '↔' : he ? 'מעוניין/ת ב' : '→'}</span>
+                  <span className="text-navy-400">{i.mutual ? '↔' : he ? 'מעוניין ב' : '→'}</span>
                   {person(i.to)}
                   {i.mutual && <span className="rounded-full bg-burgundy-500 text-white text-[11px] font-bold px-2.5 py-0.5">{he ? 'הדדי' : 'Mutual'}</span>}
                 </div>

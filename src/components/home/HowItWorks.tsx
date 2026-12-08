@@ -100,19 +100,19 @@ export function HowItWorks({ locale }: { locale: string }) {
     {
       tone: 'dark' as const,
       title: he ? 'הרשמה ויצירת פרופיל' : 'Register & create a profile',
-      text: he ? 'המועמד/ת ממלאים שאלון מפורט הכולל ערכים, אופי ואורח חיים.' : 'Candidates complete a detailed questionnaire covering values, character and lifestyle.',
+      text: he ? 'המועמד או המועמדת ממלאים שאלון מפורט הכולל ערכים, אופי ואורח חיים.' : 'Candidates complete a detailed questionnaire covering values, character and lifestyle.',
       visual: (live: boolean) => <FormVisual he={he} live={live} />,
     },
     {
       tone: 'light' as const,
-      title: he ? 'סקירה אישית על ידי שדכן/ית' : 'Personal review by a matchmaker',
-      text: he ? 'שדכן/ית מוסמך/ת עוברים על הפרופיל ומתאימים מועמדים עם ראייה מקצועית.' : 'A certified matchmaker reviews the profile and finds compatible candidates with professional insight.',
+      title: he ? 'סקירה אישית על ידי שדכן או שדכנית' : 'Personal review by a matchmaker',
+      text: he ? 'שדכן או שדכנית מוסמכים עוברים על הפרופיל ומתאימים מועמדים עם ראייה מקצועית.' : 'A certified matchmaker reviews the profile and finds compatible candidates with professional insight.',
       visual: (live: boolean) => <ReviewVisual he={he} live={live} />,
     },
     {
       tone: 'dark' as const,
       title: he ? 'הצעת שידוך' : 'Match proposal',
-      text: he ? 'ההצעה מוצגת לשני הצדדים בדיסקרטיות ובכבוד. כל הכרעה בידי המועמד/ת.' : 'The proposal is presented to both parties with discretion and respect. Every decision belongs to the candidate.',
+      text: he ? 'ההצעה מוצגת לשני הצדדים בדיסקרטיות ובכבוד. כל הכרעה בידי המועמד או המועמדת.' : 'The proposal is presented to both parties with discretion and respect. Every decision belongs to the candidate.',
       visual: (live: boolean) => <ProposalVisual he={he} live={live} />,
     },
     {

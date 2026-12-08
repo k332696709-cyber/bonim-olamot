@@ -91,8 +91,8 @@ export function DonationsForm({ locale = 'he', compact = false }: DonationsFormP
         </h3>
         <p className="text-gray-500 text-sm max-w-xs">
           {isHe
-            ? `תרומתך בסך ₪${finalAmount} התקבלה. יישלח אישור לדוא"ל שלך.`
-            : `Your donation of ₪${finalAmount} was received. A confirmation will be sent to your email.`}
+            ? `תרומתך בסך ${finalAmount} ש"ח התקבלה. יישלח אישור לדוא"ל שלך.`
+            : `Your donation of ${finalAmount} NIS was received. A confirmation will be sent to your email.`}
         </p>
         <button
           onClick={() => { setSubmitted(false); setAmount(''); setCustom(''); setCardNumber(''); setExpiry(''); setCvv(''); setHolder(''); setIdNumber('') }}
@@ -110,7 +110,7 @@ export function DonationsForm({ locale = 'he', compact = false }: DonationsFormP
       {/* Amount selection */}
       <div className="flex flex-col gap-2">
         <label className="text-sm font-semibold text-gray-700">
-          {isHe ? 'בחר סכום תרומה (₪)' : 'Choose donation amount (₪)'}
+          {isHe ? 'בחר סכום תרומה (ש"ח)' : 'Choose donation amount (NIS)'}
         </label>
         <div className="grid grid-cols-3 gap-2">
           {PRESET_AMOUNTS.map((preset) => (
@@ -124,14 +124,14 @@ export function DonationsForm({ locale = 'he', compact = false }: DonationsFormP
                   : 'bg-white text-burgundy-700 border-burgundy-200 hover:bg-burgundy-50'
                 }`}
             >
-              ₪{preset}
+              {preset} {isHe ? 'ש"ח' : 'NIS'}
             </button>
           ))}
         </div>
 
         {/* Custom amount */}
         <div className="relative mt-1">
-          <span className="absolute top-1/2 -translate-y-1/2 start-3 text-gray-400 text-sm font-bold">₪</span>
+          <span className="absolute top-1/2 -translate-y-1/2 start-3 text-gray-400 text-sm font-bold">{isHe ? 'ש"ח' : 'NIS'}</span>
           <input
             type="number"
             min="1"
@@ -146,7 +146,7 @@ export function DonationsForm({ locale = 'he', compact = false }: DonationsFormP
 
         {finalAmount > 0 && (
           <p className="text-xs text-green-600 font-semibold">
-            {isHe ? `סכום שנבחר: ₪${finalAmount}` : `Selected amount: ₪${finalAmount}`}
+            {isHe ? `סכום שנבחר: ${finalAmount} ש"ח` : `Selected amount: ${finalAmount} NIS`}
           </p>
         )}
       </div>
@@ -264,7 +264,7 @@ export function DonationsForm({ locale = 'he', compact = false }: DonationsFormP
         {loading
           ? (isHe ? 'מעבד תשלום...' : 'Processing...')
           : finalAmount > 0
-            ? (isHe ? `תרום ₪${finalAmount}` : `Donate ₪${finalAmount}`)
+            ? (isHe ? `תרום ${finalAmount} ש"ח` : `Donate ${finalAmount} NIS`)
             : (isHe ? 'תרום עכשיו' : 'Donate Now')
         }
       </button>

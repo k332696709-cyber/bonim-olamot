@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
+import { pick, useViewerGender } from '@/lib/i18n/gender'
 
 interface Msg { id: string; mine: boolean; body: string; at: string }
 interface Thread { matchmakerId: string; name: string; messages: Msg[] }
@@ -16,6 +17,7 @@ async function authed(path: string, init: RequestInit = {}) {
 
 /** Messages from the matchmakers. The candidate can answer, but cannot start a conversation. */
 export function MessagesTab({ he, onRead }: { he: boolean; onRead?: () => void }) {
+  const vg = useViewerGender()
   const [threads, setThreads] = useState<Thread[] | null>(null)
   const [error, setError] = useState('')
   const [draft, setDraft] = useState<Record<string, string>>({})
@@ -72,7 +74,7 @@ export function MessagesTab({ he, onRead }: { he: boolean; onRead?: () => void }
 
       {(threads ?? []).map((t) => (
         <section key={t.matchmakerId} className="rounded-[28px] bg-white shadow-card p-5 flex flex-col gap-4">
-          <h3 className="font-bold text-navy-800">{t.name || (he ? 'שדכן/ית' : 'Matchmaker')}</h3>
+          <h3 className="font-bold text-navy-800">{t.name || (he ? 'שדכן או שדכנית' : 'Matchmaker')}</h3>
           <ul className="flex flex-col gap-2.5">
             {t.messages.map((m) => (
               <li key={m.id} className={`max-w-[88%] rounded-2xl px-4 py-2.5 text-sm ${m.mine ? 'self-end bg-burgundy-500 text-white' : 'self-start bg-[#f1f1f1] text-navy-800'}`}>
@@ -85,7 +87,7 @@ export function MessagesTab({ he, onRead }: { he: boolean; onRead?: () => void }
             <input
               value={draft[t.matchmakerId] ?? ''} maxLength={2000}
               onChange={(e) => setDraft((d) => ({ ...d, [t.matchmakerId]: e.target.value }))}
-              placeholder={he ? 'כתבו תשובה...' : 'Write a reply…'}
+              placeholder={he ? pick(vg, 'כתוב תשובה...', 'כתבי תשובה...') : 'Write a reply…'}
               className="flex-1 h-12 rounded-full border border-navy-100 px-5 text-sm focus:outline-none focus:ring-2 focus:ring-navy-300"
             />
             <button type="submit" disabled={busy === t.matchmakerId || !(draft[t.matchmakerId] ?? '').trim()} className="h-12 px-6 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-40 text-white text-sm font-bold">

@@ -14,7 +14,7 @@ export interface Side {
   answers: Answers
 }
 
-const WORD = { male: 'הבחור', female: 'הבחורה' } as const
+const WORD = { male: 'המיועד', female: 'המיועדת' } as const
 
 const WISH_TEXT: Record<string, string> = {
   style: 'הסגנון',

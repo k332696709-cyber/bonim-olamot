@@ -90,7 +90,7 @@ export function PaymentForm({ locale = 'he', onDataChange }: PaymentFormProps) {
           <p className="text-burgundy-500 text-xs mt-0.5">{p.payments}</p>
         </div>
         <div className="text-end">
-          <p className="font-bold text-burgundy-600 text-lg">₪250</p>
+          <p className="font-bold text-burgundy-600 text-lg">250 {'ש"ח'}</p>
           <p className="text-burgundy-400 text-xs">{p.perMonth}</p>
         </div>
       </div>

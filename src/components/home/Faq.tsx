@@ -34,15 +34,15 @@ const ITEMS: { q: [string, string]; a: [string, string] }[] = [
   },
   {
     q: ['האם העוזר החכם מחליף שדכן?', 'Does the smart assistant replace a matchmaker?'],
-    a: ['לא. העוזר מדייק הצעות ועונה על שאלות. כשיש עניין הדדי, שדכן/ית נכנס/ת לתמונה.', 'No. The assistant refines suggestions and answers questions. When interest is mutual, a matchmaker steps in.'],
+    a: ['לא. העוזר מדייק הצעות ועונה על שאלות. כשיש עניין הדדי, שדכן או שדכנית נכנסים לתמונה.', 'No. The assistant refines suggestions and answers questions. When interest is mutual, a matchmaker steps in.'],
   },
   {
     q: ['כמה עולים דמי השידוך, ומתי משלמים?', 'What is the matchmaking fee, and when is it paid?'],
-    a: ['דמי השידוך נקבעים על ידי השדכן/ית ונשלחים אליכם לאישור בתחילת הדרך. התשלום עצמו עד שבוע אחרי סגירת הווארט או האירוסין.', 'The fee is set by the matchmaker and sent to you for confirmation at the start. Payment itself is due within a week after the engagement.'],
+    a: ['דמי השידוך נקבעים על ידי השדכן או השדכנית ונשלחים אליכם לאישור בתחילת הדרך. התשלום עצמו עד שבוע אחרי סגירת הווארט או האירוסין.', 'The fee is set by the matchmaker and sent to you for confirmation at the start. Payment itself is due within a week after the engagement.'],
   },
   {
     q: ['האם אפשר למחוק את החשבון?', 'Can I delete my account?'],
-    a: ['כן, בכל רגע מהאזור האישי. אם השידוך נסגר דרך האתר, אפשר למחוק רק אחרי ששילמתם את דמי השידוך והשדכן/ית אישר/ה שהתקבלו.', 'Yes, at any time from your personal area. If your match closed through the site, you can delete only after the fee is paid and the matchmaker confirmed it was received.'],
+    a: ['כן, בכל רגע מהאזור האישי. אם השידוך נסגר דרך האתר, אפשר למחוק רק אחרי ששילמתם את דמי השידוך והשדכן או השדכנית אישרו שהתקבלו.', 'Yes, at any time from your personal area. If your match closed through the site, you can delete only after the fee is paid and the matchmaker confirmed it was received.'],
   },
 ]
 

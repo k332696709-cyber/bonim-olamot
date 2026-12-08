@@ -27,10 +27,11 @@ function generateStructuredBullets(body: SummaryRequest): string[] {
   const { name, gender, style, traits, relationshipValues, brings, doesntSuit, locale } = body
   const he = locale === 'he'
   const genderWord = he
-    ? (gender === 'female' ? 'בחורה' : 'בחור')
+    ? (gender === 'female' ? 'מיועדת' : 'מיועד')
     : (gender === 'female' ? 'Female candidate' : 'Male candidate')
 
   const f = gender === 'female'
+  const looks = f ? 'מחפשת' : 'מחפש'
   const styleMap: Record<string, string> = {
     yeshivish: he ? 'ישיבתי' : 'Yeshivish',
     open_ish:  he ? (f ? 'פתוחה במידה' : 'פתוח במידה') : 'Open-ish',
@@ -56,17 +57,17 @@ function generateStructuredBullets(body: SummaryRequest): string[] {
   )
 
   if (valueText) {
-    bullets.push(he ? `מחפש/ת זוגיות שמבוססת על: ${valueText}` : `Seeking a relationship built on: ${valueText}`)
+    bullets.push(he ? `${looks} זוגיות שמבוססת על: ${valueText}` : `Seeking a relationship built on: ${valueText}`)
   }
 
   if (bringText) {
-    bullets.push(he ? `מביא/ה לזוגיות: ${bringText}` : `Brings to the marriage: ${bringText}`)
+    bullets.push(he ? `${f ? 'מביאה' : 'מביא'} לזוגיות: ${bringText}` : `Brings to the marriage: ${bringText}`)
   }
 
   // What the person wrote that does not suit them: their own words, so it is labelled as such.
   if (doesntSuit && doesntSuit.trim()) {
     bullets.push(he
-      ? `לפי מה שכתב/ה, לא מתאים: ${doesntSuit.trim()}`
+      ? `לפי מה ש${f ? 'כתבה' : 'כתב'}, לא מתאים: ${doesntSuit.trim()}`
       : `Wrote that this does not suit them: ${doesntSuit.trim()}`,
     )
   }
@@ -111,7 +112,8 @@ export async function POST(req: NextRequest) {
       const Anthropic = (await import('@anthropic-ai/sdk')).default
       const client = new Anthropic({ apiKey })
 
-      const genderWord = body.gender === 'female' ? 'בחורה' : 'בחור'
+      const genderWord = body.gender === 'female' ? 'מיועדת' : 'מיועד'
+      const looking = body.gender === 'female' ? 'מחפשת' : 'מחפש'
       const langInstruction = body.locale === 'he'
         ? 'ענה בעברית בלבד.'
         : 'Answer in English only.'
@@ -119,17 +121,17 @@ export async function POST(req: NextRequest) {
       const prompt = `אתה עוזר שדכנות מנוסה במערכת שידוכים אורתודוקסית.
 ${langInstruction}
 
-קבל מידע על מועמד/ת וצור 3-4 נקודות תמציתיות לשדכן.
-התמקד ב: אישיות, מה מחפש/ת, כיוון דתי/חיים.
+קבל מידע על מועמד או מועמדת וצור 3-4 נקודות תמציתיות לשדכן.
+התמקד ב: אישיות, מה ${looking}, כיוון דתי וכיוון חיים.
 כל נקודה: משפט אחד קצר. אין כותרות, אין מספרים. החזר JSON: {"bullets": ["...","...","..."]}.
 
 פרטי ${genderWord}:
 אודות עצמי: ${body.aboutMe || '—'}
-מה מחפש/ת: ${body.aboutPartner || '—'}
+מה ${looking}: ${body.aboutPartner || '—'}
 סגנון: ${body.style}
 תכונות: ${body.traits.join(', ')}
 ערכים: ${body.relationshipValues.join(', ')}
-מביא/ה: ${body.brings.join(', ')}${body.doesntSuit ? `\nלא מתאים: ${body.doesntSuit}` : ''}`
+${looking === 'מחפשת' ? 'מביאה' : 'מביא'}: ${body.brings.join(', ')}${body.doesntSuit ? `\nלא מתאים: ${body.doesntSuit}` : ''}`
 
       const message = await client.messages.create({
         model: 'claude-haiku-4-5-20251001',

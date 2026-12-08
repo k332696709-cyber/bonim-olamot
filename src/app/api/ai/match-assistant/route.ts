@@ -8,21 +8,22 @@ import { KNOWLEDGE, RABBI_NOTE } from '@/constants/shidduchKnowledge'
 import { GROUP_LABELS } from '@/lib/matchmaking/preferences'
 
 /** The open conversation: a language model that leans on the prepared answers. Null if it is off or fails. */
-async function openAnswer(message: string, history: string, cities: string[], current: Prefs) {
+async function openAnswer(message: string, history: string, cities: string[], current: Prefs, gender?: string) {
   if (!llmConfigured()) return null
+  const addr = gender === 'female' ? 'פנה אל המשתמשת בלשון נקבה (את).' : gender === 'male' ? 'פנה אל המשתמש בלשון זכר (אתה).' : 'כתוב בניסוח שאינו תלוי במין המשתמש.'
   const knowledge = KNOWLEDGE.map((k) => `[${k.id}] ${k.title}: ${k.answer}`).join('\n')
-  const system = `את/ה העוזר/ת החכם/ה באתר שידוכים לקהילה החרדית (בונים עולמות). ענה/י בעברית, בטון מכבד וחם, בקצרה (עד חמישה משפטים).
-אפשר לענות על כל שאלה בנושא שידוכים, דייטים, היכרות, זוגיות ותקשורת. התבסס/י קודם על החומר המוכן שלמטה, ואם אין בו תשובה אפשר לתת עצה כללית וסבירה ולהגיד שהיא כללית.
-אל תפסוק/י הלכה: בשאלות הלכתיות הפנה/י לרב. אל תבקש/י ואל תחשוף/י שמות, טלפונים או פרטים אישיים. אל תבטיח/י שידוך.
-אם המשתמש מבקש לדייק או לסנן את ההצעות (עיר, טווח גילאים, סגנון, מוצא או קהילה), החזר/י את מסנן ההצעות המלא החדש ב-prefs, אחרת החזר/י prefs כמו שהוא.
+  const system = `אתה העוזר החכם באתר שידוכים לקהילה החרדית (בונים עולמות). ענה בעברית, בטון מכבד וחם, בקצרה (עד חמישה משפטים). ${addr}
+אפשר לענות על כל שאלה בנושא שידוכים, דייטים, היכרות, זוגיות ותקשורת. התבסס קודם על החומר המוכן שלמטה, ואם אין בו תשובה אפשר לתת עצה כללית וסבירה ולהגיד שהיא כללית.
+אל תפסוק הלכה: בשאלות הלכתיות הפנה לרב. אל תבקש ואל תחשוף שמות, טלפונים או פרטים אישיים. אל תבטיח שידוך. לעולם אל תכתוב צורות שמערבבות לשון זכר ונקבה עם לוכסן.
+אם המשתמש מבקש לדייק או לסנן את ההצעות (עיר, טווח גילאים, סגנון, מוצא או קהילה), החזר את מסנן ההצעות המלא החדש ב-prefs, אחרת החזר prefs כמו שהוא.
 ערים אפשריות: ${cities.join(', ') || 'אין'}.
 קבוצות אפשריות למוצא או קהילה: ${Object.entries(GROUP_LABELS).map(([id, l]) => `${id}=${l}`).join(', ')}.
 המסנן הנוכחי: ${JSON.stringify(current)}.
 חומר מוכן:
 ${knowledge}
 
-החזר/י אך ורק JSON בצורה: {"reply": string, "prefs": {"city": string|null, "minAge": number|null, "maxAge": number|null, "styleShift": "more_open"|"more_conservative"|null, "groups": string[]|null, "notGroups": string[]|null}, "sourceIds": string[]}
-ב-sourceIds רשמ/י רק מזהים מהחומר המוכן שבאמת השתמשת בהם. אל תכתוב/י מזהים או סוגריים מרובעים בתוך ה-reply.`
+החזר אך ורק JSON בצורה: {"reply": string, "prefs": {"city": string|null, "minAge": number|null, "maxAge": number|null, "styleShift": "more_open"|"more_conservative"|null, "groups": string[]|null, "notGroups": string[]|null}, "sourceIds": string[]}
+ב-sourceIds רשום רק מזהים מהחומר המוכן שבאמת השתמשת בהם. אל תכתוב מזהים או סוגריים מרובעים בתוך ה-reply.`
   const text = await askModel(system, `${history ? history + '\n' : ''}משתמש: ${message}`)
   const match = text?.match(/\{[\s\S]*\}/)
   if (!match) return null
@@ -72,6 +73,8 @@ interface AssistantRequest {
   current: Prefs
   /** Short, anonymous description of the candidate asking (no contact details). */
   me: { age: number; city: string; style: string }
+  /** The candidate's gender, so the answer can be written to them in the right form. */
+  gender?: string
 }
 
 const MAX_MESSAGE = 500
@@ -130,7 +133,7 @@ export async function POST(req: NextRequest) {
   // An open conversation with a language model, when one is connected (free plans have limits, so a
   // failure falls through to the prepared answers).
   const history = (body.history ?? []).slice(-4).map((t) => `${t.role === 'user' ? 'משתמש' : 'עוזר'}: ${String(t.text).slice(0, 250)}`).join('\n')
-  const open = await openAnswer(message, history, cities, body.current ?? {})
+  const open = await openAnswer(message, history, cities, body.current ?? {}, body.gender)
   if (open) {
     return NextResponse.json({ reply: open.reply, prefs: sanitizePrefs(open.prefs, cities), sources: open.sources, source: 'ai' })
   }

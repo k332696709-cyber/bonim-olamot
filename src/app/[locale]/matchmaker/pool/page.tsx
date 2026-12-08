@@ -20,7 +20,7 @@ interface Entry {
 }
 interface Suggestion { id: string; name: string; age: number; city: string; community: string; score: number; highlights: string[]; conflicts: string[] }
 
-const ENTERED_BY = ['אני בעצמי', 'קרוב/ה של המועמד/ת', 'אחר']
+const ENTERED_BY = ['אני בעצמי', 'קרוב או קרובה של המועמד או המועמדת', 'אחר']
 
 /** The short registration form, with the photo and email optional, and two extra questions for the pool. */
 function poolForm(base: RegistrationForm): RegistrationForm {
@@ -75,7 +75,7 @@ export default function PoolPage({ params: { locale } }: { params: { locale: str
   }
 
   const openMatch = async (poolId: string, otherProfileId: string, name: string) => {
-    if (!window.confirm(`לפתוח את השידוך עם ${name}? המועמד/ת מהמאגר יעלה/תעלה לאתר ויינעל/תינעל לשידוך הזה.`)) return
+    if (!window.confirm(`לפתוח את השידוך עם ${name}? המועמד או המועמדת מהמאגר יעלו לאתר וינעלו לשידוך הזה.`)) return
     setNotice('')
     const res = await authed('/api/matchmaker/pool/open', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ poolId, otherProfileId }) })
     const json = await res.json().catch(() => ({}))

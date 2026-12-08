@@ -74,10 +74,10 @@ export function SmartMatchClient({ locale }: { locale: string }) {
     )
   }
 
-  return <SmartMatchView locale={locale} me={cand.profile as AnyProfile} />
+  return <SmartMatchView locale={locale} me={cand.profile as AnyProfile} gender={cand.gender} />
 }
 
-function SmartMatchView({ locale, me }: { locale: string; me: AnyProfile }) {
+function SmartMatchView({ locale, me, gender }: { locale: string; me: AnyProfile; gender?: 'male' | 'female' }) {
   const he = locale === 'he'
   const [prefs, setPrefs] = useState<Prefs>({})
   const [all, setAll] = useState<LiveProposal[] | null>(null)
@@ -141,6 +141,7 @@ function SmartMatchView({ locale, me }: { locale: string; me: AnyProfile }) {
           cities,
           current: prefs,
           me: { age: me.age, city: me.city, style: me.style },
+          gender,
         }),
       })
       const data = await res.json()
@@ -246,7 +247,7 @@ function SmartMatchView({ locale, me }: { locale: string; me: AnyProfile }) {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               maxLength={500}
-              placeholder={he ? 'כתבו מה לדייק...' : 'Say what to refine…'}
+              placeholder={he ? (gender === 'female' ? 'כתבי מה לדייק...' : 'כתוב מה לדייק...') : 'Say what to refine…'}
               className="flex-1 h-12 rounded-full bg-white/10 border border-white/15 px-5 text-sm text-white
                 placeholder:text-navy-300 focus:outline-none focus:ring-2 focus:ring-burgundy-300"
             />

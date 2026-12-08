@@ -34,7 +34,7 @@ export function AdminLeaderboard({ entries, locale }: AdminLeaderboardProps) {
           <thead>
             <tr className="text-gray-400 border-b border-gray-100">
               <th className="text-start pb-2 pe-3 font-medium w-8">#</th>
-              <th className="text-start pb-2 pe-3 font-medium">{isHe ? 'שדכן/ית' : 'Matchmaker'}</th>
+              <th className="text-start pb-2 pe-3 font-medium">{isHe ? 'שדכן או שדכנית' : 'Matchmaker'}</th>
               <th className="text-center pb-2 pe-3 font-medium">{isHe ? 'פוסטים' : 'Posts'}</th>
               <th className="text-center pb-2 pe-3 font-medium">{isHe ? 'עדכוני סטטוס' : 'Updates'}</th>
               <th className="text-center pb-2 pe-3 font-medium">{isHe ? 'שידוכים' : 'Matches'}</th>

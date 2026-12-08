@@ -119,7 +119,7 @@ export default function PhotosPage({ params: { locale } }: { params: { locale: s
             <h1 className="text-3xl sm:text-4xl font-bold text-white mt-3">{he ? 'תמונות לאישור' : 'Photos to review'}</h1>
             <p className="text-sm text-navy-100 mt-2">
               {he
-                ? 'כל תמונה מאושרת או נדחית בנפרד. תמונה שאושרה מוצגת בפרופיל, ותמונה שנדחתה נשארת לפני המועמד/ת בלבד כדי שיחליפו אותה.'
+                ? 'כל תמונה מאושרת או נדחית בנפרד. תמונה שאושרה מוצגת בפרופיל, ותמונה שנדחתה נשארת לפני המועמד או המועמדת בלבד כדי שיחליפו אותה.'
                 : 'Each photo is approved or rejected on its own. An approved photo appears on the profile; a rejected one stays with the candidate to replace.'}
             </p>
           </div>

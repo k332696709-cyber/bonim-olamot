@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { notifyCandidate } from '@/lib/server/candidateNotify'
+import { matchmakerGender } from '@/lib/server/gender'
 import { BUSY_MESSAGE, busyProfiles } from '@/lib/server/matches'
 
 export const runtime = 'nodejs'
@@ -31,7 +32,7 @@ export async function POST(req: NextRequest) {
   const admin = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } }) as any
   const { data: caller } = await admin.auth.getUser(token)
   if (!caller?.user) return NextResponse.json({ message: 'נדרשת התחברות.' }, { status: 401 })
-  const { data: mm } = await admin.from('matchmakers').select('id, first_name, last_name').eq('user_id', caller.user.id).maybeSingle()
+  const { data: mm } = await admin.from('matchmakers').select('id, email, first_name, last_name').eq('user_id', caller.user.id).maybeSingle()
   if (!mm) return NextResponse.json({ message: 'הפעולה פתוחה לשדכנים בלבד.' }, { status: 403 })
 
   const { data: pair } = await admin.from('profiles').select('id, gender').in('id', [femaleId, maleId])
@@ -55,9 +56,10 @@ export async function POST(req: NextRequest) {
   }
 
   const who = `${mm.first_name ?? ''} ${mm.last_name ?? ''}`.trim()
+  const mg = await matchmakerGender(admin, mm.email)
   await Promise.all([
-    notifyCandidate(admin, femaleId, 'matchOpened', { who }),
-    notifyCandidate(admin, maleId, 'matchOpened', { who }),
+    notifyCandidate(admin, femaleId, 'matchOpened', { who, mg }),
+    notifyCandidate(admin, maleId, 'matchOpened', { who, mg }),
   ])
   return NextResponse.json({ ok: true, matchId: created.id, created: true })
 }

@@ -214,7 +214,7 @@ export function SocialWall({
             <button
               type="button"
               onClick={() => { setGenderFilter('all'); setTagSearch(''); setShowTagDropdown((v) => !v) }}
-              title={isHe ? 'תייג מועמד/ת' : 'Tag a candidate'}
+              title={isHe ? 'תייג מועמד או מועמדת' : 'Tag a candidate'}
               className="w-11 h-11 rounded-full bg-white border border-navy-100 text-navy-600 font-bold hover:bg-navy-50 transition-colors"
             >
               @

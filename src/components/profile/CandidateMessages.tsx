@@ -43,7 +43,7 @@ export function CandidateMessages({ profileId, name }: { profileId: string; name
       const json = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(json?.message ?? 'bad')
       setText('')
-      setNotice('ההודעה נשלחה. המועמד/ת יקבל/תקבל גם מייל.')
+      setNotice('ההודעה נשלחה. המועמד או המועמדת יקבלו גם מייל.')
       await load()
     } catch (e) {
       setNotice(e instanceof Error && e.message !== 'bad' ? e.message : 'השליחה נכשלה. נסו שוב.')
@@ -55,9 +55,9 @@ export function CandidateMessages({ profileId, name }: { profileId: string; name
   return (
     <div className="bg-white rounded-2xl shadow-card border border-gray-100 px-6 py-5 flex flex-col gap-3">
       <div>
-        <h2 className="font-semibold text-navy-500 text-base">הודעות ל{name || 'מועמד/ת'}</h2>
+        <h2 className="font-semibold text-navy-500 text-base">הודעות ל{name || 'מועמד או מועמדת'}</h2>
         <p className="text-xs text-gray-400">
-          ההודעה מופיעה באזור האישי של המועמד/ת, ונשלח גם מייל. אפשר לקבל תשובה כאן. שדכן רואה רק את השיחה שלו, והמנהל רואה את הכל.
+          ההודעה מופיעה באזור האישי של המועמד או המועמדת, ונשלח גם מייל. אפשר לקבל תשובה כאן. שדכן רואה רק את השיחה שלו, והמנהל רואה את הכל.
         </p>
       </div>
 
@@ -67,7 +67,7 @@ export function CandidateMessages({ profileId, name }: { profileId: string; name
           {messages.map((m) => (
             <li key={m.id} className={`max-w-[88%] rounded-2xl px-4 py-2 text-sm ${m.fromCandidate ? 'self-start bg-[#f1f1f1] text-navy-800' : 'self-end bg-navy-800 text-white'}`}>
               <p className={`text-[10px] mb-0.5 ${m.fromCandidate ? 'text-navy-400' : 'text-white/70'}`}>
-                {m.fromCandidate ? name || 'המועמד/ת' : m.mine ? 'אני' : m.matchmaker || 'שדכן/ית'}
+                {m.fromCandidate ? name || 'המועמד או המועמדת' : m.mine ? 'אני' : m.matchmaker || 'שדכן או שדכנית'}
               </p>
               <p className="whitespace-pre-wrap break-words">{m.body}</p>
               <p className={`text-[10px] mt-1 ${m.fromCandidate ? 'text-navy-400' : 'text-white/70'}`}>{new Date(m.at).toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' })}</p>
@@ -76,7 +76,7 @@ export function CandidateMessages({ profileId, name }: { profileId: string; name
         </ul>
       )}
       {messages && messages.length === 0 && reachable && <p className="text-sm text-gray-400">עדיין לא נכתבו הודעות.</p>}
-      {!reachable && <p className="text-sm text-gray-500">למועמד/ת הזה אין חשבון באתר, ולכן אי אפשר לשלוח הודעה.</p>}
+      {!reachable && <p className="text-sm text-gray-500">למועמד או למועמדת הזה אין חשבון באתר, ולכן אי אפשר לשלוח הודעה.</p>}
 
       {reachable && (
         <div className="flex flex-col gap-2">

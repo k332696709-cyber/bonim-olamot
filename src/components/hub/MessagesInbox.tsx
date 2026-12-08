@@ -29,7 +29,7 @@ export function MessagesInbox({ locale }: { locale: string }) {
       <ul className="flex flex-col gap-2">
         {list.map((u) => (
           <li key={u.profileId ?? u.name} className="flex items-center justify-between gap-3 rounded-2xl border border-navy-100 px-4 py-3 text-sm">
-            <span className="font-semibold text-navy-800">{u.name || 'מועמד/ת'}
+            <span className="font-semibold text-navy-800">{u.name || 'מועמד או מועמדת'}
               <span className="font-normal text-navy-400"> · {u.count} {u.count === 1 ? 'הודעה חדשה' : 'הודעות חדשות'}</span>
             </span>
             {u.profileId && (

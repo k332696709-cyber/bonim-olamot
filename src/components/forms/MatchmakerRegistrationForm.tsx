@@ -377,7 +377,7 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
           />
           <span className="text-sm text-navy-700 leading-relaxed">
             {he ? (
-              <>קראתי ואני מסכים/ה ל<Link href="/he/privacy" target="_blank" className="underline text-navy-800">מדיניות הפרטיות</Link> ול<Link href="/he/terms" target="_blank" className="underline text-navy-800">תקנון</Link>, ומאשר/ת שהפרטים שמסרתי (כולל התמונה, אם העליתי) ישמשו לבדיקת הבקשה, ולהצגתי למשתמשי האתר אם אאושר. </>
+              <>קראתי ואני {gender === 'female' ? 'מסכימה' : 'מסכים'} ל<Link href="/he/privacy" target="_blank" className="underline text-navy-800">מדיניות הפרטיות</Link> ול<Link href="/he/terms" target="_blank" className="underline text-navy-800">תקנון</Link>, ו{gender === 'female' ? 'מאשרת' : 'מאשר'} שהפרטים שמסרתי (כולל התמונה, אם העליתי) ישמשו לבדיקת הבקשה, ולהצגתי למשתמשי האתר אם אאושר. </>
             ) : (
               <>I have read and accept the <Link href="/en/privacy" target="_blank" className="underline text-navy-800">Privacy Policy</Link> and <Link href="/en/terms" target="_blank" className="underline text-navy-800">Terms</Link>, and agree that the details I provided (including the photo, if uploaded) are used to review my request and shown to site users if I am approved. </>
             )}

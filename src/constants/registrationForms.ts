@@ -94,8 +94,8 @@ export const MAX_PHOTOS = 5
 const TRAITS_MALE = ['רגוע', 'שמח', 'רציני', 'זורם', 'עמוק', 'חברותי', 'יוזם', 'ביישן', 'תקשורתי', 'אחראי', 'סבלני', 'אופטימי', 'חם', 'צנוע', 'יצירתי', 'מסודר', 'בעל חוש הומור', 'נותן', 'עצמאי', 'רגיש', 'נעים', 'מעשי']
 const TRAITS_FEMALE = ['רגועה', 'שמחה', 'רצינית', 'זורמת', 'עמוקה', 'חברותית', 'יוזמת', 'ביישנית', 'תקשורתית', 'אחראית', 'סבלנית', 'אופטימית', 'חמה', 'צנועה', 'יצירתית', 'מסודרת', 'בעלת חוש הומור', 'נותנת', 'עצמאית', 'רגישה', 'נעימה', 'מעשית']
 const BRINGS = ['יציבות', 'עומק', 'אמינות', 'אחריות', 'מחויבות', 'רגש', 'ביתיות', 'קלילות ושמחה', 'תקשורת', 'נאמנות', 'תמיכה', 'סבלנות', 'יושרה', 'חיבור לתורה ולערכים', 'יוזמה', 'יציבות כלכלית', 'מקצועיות והשכלה', 'הומור']
-const FAMILY_MALE = ['רווק', 'גרוש ללא', 'גרוש עם ילדים', 'אלמן ללא', 'אלמן עם ילדים']
-const FAMILY_FEMALE = ['רווקה', 'גרושה ללא', 'גרושה עם ילדים', 'אלמנה ללא', 'אלמנה עם ילדים']
+const FAMILY_MALE = ['רווק', 'גרוש ללא ילדים', 'גרוש עם ילדים', 'אלמן ללא ילדים', 'אלמן עם ילדים']
+const FAMILY_FEMALE = ['רווקה', 'גרושה ללא ילדים', 'גרושה עם ילדים', 'אלמנה ללא ילדים', 'אלמנה עם ילדים']
 /** What "access to technology" means, from the strictest to the most open. */
 const TECH_OPTIONS = [
   'אין אינטרנט, לא בבית ולא בטלפון',
@@ -142,7 +142,7 @@ const page2 = (partnerLabel: string): TallyPage => ({
     { id: 'ageRange', label: 'טווח גילאים', hint: 'מאיזה גיל ועד איזה גיל', type: 'agerange', required: true, sectionBefore: 'פרטים חשובים לשדכנים' },
     { id: 'medical',  label: 'מצב רפואי/נפשי', type: 'select', required: true, options: ['תקין', 'יש בעיה קלה', 'מצב מאתגר'] },
     { id: 'medicalDetail', label: 'בעיה רפואית/נפשית', type: 'textarea', required: false, visibleWhen: { id: 'medical', includes: ['בעיה קלה', 'מאתגר', 'אחר'] } },
-    { id: 'parents',  label: 'מצב ההורים', type: 'select', required: true, options: ['נשואים', 'גרושים', 'אלמנ/ה'] },
+    { id: 'parents',  label: 'מצב ההורים', type: 'select', required: true, options: ['נשואים', 'גרושים', 'אלמנות'] },
     { id: 'houseStyle', label: 'סגנון הבית', type: 'select', required: true, options: HOUSE_STYLE },
     { id: 'aboutMe',  label: 'פרטים נוספים שהיית רוצה להוסיף על עצמך:', type: 'textarea', required: false },
     { id: 'aboutPartner', label: partnerLabel, type: 'textarea', required: true },
@@ -201,7 +201,7 @@ const BASE_MALE: RegistrationForm = {
         { id: 'livingHer',  label: 'רמת חיים/סגנון שלה', hint: 'אפשר לבחור כמה הגדרות שמתאימות לכם.', type: 'select', multi: true, required: true, options: LIVING_OPTIONS },
         { id: 'traits',     label: 'מה מאפיין אותך במיוחד?', hint: 'אפשר לבחור כמה שרוצים, ולהוסיף משלכם', type: 'select', multi: true, custom: true, required: true, options: TRAITS_MALE },
         { id: 'brings',     label: 'מה אתה מביא לנישואים?', hint: 'אפשר לבחור כמה שרוצים, ולהוסיף משלכם', type: 'select', multi: true, custom: true, required: true, options: BRINGS },
-        { id: 'edahSought', label: 'עדה/זרם/קהילה מעודפ/ת?', type: 'textarea', required: true },
+        { id: 'edahSought', label: 'עדה, זרם או קהילה מועדפים?', type: 'textarea', required: true },
         { id: 'notSuitable', label: 'מה לא מתאים בכלל?', hint: "מודרנית מדי, סגורה מדי, שקטה מדי ועוד'", type: 'textarea', required: true },
       ],
     },
@@ -259,8 +259,8 @@ const BASE_FEMALE: RegistrationForm = {
         { id: 'techHim',    label: 'גישה שלו לטכנולוגיה', hint: 'אפשר לבחור כמה הגדרות שמתאימות לכם.', type: 'select', multi: true, required: true, options: TECH_OPTIONS },
         { id: 'livingHim',  label: 'רמת חיים/סגנון שלו', hint: 'אפשר לבחור כמה הגדרות שמתאימות לכם.', type: 'select', multi: true, required: true, options: LIVING_OPTIONS },
         { id: 'traits',     label: 'מה מאפיין אותך במיוחד?', hint: 'אפשר לבחור כמה שרוצים, ולהוסיף משלכם', type: 'select', multi: true, custom: true, required: true, options: TRAITS_FEMALE },
-        { id: 'brings',     label: 'מה את מביאה לנשואים?', hint: 'אפשר לבחור כמה שרוצים, ולהוסיף משלכם', type: 'select', multi: true, custom: true, required: true, options: BRINGS },
-        { id: 'edahSought', label: 'עדה/זרם/קהילה מעודפ/ת?', type: 'textarea', required: true },
+        { id: 'brings',     label: 'מה את מביאה לנישואים?', hint: 'אפשר לבחור כמה שרוצים, ולהוסיף משלכם', type: 'select', multi: true, custom: true, required: true, options: BRINGS },
+        { id: 'edahSought', label: 'עדה, זרם או קהילה מועדפים?', type: 'textarea', required: true },
         { id: 'notSuitable', label: 'מה לא מתאים בכלל?', hint: "מודרני מדי, סגור מדי, שקט מדי ועוד'", type: 'textarea', required: true },
       ],
     },
@@ -312,7 +312,7 @@ function whoFills(gender: 'male' | 'female'): TallyField[] {
     {
       id: 'filledBy', label: 'מי ממלא את הכרטיס עכשיו?', hint: 'אפשר שההורים או אדם אחר ימלאו בשם ' + g(gender, 'המיועד', 'המיועדת') + '. כך נדע למי לפנות.',
       type: 'select', required: true, chips: true, circles: true, noOther: true, ownBox: true,
-      options: ['אני בעצמי', 'אחד ההורים', 'אדם אחר (שדכן/ית, קרוב/ת משפחה, מכר/ה)'],
+      options: ['אני בעצמי', 'אחד ההורים', 'אדם אחר (שדכן או שדכנית, קרוב או קרובת משפחה, מכר או מכרה)'],
     },
     { id: 'fillerContact', label: 'שם וטלפון של מי שממלא', hint: 'לא חובה. כך נוכל ליצור קשר גם איתו.', type: 'text', required: false, ownBox: true, visibleWhen: { id: 'filledBy', includes: ['הורים', 'אדם אחר'] } },
   ]
@@ -336,7 +336,7 @@ function newQuestions(gender: 'male' | 'female'): Record<string, TallyField[]> {
       { id: 'torahAfter', label: g(gender, 'לימוד תורה אחרי החתונה', 'לימוד התורה של בן הזוג אחרי החתונה'), type: 'select', required: true, options: ['קביעת עיתים', 'חצי עובד חצי לומד', 'לימוד בכולל', 'לא רלוונטי'] },
       { id: 'livePlace', label: g(gender, 'איפה תרצה לגור אחרי החתונה?', 'איפה תרצי לגור אחרי החתונה?'), type: 'select', required: true, options: ['בעיר מגוריי', 'קרוב לעיר מגוריי', 'בישראל', 'בחו"ל', g(gender, 'עדיפות בישראל, אבל פתוח לשמוע גם בחו"ל', 'עדיפות בישראל, אבל פתוחה לשמוע גם בחו"ל')] },
       { id: 'homeValues', label: 'מה הכי חשוב לך בבית שלכם?', type: 'select', multi: true, required: true, options: ['שקט', 'אירוח', 'מסורת', 'צחוק ואווירה', 'סדר'] },
-      { id: 'kidsWanted', label: 'כמה ילדים בערך?', type: 'select', required: true, options: ['1 עד 2', '3 עד 4', '5 עד 6', '7 עד 8', "כמה שה' ייתן", 'מעדיפ/ה לא לענות'] },
+      { id: 'kidsWanted', label: 'כמה ילדים בערך?', type: 'select', required: true, options: ['1 עד 2', '3 עד 4', '5 עד 6', '7 עד 8', "כמה שה' ייתן", g(gender, 'מעדיף לא לענות', 'מעדיפה לא לענות')] },
     ],
     personality: [
       { id: 'personalityMix', label: 'מה יותר מתאר אותך?', type: 'select', multi: true, required: true, options: gender === 'male' ? ['מוחצן', 'מופנם', 'מסודר', 'ספונטני', 'רציני', 'מצחיק', 'שקט', 'חברותי'] : ['מוחצנת', 'מופנמת', 'מסודרת', 'ספונטנית', 'רצינית', 'מצחיקה', 'שקטה', 'חברותית'] },

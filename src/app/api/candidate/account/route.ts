@@ -46,7 +46,7 @@ export async function DELETE(req: NextRequest) {
       .limit(1)
     if ((owing ?? []).length > 0) {
       return NextResponse.json({
-        message: 'השידוך שלכם נסגר דרך האתר, ולכן אי אפשר למחוק את החשבון עד שדמי השידוך ישולמו והשדכן/ית יאשר/תאשר שהתקבלו. אפשר לפנות אל השדכן/ית.',
+        message: 'השידוך שלכם נסגר דרך האתר, ולכן אי אפשר למחוק את החשבון עד שדמי השידוך ישולמו והשדכן או השדכנית יאשרו שהתקבלו. אפשר לפנות אל השדכן או השדכנית.',
       }, { status: 409 })
     }
   }
@@ -78,6 +78,6 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json({ message: 'הנתונים נמחקו, אבל ההתחברות לא. פנו אלינו.' }, { status: 502 })
   }
 
-  await notifyOwner('מועמד/ת מחק/ה את החשבון', [name ? `שם: ${name}` : 'חשבון ללא שם'], '/he/matchmaker/registrations')
+  await notifyOwner('חשבון נמחק על ידי המועמד', [name ? `שם: ${name}` : 'חשבון ללא שם'], '/he/matchmaker/registrations')
   return NextResponse.json({ ok: true })
 }

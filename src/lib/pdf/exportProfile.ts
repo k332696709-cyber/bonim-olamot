@@ -120,12 +120,12 @@ const UI: Record<LangKey, Record<string, string>> = {
     phoneType:          'סוג טלפון',
     characterTraits:    'תכונות אופי',
     traits:             'תכונות',
-    brings:             'מה אני מביא/ה לקשר',
+    brings:             'מה אני מביא לקשר',
     aboutMe:            'קצת עלי',
-    lookingFor:         'מה אני מחפש/ת',
-    partnerStyle:       'סגנון בן/בת הזוג',
-    partnerClothing:    'לבוש בן/בת הזוג',
-    aboutPartner:       'על בן/בת הזוג המיוחל/ת',
+    lookingFor:         'מה אני מחפש',
+    partnerStyle:       'סגנון בת הזוג',
+    partnerClothing:    'לבוש בת הזוג',
+    aboutPartner:       'על בת הזוג המיוחלת',
     doesntSuit:         'מה לא מתאים לי',
     yes:                'כן',
     no:                 'לא',
@@ -458,7 +458,10 @@ function PageFooter(
 export function buildFullResumePdf(profile: FemaleProfile, lang: LangKey = 'he') {
   ensureHeebo()
   const styles = makeStyles(lang)
-  const L = UI[lang]
+  // The Hebrew labels are written for a man looking for a woman; for a woman they take the feminine forms.
+  const L = lang === 'he'
+    ? { ...UI.he, brings: 'מה אני מביאה לקשר', lookingFor: 'מה אני מחפשת', partnerStyle: 'סגנון בן הזוג', partnerClothing: 'לבוש בן הזוג', aboutPartner: 'על בן הזוג המיוחל' }
+    : UI[lang]
   // The full resume is the internal one: it keeps the surname, phone and email.
   const safe = profile
 

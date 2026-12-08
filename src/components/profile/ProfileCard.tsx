@@ -19,6 +19,7 @@ import {
   FEMALE_PARTNER_CLOTHING_OPTIONS,
   PHONE_TYPE_OPTIONS,
   MARITAL_STATUS_OPTIONS,
+  maritalLabel,
 } from '@/constants/formOptions'
 
 interface ProfileCardProps {
@@ -116,7 +117,7 @@ export function ProfileCard({ profile, locale = 'he', inActiveMatch = false }: P
           <FieldRow label={T.profile.hebrewBirthday} value={profile.hebrewBirthday} />
           <FieldRow
             label={T.profile.maritalStatus}
-            value={getLabel(MARITAL_STATUS_OPTIONS, profile.status as never, locale)}
+            value={maritalLabel(profile.status as string, 'female', locale)}
           />
           {(profile.status === 'divorced' || profile.status === 'widowed') && profile.hasChildren !== undefined && (
             <FieldRow

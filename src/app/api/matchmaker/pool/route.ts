@@ -6,7 +6,7 @@ import { ownEntry, PHOTO_BUCKET, poolOwner } from '@/lib/server/pool'
 
 export const runtime = 'nodejs'
 
-const ENTERED_BY = ['אני בעצמי', 'קרוב/ה של המועמד/ת', 'אחר']
+const ENTERED_BY = ['אני בעצמי', 'קרוב או קרובה של המועמד או המועמדת', 'אחר']
 
 /** The matchmaker's own pool, and nobody else's. */
 export async function GET(req: NextRequest) {
@@ -108,7 +108,7 @@ export async function DELETE(req: NextRequest) {
   const { admin, mm } = who
   const entry = await ownEntry(admin, mm.id, new URL(req.url).searchParams.get('id') ?? '')
   if (!entry) return NextResponse.json({ message: 'לא נמצא.' }, { status: 404 })
-  if (entry.profile_id) return NextResponse.json({ message: 'הוא/היא באמצע שידוך, ולכן אי אפשר למחוק עכשיו.' }, { status: 409 })
+  if (entry.profile_id) return NextResponse.json({ message: 'המועמד באמצע שידוך, ולכן אי אפשר למחוק עכשיו.' }, { status: 409 })
   if (entry.photo_paths?.length) await admin.storage.from(PHOTO_BUCKET).remove(entry.photo_paths)
   await admin.from('matchmaker_pool').delete().eq('id', entry.id)
   return NextResponse.json({ ok: true })

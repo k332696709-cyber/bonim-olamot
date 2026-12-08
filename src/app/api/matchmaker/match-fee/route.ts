@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { notifyCandidate } from '@/lib/server/candidateNotify'
+import { matchmakerGender } from '@/lib/server/gender'
 import { BUSY_MESSAGE, busyProfiles } from '@/lib/server/matches'
 
 export const runtime = 'nodejs'
@@ -37,7 +38,7 @@ export async function POST(req: NextRequest) {
   const { data: caller } = await admin.auth.getUser(token)
   if (!caller?.user) return NextResponse.json({ message: 'נדרשת התחברות.' }, { status: 401 })
   const { data: mm } = await admin
-    .from('matchmakers').select('id, first_name, last_name, is_admin').eq('user_id', caller.user.id).maybeSingle()
+    .from('matchmakers').select('id, email, first_name, last_name, is_admin').eq('user_id', caller.user.id).maybeSingle()
   if (!mm) return NextResponse.json({ message: 'הפעולה פתוחה לשדכנים בלבד.' }, { status: 403 })
 
   const uuid = /^[0-9a-f-]{36}$/i
@@ -76,7 +77,7 @@ export async function POST(req: NextRequest) {
 
   // Only the matchmaker who handles the match (or the administrator) may set its fee.
   if (!mm.is_admin && match.matchmaker_id && match.matchmaker_id !== mm.id) {
-    return NextResponse.json({ message: 'השידוך הזה מטופל על ידי שדכן/ית אחר/ת.' }, { status: 403 })
+    return NextResponse.json({ message: 'השידוך הזה מטופל על ידי שדכן אחר או שדכנית אחרת.' }, { status: 403 })
   }
 
   const now = new Date().toISOString()
@@ -101,9 +102,10 @@ export async function POST(req: NextRequest) {
   // Tell both candidates (their login email), without naming the other side.
   const who = `${mm.first_name ?? ''} ${mm.last_name ?? ''}`.trim()
   const money = `${amount.toLocaleString('he-IL')} ש"ח`
+  const mg = await matchmakerGender(admin, mm.email)
   let emailed = 0
   for (const id of [saved.female_id, saved.male_id]) {
-    const sent = await notifyCandidate(admin, id, 'fee', { who, money })
+    const sent = await notifyCandidate(admin, id, 'fee', { who, money, mg })
     if (sent.email || sent.sms) emailed++
   }
 

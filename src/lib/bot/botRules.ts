@@ -9,9 +9,9 @@ export const BOT_ACTIONS: BotAction[] = ['form_male', 'form_female', 'form_match
 
 /** Facts the bot may state. Taken from the site's own About page; nothing else is promised. */
 export const BOT_FACTS_HE = `בונים עולמות הוא ארגון שידוכים מקצועי לקהילה החרדית בישראל.
-תהליך: 1) הרשמה ויצירת פרופיל באמצעות שאלון מפורט. 2) שדכן/ית מוסמך/ת סוקר/ת את הפרופיל ומתאים/ה מועמדים. 3) הצעת שידוך מוצגת לשני הצדדים בדיסקרטיות ובכבוד, וכל הכרעה היא בידי המועמד/ת. 4) ליווי עד לסיום.
+תהליך: 1) הרשמה ויצירת פרופיל באמצעות שאלון מפורט. 2) שדכן או שדכנית מוסמכים סוקרים את הפרופיל ומתאימים מועמדים. 3) הצעת שידוך מוצגת לשני הצדדים בדיסקרטיות ובכבוד, וכל הכרעה היא בידי המועמד או המועמדת. 4) ליווי עד לסיום.
 פרטיות: פרטי המועמדים מוגנים, ומידע אישי לא מועבר לשום גורם ללא הסכמה מפורשת.
-הרשמה: יש טופס נפרד למיועדים (בחורים) ולמיועדות (בחורות), וגם הרשמה לשדכנים/ות.
+הרשמה: יש טופס נפרד למיועדים ולמיועדות, וגם הרשמה לשדכנים ולשדכניות.
 אין מידע על מחירים. לשאלות נוספות אפשר ליצור קשר דרך עמוד "צור קשר".`
 
 export const BOT_FACTS_EN = `Bonim Olamot is a professional matchmaking organization serving the Haredi community in Israel.
@@ -37,7 +37,7 @@ export function ruleReply(text: string, he: boolean): BotReply {
     return {
       action: 'form_matchmaker',
       reply: he
-        ? 'כיף שאת/ה רוצה להצטרף לרשת השדכנים! הנה הטופס להרשמת שדכנים.'
+        ? 'כיף שיש רצון להצטרף לרשת השדכנים! הנה הטופס להרשמת שדכנים.'
         : 'Great that you want to join our matchmaker network! Here is the matchmaker registration form.',
     }
   }
@@ -63,7 +63,7 @@ export function ruleReply(text: string, he: boolean): BotReply {
     return {
       action: null,
       reply: he
-        ? 'בשמחה! יש טופס נפרד למיועדים ולמיועדות. מי מחפש/ת שידוך, מיועד או מיועדת?'
+        ? 'בשמחה! יש טופס נפרד למיועדים ולמיועדות. איזה טופס לשלוח, למיועד או למיועדת?'
         : 'Happy to! There is a separate form for men and for women. Which one should I send you?',
     }
   }
@@ -81,7 +81,7 @@ export function ruleReply(text: string, he: boolean): BotReply {
     return {
       action: null,
       reply: he
-        ? 'התהליך בארבעה שלבים: 1) הרשמה ויצירת פרופיל. 2) שדכן/ית מוסמך/ת סוקר/ת את הפרופיל ומתאים/ה מועמדים. 3) הצעה מוצגת לשני הצדדים בדיסקרטיות, וההכרעה תמיד בידך. 4) ליווי עד לסיום. רוצה שאשלח לך את טופס ההרשמה?'
+        ? 'התהליך בארבעה שלבים: 1) הרשמה ויצירת פרופיל. 2) שדכן או שדכנית מוסמכים סוקרים את הפרופיל ומתאימים מועמדים. 3) הצעה מוצגת לשני הצדדים בדיסקרטיות, וההכרעה תמיד בידך. 4) ליווי עד לסיום. רוצה שאשלח לך את טופס ההרשמה?'
         : 'Four steps: 1) Register and create a profile. 2) A certified matchmaker reviews it and finds compatible candidates. 3) A proposal is presented to both sides discreetly, and the decision is always yours. 4) Support until the end. Shall I send you the registration form?',
     }
   }
@@ -99,7 +99,7 @@ export function ruleReply(text: string, he: boolean): BotReply {
     return {
       action: null,
       reply: he
-        ? 'שדכנים ושדכניות מוסמכים סוקרים כל פרופיל ומתאימים מועמדים בראייה מקצועית. אם את/ה שדכן/ית ורוצה להצטרף, כתוב/י לי “אני שדכנית” ואשלח את הטופס.'
+        ? 'שדכנים ושדכניות מוסמכים סוקרים כל פרופיל ומתאימים מועמדים בראייה מקצועית. מי שהוא שדכן או שדכנית ורוצה להצטרף, יכול לכתוב לי “אני שדכנית” ואשלח את הטופס.'
         : 'Certified matchmakers review every profile and match candidates with professional insight. If you are a matchmaker and want to join, tell me “I’m a matchmaker” and I’ll send the form.',
     }
   }
@@ -117,7 +117,7 @@ export function ruleReply(text: string, he: boolean): BotReply {
     return {
       action: null,
       reply: he
-        ? 'שלום! אני העוזר/ת של בונים עולמות. אפשר לשאול אותי על התהליך והפרטיות, ואני יכול/ה לשלוח לך את טופס ההרשמה. מי מחפש/ת שידוך?'
+        ? 'שלום! אני העוזר של בונים עולמות. אפשר לשאול אותי על התהליך והפרטיות, ואפשר לשלוח לך את טופס ההרשמה. איזה טופס לשלוח, למיועד או למיועדת?'
         : 'Hello! I’m the Bonim Olamot assistant. Ask me about the process and privacy, and I can send you the registration form. Who is looking for a match?',
     }
   }
@@ -125,7 +125,7 @@ export function ruleReply(text: string, he: boolean): BotReply {
   return {
     action: null,
     reply: he
-      ? 'לא בטוח/ה שהבנתי. אפשר לשאול אותי איך התהליך עובד, על פרטיות, או לבחור הרשמה למיועד או למיועדת.'
+      ? 'לא בטוח שהבנתי. אפשר לשאול אותי איך התהליך עובד, על פרטיות, או לבחור הרשמה למיועד או למיועדת.'
       : 'I’m not sure I got that. You can ask how the process works, about privacy, or choose registration for men or women.',
   }
 }

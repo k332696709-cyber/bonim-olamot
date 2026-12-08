@@ -195,10 +195,18 @@ export const PHONE_TYPE_OPTIONS: Option[] = [
 
 // ─── Marital Status ───────────────────────────────────────────────────────────
 
+/** The marital status as it reads for a man or a woman. */
+export function maritalLabel(value: string, gender: 'male' | 'female', locale: string): string {
+  const he: Record<string, [string, string]> = { single: ['רווק', 'רווקה'], divorced: ['גרוש', 'גרושה'], widowed: ['אלמן', 'אלמנה'] }
+  const en: Record<string, string> = { single: 'Single', divorced: 'Divorced', widowed: 'Widowed' }
+  if (locale === 'he') return he[value]?.[gender === 'female' ? 1 : 0] ?? value
+  return en[value] ?? value
+}
+
 export const MARITAL_STATUS_OPTIONS: Option[] = [
-  { value: 'single',   he: 'רווק/ה',  en: 'Single' },
-  { value: 'divorced', he: 'גרוש/ה',  en: 'Divorced' },
-  { value: 'widowed',  he: 'אלמן/ה',  en: 'Widowed' },
+  { value: 'single',   he: 'רווק או רווקה',  en: 'Single' },
+  { value: 'divorced', he: 'גרוש או גרושה',  en: 'Divorced' },
+  { value: 'widowed',  he: 'אלמן או אלמנה',  en: 'Widowed' },
 ]
 
 export const MARITAL_STATUS_MALE: Option[] = [

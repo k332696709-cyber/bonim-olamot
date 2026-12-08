@@ -170,7 +170,7 @@ export default async function HomePage({ params: { locale } }: { params: { local
           </h2>
           <p className="text-navy-100 text-base sm:text-lg mb-10 max-w-xl mx-auto">
             {isHe
-              ? 'שדכן/ית? הצטרפו לרשת השדכנים של בונים עולמות ועזרו לבנות עולמות'
+              ? 'שדכן או שדכנית? הצטרפו לרשת השדכנים של בונים עולמות ועזרו לבנות עולמות'
               : 'Are you a matchmaker? Join our network and help build families'}
           </p>
 

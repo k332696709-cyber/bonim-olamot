@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
   // Interest is not possible while either side is in the middle of a match with someone else.
   if (kind === 'interested') {
     const { meBusy, others } = await busyFor(admin, me, [to])
-    if (meBusy) return NextResponse.json({ message: 'את/ה באמצע תהליך שידוך, ולכן אי אפשר לסמן עניין כרגע.' }, { status: 409 })
+    if (meBusy) return NextResponse.json({ message: `${found.gender === 'female' ? 'את' : 'אתה'} באמצע תהליך שידוך, ולכן אי אפשר לסמן עניין כרגע.` }, { status: 409 })
     if (others.has(to)) return NextResponse.json({ message: 'הצד השני באמצע תהליך, ולכן אי אפשר לסמן עניין כרגע.' }, { status: 409 })
   }
 
@@ -99,15 +99,15 @@ export async function POST(req: NextRequest) {
       if (isNew) {
         await notifyOwner(
           'עניין הדדי בין שני מועמדים',
-          [`${nameOf(mine)} ו${nameOf(theirs)}`, busyNote || 'שניהם סימנו עניין. השידוך נפתח ומחכה לשדכן/ית שייקח/תיקח אותו.'],
+          [`${nameOf(mine)} ו${nameOf(theirs)}`, busyNote || 'שניהם סימנו עניין. השידוך נפתח ומחכה לשדכן או לשדכנית שייקחו אותו.'],
           '/he/matchmaker',
         )
         await Promise.all([notifyCandidate(admin, me, 'mutual'), notifyCandidate(admin, to, 'mutual')])
       }
     } else if (isNew) {
       await notifyOwner(
-        'מועמד/ת הביע/ה עניין',
-        [`${nameOf(mine)} מעוניין/ת ב${nameOf(theirs)}`, 'הצד השני עדיין לא ענה.'],
+        'התקבל עניין חדש',
+        [`${nameOf(mine)} ${found.gender === 'female' ? 'מעוניינת' : 'מעוניין'} ב${nameOf(theirs)}`, 'הצד השני עדיין לא ענה.'],
         '/he/matchmaker',
       )
       // The other side hears that someone is interested, without being told who.

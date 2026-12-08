@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
     .from('matches').select('id, stage, fee_amount, matchmaker_id, co_matchmaker_id').eq('id', matchId).maybeSingle()
   if (!match) return NextResponse.json({ message: 'השידוך לא נמצא.' }, { status: 404 })
   if (!mm.is_admin && match.matchmaker_id !== mm.id && match.co_matchmaker_id !== mm.id) {
-    return NextResponse.json({ message: 'רק השדכן/ית של השידוך, השותף/ה שלו או המנהל יכולים לאשר.' }, { status: 403 })
+    return NextResponse.json({ message: 'רק השדכן או השדכנית של השידוך, השותף או השותפה שלהם, או המנהל, יכולים לאשר.' }, { status: 403 })
   }
   if (match.stage !== 'closing' || !match.fee_amount) {
     return NextResponse.json({ message: 'אפשר לאשר קבלת תשלום רק לשידוך שנסגר ושנשלחו בו דמי שידוך.' }, { status: 409 })

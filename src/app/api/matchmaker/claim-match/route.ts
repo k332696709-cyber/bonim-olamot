@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
   const { data: match } = await admin.from('matches').select('id, matchmaker_id').eq('id', matchId).maybeSingle()
   if (!match) return NextResponse.json({ message: 'השידוך לא נמצא.' }, { status: 404 })
   if (match.matchmaker_id && match.matchmaker_id !== mm.id) {
-    return NextResponse.json({ message: 'השידוך הזה כבר מטופל על ידי שדכן/ית אחר/ת.' }, { status: 409 })
+    return NextResponse.json({ message: 'השידוך הזה כבר מטופל על ידי שדכן אחר או שדכנית אחרת.' }, { status: 409 })
   }
 
   const { error } = await admin

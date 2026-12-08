@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { sendMail } from '@/lib/server/notify'
+import { matchmakerGender, pick } from '@/lib/server/gender'
 
 export const runtime = 'nodejs'
 
@@ -33,7 +34,7 @@ export async function POST(req: NextRequest) {
   const { data: caller } = await admin.auth.getUser(token)
   if (!caller?.user) return NextResponse.json({ message: 'נדרשת התחברות.' }, { status: 401 })
   const { data: mm } = await admin
-    .from('matchmakers').select('id, first_name, last_name, is_admin').eq('user_id', caller.user.id).maybeSingle()
+    .from('matchmakers').select('id, email, first_name, last_name, is_admin').eq('user_id', caller.user.id).maybeSingle()
   if (!mm) return NextResponse.json({ message: 'הפעולה פתוחה לשדכנים בלבד.' }, { status: 403 })
 
   const { data: match } = await admin.from('matches').select('id, matchmaker_id, co_matchmaker_id').eq('id', matchId).maybeSingle()
@@ -45,14 +46,14 @@ export async function POST(req: NextRequest) {
   if (coId === null) {
     if (!isOwner && !isCo && !mm.is_admin) return NextResponse.json({ message: 'אין הרשאה.' }, { status: 403 })
   } else {
-    if (!isOwner && !mm.is_admin) return NextResponse.json({ message: 'רק השדכן/ית המטפל/ת בשידוך יכול/ה להוסיף שותף/ה.' }, { status: 403 })
-    if (coId === match.matchmaker_id) return NextResponse.json({ message: 'השדכן/ית כבר מטפל/ת בשידוך.' }, { status: 400 })
+    if (!isOwner && !mm.is_admin) return NextResponse.json({ message: 'רק מי שמטפל בשידוך, השדכן או השדכנית, יכול להוסיף שותף או שותפה.' }, { status: 403 })
+    if (coId === match.matchmaker_id) return NextResponse.json({ message: 'השדכן או השדכנית כבר מטפלים בשידוך.' }, { status: 400 })
   }
 
   let colleague: any = null
   if (coId !== null) {
     const { data } = await admin.from('matchmakers').select('id, email, first_name, last_name').eq('id', coId).maybeSingle()
-    if (!data) return NextResponse.json({ message: 'השדכן/ית לא נמצא/ה.' }, { status: 404 })
+    if (!data) return NextResponse.json({ message: 'השדכן או השדכנית לא נמצאו.' }, { status: 404 })
     colleague = data
   }
 
@@ -68,7 +69,7 @@ export async function POST(req: NextRequest) {
     await sendMail(
       colleague.email,
       'שותפות בשידוך',
-      [`${`${mm.first_name} ${mm.last_name}`.trim()} הוסיף/ה אותך כשותף/ה לשידוך.`, 'השידוך מופיע עכשיו במעקב השידוכים שלך.'],
+      [`${`${mm.first_name} ${mm.last_name}`.trim()} ${pick(await matchmakerGender(admin, mm.email), 'הוסיף', 'הוסיפה')} אותך כ${pick(await matchmakerGender(admin, colleague.email), 'שותף', 'שותפה')} לשידוך.`, 'השידוך מופיע עכשיו במעקב השידוכים שלך.'],
       '/he/matchmaker',
     )
   }

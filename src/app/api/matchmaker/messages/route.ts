@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { candidateOfProfile, clean, notifyCandidateOfMessage, staffFrom } from '@/lib/server/messages'
+import { matchmakerGender } from '@/lib/server/gender'
 
 export const runtime = 'nodejs'
 
@@ -93,6 +94,6 @@ export async function POST(req: NextRequest) {
     console.error('message send failed:', error.message)
     return NextResponse.json({ message: 'השליחה נכשלה. נסו שוב.' }, { status: 502 })
   }
-  await notifyCandidateOfMessage(c, `${mm.first_name ?? ''} ${mm.last_name ?? ''}`.trim())
+  await notifyCandidateOfMessage(c, `${mm.first_name ?? ''} ${mm.last_name ?? ''}`.trim(), await matchmakerGender(admin, mm.email))
   return NextResponse.json({ ok: true })
 }

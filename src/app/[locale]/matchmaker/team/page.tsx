@@ -88,7 +88,7 @@ export default function TeamPage({ params: { locale } }: { params: { locale: str
 
   const removeMember = async (m: Member) => {
     const ask = he
-      ? `למחוק את ${m.first_name} ${m.last_name} (${m.email}) מהצוות? הגישה שלו/ה למערכת תוסר, וההתחברות תימחק. אי אפשר לשחזר.`
+      ? `למחוק את ${m.first_name} ${m.last_name} (${m.email}) מהצוות? הגישה שלהם למערכת תוסר, וההתחברות תימחק. אי אפשר לשחזר.`
       : `Remove ${m.first_name} ${m.last_name} (${m.email}) from the team? Their access is removed and their login deleted. This cannot be undone.`
     if (!(await confirm(ask, { danger: true, confirmLabel: he ? 'מחיקה' : 'Remove' }))) return
     setError('')
@@ -120,7 +120,7 @@ export default function TeamPage({ params: { locale } }: { params: { locale: str
   const review = async (a: Application, approve: boolean) => {
     const name = `${a.first_name} ${a.last_name}`
     const q = approve
-      ? (he ? `לאשר את ${name} כשדכן/ית? הם יוכלו להיכנס למערכת.` : `Approve ${name} as a matchmaker? They will be able to sign in.`)
+      ? (he ? `לאשר את ${name} כשדכן או כשדכנית? הם יוכלו להיכנס למערכת.` : `Approve ${name} as a matchmaker? They will be able to sign in.`)
       : (he ? `לדחות את הבקשה של ${name}?` : `Reject ${name}'s request?`)
     if (!(await confirm(q, { danger: !approve, confirmLabel: approve ? (he ? 'אישור' : 'Approve') : he ? 'דחייה' : 'Reject' }))) return
     setError('')
@@ -194,7 +194,7 @@ export default function TeamPage({ params: { locale } }: { params: { locale: str
                   <p className="text-xs text-navy-500 mt-0.5">
                     {[
                       a.city,
-                      a.birth_date && (he ? `נולד/ה ${new Date(a.birth_date).toLocaleDateString('he-IL')}` : `Born ${new Date(a.birth_date).toLocaleDateString('en-GB')}`),
+                      a.birth_date && (he ? `תאריך לידה: ${new Date(a.birth_date).toLocaleDateString('he-IL')}` : `Born ${new Date(a.birth_date).toLocaleDateString('en-GB')}`),
                       a.years_experience != null && (he ? `${a.years_experience} שנות ניסיון` : `${a.years_experience} yrs experience`),
                       a.matches_closed != null && (he ? `${a.matches_closed} שידוכים נסגרו` : `${a.matches_closed} matches closed`),
                     ].filter(Boolean).join(' · ')}

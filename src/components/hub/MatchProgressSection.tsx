@@ -215,26 +215,26 @@ function Collaboration({
       {match.coId ? (
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <p className="text-gray-500">
-            {isHe ? 'שותף/ה לשידוך: ' : 'Working with: '}
-            <span className="font-bold text-navy-700">{isCo ? (match.matchmakerName || (isHe ? 'השדכן/ית המטפל/ת' : 'the matchmaker')) : match.coName}</span>
+            {isHe ? 'שותף או שותפה לשידוך: ' : 'Working with: '}
+            <span className="font-bold text-navy-700">{isCo ? (match.matchmakerName || (isHe ? 'השדכן או השדכנית המטפלים בשידוך' : 'the matchmaker')) : match.coName}</span>
           </p>
           {(isOwner || isAdmin || isCo) && (
             <button type="button" disabled={busy} onClick={() => save(null)}
               className="font-medium text-navy-600 hover:text-navy-800 border border-navy-200 rounded-lg px-3 py-1 hover:bg-navy-50 disabled:opacity-60">
-              {isCo ? (isHe ? 'יציאה מהשידוך' : 'Leave this match') : (isHe ? 'הסרת השותף/ה' : 'Remove')}
+              {isCo ? (isHe ? 'יציאה מהשידוך' : 'Leave this match') : (isHe ? 'הסרת השותף או השותפה' : 'Remove')}
             </button>
           )}
         </div>
       ) : canAdd ? (
         !open ? (
           <button type="button" onClick={openPicker} className="font-medium text-navy-600 hover:text-navy-800 underline">
-            {isHe ? 'הוספת שדכן/ית נוסף/ת לשידוך' : 'Add another matchmaker'}
+            {isHe ? 'הוספת שותף או שותפה לשידוך' : 'Add another matchmaker'}
           </button>
         ) : (
           <div className="flex items-center gap-2 flex-wrap">
             <select value={pick} onChange={(e) => setPick(e.target.value)}
-              className="h-9 rounded-lg border border-gray-200 bg-[#f1f1f1] px-3 text-xs" aria-label={isHe ? 'בחירת שדכן/ית' : 'Choose a matchmaker'}>
-              <option value="">{isHe ? 'בחרו שדכן/ית...' : 'Choose…'}</option>
+              className="h-9 rounded-lg border border-gray-200 bg-[#f1f1f1] px-3 text-xs" aria-label={isHe ? 'בחירת שדכן או שדכנית' : 'Choose a matchmaker'}>
+              <option value="">{isHe ? 'בחרו שדכן או שדכנית...' : 'Choose…'}</option>
               {choices.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
             <button type="button" disabled={!pick || busy} onClick={() => save(pick)}
@@ -321,7 +321,7 @@ function MatchCard({
             <span>{match.maleName}</span>
           </div>
           <p className="text-[11px] text-gray-400 mt-0.5">
-            {isHe ? 'שדכנ/ית:' : 'Matchmaker:'} {match.matchmakerName}
+            {isHe ? 'שדכן או שדכנית:' : 'Matchmaker:'} {match.matchmakerName}
           </p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
@@ -405,7 +405,7 @@ function MatchCard({
             }}
           />
         ) : (
-          <p className="text-xs text-gray-400">{isHe ? 'דמי השידוך נקבעים ונשלחים על ידי השדכן/ית שפתח/ה את השידוך' : 'The fee is set and sent by the matchmaker who opened the match'}</p>
+          <p className="text-xs text-gray-400">{isHe ? 'דמי השידוך נקבעים ונשלחים על ידי מי שפתח את השידוך, השדכן או השדכנית' : 'The fee is set and sent by the matchmaker who opened the match'}</p>
         )}
       </div>
       )}

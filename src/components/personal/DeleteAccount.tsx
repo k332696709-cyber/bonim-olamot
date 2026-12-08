@@ -4,9 +4,11 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { clearSession } from '@/lib/auth/session'
+import { pick, useViewerGender } from '@/lib/i18n/gender'
 
 /** "Delete my account": a small link, then a window that asks to be sure. It removes everything about the person. */
 export function DeleteAccount({ he, locale }: { he: boolean; locale: string }) {
+  const vg = useViewerGender()
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const [sure, setSure] = useState(false)
@@ -52,7 +54,7 @@ export function DeleteAccount({ he, locale }: { he: boolean; locale: string }) {
             </p>
             <label className="flex items-start gap-3 text-sm text-navy-700">
               <input type="checkbox" checked={sure} onChange={(e) => setSure(e.target.checked)} className="mt-1 h-4 w-4" />
-              {he ? 'אני מבין/ה שהמחיקה סופית' : 'I understand the deletion is final'}
+              {he ? pick(vg, 'אני מבין שהמחיקה סופית', 'אני מבינה שהמחיקה סופית') : 'I understand the deletion is final'}
             </label>
             {error && <p className="text-sm text-burgundy-600" role="alert">{error}</p>}
             <div className="flex gap-2">

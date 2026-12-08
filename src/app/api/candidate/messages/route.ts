@@ -64,13 +64,13 @@ export async function POST(req: NextRequest) {
     const { data: match } = await w.admin.from('matches').select('female_id, male_id, matchmaker_id, co_matchmaker_id').eq('id', matchId).maybeSingle()
     if (!pid || !match || (match.female_id !== pid && match.male_id !== pid)) return NextResponse.json({ message: 'ההצעה לא נמצאה.' }, { status: 404 })
     matchmakerId = match.matchmaker_id ?? match.co_matchmaker_id ?? ''
-    if (!matchmakerId) return NextResponse.json({ message: 'עדיין אין שדכן/ית שמטפל/ת בהצעה הזאת.' }, { status: 409 })
+    if (!matchmakerId) return NextResponse.json({ message: 'עדיין אין שדכן או שדכנית שמטפלים בהצעה הזאת.' }, { status: 409 })
   } else {
     if (!/^[0-9a-f-]{36}$/i.test(matchmakerId)) return NextResponse.json({ message: 'נא לכתוב הודעה.' }, { status: 422 })
     // Otherwise a candidate answers in a conversation a matchmaker started.
     const { data: started } = await w.admin
       .from('candidate_messages').select('id').eq('candidate_user_id', w.userId).eq('matchmaker_id', matchmakerId).eq('from_candidate', false).limit(1)
-    if (!started || started.length === 0) return NextResponse.json({ message: 'אפשר להשיב רק להודעה ששדכן/ית שלח/ה.' }, { status: 403 })
+    if (!started || started.length === 0) return NextResponse.json({ message: 'אפשר להשיב רק להודעה ששדכן או שדכנית שלחו.' }, { status: 403 })
   }
 
   const { error } = await w.admin
@@ -82,7 +82,7 @@ export async function POST(req: NextRequest) {
 
   // The matchmaker is told by email that someone answered (without the text).
   const { data: mm } = await w.admin.from('matchmakers').select('email').eq('id', matchmakerId).maybeSingle()
-  if (mm?.email) await sendMail(mm.email, 'מועמד/ת השיב/ה להודעה שלך', ['יש תשובה חדשה להודעה ששלחת.'], '/he/matchmaker')
+  if (mm?.email) await sendMail(mm.email, 'התקבלה תשובה להודעה שלך', ['יש תשובה חדשה להודעה ששלחת.'], '/he/matchmaker')
   return NextResponse.json({ ok: true })
 }
 

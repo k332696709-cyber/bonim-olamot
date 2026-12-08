@@ -128,28 +128,28 @@ export function calculateCompatibility(
   if (gap1 >= 3 && ['important', 'very_important'].includes(bachur.flexibility)) {
     conflicts.push({
       severity: 'major', field: 'style',
-      he: 'פער גדול בסגנון – הבחור דורש סגנון שונה מהותית מסגנון הבחורה',
+      he: 'פער גדול בסגנון – המיועד דורש סגנון שונה מהותית מסגנון המיועדת',
       en: 'Major style gap – the Bachur expects a significantly different style',
     })
   }
   if (gap2 >= 3 && ['important', 'very_important'].includes(bachurah.flexibility)) {
     conflicts.push({
       severity: 'major', field: 'style',
-      he: 'פער גדול בסגנון – הבחורה מחפשת סגנון שונה מהותית מסגנון הבחור',
+      he: 'פער גדול בסגנון – המיועדת מחפשת סגנון שונה מהותית מסגנון המיועד',
       en: 'Major style gap – the Bachurah expects a significantly different style',
     })
   }
   if (gap1 === 2 && bachur.flexibility === 'very_important') {
     conflicts.push({
       severity: 'minor', field: 'style_minor',
-      he: 'פער בינוני בסגנון – הבחור מייחס חשיבות רבה לסגנון',
+      he: 'פער בינוני בסגנון – המיועד מייחס חשיבות רבה לסגנון',
       en: 'Moderate style gap – Bachur considers style very important',
     })
   }
   if (gap2 === 2 && bachurah.flexibility === 'very_important') {
     conflicts.push({
       severity: 'minor', field: 'style_minor_f',
-      he: 'פער בינוני בסגנון – הבחורה מייחסת חשיבות רבה לסגנון',
+      he: 'פער בינוני בסגנון – המיועדת מייחסת חשיבות רבה לסגנון',
       en: 'Moderate style gap – Bachurah considers style very important',
     })
   }
@@ -212,7 +212,7 @@ export function calculateCompatibility(
   if (maleHeadPref === 'wig' && femaleHeadPlan === 'kerchief') {
     conflicts.push({
       severity: 'major', field: 'headcovering',
-      he: 'סתירה בכיסוי ראש – הבחור מצפה לפאה אך הבחורה מתכננת מטפחת',
+      he: 'סתירה בכיסוי ראש – המיועד מצפה לפאה אך המיועדת מתכננת מטפחת',
       en: 'Headcovering conflict – Bachur expects a wig, Bachurah plans kerchief',
     })
   }
@@ -272,14 +272,14 @@ export function calculateCompatibility(
   if (bachurDoesntSuit && bachurahStyleLabel.includes(bachurDoesntSuit.slice(0, 5))) {
     conflicts.push({
       severity: 'major', field: 'doesntSuit',
-      he: 'תיאור "לא מתאים לי" של הבחור עשוי להתאים לסגנון הבחורה',
+      he: 'תיאור "לא מתאים לי" של המיועד עשוי להתאים לסגנון המיועדת',
       en: "Bachur's \"doesn't suit me\" description may match Bachurah's style",
     })
   }
   if (bachurahDoesntSuit && bachurStyleLabel.includes(bachurahDoesntSuit.slice(0, 5))) {
     conflicts.push({
       severity: 'major', field: 'doesntSuit_f',
-      he: 'תיאור "לא מתאים לי" של הבחורה עשוי להתאים לסגנון הבחור',
+      he: 'תיאור "לא מתאים לי" של המיועדת עשוי להתאים לסגנון המיועד',
       en: "Bachurah's \"doesn't suit me\" description may match Bachur's style",
     })
   }

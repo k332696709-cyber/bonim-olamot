@@ -26,11 +26,11 @@ export function BotChat({ locale }: { locale: string }) {
   const boxRef = useRef<HTMLDivElement>(null)
 
   const greeting = he
-    ? 'שלום! אני העוזר/ת של בונים עולמות. אפשר לשאול אותי על התהליך והפרטיות, ואני יכול/ה לשלוח לך ישר את טופס ההרשמה. מי מחפש/ת שידוך?'
+    ? 'שלום! אני העוזר של בונים עולמות. אפשר לשאול אותי על התהליך והפרטיות, ואפשר לשלוח לך ישר את טופס ההרשמה. איזה טופס לשלוח, למיועד או למיועדת?'
     : 'Hello! I’m the Bonim Olamot assistant. Ask me about the process and privacy, and I can send you the registration form right here. Who is looking for a match?'
 
   const chips = he
-    ? ['אני מיועד (בחור)', 'אני מיועדת (בחורה)', 'איך זה עובד?', 'מה לגבי פרטיות?', 'אני שדכנית']
+    ? ['אני מיועד', 'אני מיועדת', 'איך זה עובד?', 'מה לגבי פרטיות?', 'אני שדכנית']
     : ['I’m a man', 'I’m a woman', 'How does it work?', 'What about privacy?', 'I’m a matchmaker']
 
   // Greeting types in once, then the bot waits for the user.
@@ -115,10 +115,10 @@ export function BotChat({ locale }: { locale: string }) {
             {he ? 'בע' : 'BO'}
           </span>
           <div className="leading-tight">
-            <p className="font-bold text-sm">{he ? 'העוזר/ת של בונים עולמות' : 'Bonim Olamot assistant'}</p>
+            <p className="font-bold text-sm">{he ? 'העוזר של בונים עולמות' : 'Bonim Olamot assistant'}</p>
             <p className="text-xs text-navy-200 flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
-              {typing ? (he ? 'מקליד/ה...' : 'typing…') : he ? 'מחובר/ת' : 'online now'}
+              {typing ? (he ? 'מקליד...' : 'typing…') : he ? 'מחובר' : 'online now'}
             </p>
           </div>
         </div>
@@ -144,7 +144,7 @@ export function BotChat({ locale }: { locale: string }) {
             ),
           )}
           {typing && (
-            <div className="self-start rounded-2xl rounded-ss-sm bg-white px-4 py-3 shadow-sm flex gap-1" aria-label={he ? 'מקליד/ה' : 'typing'}>
+            <div className="self-start rounded-2xl rounded-ss-sm bg-white px-4 py-3 shadow-sm flex gap-1" aria-label={he ? 'מקליד' : 'typing'}>
               {[0, 150, 300].map((d) => (
                 <span key={d} className="w-1.5 h-1.5 rounded-full bg-navy-300 animate-bounce" style={{ animationDelay: `${d}ms` }} />
               ))}

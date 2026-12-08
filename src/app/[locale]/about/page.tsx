@@ -34,19 +34,19 @@ export default function AboutPage({ params: { locale } }: { params: { locale: st
     {
       n: '01',
       title: isHe ? 'הרשמה ויצירת פרופיל'    : 'Register & Create Profile',
-      desc:  isHe ? 'המועמד/ת ממלאים שאלון מפורט הכולל ערכים, אופי ואורח חיים.'
+      desc:  isHe ? 'המועמד או המועמדת ממלאים שאלון מפורט הכולל ערכים, אופי ואורח חיים.'
                   : 'Candidates complete a detailed questionnaire covering values, character, and lifestyle.',
     },
     {
       n: '02',
-      title: isHe ? 'סקירה אישית על ידי שדכן/ית' : 'Personal Review by a Matchmaker',
-      desc:  isHe ? 'שדכן/ית מוסמך/ת עוברים על הפרופיל ומתאימים מועמדים עם ראייה מקצועית.'
+      title: isHe ? 'סקירה אישית על ידי שדכן או שדכנית' : 'Personal Review by a Matchmaker',
+      desc:  isHe ? 'שדכן או שדכנית מוסמכים עוברים על הפרופיל ומתאימים מועמדים עם ראייה מקצועית.'
                   : 'A certified matchmaker reviews the profile and finds compatible candidates with professional insight.',
     },
     {
       n: '03',
       title: isHe ? 'הצעת שידוך'       : 'Match Proposal',
-      desc:  isHe ? 'הצעה מוצגת לשני הצדדים בדיסקרטיות ובכבוד. כל הכרעה — בידי המועמד/ת.'
+      desc:  isHe ? 'הצעה מוצגת לשני הצדדים בדיסקרטיות ובכבוד. כל הכרעה — בידי המועמד או המועמדת.'
                   : 'The proposal is presented to both parties with discretion and respect. Every decision belongs to the candidate.',
     },
     {
