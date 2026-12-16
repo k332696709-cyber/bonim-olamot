@@ -5,6 +5,7 @@ import { notifyOwner } from '@/lib/server/notify'
 import { findRegistration } from '@/lib/server/photos'
 import { withDerivedAge } from '@/lib/registration/birthDate'
 import { HASIDIC } from '@/constants/communityLists'
+import { packageLevel } from '@/constants/packages'
 
 const hits = new Map<string, number[]>()
 function limited(ip: string) {
@@ -55,6 +56,9 @@ export async function handleRegistration(req: NextRequest, form: RegistrationFor
   if (!(answers.community ?? '').includes(HASIDIC)) answers.hasidut = ''
 
   if (String(fd.get('consent') ?? '') !== '1') fields.consent = 'יש לאשר את ההסכמה'
+
+  // The package chosen before registering (1 = free). Anything else is treated as the free package.
+  const packageChoice = packageLevel(fd.get('package'))
 
   // A person who first signed in with Google sends their access token instead of choosing a password.
   const bearer = req.headers.get('authorization')?.replace(/^Bearer\s+/i, '') ?? ''
@@ -178,10 +182,18 @@ export async function handleRegistration(req: NextRequest, form: RegistrationFor
     // The profile is NOT created yet: matchmakers see the candidate only once the questionnaire that
     // follows is 100% complete (see /api/candidate/questionnaire).
 
+    // The package picked on the screen before the registration. The free package needs nothing; 2, 3 and 4
+    // open a request that the administrator approves once the payment is arranged. A failure here never
+    // fails the registration itself.
+    if (packageChoice >= 2) {
+      const { error: pkgErr } = await (admin as any).from('package_requests').upsert({ user_id: userId, level: packageChoice }, { onConflict: 'user_id' })
+      if (pkgErr) console.error('registration: package request failed', pkgErr.message)
+    }
+
     // Tell the owner (first name, age and city only; the details are in the admin area).
     await notifyOwner(
       form.gender === 'male' ? 'הרשמה חדשה: מיועד (השאלון עוד לא הושלם)' : 'הרשמה חדשה: מיועדת (השאלון עוד לא הושלם)',
-      [`שם: ${answers.fullName ?? ''}`, `גיל: ${answers.age ?? ''}`, `עיר: ${answers.city ?? ''}`, `מספר תמונות: ${paths.length}`],
+      [`שם: ${answers.fullName ?? ''}`, `גיל: ${answers.age ?? ''}`, `עיר: ${answers.city ?? ''}`, `חבילה שנבחרה: ${packageChoice}`, `מספר תמונות: ${paths.length}`],
       '/he/matchmaker/registrations',
     )
 

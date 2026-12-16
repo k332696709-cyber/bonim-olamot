@@ -1,7 +1,7 @@
 import { FEMALE_FORM } from '@/constants/registrationForms'
-import { TallyRegistrationForm } from './TallyRegistrationForm'
+import { RegistrationWithPackages } from './RegistrationWithPackages'
 
-/** Female registration: one-to-one copy of the Tally questionnaire. */
+/** Female registration: the packages first, then the one-to-one copy of the Tally questionnaire. */
 export function FemaleRegistrationForm({ locale: _locale }: { locale: string }) {
-  return <TallyRegistrationForm form={FEMALE_FORM} endpoint="/api/register/female" />
+  return <RegistrationWithPackages form={FEMALE_FORM} endpoint="/api/register/female" />
 }

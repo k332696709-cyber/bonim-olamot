@@ -17,6 +17,7 @@ import { InterestFeed } from '@/components/hub/InterestFeed'
 import { EngagementAdmin } from '@/components/hub/EngagementAdmin'
 import { MessagesInbox } from '@/components/hub/MessagesInbox'
 import { CareReminders } from '@/components/hub/CareReminders'
+import { PackageRequests } from '@/components/hub/PackageRequests'
 import { PerformanceScorecard } from '@/components/hub/PerformanceScorecard'
 import { AdminLeaderboard } from '@/components/hub/AdminLeaderboard'
 import type { SocialPost, Announcement, MatchProgress, MatchStage, TaggedProfile, MatchmakerLeaderboardEntry } from '@/types/hub'
@@ -492,6 +493,9 @@ export default function MatchmakerPage({ params }: { params: { locale: string } 
             </div>
           </div>
         </section>
+
+        {/* ── Packages candidates asked for (administrator only) ── */}
+        <PackageRequests locale={locale} isAdmin={isAdmin} />
 
         {/* ── VIP profiles that need attention (every two weeks) ── */}
         <CareReminders locale={locale} />

@@ -21,7 +21,7 @@ import {
  * (see constants/registrationForms.ts). Always Hebrew / RTL, like the original.
  */
 export function TallyRegistrationForm({
-  form, endpoint, mode = 'create', initialValues, onSaved, onCancel,
+  form, endpoint, mode = 'create', initialValues, onSaved, onCancel, packageLevel, onRegistered,
 }: {
   form: RegistrationForm
   endpoint: string
@@ -33,6 +33,10 @@ export function TallyRegistrationForm({
   initialValues?: Record<string, string>
   onSaved?: (result?: { percent?: number; complete?: boolean }) => void
   onCancel?: () => void
+  /** The package picked before the registration (1 to 4), sent with it. */
+  packageLevel?: number
+  /** Called once a new registration went through. */
+  onRegistered?: () => void
 }) {
   const editing = mode === 'edit'
   // "pool": a matchmaker enters a candidate into their private pool (same short form, no account, password or consent).
@@ -281,6 +285,7 @@ export function TallyRegistrationForm({
       } else {
         for (const f of photos) fd.append('photo', f)
         fd.append('consent', '1')
+        if (packageLevel) fd.append('package', String(packageLevel))
         if (googleEmail) {
           const { data: sess } = await createClient().auth.getSession()
           headers = { Authorization: `Bearer ${sess.session?.access_token ?? ''}` }
@@ -317,6 +322,7 @@ export function TallyRegistrationForm({
         setSignedIn(true)
       }
       setDone(true)
+      onRegistered?.()
       setTimeout(scrollTop, 30)
     } catch {
       setServerError('השליחה נכשלה. בדקו את החיבור ונסו שוב.')

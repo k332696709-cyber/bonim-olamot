@@ -1,6 +1,6 @@
 /* eslint-disable */
 import { NextRequest, NextResponse } from 'next/server'
-import { staffFrom } from '@/lib/server/messages'
+import { candidateOfProfile, staffFrom } from '@/lib/server/messages'
 
 export const runtime = 'nodejs'
 
@@ -34,5 +34,8 @@ export async function POST(req: NextRequest) {
     console.error('set package failed:', error.message)
     return NextResponse.json({ message: 'השמירה נכשלה. ייתכן שעדיין לא הורצה ההרחבה של בסיס הנתונים לחבילות (035).' }, { status: 502 })
   }
+  // The administrator set the package by hand: a request the candidate had open is now settled.
+  const c = await candidateOfProfile(admin, profileId)
+  if (c) await admin.from('package_requests').delete().eq('user_id', c.userId)
   return NextResponse.json({ ok: true })
 }

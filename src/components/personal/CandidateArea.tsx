@@ -15,6 +15,7 @@ import { ProposalsList } from '@/components/proposals/ProposalsList'
 import type { AnyProfile } from '@/lib/matchmaking/assistant'
 import { NotificationSettings } from '@/components/personal/NotificationSettings'
 import { DeleteAccount } from '@/components/personal/DeleteAccount'
+import { MyPackage } from '@/components/personal/MyPackage'
 import { questionnaireProgress } from '@/lib/registration/completion'
 import { TallyRegistrationForm } from '@/components/forms/TallyRegistrationForm'
 import { FEMALE_FORM, MALE_FORM } from '@/constants/registrationForms'
@@ -176,6 +177,7 @@ export function CandidateArea({ locale }: { locale: string }) {
     const started = progress.done > 0
     const pendingMe = (
       <div className="flex flex-col gap-5">
+        <MyPackage he={he} />
         <div className="rounded-[32px] bg-white shadow-card px-6 py-10 sm:px-10 text-center">
           <div className="w-16 h-16 mx-auto rounded-full bg-navy-800 text-white flex items-center justify-center text-2xl mb-5">✓</div>
           <h2 className="text-2xl font-bold text-navy-800 mb-2">
@@ -280,6 +282,7 @@ export function CandidateArea({ locale }: { locale: string }) {
 
   const meView = (
     <div className="flex flex-col gap-5">
+      <MyPackage he={he} />
       {viewHeader && (() => {
         const list = (state.photos ?? []).filter((x) => x.url)
         const urls = list.length > 0 ? list.map((x) => x.url as string) : [state.photoUrl as string]
