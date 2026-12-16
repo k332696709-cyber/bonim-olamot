@@ -11,6 +11,7 @@ import {
 import { applyPrefs, describePrefs, isMale, type AnyProfile, type Prefs, type Proposal } from '@/lib/matchmaking/assistant'
 import { loadPrefs, savePrefs } from '@/lib/matchmaking/prefsStore'
 import { PASS_REASONS, passReasonLabel } from '@/constants/passReasons'
+import { VipBadge } from '@/components/ui/VipBadge'
 
 type Status = 'interested' | 'mutual' | 'passed'
 type LiveProposal = Proposal & { state: 'none' | Status; busy?: boolean }
@@ -240,6 +241,7 @@ export function ProposalsList({ locale, me }: { locale: string; me: AnyProfile }
               <div className="flex-1 min-w-0">
                 <p className="text-lg font-bold text-navy-800">
                   {p.name || `${p.initial}.`} · {he ? `${p.gender === 'female' ? 'בת' : 'בן'} ${p.age}` : `Age ${p.age}`}
+                  <VipBadge level={p.package} he={he} className="ms-2" />
                 </p>
                 <p className="text-sm text-navy-500">{p.city} · {p.community}</p>
                 <p className="text-sm text-navy-500">{p.occupation} · {label(styleOpts, p.style, he)}</p>

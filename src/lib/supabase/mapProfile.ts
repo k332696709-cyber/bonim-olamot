@@ -1,5 +1,6 @@
 /* eslint-disable */
 import type { FemaleProfile, MaleProfile } from '@/types/registration'
+import { packageLevel } from '@/constants/packages'
 
 /** Select string for a profile with its notes (same as the dashboard uses). */
 export const PROFILE_SELECT =
@@ -41,6 +42,8 @@ export function mapProfileRow(row: any): FemaleProfile | MaleProfile {
     lockedAt: row.locked_at ? new Date(row.locked_at) : null,
     lockedBy: row.locked_by ?? undefined,
     lastOfferDate: row.last_offer_date ? new Date(row.last_offer_date) : null,
+    // Before the packages migration is run the column does not exist: everyone is then on the free package.
+    package: packageLevel(row.package),
     notes: (row.profile_notes ?? []).map((n: any) => ({
       id: n.id,
       author: n.matchmakers ? `${n.matchmakers.first_name} ${n.matchmakers.last_name}` : '',

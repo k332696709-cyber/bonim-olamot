@@ -8,7 +8,7 @@ export interface ReceivedMatch {
   stage: string
   updatedAt: string
   mutual: boolean
-  other: { id: string; name: string; age: number | null; city: string; community: string; occupation: string; style: string; gender: 'male' | 'female' }
+  other: { id: string; package: number; name: string; age: number | null; city: string; community: string; occupation: string; style: string; gender: 'male' | 'female' }
   matchmaker: MatchmakerCard | null
   coMatchmaker: MatchmakerCard | null
   fee: { amount: number; sentAt: string; acknowledged: boolean } | null
@@ -36,7 +36,7 @@ export async function loadReceived(admin: any, myProfileId: string, myGender: 'm
 
   const otherIds = rows.map((r: any) => (myGender === 'female' ? r.male_id : r.female_id))
   const { data: people } = await admin
-    .from('profiles').select('id, gender, first_name, last_name, age, city, community, occupation, style').in('id', otherIds)
+    .from('profiles').select('*').in('id', otherIds)
   const byId = new Map<string, any>((people ?? []).map((p: any) => [p.id, p]))
 
   const { data: ints } = await admin
@@ -81,7 +81,7 @@ export async function loadReceived(admin: any, myProfileId: string, myGender: 'm
       updatedAt: r.updated_at,
       mutual: pairs.has(`${myProfileId}>${otherId}`) && pairs.has(`${otherId}>${myProfileId}`),
       other: {
-        id: o.id, gender: o.gender, name: `${o.first_name ?? ''} ${o.last_name ?? ''}`.trim(), age: o.age ?? null,
+        id: o.id, package: Number(o.package) || 1, gender: o.gender, name: `${o.first_name ?? ''} ${o.last_name ?? ''}`.trim(), age: o.age ?? null,
         city: o.city ?? '', community: o.community ?? '', occupation: o.occupation ?? '', style: o.style ?? '',
       },
       matchmaker: card(r.matchmakers),

@@ -15,6 +15,7 @@ import { FEMALE_STYLE_OPTIONS, MALE_STYLE_OPTIONS } from '@/constants/formOption
 import { createClient } from '@/lib/supabase/client'
 import { getSession } from '@/lib/auth/session'
 import { downloadProfilePdf } from '@/lib/pdf/download'
+import { VipBadge } from '@/components/ui/VipBadge'
 
 type AnyProfile = FemaleProfile | MaleProfile
 
@@ -298,6 +299,7 @@ export function ProfilesTable({ profiles, gender, locale = 'he', activeIds }: Pr
                         {profile.lastName.charAt(0)}.
                       </span>
                     </Link>
+                    <VipBadge level={profile.package} he={locale === 'he'} className="ms-2" />
                   </td>
 
                   {/* Age */}

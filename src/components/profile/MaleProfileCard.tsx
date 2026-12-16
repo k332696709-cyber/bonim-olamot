@@ -10,6 +10,8 @@ import { NotesThread } from './NotesThread'
 import { FullResumeButton } from './FullResumeButton'
 import { AISummary } from './AISummary'
 import { CandidateMessages } from './CandidateMessages'
+import { PackageSetter } from './PackageSetter'
+import { VipBadge } from '@/components/ui/VipBadge'
 import { OpenMatchPanel } from './OpenMatchPanel'
 import { useLockIdentity, canActOnLock } from '@/lib/matchmaker/lockContext'
 import {
@@ -89,6 +91,7 @@ export function MaleProfileCard({ profile, locale = 'he', femaleCandidates, inAc
             <div>
               <h1 className="text-white text-xl font-serif font-bold">
                 {profile.firstName} {profile.lastName}
+                <VipBadge level={profile.package} he={locale === 'he'} className="ms-3" />
               </h1>
               <p className="text-navy-200 text-sm mt-1">
                 {T.profile.age}: {profile.age} · {profile.city}
@@ -196,6 +199,8 @@ export function MaleProfileCard({ profile, locale = 'he', femaleCandidates, inAc
           <FullResumeButton profileId={profile.id} locale={locale} gender="male" />
         </div>
       </div>
+
+      <PackageSetter profileId={profile.id} current={profile.package} locale={locale} />
 
       <CandidateMessages profileId={profile.id} name={profile.firstName} />
 

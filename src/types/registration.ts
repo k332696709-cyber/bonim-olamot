@@ -139,6 +139,8 @@ export interface FemaleProfile extends FemaleRegistrationData {
   lockedAt: Date | null
   lockedBy?: string
   lastOfferDate?: Date | null
+  /** 1 = free, 2 and 3 = VIP, 4 = diamond (VIP plus). */
+  package?: 1 | 2 | 3 | 4
 }
 
 export interface MaleProfile extends MaleRegistrationData {
@@ -148,4 +150,6 @@ export interface MaleProfile extends MaleRegistrationData {
   lockedAt: Date | null
   lockedBy?: string
   lastOfferDate?: Date | null
+  /** 1 = free, 2 and 3 = VIP, 4 = diamond (VIP plus). */
+  package?: 1 | 2 | 3 | 4
 }

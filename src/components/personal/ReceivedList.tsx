@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase/client'
 import { ProposalDetailModal } from '@/components/smart-match/ProposalDetailModal'
 import { DateIdeasModal } from '@/components/smart-match/DateIdeasModal'
 import { pick, useViewerGender } from '@/lib/i18n/gender'
+import { VipBadge } from '@/components/ui/VipBadge'
 
 interface MatchmakerCard {
   name: string; city: string; biography: string; specialties: string[]
@@ -13,7 +14,7 @@ interface MatchmakerCard {
 }
 interface Received {
   matchId: string; stage: string; updatedAt: string; mutual: boolean
-  other: { id: string; name: string; age: number | null; city: string; community: string; occupation: string; style: string; gender: 'male' | 'female' }
+  other: { id: string; package?: number; name: string; age: number | null; city: string; community: string; occupation: string; style: string; gender: 'male' | 'female' }
   matchmaker: MatchmakerCard | null
   coMatchmaker: MatchmakerCard | null
   fee: { amount: number; sentAt: string; acknowledged: boolean } | null
@@ -178,6 +179,7 @@ export function ReceivedList({ locale }: { locale: string }) {
             <div>
               <p className="text-lg font-bold text-navy-800">
                 {r.other.name} · {he ? `${r.other.gender === 'female' ? 'בת' : 'בן'} ${r.other.age ?? ''}` : `Age ${r.other.age ?? ''}`}
+                <VipBadge level={r.other.package} he={he} className="ms-2" />
               </p>
               <p className="text-sm text-navy-500">{r.other.city} · {r.other.community}</p>
               <p className="text-sm text-navy-500">{r.other.occupation}</p>

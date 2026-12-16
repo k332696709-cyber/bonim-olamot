@@ -16,6 +16,7 @@ import { MatchProgressSection } from '@/components/hub/MatchProgressSection'
 import { InterestFeed } from '@/components/hub/InterestFeed'
 import { EngagementAdmin } from '@/components/hub/EngagementAdmin'
 import { MessagesInbox } from '@/components/hub/MessagesInbox'
+import { CareReminders } from '@/components/hub/CareReminders'
 import { PerformanceScorecard } from '@/components/hub/PerformanceScorecard'
 import { AdminLeaderboard } from '@/components/hub/AdminLeaderboard'
 import type { SocialPost, Announcement, MatchProgress, MatchStage, TaggedProfile, MatchmakerLeaderboardEntry } from '@/types/hub'
@@ -144,8 +145,10 @@ export default function MatchmakerPage({ params }: { params: { locale: string } 
 
       if (profilesData) {
         const mapProfile = mapProfileRow as (row: any) => any
-        const females = profilesData.filter(r => r.gender === 'female').map(mapProfile)
-        const males = profilesData.filter(r => r.gender === 'male').map(mapProfile)
+        // Profiles with a paid package come first (the sort is stable, so the rest keep their order).
+        const byPackage = (a: any, b: any) => (b.package ?? 1) - (a.package ?? 1)
+        const females = profilesData.filter(r => r.gender === 'female').map(mapProfile).sort(byPackage)
+        const males = profilesData.filter(r => r.gender === 'male').map(mapProfile).sort(byPackage)
         setFemaleProfiles(females)
         setMaleProfiles(males)
         for (const row of profilesData) {
@@ -489,6 +492,9 @@ export default function MatchmakerPage({ params }: { params: { locale: string } 
             </div>
           </div>
         </section>
+
+        {/* ── VIP profiles that need attention (every two weeks) ── */}
+        <CareReminders locale={locale} />
 
         {/* ── Candidates who wrote back ── */}
         <MessagesInbox locale={locale} />

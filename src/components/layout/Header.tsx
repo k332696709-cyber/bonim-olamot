@@ -19,6 +19,7 @@ export function Header({ locale }: HeaderProps) {
   const navLinks = [
     { href: `/${locale}`,          label: isHe ? 'דף הבית'   : 'Home' },
     { href: `/${locale}/personal`, label: isHe ? 'אזור אישי' : 'Personal Area' },
+    { href: `/${locale}/packages` , label: isHe ? 'חבילות'    : 'Packages' },
     { href: `/${locale}/contact`,  label: isHe ? 'צור קשר'   : 'Contact Us' },
     { href: `/${locale}/about`,    label: isHe ? 'אודות'      : 'About Us' },
     { href: `/${locale}/terms`,    label: isHe ? 'תקנון'      : 'Terms of Use' },

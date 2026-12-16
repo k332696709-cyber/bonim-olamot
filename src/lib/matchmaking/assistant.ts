@@ -30,6 +30,8 @@ export interface Proposal {
   conflictsEn: string[]
   /** Filled in on the server: the person is in the middle of a match with someone else. */
   busy?: boolean
+  /** Package level of this person (1 = free, 2 and 3 = VIP, 4 = VIP plus), for the label on the card. */
+  package?: number
 }
 
 export type StyleShift = 'more_open' | 'more_conservative' | null
@@ -68,6 +70,7 @@ export function buildProposals(me: AnyProfile, pool: AnyProfile[]): Proposal[] {
       return {
         id: other.id,
         initial: other.firstName.charAt(0),
+        package: (other as any).package ?? 1,
         name: `${other.firstName ?? ''} ${other.lastName ?? ''}`.trim(),
         gender: isMale(other) ? 'male' : 'female',
         age: other.age,
