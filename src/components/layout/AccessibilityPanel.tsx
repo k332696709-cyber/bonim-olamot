@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 export interface A11ySettings {
   textSize: number // 0..4, each step = +12.5% of the base font size
@@ -26,22 +26,42 @@ export const A11Y_DEFAULTS: A11ySettings = {
 }
 
 const STORAGE_KEY = 'bo-a11y'
+const EVENT = 'bo-a11y-change'
 
-/** Loads saved preferences, applies them to <html>, and saves changes. Runs on every page. */
+/**
+ * Loads saved preferences, applies them to <html>, and saves changes. The floating dock keeps one
+ * copy alive on every page; the accessibility statement page uses another. They stay in sync
+ * through a window event.
+ */
 export function useA11ySettings() {
   const [s, setS] = useState<A11ySettings>(A11Y_DEFAULTS)
   const [loaded, setLoaded] = useState(false)
+  const current = useRef(JSON.stringify(A11Y_DEFAULTS))
 
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY)
-      if (raw) setS({ ...A11Y_DEFAULTS, ...JSON.parse(raw) })
+      if (raw) {
+        const v = { ...A11Y_DEFAULTS, ...JSON.parse(raw) }
+        current.current = JSON.stringify(v)
+        setS(v)
+      }
     } catch {}
     setLoaded(true)
+    const onChange = (e: Event) => {
+      const v = (e as CustomEvent<A11ySettings>).detail
+      if (JSON.stringify(v) !== current.current) {
+        current.current = JSON.stringify(v)
+        setS(v)
+      }
+    }
+    window.addEventListener(EVENT, onChange)
+    return () => window.removeEventListener(EVENT, onChange)
   }, [])
 
   useEffect(() => {
     if (!loaded) return
+    current.current = JSON.stringify(s)
     const el = document.documentElement
     el.style.fontSize = s.textSize ? `${100 + s.textSize * 12.5}%` : ''
     el.classList.toggle('a11y-contrast-dark', s.contrast === 'dark')
@@ -53,11 +73,18 @@ export function useA11ySettings() {
     el.classList.toggle('a11y-no-motion', s.noMotion)
     el.classList.toggle('a11y-cursor', s.cursor)
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(s))
+      localStorage.setItem(STORAGE_KEY, current.current)
     } catch {}
+    window.dispatchEvent(new CustomEvent<A11ySettings>(EVENT, { detail: s }))
   }, [s, loaded])
 
   return [s, setS] as const
+}
+
+/** The controls rendered inside the accessibility statement page. */
+export function AccessibilityControls({ locale }: { locale: string }) {
+  const [settings, setSettings] = useA11ySettings()
+  return <AccessibilityPanel locale={locale} settings={settings} setSettings={setSettings} inline />
 }
 
 export function AccessibilityPanel({
@@ -65,11 +92,13 @@ export function AccessibilityPanel({
   settings: s,
   setSettings: set,
   onClose,
+  inline = false,
 }: {
   locale: string
   settings: A11ySettings
   setSettings: (v: A11ySettings) => void
-  onClose: () => void
+  onClose?: () => void
+  inline?: boolean
 }) {
   const he = locale === 'he'
 
@@ -88,7 +117,8 @@ export function AccessibilityPanel({
   const off = 'bg-white border-navy-100 text-navy-800 hover:bg-navy-50'
 
   return (
-    <div className="rounded-[28px] bg-[#f1f1f1] text-navy-800 shadow-[0_40px_80px_rgba(0,0,0,0.45)] overflow-hidden" dir={he ? 'rtl' : 'ltr'}>
+    <div className={inline ? 'text-navy-800' : 'rounded-[28px] bg-[#f1f1f1] text-navy-800 shadow-[0_40px_80px_rgba(0,0,0,0.45)] overflow-hidden'} dir={he ? 'rtl' : 'ltr'}>
+      {!inline && (
       <div className="bg-navy-700 text-white px-5 py-4 flex items-center gap-3">
         <h2 className="flex-1 font-bold text-base">{he ? 'התאמות נגישות' : 'Accessibility options'}</h2>
         <button
@@ -102,8 +132,9 @@ export function AccessibilityPanel({
           </svg>
         </button>
       </div>
+      )}
 
-      <div className="p-4 flex flex-col gap-4">
+      <div className={inline ? 'flex flex-col gap-4 max-w-md' : 'p-4 flex flex-col gap-4'}>
         <div>
           <p className="text-xs font-semibold text-navy-500 mb-2">{he ? 'גודל טקסט' : 'Text size'}</p>
           <div className="flex items-center gap-2">
@@ -173,9 +204,11 @@ export function AccessibilityPanel({
           >
             {he ? 'איפוס כל ההתאמות' : 'Reset all'}
           </button>
-          <Link href={`/${locale}/accessibility`} onClick={onClose} className="text-sm font-semibold text-navy-700 underline underline-offset-2">
-            {he ? 'הצהרת נגישות' : 'Accessibility statement'}
-          </Link>
+          {!inline && (
+            <Link href={`/${locale}/accessibility`} onClick={onClose} className="text-sm font-semibold text-navy-700 underline underline-offset-2">
+              {he ? 'הצהרת נגישות' : 'Accessibility statement'}
+            </Link>
+          )}
         </div>
       </div>
     </div>

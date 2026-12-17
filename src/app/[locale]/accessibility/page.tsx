@@ -1,3 +1,5 @@
+import { AccessibilityControls } from '@/components/layout/AccessibilityPanel'
+
 export const metadata = { title: 'הצהרת נגישות – בונים עולמות' }
 
 // Contact details match the privacy policy. Fill COORDINATOR_NAME once an accessibility
@@ -21,7 +23,7 @@ const HE: Section[] = [
   {
     title: 'התאמות שבוצעו באתר',
     body: [
-      'תפריט נגישות זמין מכל עמוד (הכפתור הצף עם סמל הנגישות). אפשר בו להגדיל טקסט, לעבור לניגודיות כהה או בהירה, להציג גווני אפור, להדגיש קישורים, לעבור לגופן קריא, להגדיל ריווח שורות ואותיות, לעצור אנימציות ולהגדיל את סמן העכבר. ההעדפות נשמרות בדפדפן ונטענות בביקור הבא.',
+      'בעמוד זה, בחלק "התאמות נגישות לשימוש מיידי", אפשר להגדיל טקסט, לעבור לניגודיות כהה או בהירה, להציג גווני אפור, להדגיש קישורים, לעבור לגופן קריא, להגדיל ריווח שורות ואותיות, לעצור אנימציות ולהגדיל את סמן העכבר. ההעדפות חלות על כל עמודי האתר, נשמרות בדפדפן ונטענות בביקור הבא.',
       'קישור "דלג לתוכן הראשי" בתחילת כל עמוד, לניווט מהיר במקלדת.',
       'סימון ברור של האלמנט הפעיל בעת ניווט במקלדת.',
       'האתר בנוי בכיווניות מימין לשמאל בעברית, עם שפת עמוד מוגדרת.',
@@ -33,7 +35,7 @@ const HE: Section[] = [
     body: [
       'ייתכן שחלק מהעמודים, ובהם אזורים הדורשים התחברות (האזור האישי, אזור השדכנים, ממשק הניהול), וחלק מהטפסים המורכבים, עדיין אינם נגישים במלואם.',
       'חלק מהתמונות באתר עשויות להיות ללא טקסט חלופי מלא, ובעיקר תמונות שמעלים משתמשים.',
-      'ניגודיות הצבעים בחלק מהאלמנטים עשויה שלא לעמוד בדרישות הרמה AA. אפשר להשתמש לשם כך באפשרויות הניגודיות בתפריט הנגישות.',
+      'ניגודיות הצבעים בחלק מהאלמנטים עשויה שלא לעמוד בדרישות הרמה AA. אפשר להשתמש לשם כך באפשרויות הניגודיות בעמוד זה.',
       'אנחנו ממשיכים לבדוק ולשפר, ונעדכן הצהרה זו בהתאם.',
     ],
   },
@@ -67,7 +69,7 @@ const EN: Section[] = [
   {
     title: 'Adjustments made',
     body: [
-      'An accessibility menu is available on every page (the floating button with the accessibility icon). It lets you enlarge text, switch to dark or light contrast, use grayscale, highlight links, use a readable font, increase line and letter spacing, stop animations and enlarge the mouse cursor. Your choices are saved in your browser.',
+      'On this page, under "Accessibility options you can use now", you can enlarge text, switch to dark or light contrast, use grayscale, highlight links, use a readable font, increase line and letter spacing, stop animations and enlarge the mouse cursor. Your choices apply to all pages of the site and are saved in your browser.',
       'A "Skip to main content" link at the start of every page, for quick keyboard navigation.',
       'A clear indication of the focused element when navigating with a keyboard.',
       'Right-to-left layout in Hebrew, with a defined page language.',
@@ -79,7 +81,7 @@ const EN: Section[] = [
     body: [
       'Some pages, including areas that require sign-in (the personal area, the matchmaker area, the admin interface) and some complex forms, may not yet be fully accessible.',
       'Some images, especially images uploaded by users, may lack full alternative text.',
-      'Colour contrast in some elements may not meet level AA. You can use the contrast options in the accessibility menu.',
+      'Colour contrast in some elements may not meet level AA. You can use the contrast options on this page.',
       'We keep testing and improving, and will update this statement accordingly.',
     ],
   },
@@ -116,6 +118,15 @@ export default function AccessibilityPage({ params: { locale } }: { params: { lo
       </div>
 
       <div className="max-w-3xl mx-auto px-4 py-14 flex flex-col gap-10">
+        <section aria-labelledby="a11y-options">
+          <h2 id="a11y-options" className="text-xl sm:text-2xl font-bold text-navy-800 mb-6 pb-3 border-b-2 border-navy-100">
+            {isHe ? 'התאמות נגישות לשימוש מיידי' : 'Accessibility options you can use now'}
+          </h2>
+          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-8">
+            <AccessibilityControls locale={locale} />
+          </div>
+        </section>
+
         {sections.map((s) => (
           <section key={s.title}>
             <h2 className="text-xl sm:text-2xl font-bold text-navy-800 mb-6 pb-3 border-b-2 border-navy-100">{s.title}</h2>

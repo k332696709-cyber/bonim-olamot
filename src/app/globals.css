@@ -185,3 +185,7 @@ html.a11y-cursor, html.a11y-cursor * {
   padding: .75rem 1.25rem; border-radius: 9999px; background: #001529; color: #fff; font-weight: 700;
 }
 .skip-link:focus { top: 1rem; }
+
+/* Keep the hamburger lines visible in the high-contrast modes */
+html.a11y-contrast-dark button > span.block[class*='h-[2px]'] { background-color: #fff !important; }
+html.a11y-contrast-light button > span.block[class*='h-[2px]'] { background-color: #000 !important; }
