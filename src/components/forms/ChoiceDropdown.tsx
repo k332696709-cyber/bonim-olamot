@@ -94,7 +94,7 @@ export function ChoiceDropdown({
       </button>
 
       {open && (
-        <div className="rounded-2xl border border-navy-100 bg-white shadow-card overflow-hidden">
+        <div className="rounded-2xl border border-navy-100 bg-white overflow-hidden">
           {(search || custom) && (
             <div className="p-2 border-b border-navy-50">
               <input

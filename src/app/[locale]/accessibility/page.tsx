@@ -109,7 +109,7 @@ export default function AccessibilityPage({ params: { locale } }: { params: { lo
   const sections = isHe ? HE : EN
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-[#f1f1f1]" dir={isHe ? 'rtl' : 'ltr'}>
+    <div className="min-h-[calc(100vh-4rem)] bg-sand" dir={isHe ? 'rtl' : 'ltr'}>
       <div className="hero-dark text-white text-center px-4 py-16 sm:py-24">
         <h1 className="text-3xl sm:text-4xl font-bold mb-4 leading-tight">{isHe ? 'הצהרת נגישות' : 'Accessibility Statement'}</h1>
         <p className="text-gray-500 text-xs mt-4">
@@ -122,7 +122,7 @@ export default function AccessibilityPage({ params: { locale } }: { params: { lo
           <h2 id="a11y-options" className="text-xl sm:text-2xl font-bold text-navy-800 mb-6 pb-3 border-b-2 border-navy-100">
             {isHe ? 'התאמות נגישות לשימוש מיידי' : 'Accessibility options you can use now'}
           </h2>
-          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-8">
+          <div className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-8">
             <AccessibilityControls locale={locale} />
           </div>
         </section>
@@ -130,7 +130,7 @@ export default function AccessibilityPage({ params: { locale } }: { params: { lo
         {sections.map((s) => (
           <section key={s.title}>
             <h2 className="text-xl sm:text-2xl font-bold text-navy-800 mb-6 pb-3 border-b-2 border-navy-100">{s.title}</h2>
-            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-8 flex flex-col gap-3 text-sm text-gray-600 leading-relaxed">
+            <div className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-8 flex flex-col gap-3 text-sm text-gray-600 leading-relaxed">
               {s.body.map((t) => (
                 <p key={t}>{t}</p>
               ))}

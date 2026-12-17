@@ -45,7 +45,7 @@ export function DeleteAccount({ he, locale }: { he: boolean; locale: string }) {
       </div>
       {open && (
         <div className="fixed inset-0 z-[80] bg-black/60 flex items-center justify-center px-4" onClick={() => !busy && setOpen(false)} dir={he ? 'rtl' : 'ltr'}>
-          <div role="dialog" aria-modal="true" className="bg-white rounded-[28px] shadow-luxury w-full max-w-md p-6 flex flex-col gap-4" onClick={(e) => e.stopPropagation()}>
+          <div role="dialog" aria-modal="true" className="bg-white rounded-[28px] w-full max-w-md p-6 flex flex-col gap-4" onClick={(e) => e.stopPropagation()}>
             <h3 className="text-xl font-bold text-navy-800">{he ? 'למחוק את החשבון?' : 'Delete the account?'}</h3>
             <p className="text-sm text-navy-600">
               {he

@@ -109,7 +109,7 @@ export function BotChat({ locale, onClose, fullPage = false }: { locale: string;
 
   return (
     <div className={`relative w-full mx-auto ${fullPage ? 'max-w-3xl' : 'max-w-sm'}`}>
-      <div className="rounded-[32px] bg-[#f1f1f1] text-navy-800 shadow-[0_40px_80px_rgba(0,0,0,0.45)] overflow-hidden">
+      <div className="rounded-[32px] bg-sand text-navy-800 overflow-hidden">
         <div className="bg-navy-700 text-white px-5 py-4 flex items-center gap-3">
           <span className="w-10 h-10 rounded-full bg-burgundy-500 flex items-center justify-center font-bold text-sm">
             {he ? 'בע' : 'BO'}
@@ -152,13 +152,13 @@ export function BotChat({ locale, onClose, fullPage = false }: { locale: string;
                 {m.text}
               </div>
             ) : (
-              <div key={i} className="self-start max-w-[88%] rounded-2xl rounded-ss-sm bg-white px-4 py-2.5 shadow-sm">
+              <div key={i} className="self-start max-w-[88%] rounded-2xl rounded-ss-sm bg-white px-4 py-2.5">
                 {m.text}
               </div>
             ),
           )}
           {typing && (
-            <div className="self-start rounded-2xl rounded-ss-sm bg-white px-4 py-3 shadow-sm flex gap-1" aria-label={he ? 'מקליד' : 'typing'}>
+            <div className="self-start rounded-2xl rounded-ss-sm bg-white px-4 py-3 flex gap-1" aria-label={he ? 'מקליד' : 'typing'}>
               {[0, 150, 300].map((d) => (
                 <span key={d} className="w-1.5 h-1.5 rounded-full bg-navy-300 animate-bounce" style={{ animationDelay: `${d}ms` }} />
               ))}

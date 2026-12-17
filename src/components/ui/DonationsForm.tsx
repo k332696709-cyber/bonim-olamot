@@ -120,7 +120,7 @@ export function DonationsForm({ locale = 'he', compact = false }: DonationsFormP
               onClick={() => { setAmount(preset); setCustom('') }}
               className={`py-2.5 rounded-xl text-sm font-bold border transition-all duration-150
                 ${amount === preset
-                  ? 'bg-burgundy-600 text-white border-burgundy-600 shadow-md'
+                  ? 'bg-burgundy-600 text-white border-burgundy-600'
                   : 'bg-white text-burgundy-700 border-burgundy-200 hover:bg-burgundy-50'
                 }`}
             >
@@ -259,7 +259,7 @@ export function DonationsForm({ locale = 'he', compact = false }: DonationsFormP
         type="submit"
         disabled={loading || finalAmount <= 0}
         className="w-full py-3.5 rounded-xl bg-burgundy-600 hover:bg-burgundy-700 disabled:opacity-50
-          text-white text-base font-bold shadow-md hover:shadow-lg transition-all duration-150 mt-1"
+          text-white text-base font-bold transition-all duration-150 mt-1"
       >
         {loading
           ? (isHe ? 'מעבד תשלום...' : 'Processing...')

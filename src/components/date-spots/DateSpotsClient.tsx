@@ -48,7 +48,7 @@ export function DateSpotsClient({ spots, locale = 'he' }: DateSpotsClientProps) 
     <div className="flex flex-col gap-8">
 
       {/* Filters */}
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm px-5 py-5">
+      <div className="bg-white rounded-2xl border border-gray-100 px-5 py-5">
         <SpotFilters
           filters={filters}
           onChange={setFilters}

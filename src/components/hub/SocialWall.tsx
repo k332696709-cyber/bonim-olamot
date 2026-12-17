@@ -118,7 +118,7 @@ export function SocialWall({
   let lastDay = ''
 
   return (
-    <div className="rounded-[28px] bg-white shadow-card border border-gray-100 overflow-hidden flex flex-col" dir={isHe ? 'rtl' : 'ltr'}>
+    <div className="rounded-[28px] bg-white border border-gray-100 overflow-hidden flex flex-col" dir={isHe ? 'rtl' : 'ltr'}>
       {dialog}
 
       {/* Channel header */}
@@ -147,10 +147,10 @@ export function SocialWall({
           return (
             <div key={post.id} className="flex flex-col">
               {showDay && (
-                <div className="self-center my-2 text-[11px] font-medium text-gray-600 bg-white/80 rounded-full px-3 py-1 shadow-sm">{label}</div>
+                <div className="self-center my-2 text-[11px] font-medium text-gray-600 bg-white/80 rounded-full px-3 py-1">{label}</div>
               )}
               <div className={`group flex ${own ? 'justify-start' : 'justify-end'}`}>
-                <div className={`relative max-w-[85%] rounded-2xl px-3.5 py-2 shadow-sm ${own ? 'bg-[#d9fdd3] rounded-ss-sm' : 'bg-white rounded-se-sm'}`}>
+                <div className={`relative max-w-[85%] rounded-2xl px-3.5 py-2 ${own ? 'bg-[#d9fdd3] rounded-ss-sm' : 'bg-white rounded-se-sm'}`}>
                   {!own && <p className={`text-xs font-bold mb-0.5 ${authorColor(post.author)}`}>{post.author}</p>}
                   <p className="text-sm text-gray-800 leading-relaxed whitespace-pre-wrap break-words">{post.content}</p>
                   {post.taggedProfiles.length > 0 && (
@@ -220,7 +220,7 @@ export function SocialWall({
               @
             </button>
             {showTagDropdown && (
-              <div className="absolute bottom-14 start-0 z-30 bg-white border border-gray-200 rounded-2xl shadow-lg w-72 p-2">
+              <div className="absolute bottom-14 start-0 z-30 bg-white border border-gray-200 rounded-2xl w-72 p-2">
                 <input
                   autoFocus
                   value={tagSearch}

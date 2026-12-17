@@ -1,28 +1,26 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   html {
-    font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif;
+    font-family: var(--font-body), system-ui, sans-serif;
     scroll-behavior: smooth;
   }
 
   body {
-    @apply text-navy-800 antialiased;
-    /* dark strip behind the floating pill header, light page below (Shmili look) */
-    background: linear-gradient(to bottom, #001529 0, #001529 5.25rem, #f1f1f1 5.25rem);
+    @apply text-navy-800 antialiased bg-sand;
     min-height: 100vh;
+  }
+
+  /* Headings use the single-weight display face; never fake a bold on it. */
+  h1, h2, h3 {
+    font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
+    font-synthesis: none;
   }
 }
 
 @layer utilities {
-  /* Single typeface across the site (Shmili look) */
-  .font-serif {
-    font-family: 'IBM Plex Sans Hebrew', system-ui, sans-serif;
-  }
 
   /* Faint blueprint grid used on dark sections */
   .bg-grid-dark {
@@ -44,24 +42,25 @@
 }
 
 @layer components {
+  /* Dark fields keep the site's original colours: deep navy with a soft blue light and a hint of red.
+     No grid and no moving orbs. */
   .hero-dark {
     background-color: #001529;
     background-image:
       radial-gradient(ellipse at 15% 0%, rgba(51, 108, 175, 0.35), transparent 55%),
-      radial-gradient(ellipse at 90% 100%, rgba(220, 38, 38, 0.28), transparent 55%),
-      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-    background-size: auto, auto, 56px 56px, 56px 56px;
+      radial-gradient(ellipse at 90% 100%, rgba(220, 38, 38, 0.28), transparent 55%);
     border-radius: 0 0 40px 40px;
   }
   .hero-burgundy {
     background-color: #4d0013;
-    background-image:
-      radial-gradient(ellipse at 85% 0%, rgba(220, 38, 38, 0.45), transparent 55%),
-      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-    background-size: auto, 56px 56px, 56px 56px;
+    background-image: radial-gradient(ellipse at 85% 0%, rgba(220, 38, 38, 0.45), transparent 55%);
     border-radius: 0 0 40px 40px;
+  }
+  .panel-dark {
+    background-color: #001529;
+    background-image:
+      radial-gradient(ellipse at 15% 0%, rgba(51, 108, 175, 0.30), transparent 55%),
+      radial-gradient(ellipse at 90% 100%, rgba(220, 38, 38, 0.22), transparent 55%);
   }
 
   .marquee-track {

@@ -113,7 +113,7 @@ export function PhotoSlots({ photos, he, onChanged }: { photos: CandidatePhoto[]
                 type="file" accept="image/*" className="sr-only" tabIndex={-1}
                 onChange={(e) => upload(slot, e.target.files?.[0] ?? null)}
               />
-              <div className="relative aspect-square rounded-2xl overflow-hidden bg-[#f1f1f1] ring-1 ring-navy-100">
+              <div className="relative aspect-square rounded-2xl overflow-hidden bg-sand ring-1 ring-navy-100">
                 {photo ? (
                   <>
                     {/* Signed URL from private storage, so next/image is not used. */}

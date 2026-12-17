@@ -42,7 +42,7 @@ export function MyProposalsButton({ locale }: { locale: string }) {
       <div className="mb-8 flex justify-center lg:justify-start">
         <Link
           href={`/${locale}/personal/questionnaire`}
-          className="inline-flex items-center gap-3 rounded-full bg-burgundy-400 hover:bg-burgundy-300 text-white font-bold h-14 px-8 text-lg glow-burgundy"
+          className="inline-flex items-center gap-3 rounded-full bg-burgundy-400 hover:bg-burgundy-300 text-white font-bold h-14 px-8 text-lg"
         >
           {he ? `להשלמת השאלון (${pct}%)` : `Finish the questionnaire (${pct}%)`}
         </Link>
@@ -54,7 +54,7 @@ export function MyProposalsButton({ locale }: { locale: string }) {
     <div className="mb-8 flex justify-center lg:justify-start">
       <Link
         href={`/${locale}/personal#proposals`}
-        className="inline-flex items-center gap-3 rounded-full bg-burgundy-400 hover:bg-burgundy-300 text-white font-bold h-14 px-8 text-lg glow-burgundy"
+        className="inline-flex items-center gap-3 rounded-full bg-burgundy-400 hover:bg-burgundy-300 text-white font-bold h-14 px-8 text-lg"
       >
         {he ? 'ההצעות שלי' : 'My suggestions'}
         {waiting !== null && waiting > 0 && (

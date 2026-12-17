@@ -52,7 +52,7 @@ export function TrafficLight({
     <div className="flex flex-col gap-3">
       <div className={cn('inline-flex items-center gap-2.5 px-4 py-2 rounded-full border', cfg.bg, cfg.border)}>
         <span
-          className="w-3.5 h-3.5 rounded-full shrink-0 shadow-md"
+          className="w-3.5 h-3.5 rounded-full shrink-0"
           style={{ backgroundColor: cfg.color, boxShadow: `0 0 8px ${cfg.color}66` }}
         />
         <span className={cn('font-semibold text-sm', cfg.text)}>{label}</span>
@@ -84,7 +84,7 @@ export function TrafficLight({
           {!canChange && (
             <div className="absolute bottom-full mb-2 start-0 hidden group-hover/lock:flex z-20
                             w-64 bg-gray-900 text-white text-xs rounded-xl px-3.5 py-2.5
-                            shadow-xl pointer-events-none flex-col gap-1">
+                            pointer-events-none flex-col gap-1">
               <div className="flex items-center gap-1.5">
                 <svg className="w-3.5 h-3.5 text-yellow-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}

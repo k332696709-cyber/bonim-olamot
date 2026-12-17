@@ -117,7 +117,7 @@ export function AccessibilityPanel({
   const off = 'bg-white border-navy-100 text-navy-800 hover:bg-navy-50'
 
   return (
-    <div className={inline ? 'text-navy-800' : 'rounded-[28px] bg-[#f1f1f1] text-navy-800 shadow-[0_40px_80px_rgba(0,0,0,0.45)] overflow-hidden'} dir={he ? 'rtl' : 'ltr'}>
+    <div className={inline ? 'text-navy-800' : 'rounded-[28px] bg-sand text-navy-800 overflow-hidden'} dir={he ? 'rtl' : 'ltr'}>
       {!inline && (
       <div className="bg-navy-700 text-white px-5 py-4 flex items-center gap-3">
         <h2 className="flex-1 font-bold text-base">{he ? 'התאמות נגישות' : 'Accessibility options'}</h2>

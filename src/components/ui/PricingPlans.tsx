@@ -52,8 +52,8 @@ export function PricingPlans({ selected, onChange, locale = 'he', gender = 'fema
           className={cn(
             'flex flex-col text-start rounded-2xl border-2 p-5 transition-all duration-150 cursor-pointer',
             selected === 'free'
-              ? 'border-navy-400 bg-navy-50 shadow-luxury ring-2 ring-navy-200'
-              : 'border-gray-200 bg-white hover:border-navy-200 hover:shadow-card',
+              ? 'border-navy-400 bg-navy-50 ring-2 ring-navy-200'
+              : 'border-gray-200 bg-white hover:border-navy-200',
           )}
         >
           <div className="flex items-start justify-between gap-2 mb-4">
@@ -88,8 +88,8 @@ export function PricingPlans({ selected, onChange, locale = 'he', gender = 'fema
           className={cn(
             'flex flex-col text-start rounded-2xl border-2 p-5 transition-all duration-150 cursor-pointer relative overflow-hidden',
             selected === 'premium'
-              ? 'border-burgundy-400 bg-burgundy-50 shadow-luxury ring-2 ring-burgundy-200'
-              : 'border-burgundy-100 bg-white hover:border-burgundy-300 hover:shadow-card',
+              ? 'border-burgundy-400 bg-burgundy-50 ring-2 ring-burgundy-200'
+              : 'border-burgundy-100 bg-white hover:border-burgundy-300',
           )}
         >
           <div className="absolute top-3 start-3 bg-burgundy-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full">

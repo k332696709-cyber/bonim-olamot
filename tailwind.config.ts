@@ -18,6 +18,8 @@ const config: Config = {
           800: '#001529',
           900: '#000a14',
         },
+        // sand = the page grey the site always had (not cream)
+        sand: '#f1f1f1',
         burgundy: {
           DEFAULT: '#800020',
           50:  '#fdecec',
@@ -33,16 +35,20 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans:  ['"IBM Plex Sans Hebrew"', 'system-ui', 'sans-serif'],
-        serif: ['"IBM Plex Sans Hebrew"', 'system-ui', 'sans-serif'],
+        // Body text: Assistant. Headings, prices and big numbers: Secular One (single weight). See .claude/skills/design-language.
+        sans:    ['var(--font-body)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'var(--font-body)', 'system-ui', 'sans-serif'],
+        serif:   ['var(--font-display)', 'var(--font-body)', 'system-ui', 'sans-serif'],
+        mono:    ['var(--font-mono)', 'var(--font-body)', 'monospace'],
       },
       borderRadius: {
         xl:    '1.25rem',
         '2xl': '1.75rem',
       },
       boxShadow: {
-        luxury: '0 30px 60px -12px rgba(0,21,41,0.18)',
-        card:   '0 20px 50px -10px rgba(0,21,41,0.10)',
+        // No shadows: structure comes from flat colour fields and lines.
+        luxury: 'none',
+        card:   'none',
       },
     },
   },

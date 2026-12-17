@@ -45,9 +45,9 @@ export function CheckboxGroup({
               className={cn(
                 'px-4 py-2 rounded-full border text-sm font-medium transition-all duration-150 select-none',
                 isSelected
-                  ? 'bg-navy-500 border-navy-500 text-white shadow-sm'
+                  ? 'bg-navy-500 border-navy-500 text-white'
                   : isDisabled
-                  ? 'border-gray-200 text-gray-300 cursor-not-allowed bg-[#f1f1f1]'
+                  ? 'border-gray-200 text-gray-300 cursor-not-allowed bg-sand'
                   : 'border-gray-300 text-gray-700 hover:border-navy-400 hover:text-navy-600 bg-white',
               )}
             >

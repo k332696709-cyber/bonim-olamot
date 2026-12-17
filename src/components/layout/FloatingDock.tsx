@@ -29,7 +29,7 @@ export function FloatingDock({ locale }: { locale: string }) {
         aria-label={assistantLabel}
         title={assistantLabel}
         className="pointer-events-auto group relative w-11 h-11 rounded-full text-white bg-burgundy-500 hover:bg-burgundy-600
-          shadow-[0_6px_18px_rgba(0,0,0,0.35)] flex items-center justify-center transition-transform duration-200
+          flex items-center justify-center transition-transform duration-200
           hover:scale-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-navy-300"
       >
         {/* speech bubble with a sparkle = "smart" chat */}

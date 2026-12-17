@@ -4,22 +4,20 @@ import { cn } from '@/lib/utils'
 import { VipBadge } from '@/components/ui/VipBadge'
 import { PACKAGES, PRICE_PENDING_EN, PRICE_PENDING_HE, type PackageLevel } from '@/constants/packages'
 
-const CheckIcon = () => (
-  <svg className="w-4 h-4 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-  </svg>
-)
-
-const PlusIcon = () => (
-  <svg className="w-4 h-4 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 5v14M5 12h14" />
-  </svg>
-)
+// One soft colour field per package: white, deep navy, burgundy, and a light gold for the Diamond package.
+const TONES = [
+  { row: 'bg-white text-navy-800',                              sel: 'bg-navy-800 text-white border-navy-800', num: 'text-navy-200' },
+  { row: 'panel-dark text-white',                               sel: 'bg-white text-navy-800 border-white',    num: 'text-burgundy-300' },
+  { row: 'bg-burgundy-500 text-white',                          sel: 'bg-white text-burgundy-500 border-white', num: 'text-burgundy-100' },
+  { row: 'bg-amber-50 text-navy-800 border-2 border-amber-300', sel: 'bg-navy-800 text-white border-navy-800', num: 'text-amber-400' },
+]
 
 /**
- * The four packages as cards. Each package includes everything in the one before it, so a card lists only
- * what it adds. Used before registering (pick one) and in the personal area (see yours, ask for a higher one).
- *  - selected: the card that is chosen right now.
+ * The four packages as rounded colour fields, one under the other: a big number, the name, what it adds,
+ * the price and a button. Each package includes the ones before it, so a row lists only what it adds
+ * (package 2 says "everything in package 1", packages 3 and 4 say "everything in the previous packages").
+ * Used before registering (pick one) and in the personal area (see yours, ask for a higher one).
+ *  - selected: the row that is chosen right now.
  *  - current: the package the candidate already has; it and the lower ones are marked as included.
  *  - requested: a higher package the candidate asked for and is waiting for approval.
  */
@@ -34,8 +32,9 @@ export function PackageCards({
   busy?: boolean
 }) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4" dir={he ? 'rtl' : 'ltr'}>
+    <div className="flex flex-col gap-4" dir={he ? 'rtl' : 'ltr'}>
       {PACKAGES.map((pkg, i) => {
+        const tone = TONES[i]
         const prev = i > 0 ? PACKAGES[i - 1] : null
         const isSelected = selected === pkg.level
         const isCurrent = current === pkg.level
@@ -43,71 +42,71 @@ export function PackageCards({
         const isRequested = requested === pkg.level
         const canPick = !!onSelect && !isCurrent && !included
         const price = pkg.level === 1 ? (he ? 'חינם' : 'Free') : he ? PRICE_PENDING_HE : PRICE_PENDING_EN
+        const name = (he ? pkg.nameHe : pkg.nameEn).split(' · ')[1] ?? (he ? pkg.nameHe : pkg.nameEn)
         return (
           <article
             key={pkg.level}
             className={cn(
-              'flex flex-col rounded-[28px] p-5 gap-3 bg-white border-2 transition-colors',
-              isSelected || isRequested
-                ? 'border-burgundy-500 shadow-luxury ring-2 ring-burgundy-100'
-                : pkg.level === 4 ? 'border-amber-300' : 'border-navy-100',
+              'rounded-[2rem] px-5 sm:px-8 py-7 grid gap-x-8 gap-y-4 md:grid-cols-[5rem_1fr_13rem] items-start',
+              tone.row,
+              (isSelected || isRequested) && 'ring-4 ring-offset-4 ring-offset-sand ring-burgundy-400',
               included && 'opacity-70',
             )}
           >
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <h3 className="text-lg font-bold text-navy-800">{he ? pkg.nameHe : pkg.nameEn}</h3>
-                <p className="text-xs text-navy-500 mt-0.5">{he ? pkg.taglineHe : pkg.taglineEn}</p>
-              </div>
-              <VipBadge level={pkg.level} he={he} />
+            <p className={cn('font-display text-7xl md:text-8xl leading-none', tone.num)} dir="ltr" aria-hidden="true">{pkg.level}</p>
+
+            <div>
+              <h3 className="text-3xl leading-none flex flex-wrap items-center gap-3">
+                <span className="sr-only">{he ? `חבילה ${pkg.level}: ` : `Package ${pkg.level}: `}</span>
+                {name}
+                <VipBadge level={pkg.level} he={he} />
+              </h3>
+              <p className="mt-2 opacity-80">{he ? pkg.taglineHe : pkg.taglineEn}</p>
+
+              {prev && (
+                <p className="mt-5 text-sm font-semibold opacity-90">
+                  {pkg.level >= 3
+                    ? (he ? 'כל מה שיש בחבילות הקודמות, ובנוסף:' : 'Everything in the previous packages, plus:')
+                    : (he ? `כל מה שיש ב${prev.nameHe.split(' · ')[0]}, ובנוסף:` : `Everything in ${prev.nameEn.split(' · ')[0]}, plus:`)}
+                </p>
+              )}
+              <ul className={cn('max-w-2xl', prev ? 'mt-2' : 'mt-5')}>
+                {(he ? pkg.addsHe : pkg.addsEn).map((f) => (
+                  <li key={f} className="flex items-start gap-3 py-2 border-t border-current/20 leading-snug">
+                    <span className="font-mono opacity-70" aria-hidden="true">+</span>
+                    {f}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <p className="text-2xl font-serif font-bold text-navy-700">{price}</p>
 
-            {prev && (
-              <p className="text-xs font-bold text-burgundy-600 bg-burgundy-50 rounded-xl px-3 py-2">
-                {pkg.level >= 3
-                  ? (he ? 'כל מה שיש בחבילות הקודמות, ובנוסף:' : 'Everything in the previous packages, plus:')
-                  : (he ? `כל מה שיש ב${prev.nameHe.split(' · ')[0]}, ובנוסף:` : `Everything in ${prev.nameEn.split(' · ')[0]}, plus:`)}
-              </p>
-            )}
-
-            <ul className="flex flex-col gap-2 flex-1">
-              {(he ? pkg.addsHe : pkg.addsEn).map((f) => (
-                <li key={f} className="flex items-start gap-2 text-sm text-navy-800">
-                  <span className={pkg.level === 1 ? 'text-navy-400' : 'text-burgundy-500'}>
-                    {pkg.level === 1 ? <CheckIcon /> : <PlusIcon />}
-                  </span>
-                  {f}
-                </li>
-              ))}
-            </ul>
-
-            {(onSelect || current !== undefined) && (
-              isCurrent ? (
-                <p className="rounded-full bg-navy-50 text-navy-700 text-sm font-bold text-center py-2.5">{he ? 'החבילה שלך' : 'Your package'}</p>
-              ) : included ? (
-                <p className="rounded-full bg-navy-50 text-navy-500 text-sm font-semibold text-center py-2.5">{he ? 'כלולה בחבילה שלך' : 'Included in yours'}</p>
-              ) : (
-                <button
-                  type="button"
-                  disabled={!canPick || busy}
-                  onClick={() => onSelect?.(pkg.level)}
-                  aria-pressed={isSelected || isRequested}
-                  className={cn(
-                    'h-11 rounded-full text-sm font-bold transition-colors disabled:opacity-60',
-                    isSelected || isRequested
-                      ? 'bg-burgundy-500 text-white'
-                      : 'bg-navy-800 hover:bg-navy-700 text-white',
-                  )}
-                >
-                  {isRequested
-                    ? (he ? 'ביקשת את החבילה הזו' : 'Requested')
-                    : isSelected
-                      ? (he ? 'נבחרה ✓' : 'Selected ✓')
-                      : (he ? 'בחירה' : 'Choose')}
-                </button>
-              )
-            )}
+            <div className="flex md:flex-col items-center md:items-stretch justify-between gap-3">
+              <p className="font-display text-3xl">{price}</p>
+              {(onSelect || current !== undefined) && (
+                isCurrent ? (
+                  <p className="rounded-full border-2 border-current text-sm font-display text-center px-4 py-2.5">{he ? 'החבילה שלך' : 'Your package'}</p>
+                ) : included ? (
+                  <p className="rounded-full border-2 border-current/50 text-sm text-center px-4 py-2.5 opacity-80">{he ? 'כלולה בחבילה שלך' : 'Included in yours'}</p>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={!canPick || busy}
+                    onClick={() => onSelect?.(pkg.level)}
+                    aria-pressed={isSelected || isRequested}
+                    className={cn(
+                      'h-12 px-6 rounded-full border-2 font-display text-base transition-colors disabled:opacity-60',
+                      isSelected || isRequested ? tone.sel : 'border-current hover:opacity-70',
+                    )}
+                  >
+                    {isRequested
+                      ? (he ? 'ביקשת את החבילה הזו' : 'Requested')
+                      : isSelected
+                        ? (he ? 'נבחרה ✓' : 'Selected ✓')
+                        : (he ? 'בחירה' : 'Choose')}
+                  </button>
+                )
+              )}
+            </div>
           </article>
         )
       })}

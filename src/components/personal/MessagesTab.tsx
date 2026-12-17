@@ -60,7 +60,7 @@ export function MessagesTab({ he, onRead }: { he: boolean; onRead?: () => void }
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="rounded-[32px] bg-navy-800 text-white shadow-luxury px-6 py-6">
+      <div className="rounded-[32px] bg-navy-800 text-white px-6 py-6">
         <p className="text-xs font-semibold tracking-widest text-burgundy-300 mb-1">{he ? 'הודעות' : 'MESSAGES'}</p>
         <h2 className="text-2xl font-bold">
           {threads === null && !error ? (he ? 'טוענים...' : 'Loading…') : (threads ?? []).length === 0 ? (he ? 'עדיין אין הודעות' : 'No messages yet') : he ? 'ההודעות שלך' : 'Your messages'}
@@ -73,11 +73,11 @@ export function MessagesTab({ he, onRead }: { he: boolean; onRead?: () => void }
       {error && <p className="rounded-2xl bg-burgundy-50 border border-burgundy-200 text-burgundy-600 text-sm px-4 py-3" role="alert">{error}</p>}
 
       {(threads ?? []).map((t) => (
-        <section key={t.matchmakerId} className="rounded-[28px] bg-white shadow-card p-5 flex flex-col gap-4">
+        <section key={t.matchmakerId} className="rounded-[28px] bg-white p-5 flex flex-col gap-4">
           <h3 className="font-bold text-navy-800">{t.name || (he ? 'שדכן או שדכנית' : 'Matchmaker')}</h3>
           <ul className="flex flex-col gap-2.5">
             {t.messages.map((m) => (
-              <li key={m.id} className={`max-w-[88%] rounded-2xl px-4 py-2.5 text-sm ${m.mine ? 'self-end bg-burgundy-500 text-white' : 'self-start bg-[#f1f1f1] text-navy-800'}`}>
+              <li key={m.id} className={`max-w-[88%] rounded-2xl px-4 py-2.5 text-sm ${m.mine ? 'self-end bg-burgundy-500 text-white' : 'self-start bg-sand text-navy-800'}`}>
                 <p className="whitespace-pre-wrap break-words">{m.body}</p>
                 <p className={`text-[10px] mt-1 ${m.mine ? 'text-white/70' : 'text-navy-400'}`}>{when(m.at)}</p>
               </li>

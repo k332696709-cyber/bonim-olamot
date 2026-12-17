@@ -142,11 +142,11 @@ export function SpotCard({ spot, locale = 'he' }: SpotCardProps) {
   }
 
   return (
-    <article className="bg-white rounded-2xl border border-gray-100 shadow-card hover:shadow-luxury
+    <article className="bg-white rounded-2xl border border-gray-100
       transition-shadow duration-200 flex flex-col overflow-hidden">
 
       {/* ── Header band ── */}
-      <div className="bg-gradient-to-l from-navy-50 to-navy-100 px-5 py-3 flex items-center justify-between gap-2">
+      <div className="bg-navy-100 px-5 py-3 flex items-center justify-between gap-2">
         <span className="text-xs font-semibold text-navy-600 bg-white/70 rounded-full px-2.5 py-0.5">
           {isHe ? cat.he : cat.en}
         </span>
@@ -235,7 +235,7 @@ export function SpotCard({ spot, locale = 'he' }: SpotCardProps) {
             type="button"
             onClick={() => setExpanded(!expanded)}
             className="flex items-center gap-1 px-3 py-1.5 rounded-lg border border-gray-200
-              text-gray-600 hover:bg-[#f1f1f1] text-xs font-medium transition-colors"
+              text-gray-600 hover:bg-sand text-xs font-medium transition-colors"
           >
             {expanded
               ? (isHe ? 'סגור' : 'Close')
@@ -252,7 +252,7 @@ export function SpotCard({ spot, locale = 'he' }: SpotCardProps) {
 
       {/* ── Expandable reviews panel ── */}
       {expanded && (
-        <div className="border-t border-gray-100 px-5 py-4 flex flex-col gap-4 bg-[#f1f1f1]/50">
+        <div className="border-t border-gray-100 px-5 py-4 flex flex-col gap-4 bg-sand/50">
 
           {/* Existing reviews — keep review text in original language per spec */}
           {localReviews.length > 0 ? (

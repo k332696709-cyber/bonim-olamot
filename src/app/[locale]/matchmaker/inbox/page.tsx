@@ -78,7 +78,7 @@ export default function InboxPage({ params: { locale } }: { params: { locale: st
   if (!isAdmin) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-4" dir={he ? 'rtl' : 'ltr'}>
-        <div className="rounded-[32px] bg-white shadow-card p-10 text-center max-w-md">
+        <div className="rounded-[32px] bg-white p-10 text-center max-w-md">
           <h1 className="text-xl font-bold text-navy-800 mb-2">{he ? 'לתיבת הפניות יש גישה למנהל המערכת בלבד' : 'The inbox is for the system administrator only'}</h1>
           <Link href={`/${locale}/matchmaker`} className="text-sm text-navy-500 underline">
             {he ? 'חזרה ללוח הבקרה' : 'Back to dashboard'}
@@ -98,7 +98,7 @@ export default function InboxPage({ params: { locale } }: { params: { locale: st
   }
 
   return (
-    <div className="min-h-screen bg-[#f1f1f1]" dir={he ? 'rtl' : 'ltr'}>
+    <div className="min-h-screen bg-sand" dir={he ? 'rtl' : 'ltr'}>
       {dialog}
       <header className="hero-dark text-white pt-6 pb-4">
         <div className="max-w-4xl mx-auto px-6 py-10 flex items-center justify-between gap-4 flex-wrap">
@@ -140,7 +140,7 @@ export default function InboxPage({ params: { locale } }: { params: { locale: st
         )}
 
         {shown.map((m) => (
-          <article key={m.id} className={`rounded-[24px] bg-white shadow-card overflow-hidden ${m.is_read ? '' : 'ring-2 ring-burgundy-300'}`}>
+          <article key={m.id} className={`rounded-[24px] bg-white overflow-hidden ${m.is_read ? '' : 'ring-2 ring-burgundy-300'}`}>
             <button onClick={() => toggleOpen(m)} className="w-full text-start px-6 py-4 flex items-center gap-3">
               {!m.is_read && <span className="w-2.5 h-2.5 rounded-full bg-burgundy-400 shrink-0" aria-label={he ? 'לא נקרא' : 'Unread'} />}
               <div className="flex-1 min-w-0">

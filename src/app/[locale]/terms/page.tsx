@@ -135,7 +135,7 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
   )
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-[#f1f1f1]" dir={isHe ? 'rtl' : 'ltr'}>
+    <div className="min-h-[calc(100vh-4rem)] bg-sand" dir={isHe ? 'rtl' : 'ltr'}>
 
       {/* ── Hero ──────────────────────────────────────────────────── */}
       <div className="hero-dark text-white text-center px-4 py-16 sm:py-24">
@@ -159,7 +159,7 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
           <SectionTitle>
             {isHe ? '1. תנאים כלליים למועמדים' : '1. General Terms for Candidates'}
           </SectionTitle>
-          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-8">
+          <div className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-8">
             <ul className="flex flex-col gap-4">
               {generalTerms.map((t, i) => (
                 <li key={i} className="flex gap-3 text-sm text-gray-600 leading-relaxed">
@@ -179,7 +179,7 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
           <SectionTitle>
             {isHe ? '2. מדיניות פרטיות' : '2. Privacy Policy'}
           </SectionTitle>
-          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-8">
+          <div className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-8">
             <ul className="flex flex-col gap-4">
               {privacyPoints.map((t, i) => (
                 <li key={i} className="flex gap-3 text-sm text-gray-600 leading-relaxed">
@@ -199,7 +199,7 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
           <SectionTitle>
             {isHe ? '3. דמי שידוך' : '3. Matchmaking Fee'}
           </SectionTitle>
-          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-8">
+          <div className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-8">
             <ul className="flex flex-col gap-4">
               {feeTerms.map((t, i) => (
                 <li key={i} className="flex gap-3 text-sm text-gray-600 leading-relaxed">
@@ -229,7 +229,7 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {charterPoints.map((p) => (
               <div key={p.title}
-                className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex flex-col gap-3">
+                className="bg-white rounded-2xl border border-gray-100 p-5 flex flex-col gap-3">
                 <div className="flex items-center gap-3">
                   <h3 className="text-sm font-bold text-navy-700">{p.title}</h3>
                 </div>
@@ -244,7 +244,7 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
           <SectionTitle>
             {isHe ? '5. הגבלת אחריות' : '5. Limitation of Liability'}
           </SectionTitle>
-          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-8
+          <div className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-8
             text-sm text-gray-500 leading-relaxed flex flex-col gap-3">
             <p>
               {isHe

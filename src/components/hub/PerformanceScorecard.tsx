@@ -62,7 +62,7 @@ export function PerformanceScorecard({ entry, locale }: PerformanceScorecardProp
 
   if (!entry) {
     return (
-      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-5 flex items-center justify-center h-52">
+      <div className="bg-white rounded-2xl border border-gray-200 p-5 flex items-center justify-center h-52">
         <p className="text-sm text-gray-400">{isHe ? 'אין נתונים זמינים' : 'No data available'}</p>
       </div>
     )
@@ -81,7 +81,7 @@ export function PerformanceScorecard({ entry, locale }: PerformanceScorecardProp
   const activityLevel = getActivityLevel(entry.postsCount)
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-5" dir={isHe ? 'rtl' : 'ltr'}>
+    <div className="bg-white rounded-2xl border border-gray-200 p-5" dir={isHe ? 'rtl' : 'ltr'}>
       {/* Header */}
       <div className="flex items-center gap-3 mb-4">
         <div className="w-10 h-10 rounded-full bg-navy-600 flex items-center justify-center text-white font-bold text-base shrink-0">

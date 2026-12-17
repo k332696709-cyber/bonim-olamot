@@ -9,8 +9,8 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantClasses = {
-  primary:   'bg-navy-500 hover:bg-navy-600 text-white border border-navy-500 shadow-sm',
-  secondary: 'bg-burgundy-500 hover:bg-burgundy-600 text-white border border-burgundy-500 shadow-sm',
+  primary:   'bg-navy-500 hover:bg-navy-600 text-white border border-navy-500',
+  secondary: 'bg-burgundy-500 hover:bg-burgundy-600 text-white border border-burgundy-500',
   ghost:     'bg-transparent hover:bg-navy-50 text-navy-500 border border-navy-300',
   danger:    'bg-red-500 hover:bg-red-600 text-white border border-red-500',
 }

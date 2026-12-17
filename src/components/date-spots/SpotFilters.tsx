@@ -79,7 +79,7 @@ export function SpotFilters({ filters, onChange, totalShown, totalAll, locale = 
             className={cn(
               'flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold border transition-all duration-150',
               filters.category === value
-                ? 'bg-navy-600 text-white border-navy-600 shadow-md'
+                ? 'bg-navy-600 text-white border-navy-600'
                 : 'bg-white text-gray-600 border-gray-200 hover:border-navy-300 hover:text-navy-600',
             )}
           >

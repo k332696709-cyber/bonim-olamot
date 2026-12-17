@@ -48,7 +48,7 @@ export function EngagementForm({ locale }: { locale: string }) {
 
   if (status === 'sent') {
     return (
-      <div className="rounded-[28px] bg-white shadow-card p-10 text-center">
+      <div className="rounded-[28px] bg-white p-10 text-center">
         <p className="text-2xl font-bold text-navy-800 mb-2">{he ? 'מזל טוב! הבקשה התקבלה' : 'Mazal tov! We got your request'}</p>
         <p className="text-navy-500">{he ? 'המודעה תופיע בדף הבית אחרי שתאושר.' : 'The announcement will appear on the home page after approval.'}</p>
       </div>
@@ -56,7 +56,7 @@ export function EngagementForm({ locale }: { locale: string }) {
   }
 
   const side = (title: string, k: { name: keyof typeof v; father: keyof typeof v; community: keyof typeof v; city: keyof typeof v }) => (
-    <fieldset className="rounded-[28px] bg-white shadow-card p-6 flex flex-col gap-3">
+    <fieldset className="rounded-[28px] bg-white p-6 flex flex-col gap-3">
       <legend className="sr-only">{title}</legend>
       <h2 className="text-lg font-bold text-navy-800">{title}</h2>
       <input className={input} placeholder={he ? 'שם מלא *' : 'Full name *'} value={v[k.name]} onChange={set(k.name)} maxLength={80} />
@@ -71,7 +71,7 @@ export function EngagementForm({ locale }: { locale: string }) {
       {side(he ? 'החתן' : 'The groom', { name: 'groomName', father: 'groomFather', community: 'groomCommunity', city: 'groomCity' })}
       {side(he ? 'הכלה' : 'The bride', { name: 'brideName', father: 'brideFather', community: 'brideCommunity', city: 'brideCity' })}
 
-      <div className="rounded-[28px] bg-white shadow-card p-6 flex flex-col gap-2">
+      <div className="rounded-[28px] bg-white p-6 flex flex-col gap-2">
         <label htmlFor="eng-date" className="text-sm font-semibold text-navy-800">{he ? 'תאריך האירוסין' : 'Engagement date'}</label>
         <DatePicker
           id="eng-date" value={v.date}

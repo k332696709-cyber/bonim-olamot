@@ -28,7 +28,7 @@ function Side({ role, name, father, community, city }: { role: string; name: str
 export function EngagementCard({ e }: { e: Engagement }) {
   const heb = hebrewDate(e.engaged_on)
   return (
-    <article className="rounded-[28px] bg-white shadow-card overflow-hidden flex flex-col">
+    <article className="rounded-[28px] bg-white overflow-hidden flex flex-col">
       <div className="hero-dark text-white px-6 py-5 flex items-center justify-between gap-3">
         <p className="text-3xl sm:text-4xl font-bold">מאורסים</p>
         {heb && <p className="text-sm text-navy-100 text-end">{`בס״ד, ${heb}`}</p>}

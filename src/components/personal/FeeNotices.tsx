@@ -58,7 +58,7 @@ export function FeeNotices({ he }: { he: boolean }) {
   if (fees.length === 0) return null
 
   return (
-    <div className="rounded-[32px] bg-white shadow-card p-6 sm:p-8">
+    <div className="rounded-[32px] bg-white p-6 sm:p-8">
       <p className="text-xs font-semibold tracking-widest text-burgundy-500 mb-1">{he ? 'דמי שידוך' : 'MATCHMAKING FEE'}</p>
       <h2 className="text-xl font-bold text-navy-800 mb-1">{he ? 'עדכון מהשדכן או מהשדכנית' : 'An update from your matchmaker'}</h2>
       <p className="text-sm text-navy-500 mb-4">
@@ -71,7 +71,7 @@ export function FeeNotices({ he }: { he: boolean }) {
       </p>
       <div className="flex flex-col gap-3">
         {fees.map((f) => (
-          <div key={f.id} className="rounded-2xl bg-[#f1f1f1] px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-3">
+          <div key={f.id} className="rounded-2xl bg-sand px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-3">
             <div className="flex-1">
               <p className="text-2xl font-bold text-navy-800 tabular-nums" dir="ltr">
                 {f.amount.toLocaleString(he ? 'he-IL' : 'en-GB')} {he ? 'ש"ח' : 'NIS'}

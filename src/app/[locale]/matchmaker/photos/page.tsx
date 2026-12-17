@@ -101,7 +101,7 @@ export default function PhotosPage({ params: { locale } }: { params: { locale: s
   if (!isAdmin) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-4" dir={he ? 'rtl' : 'ltr'}>
-        <div className="rounded-[32px] bg-white shadow-card p-10 text-center max-w-md">
+        <div className="rounded-[32px] bg-white p-10 text-center max-w-md">
           <h1 className="text-xl font-bold text-navy-800 mb-2">{he ? 'אישור תמונות למנהל המערכת בלבד' : 'Photo review is for the system administrator only'}</h1>
           <Link href={`/${locale}/matchmaker`} className="text-sm text-navy-500 underline">{he ? 'חזרה ללוח הבקרה' : 'Back to dashboard'}</Link>
         </div>
@@ -110,7 +110,7 @@ export default function PhotosPage({ params: { locale } }: { params: { locale: s
   }
 
   return (
-    <div className="min-h-screen bg-[#f1f1f1]" dir={he ? 'rtl' : 'ltr'}>
+    <div className="min-h-screen bg-sand" dir={he ? 'rtl' : 'ltr'}>
       {viewId && (() => { const list = items.filter((x) => x.url); return <PhotoViewer photos={list.map((x) => x.url as string)} start={Math.max(0, list.findIndex((x) => x.id === viewId))} onClose={() => setViewId(null)} /> })()}
       <header className="hero-dark text-white pt-6 pb-4">
         <div className="max-w-4xl mx-auto px-6 py-10 flex items-center justify-between gap-4 flex-wrap">
@@ -137,8 +137,8 @@ export default function PhotosPage({ params: { locale } }: { params: { locale: s
         )}
 
         {items.map((it) => (
-          <article key={it.id} className="rounded-[28px] bg-white shadow-card overflow-hidden flex flex-col">
-            <div className="bg-[#f1f1f1] flex items-center justify-center h-72">
+          <article key={it.id} className="rounded-[28px] bg-white overflow-hidden flex flex-col">
+            <div className="bg-sand flex items-center justify-center h-72">
               {it.url ? (
                 // Signed URL from private storage, so next/image is not used.
                 // eslint-disable-next-line @next/next/no-img-element

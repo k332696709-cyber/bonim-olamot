@@ -53,7 +53,7 @@ export function CandidateMessages({ profileId, name }: { profileId: string; name
   }
 
   return (
-    <div className="bg-white rounded-2xl shadow-card border border-gray-100 px-6 py-5 flex flex-col gap-3">
+    <div className="bg-white rounded-2xl border border-gray-100 px-6 py-5 flex flex-col gap-3">
       <div>
         <h2 className="font-semibold text-navy-500 text-base">הודעות ל{name || 'מועמד או מועמדת'}</h2>
         <p className="text-xs text-gray-400">
@@ -65,7 +65,7 @@ export function CandidateMessages({ profileId, name }: { profileId: string; name
       {messages && messages.length > 0 && (
         <ul className="flex flex-col gap-2 max-h-72 overflow-y-auto">
           {messages.map((m) => (
-            <li key={m.id} className={`max-w-[88%] rounded-2xl px-4 py-2 text-sm ${m.fromCandidate ? 'self-start bg-[#f1f1f1] text-navy-800' : 'self-end bg-navy-800 text-white'}`}>
+            <li key={m.id} className={`max-w-[88%] rounded-2xl px-4 py-2 text-sm ${m.fromCandidate ? 'self-start bg-sand text-navy-800' : 'self-end bg-navy-800 text-white'}`}>
               <p className={`text-[10px] mb-0.5 ${m.fromCandidate ? 'text-navy-400' : 'text-white/70'}`}>
                 {m.fromCandidate ? name || 'המועמד או המועמדת' : m.mine ? 'אני' : m.matchmaker || 'שדכן או שדכנית'}
               </p>

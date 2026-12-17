@@ -67,7 +67,7 @@ export function PackageRequests({ locale, isAdmin }: { locale: string; isAdmin: 
   if (!isAdmin || list.length === 0) return null
 
   return (
-    <div className="rounded-[28px] bg-white shadow-card p-6 flex flex-col gap-3 border-s-4 border-burgundy-500">
+    <div className="rounded-[28px] bg-white p-6 flex flex-col gap-3 border-s-4 border-burgundy-500">
       <div>
         <h2 className="text-xl font-bold text-navy-800">{he ? `בקשות לחבילה (${list.length})` : `Package requests (${list.length})`}</h2>
         <p className="text-sm text-navy-500 mt-1">

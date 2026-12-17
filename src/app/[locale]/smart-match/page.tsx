@@ -4,7 +4,7 @@ import { SmartMatchClient } from '@/components/smart-match/SmartMatchClient'
 export default function SmartMatchPage({ params: { locale } }: { params: { locale: string } }) {
   const isHe = locale === 'he'
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-[#f1f1f1]" dir={isHe ? 'rtl' : 'ltr'}>
+    <div className="min-h-[calc(100vh-4rem)] bg-sand" dir={isHe ? 'rtl' : 'ltr'}>
       <PageHero
         badge={isHe ? 'בינה מלאכותית · דיסקרטי' : 'AI-assisted · confidential'}
         title={

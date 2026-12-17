@@ -333,7 +333,7 @@ export function TallyRegistrationForm({
 
   if (done) {
     return (
-      <div ref={topRef} dir="rtl" className="rounded-[32px] bg-white shadow-card px-6 py-16 text-center">
+      <div ref={topRef} dir="rtl" className="rounded-[32px] bg-white px-6 py-16 text-center">
         <div className="w-16 h-16 mx-auto rounded-full bg-navy-800 text-white flex items-center justify-center text-3xl mb-5">✓</div>
         <h2 className="text-2xl font-bold text-navy-800 mb-2">תודה, החשבון נפתח!</h2>
         <p className="text-navy-500 max-w-md mx-auto">
@@ -561,7 +561,7 @@ export function TallyRegistrationForm({
               value={values[f.id] ?? ''} onChange={(e) => setVal(f.id, e.target.value)}
               maxLength={f.type === 'text' ? 200 : 100}
               readOnly={(editing || !!googleEmail) && f.id === 'email'}
-              className={`${inputBase} ${border} ${f.type === 'tel' || f.type === 'email' ? 'text-end' : ''} ${(editing || !!googleEmail) && f.id === 'email' ? 'bg-[#f1f1f1] text-navy-400' : ''}`}
+              className={`${inputBase} ${border} ${f.type === 'tel' || f.type === 'email' ? 'text-end' : ''} ${(editing || !!googleEmail) && f.id === 'email' ? 'bg-sand text-navy-400' : ''}`}
               aria-invalid={!!err} aria-required={f.required}
               autoComplete={f.type === 'email' ? 'email' : f.type === 'tel' ? 'tel' : 'off'}
             />
@@ -662,7 +662,7 @@ export function TallyRegistrationForm({
               {photos.length > 0 && (
                 <ul className="grid grid-cols-3 sm:grid-cols-5 gap-3 mt-1">
                   {photos.map((f, i) => (
-                    <li key={`${f.name}-${i}`} className="relative aspect-square rounded-2xl overflow-hidden bg-[#f1f1f1] ring-1 ring-navy-100">
+                    <li key={`${f.name}-${i}`} className="relative aspect-square rounded-2xl overflow-hidden bg-sand ring-1 ring-navy-100">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={previews[i]} alt="" className="w-full h-full object-cover" />
                       {i === 0 && (
@@ -705,27 +705,27 @@ export function TallyRegistrationForm({
       <div ref={topRef} className="scroll-mt-28" />
 
       {restored && (
-        <p className="self-center rounded-full bg-white shadow-card px-4 py-2 text-sm text-navy-700 text-center" role="status">
+        <p className="self-center rounded-full bg-white px-4 py-2 text-sm text-navy-700 text-center" role="status">
           שחזרנו את מה שמילאתם קודם. אפשר להמשיך מאותה נקודה.{' '}
           <button type="button" onClick={startOver} className="underline font-semibold text-navy-800">התחלה מחדש</button>
         </p>
       )}
       {account && googleEmail && (
-        <p className="self-center rounded-full bg-white shadow-card px-4 py-2 text-sm text-navy-700">
+        <p className="self-center rounded-full bg-white px-4 py-2 text-sm text-navy-700">
           מחוברים עם גוגל: <span dir="ltr" className="font-semibold">{googleEmail}</span>. אין צורך בסיסמה.
         </p>
       )}
       {account && !googleEmail && page === 0 && (
-        <div className="rounded-[32px] bg-white shadow-card p-5 sm:p-6 flex flex-col gap-3 empty:hidden">
+        <div className="rounded-[32px] bg-white p-5 sm:p-6 flex flex-col gap-3 empty:hidden">
           <GoogleButton label="הרשמה מהירה עם גוגל" nextPath={typeof window !== 'undefined' ? window.location.pathname : '/he'} />
         </div>
       )}
 
-      <p className="self-center rounded-full bg-white shadow-card px-4 py-1.5 text-xs text-navy-500">שדות המסומנים ב-* הם חובה</p>
+      <p className="self-center rounded-full bg-white px-4 py-1.5 text-xs text-navy-500">שדות המסומנים ב-* הם חובה</p>
 
       {pages.length > 1 && (
       <div aria-label={`עמוד ${page + 1} מתוך ${pages.length}`}>
-        <div className="h-2 rounded-full bg-white overflow-hidden shadow-inner">
+        <div className="h-2 rounded-full bg-white overflow-hidden">
           <div className="h-full rounded-full bg-burgundy-500 transition-all duration-500" style={{ width: `${progress}%` }} />
         </div>
         <p className="text-xs text-navy-400 mt-1.5 text-center">
@@ -735,12 +735,12 @@ export function TallyRegistrationForm({
       )}
 
       {pages[page].fields.some((f) => f.ownBox && isVisible(f)) && (
-        <div className="rounded-[32px] bg-white shadow-card p-6 sm:p-9 flex flex-col gap-6">
+        <div className="rounded-[32px] bg-white p-6 sm:p-9 flex flex-col gap-6">
           {pages[page].fields.filter((f) => f.ownBox && isVisible(f)).map(renderField)}
         </div>
       )}
 
-      <div className="rounded-[32px] bg-white shadow-card p-6 sm:p-9 flex flex-col gap-6">
+      <div className="rounded-[32px] bg-white p-6 sm:p-9 flex flex-col gap-6">
         {!isCreate && pages[page].title && (
           <div className="flex flex-col gap-1">
             <h2 className="text-2xl font-bold text-navy-800">{pages[page].title}</h2>
@@ -751,7 +751,7 @@ export function TallyRegistrationForm({
       </div>
 
       {last && account && !googleEmail && (
-        <div className="rounded-[32px] bg-white shadow-card p-6 sm:p-9 flex flex-col gap-4">
+        <div className="rounded-[32px] bg-white p-6 sm:p-9 flex flex-col gap-4">
           <div>
             <h2 className="text-xl font-bold text-navy-800">סיסמה לכניסה</h2>
             <p className="text-sm text-navy-400">
@@ -787,7 +787,7 @@ export function TallyRegistrationForm({
       )}
 
       {last && account && (
-        <div className="rounded-2xl bg-white shadow-card px-5 py-4">
+        <div className="rounded-2xl bg-white px-5 py-4">
           <label className="flex items-start gap-3 cursor-pointer">
             <input
               type="checkbox" checked={consent} className="mt-1 w-5 h-5 accent-burgundy-500 shrink-0"

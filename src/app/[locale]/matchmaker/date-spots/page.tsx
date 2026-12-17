@@ -183,7 +183,7 @@ export default function DateSpotsAdminPage({ params: { locale } }: { params: { l
   if (!isAdmin) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-4" dir={he ? 'rtl' : 'ltr'}>
-        <div className="rounded-[32px] bg-white shadow-card p-10 text-center max-w-md">
+        <div className="rounded-[32px] bg-white p-10 text-center max-w-md">
           <h1 className="text-xl font-bold text-navy-800 mb-2">{he ? 'ניהול מקומות לדייט למנהל המערכת בלבד' : 'Date spots are for the system administrator only'}</h1>
           <Link href={`/${locale}/matchmaker`} className="text-sm text-navy-500 underline">{he ? 'חזרה ללוח הבקרה' : 'Back to dashboard'}</Link>
         </div>
@@ -202,7 +202,7 @@ export default function DateSpotsAdminPage({ params: { locale } }: { params: { l
   ]
 
   return (
-    <div className="min-h-screen bg-[#f1f1f1]" dir={he ? 'rtl' : 'ltr'}>
+    <div className="min-h-screen bg-sand" dir={he ? 'rtl' : 'ltr'}>
       {dialog}
       <header className="hero-dark text-white pt-6 pb-4">
         <div className="max-w-5xl mx-auto px-6 py-10">
@@ -229,7 +229,7 @@ export default function DateSpotsAdminPage({ params: { locale } }: { params: { l
         {notice && <p className="rounded-2xl bg-green-50 border border-green-200 text-green-700 text-sm px-5 py-4" role="status">{notice}</p>}
 
         {editing && (
-          <form onSubmit={save} className="rounded-[28px] bg-white shadow-card p-6 sm:p-8 flex flex-col gap-5">
+          <form onSubmit={save} className="rounded-[28px] bg-white p-6 sm:p-8 flex flex-col gap-5">
             <h2 className="text-xl font-bold text-navy-800">{editing === 'new' ? (he ? 'מקום חדש' : 'New spot') : he ? 'עריכת מקום' : 'Edit spot'}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div className="flex flex-col gap-1.5"><label className={label}>{he ? 'שם המקום *' : 'Name *'}</label>
@@ -344,7 +344,7 @@ export default function DateSpotsAdminPage({ params: { locale } }: { params: { l
           {shown.map((r) => {
             const cat = CATEGORY_LABELS[r.category]
             return (
-              <article key={r.id} className={`rounded-[24px] bg-white shadow-card p-5 flex flex-col sm:flex-row sm:items-center gap-4 ${r.is_published ? '' : 'opacity-70'}`}>
+              <article key={r.id} className={`rounded-[24px] bg-white p-5 flex flex-col sm:flex-row sm:items-center gap-4 ${r.is_published ? '' : 'opacity-70'}`}>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <h3 className="font-bold text-navy-800">{r.name}</h3>

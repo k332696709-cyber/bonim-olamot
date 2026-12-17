@@ -149,7 +149,7 @@ export function NotificationBell({ locale }: NotificationBellProps) {
                 className={`flex items-start gap-3 px-4 py-4 text-sm transition-colors
                   active:bg-navy-100
                   ${n.read
-                    ? 'bg-white text-gray-400 hover:bg-[#f1f1f1]'
+                    ? 'bg-white text-gray-400 hover:bg-sand'
                     : 'bg-navy-50/40 text-gray-700 hover:bg-navy-50'
                   }`}
               >
@@ -167,7 +167,7 @@ export function NotificationBell({ locale }: NotificationBellProps) {
 
       {/* Footer — mark as read */}
       {notifications.length > 0 && (
-        <div className="px-4 py-3 border-t border-gray-100 bg-[#f1f1f1] shrink-0">
+        <div className="px-4 py-3 border-t border-gray-100 bg-sand shrink-0">
           {hasUnread ? (
             <button
               onClick={markAllRead}
@@ -209,7 +209,7 @@ export function NotificationBell({ locale }: NotificationBellProps) {
         {isOpen && (
           <div
             className={`
-              absolute top-full mt-2 w-80 bg-white rounded-xl shadow-xl border border-gray-100
+              absolute top-full mt-2 w-80 bg-white rounded-xl border border-gray-100
               z-50 overflow-hidden max-h-[70vh] flex flex-col
               ${isHe ? 'right-0' : 'left-0'}
             `}
@@ -235,8 +235,8 @@ export function NotificationBell({ locale }: NotificationBellProps) {
         role="dialog"
         aria-modal="true"
         aria-label={lang.title}
-        className="fixed bottom-0 left-0 right-0 z-50 bg-white rounded-t-2xl
-          shadow-2xl flex flex-col max-h-[80vh] overflow-hidden"
+        className="fixed bottom-0 left-0 right-0 z-50 bg-white rounded-t-none
+          flex flex-col max-h-[80vh] overflow-hidden"
         style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
         {/* Drag handle */}

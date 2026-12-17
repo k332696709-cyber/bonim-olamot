@@ -25,16 +25,12 @@ export function Header({ locale }: HeaderProps) {
   ]
 
   return (
-    // Floating pill header (Shmili style). Sticky wrapper is transparent so the
-    // dark hero can slide up behind it on the home page.
-    <header className="sticky top-3 z-30 px-3 sm:px-6 pointer-events-none">
-      <div
-        className="pointer-events-auto max-w-6xl mx-auto h-16 ps-3 pe-2 sm:ps-5 sm:pe-3 flex items-center justify-between gap-1.5 sm:gap-3
-          rounded-full bg-white/95 backdrop-blur-md shadow-[0_12px_40px_rgba(0,21,41,0.18)] ring-1 ring-navy-900/5"
-      >
+    // A calm bar across the page with a thin line under it (no floating pill, no shadow).
+    <header className="sticky top-0 z-30 bg-sand/95 backdrop-blur-sm border-b border-navy-100">
+      <div className="max-w-6xl mx-auto h-16 px-4 sm:px-6 flex items-center justify-between gap-1.5 sm:gap-3">
 
         {/* Logo */}
-        <Link href={`/${locale}`} className="shrink-0 block h-12 w-24 overflow-hidden rounded-2xl [&_div]:h-full [&_img]:h-full [&_img]:w-full">
+        <Link href={`/${locale}`} className="shrink-0 block h-12 w-24 overflow-hidden rounded-xl [&_div]:h-full [&_img]:h-full [&_img]:w-full">
           <Logo size="sm" />
         </Link>
 
@@ -45,8 +41,8 @@ export function Header({ locale }: HeaderProps) {
               key={link.href}
               href={link.href}
               className={cn(
-                'px-3 lg:px-4 py-2 rounded-full text-sm font-medium text-navy-700 whitespace-nowrap',
-                'hover:text-white hover:bg-navy-700 transition-colors duration-150',
+                'px-3 lg:px-4 py-2 rounded-full text-sm font-medium text-navy-800 whitespace-nowrap',
+                'hover:bg-white transition-colors duration-150',
               )}
             >
               {link.label}

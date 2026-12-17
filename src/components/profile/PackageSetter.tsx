@@ -45,7 +45,7 @@ export function PackageSetter({ profileId, current, locale = 'he' }: { profileId
   }
 
   return (
-    <div className="bg-white rounded-2xl shadow-card border border-gray-100 px-6 py-5">
+    <div className="bg-white rounded-2xl border border-gray-100 px-6 py-5">
       <h2 className="font-semibold text-navy-500 mb-3 text-base">
         {he ? 'חבילה (מנהל בלבד)' : 'Package (administrator only)'}
         <VipBadge level={saved} he={he} className="ms-3" />

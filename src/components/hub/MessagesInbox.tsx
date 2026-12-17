@@ -24,7 +24,7 @@ export function MessagesInbox({ locale }: { locale: string }) {
   const total = list.reduce((n, u) => n + u.count, 0)
 
   return (
-    <div className="rounded-[28px] bg-white shadow-card p-6 flex flex-col gap-3 border-s-4 border-burgundy-500">
+    <div className="rounded-[28px] bg-white p-6 flex flex-col gap-3 border-s-4 border-burgundy-500">
       <h2 className="text-xl font-bold text-navy-800">תשובות חדשות ממועמדים ({total})</h2>
       <ul className="flex flex-col gap-2">
         {list.map((u) => (

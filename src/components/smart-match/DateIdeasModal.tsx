@@ -88,18 +88,18 @@ export function DateIdeasModal({ id, he, onClose }: { id: string; he: boolean; o
     <div className="fixed inset-0 z-[90] bg-black/60 flex items-end sm:items-center justify-center" onClick={onClose} dir={he ? 'rtl' : 'ltr'}>
       <div
         role="dialog" aria-modal="true"
-        className="bg-white w-full sm:max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-[32px] sm:rounded-[32px] shadow-luxury"
+        className="bg-white w-full sm:max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-none sm:rounded-[32px]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sticky top-0 bg-white flex items-center justify-between px-6 py-4 border-b border-navy-50">
           <h3 className="text-xl font-bold text-navy-800">{he ? 'מקומות לדייט' : 'Date places'}</h3>
-          <button type="button" onClick={onClose} aria-label={he ? 'סגירה' : 'Close'} className="w-10 h-10 rounded-full bg-[#f1f1f1] text-navy-800 text-xl font-bold">×</button>
+          <button type="button" onClick={onClose} aria-label={he ? 'סגירה' : 'Close'} className="w-10 h-10 rounded-full bg-sand text-navy-800 text-xl font-bold">×</button>
         </div>
         <div className="px-6 py-5 flex flex-col gap-7">
           {!ideas && !error && <p className="text-center text-navy-400 py-10">{he ? 'מחפשים מקומות...' : 'Looking for places…'}</p>}
           {error && <p className="text-center text-navy-500 py-10">{error}</p>}
           {ideas && !ideas.located && (
-            <p className="rounded-2xl bg-[#f1f1f1] text-navy-600 text-sm px-4 py-3">
+            <p className="rounded-2xl bg-sand text-navy-600 text-sm px-4 py-3">
               {he
                 ? 'לא הצלחנו לזהות את אחת הערים, ולכן אי אפשר לחשב קרבה. אפשר לעיין ברשימת מקומות לדייטים בעמוד "מקומות לדייטים".'
                 : 'We could not recognise one of the cities, so we cannot work out distances. You can browse the Date Places page.'}

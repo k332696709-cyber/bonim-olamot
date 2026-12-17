@@ -23,7 +23,7 @@ export async function EngagementsSection({ locale }: { locale: string }) {
         </div>
 
         {list.length === 0 ? (
-          <div className="rounded-[28px] bg-[#f1f1f1] p-10 text-center text-navy-500">
+          <div className="rounded-[28px] bg-sand p-10 text-center text-navy-500">
             {he ? 'כאן יופיעו מודעות מאורסים. נשמח לפרסם גם את שלכם.' : 'Engagement announcements will appear here.'}
           </div>
         ) : (

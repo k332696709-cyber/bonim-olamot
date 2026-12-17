@@ -10,7 +10,7 @@ export default async function DateSpotsPage({ params: { locale } }: { params: { 
   const spots = await fetchPublishedSpots()
 
   return (
-    <div className="min-h-screen bg-[#f1f1f1]" dir={isHe ? 'rtl' : 'ltr'}>
+    <div className="min-h-screen bg-sand" dir={isHe ? 'rtl' : 'ltr'}>
 
       {/* ── Hero header ── */}
       <PageHero

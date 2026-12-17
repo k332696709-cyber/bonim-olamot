@@ -57,14 +57,14 @@ export default function ResetPasswordPage({ params: { locale } }: { params: { lo
     'w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-navy-300 focus:border-navy-400 transition'
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-[#f1f1f1]" dir={he ? 'rtl' : 'ltr'}>
+    <div className="min-h-[calc(100vh-4rem)] bg-sand" dir={he ? 'rtl' : 'ltr'}>
       <PageHero
         badge={he ? 'איפוס סיסמה' : 'Password reset'}
         title={he ? 'בוחרים סיסמה חדשה' : 'Choose a new password'}
         subtitle={he ? 'הסיסמה צריכה להכיל לפחות 10 תווים.' : 'The password must be at least 10 characters.'}
       />
-      <div className="w-full max-w-md mx-auto px-4 pb-16 -mt-12 relative">
-        <div className="bg-white rounded-[28px] shadow-card px-8 py-10">
+      <div className="w-full max-w-md mx-auto px-4 pb-16 pt-10 relative">
+        <div className="bg-white rounded-[28px] px-8 py-10">
           {done ? (
             <div className="text-center">
               <div className="w-14 h-14 mx-auto rounded-full bg-navy-800 text-white flex items-center justify-center text-2xl mb-4">{'✓'}</div>
@@ -94,7 +94,7 @@ export default function ResetPasswordPage({ params: { locale } }: { params: { lo
                 <input id="np2" type="password" dir="ltr" autoComplete="new-password" maxLength={72} value={confirm} onChange={(e) => setConfirm(e.target.value)} className={input} required />
               </div>
               {error && <p className="text-sm text-red-500 text-center" role="alert">{error}</p>}
-              <button type="submit" disabled={busy} className="w-full py-3.5 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-sm font-bold shadow-md transition-all">
+              <button type="submit" disabled={busy} className="w-full py-3.5 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-sm font-bold transition-all">
                 {busy ? (he ? 'שומר...' : 'Saving…') : he ? 'שמירת סיסמה' : 'Save password'}
               </button>
             </form>

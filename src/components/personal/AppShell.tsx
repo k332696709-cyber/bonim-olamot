@@ -57,7 +57,7 @@ export function AppShell({
   const title = tabs.find((t) => t.id === tab)!
 
   return (
-    <div className="fixed inset-0 z-[60] flex flex-col bg-[#f1f1f1]" dir={he ? 'rtl' : 'ltr'}>
+    <div className="fixed inset-0 z-[60] flex flex-col bg-sand" dir={he ? 'rtl' : 'ltr'}>
       <header className="shrink-0 bg-white border-b border-navy-50 px-4 h-14 flex items-center justify-between gap-3">
         <h1 className="text-lg font-bold text-navy-800 truncate">{he ? title.he : title.en}</h1>
         <Link href={`/${locale}`} className="text-sm font-semibold text-navy-500 hover:text-navy-800 shrink-0">

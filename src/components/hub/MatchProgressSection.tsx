@@ -33,7 +33,7 @@ const STAGE_TRACK_COLOR: Record<MatchStage, string> = {
 }
 
 const STAGE_BADGE: Record<MatchStage, string> = {
-  checking:      'bg-[#f1f1f1]  border-gray-200  text-gray-600',
+  checking:      'bg-sand  border-gray-200  text-gray-600',
   proposal_sent: 'bg-blue-50  border-blue-200  text-blue-700',
   meeting_1:     'bg-orange-50 border-orange-200 text-orange-700',
   meeting_2:     'bg-navy-50  border-navy-200  text-navy-700',
@@ -128,7 +128,7 @@ function FeeEditor({
           onChange={(e) => setValue(e.target.value)}
           placeholder={isHe ? 'סכום בש"ח' : 'Amount, NIS'}
           aria-label={isHe ? 'סכום דמי שידוך' : 'Matchmaking fee amount'}
-          className="h-9 w-32 rounded-lg border border-gray-200 bg-[#f1f1f1] px-3 text-sm focus:outline-none focus:ring-2 focus:ring-navy-400"
+          className="h-9 w-32 rounded-lg border border-gray-200 bg-sand px-3 text-sm focus:outline-none focus:ring-2 focus:ring-navy-400"
         />
         <button
           type="button"
@@ -233,7 +233,7 @@ function Collaboration({
         ) : (
           <div className="flex items-center gap-2 flex-wrap">
             <select value={pick} onChange={(e) => setPick(e.target.value)}
-              className="h-9 rounded-lg border border-gray-200 bg-[#f1f1f1] px-3 text-xs" aria-label={isHe ? 'בחירת שדכן או שדכנית' : 'Choose a matchmaker'}>
+              className="h-9 rounded-lg border border-gray-200 bg-sand px-3 text-xs" aria-label={isHe ? 'בחירת שדכן או שדכנית' : 'Choose a matchmaker'}>
               <option value="">{isHe ? 'בחרו שדכן או שדכנית...' : 'Choose…'}</option>
               {choices.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
@@ -312,7 +312,7 @@ function MatchCard({
   const nextStage = hasNext ? MATCH_STAGES[currentIdx + 1] : null
 
   return (
-    <div className={`rounded-xl border p-4 shadow-sm transition-shadow ${dropped ? 'bg-[#f5f5f5] border-gray-200 opacity-80' : 'bg-white border-gray-200 hover:shadow-md'}`}>
+    <div className={`rounded-xl border p-4 transition-shadow ${dropped ? 'bg-[#f5f5f5] border-gray-200 opacity-80' : 'bg-white border-gray-200'}`}>
       <div className="flex items-start justify-between gap-2 mb-3" dir={isHe ? 'rtl' : 'ltr'}>
         <div>
           <div className="flex items-center gap-1.5 text-sm font-semibold text-navy-700 flex-wrap">
@@ -494,7 +494,7 @@ export function MatchProgressSection({
   )
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 shadow-card p-5" dir={isHe ? 'rtl' : 'ltr'}>
+    <div className="bg-white rounded-2xl border border-gray-200 p-5" dir={isHe ? 'rtl' : 'ltr'}>
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-sm font-bold text-navy-600 flex items-center gap-2">
           <span>{isHe ? 'מעקב התקדמות שידוכים' : 'Match Progress Tracker'}</span>
@@ -511,7 +511,7 @@ export function MatchProgressSection({
             {isHe ? 'פתיחת שידוך חדש' : 'Open a new match'}
           </button>
         ) : (
-          <div className="rounded-2xl bg-[#f1f1f1] p-4 flex flex-col gap-3">
+          <div className="rounded-2xl bg-sand p-4 flex flex-col gap-3">
             <p className="text-sm font-bold text-navy-700">{isHe ? 'שידוך חדש ושליחת דמי השידוך' : 'New match and fee'}</p>
             <p className="text-xs text-gray-500">
               {isHe
@@ -556,7 +556,7 @@ export function MatchProgressSection({
             key={s}
             className={`flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full border transition-opacity ${
               stageCounts[s] > 0 ? 'opacity-100' : 'opacity-40'
-            } bg-[#f1f1f1] border-gray-200`}
+            } bg-sand border-gray-200`}
           >
             <span className={`w-2 h-2 rounded-full shrink-0 ${STAGE_TRACK_COLOR[s]}`} />
             <span className="text-gray-600 font-medium">{labels[s]}</span>

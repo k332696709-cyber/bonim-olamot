@@ -91,7 +91,7 @@ export function ProfileCard({ profile, locale = 'he', inActiveMatch = false }: P
     <div className="max-w-3xl mx-auto flex flex-col gap-6">
 
       {/* Header Card */}
-      <div className="bg-white rounded-2xl shadow-luxury border border-gray-100 overflow-hidden">
+      <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden">
         <div className="bg-navy-800 px-6 py-5">
           <div className="flex items-start justify-between gap-4">
             <div>
@@ -147,7 +147,7 @@ export function ProfileCard({ profile, locale = 'he', inActiveMatch = false }: P
       </div>
 
       {/* Profile Details */}
-      <div className="bg-white rounded-2xl shadow-card border border-gray-100 px-6 py-5">
+      <div className="bg-white rounded-2xl border border-gray-100 px-6 py-5">
         <h2 className="font-semibold text-navy-500 mb-4 text-base">{T.profile.profileDetails}</h2>
         <FieldRow
           label={T.profile.style}
@@ -196,7 +196,7 @@ export function ProfileCard({ profile, locale = 'he', inActiveMatch = false }: P
       <AISummary profile={profile} gender="female" locale={locale} />
 
       {/* Lock + Export */}
-      <div className="bg-white rounded-2xl shadow-card border border-gray-100 px-6 py-5">
+      <div className="bg-white rounded-2xl border border-gray-100 px-6 py-5">
         <h2 className="font-semibold text-navy-500 mb-4 text-base">{T.profile.recordManagement}</h2>
         <div className="flex flex-wrap items-start gap-4 justify-between">
           {inActiveMatch ? (
@@ -222,7 +222,7 @@ export function ProfileCard({ profile, locale = 'he', inActiveMatch = false }: P
       <CandidateMessages profileId={profile.id} name={profile.firstName} />
 
       {/* Internal Notes */}
-      <div className="bg-white rounded-2xl shadow-card border border-gray-100 px-6 py-5">
+      <div className="bg-white rounded-2xl border border-gray-100 px-6 py-5">
         <h2 className="font-semibold text-navy-500 mb-4 text-base">{T.profile.internalNotes}</h2>
         <NotesThread notes={notes} locale={locale} onAddNote={handleAddNote} />
       </div>

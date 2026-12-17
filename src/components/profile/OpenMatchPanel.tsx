@@ -90,7 +90,7 @@ export function OpenMatchPanel({ profileId, gender, name }: { profileId: string;
   }
 
   return (
-    <div className="bg-white rounded-2xl shadow-card border border-gray-100 px-6 py-5 flex flex-col gap-4">
+    <div className="bg-white rounded-2xl border border-gray-100 px-6 py-5 flex flex-col gap-4">
       <div>
         <h2 className="font-semibold text-navy-500 text-base">מנוע התאמה ופתיחת שידוך</h2>
         <p className="text-xs text-gray-400">מי הכי מתאים ל{name || status}, לפי אחוזי התאמה. אפשר לפתוח שידוך ישירות מכאן.</p>
@@ -148,7 +148,7 @@ export function OpenMatchPanel({ profileId, gender, name }: { profileId: string;
                       </div>
                     )}
 
-                    <div className="rounded-xl bg-[#f1f1f1] px-4 py-3 flex flex-col gap-2">
+                    <div className="rounded-xl bg-sand px-4 py-3 flex flex-col gap-2">
                       <p className="text-sm font-bold text-navy-700">פתיחת שידוך ושליחת הסכום</p>
                       <p className="text-xs text-gray-500">הסכום נשלח לשני הצדדים במייל ובאזור האישי, והם מאשרים אותו. התשלום עצמו עד שבוע אחרי סגירת הווארט או האירוסין.</p>
                       <div className="flex items-center gap-2 flex-wrap">

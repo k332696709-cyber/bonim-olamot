@@ -35,8 +35,7 @@ export function SmartAssistantMockup({ locale }: { locale: string }) {
 
   return (
     <div ref={ref} className="relative max-w-xl mx-auto w-full" aria-hidden="true">
-      <div className="absolute -inset-6 rounded-[48px] bg-burgundy-400/20 blur-3xl animate-float" />
-      <div className="relative rounded-[32px] bg-white shadow-[0_40px_80px_rgba(0,0,0,0.35)] overflow-hidden">
+      <div className="relative rounded-[32px] bg-white overflow-hidden">
         <div className="flex items-center gap-3 px-6 py-4 bg-navy-900 text-white">
           <span className="w-10 h-10 rounded-full bg-burgundy-400 flex items-center justify-center text-lg">✦</span>
           <div className="flex-1">
@@ -55,7 +54,7 @@ export function SmartAssistantMockup({ locale }: { locale: string }) {
           </Bubble>
 
           {step === 2 && (
-            <div className="self-end flex gap-1.5 rounded-2xl bg-white shadow-sm px-4 py-3">
+            <div className="self-end flex gap-1.5 rounded-2xl bg-white px-4 py-3">
               {[0, 1, 2].map((i) => (
                 <span key={i} className="w-2 h-2 rounded-full bg-navy-300 animate-bounce" style={{ animationDelay: `${i * 150}ms` }} />
               ))}
@@ -70,7 +69,7 @@ export function SmartAssistantMockup({ locale }: { locale: string }) {
             {tips.map((m, i) => (
               <div
                 key={m.n}
-                className="flex items-center gap-3 rounded-2xl bg-white shadow-sm px-4 py-3 transition-all duration-700"
+                className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3 transition-all duration-700"
                 style={{
                   transitionDelay: `${i * 220}ms`,
                   opacity: step >= 4 ? 1 : 0,
@@ -92,7 +91,7 @@ function Bubble({ show, mine, children }: { show: boolean; mine?: boolean; child
   return (
     <div
       className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed transition-all duration-500 ${
-        mine ? 'self-end bg-navy-800 text-white' : 'self-start bg-white text-navy-800 shadow-sm'
+        mine ? 'self-end bg-navy-800 text-white' : 'self-start bg-white text-navy-800'
       }`}
       style={{ opacity: show ? 1 : 0, transform: show ? 'translateY(0)' : 'translateY(10px)', display: show ? 'block' : 'none' }}
     >

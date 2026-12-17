@@ -22,7 +22,7 @@ export function QuestionnaireClient({ locale }: { locale: string }) {
   }, [])
 
   const shell = (children: React.ReactNode) => (
-    <div className="min-h-[calc(100vh-4rem)] bg-[#f1f1f1]" dir="rtl">
+    <div className="min-h-[calc(100vh-4rem)] bg-sand" dir="rtl">
       <div className="hero-dark text-white text-center px-4 py-14 sm:py-20 mb-10">
         <h1 className="text-3xl sm:text-4xl font-bold">שאלון היכרות</h1>
         <p className="text-navy-100 mt-3 max-w-xl mx-auto">אנחנו רוצים להכיר אתכם מעבר לרזומה. אפשר למלא בשלבים, והכול נשמר.</p>
@@ -35,7 +35,7 @@ export function QuestionnaireClient({ locale }: { locale: string }) {
 
   if (!state.gender) {
     return shell(
-      <div className="rounded-[32px] bg-white shadow-card px-6 py-12 text-center">
+      <div className="rounded-[32px] bg-white px-6 py-12 text-center">
         <h2 className="text-xl font-bold text-navy-800 mb-2">השאלון נפתח אחרי הרשמה</h2>
         <p className="text-navy-500 mb-6">היכנסו עם החשבון שנרשמתם איתו, או הירשמו.</p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">

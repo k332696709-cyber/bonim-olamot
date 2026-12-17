@@ -147,7 +147,7 @@ export default function TeamPage({ params: { locale } }: { params: { locale: str
   if (!isAdmin) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-4" dir={he ? 'rtl' : 'ltr'}>
-        <div className="rounded-[32px] bg-white shadow-card p-10 text-center max-w-md">
+        <div className="rounded-[32px] bg-white p-10 text-center max-w-md">
           <h1 className="text-xl font-bold text-navy-800 mb-2">{he ? 'ניהול הצוות למנהל המערכת בלבד' : 'Team management is for the system administrator only'}</h1>
           <Link href={`/${locale}/matchmaker`} className="text-sm text-navy-500 underline">{he ? 'חזרה ללוח הבקרה' : 'Back to dashboard'}</Link>
         </div>
@@ -156,7 +156,7 @@ export default function TeamPage({ params: { locale } }: { params: { locale: str
   }
 
   return (
-    <div className="min-h-screen bg-[#f1f1f1]" dir={he ? 'rtl' : 'ltr'}>
+    <div className="min-h-screen bg-sand" dir={he ? 'rtl' : 'ltr'}>
       {dialog}
       <header className="hero-dark text-white pt-6 pb-4">
         <div className="max-w-4xl mx-auto px-6 py-10">
@@ -174,12 +174,12 @@ export default function TeamPage({ params: { locale } }: { params: { locale: str
         {loading && <p className="text-center text-gray-400 py-10">{he ? 'טוען...' : 'Loading…'}</p>}
         {error && <p className="rounded-2xl bg-burgundy-50 border border-burgundy-200 text-burgundy-600 text-sm px-5 py-4" role="alert">{error}</p>}
         {apps.length > 0 && (
-          <section className="rounded-[28px] bg-white shadow-card ring-2 ring-burgundy-300 p-5 flex flex-col gap-3 mb-3">
+          <section className="rounded-[28px] bg-white ring-2 ring-burgundy-300 p-5 flex flex-col gap-3 mb-3">
             <h2 className="font-bold text-navy-800">
               {he ? `בקשות הצטרפות (${apps.length})` : `Join requests (${apps.length})`}
             </h2>
             {apps.map((a) => (
-              <article key={a.id} className="rounded-2xl bg-[#f1f1f1] px-5 py-4 flex gap-4 flex-wrap">
+              <article key={a.id} className="rounded-2xl bg-sand px-5 py-4 flex gap-4 flex-wrap">
                 {photos[a.id] && (
                   // Signed URL from private storage, so next/image is not used.
                   // eslint-disable-next-line @next/next/no-img-element
@@ -220,7 +220,7 @@ export default function TeamPage({ params: { locale } }: { params: { locale: str
         {members.map((m) => {
           const self = m.email === me
           return (
-            <article key={m.id} className="rounded-[24px] bg-white shadow-card px-6 py-4 flex items-center gap-3 flex-wrap">
+            <article key={m.id} className="rounded-[24px] bg-white px-6 py-4 flex items-center gap-3 flex-wrap">
               <div className="flex-1 min-w-0">
                 <p className="font-bold text-navy-800 truncate">
                   {m.first_name} {m.last_name}

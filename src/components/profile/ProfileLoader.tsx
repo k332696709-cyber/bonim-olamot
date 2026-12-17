@@ -113,7 +113,7 @@ export function ProfileLoader({ locale, id }: { locale: string; id: string }) {
             <button key={u} type="button" onClick={() => setViewAt(idx)} aria-label={he ? 'הגדלת התמונה' : 'View photo'} className="cursor-zoom-in">
               {/* Signed URL from private storage, so next/image is not used. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={u} alt="" className="w-28 h-28 rounded-3xl object-cover bg-white shadow-card" />
+              <img src={u} alt="" className="w-28 h-28 rounded-3xl object-cover bg-white" />
             </button>
           ))}
           {isAdmin && fromDb && (

@@ -95,7 +95,7 @@ function LockedByOtherBadge({
       {/* Tooltip */}
       <div className="absolute bottom-full mb-2 start-0 hidden group-hover/locked:flex
                       z-20 w-60 bg-gray-900 text-white text-xs rounded-xl
-                      px-3.5 py-2.5 shadow-xl pointer-events-none flex-col gap-1">
+                      px-3.5 py-2.5 pointer-events-none flex-col gap-1">
         <div className="flex items-center gap-1.5">
           <svg className="w-3.5 h-3.5 text-red-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
@@ -229,17 +229,17 @@ export function ProfilesTable({ profiles, gender, locale = 'he', activeIds }: Pr
 
   if (profiles.length === 0) {
     return (
-      <div className="rounded-2xl border border-gray-200 bg-white py-16 text-center text-gray-400 text-sm shadow-card">
+      <div className="rounded-2xl border border-gray-200 bg-white py-16 text-center text-gray-400 text-sm">
         {d.empty}
       </div>
     )
   }
 
   return (
-    <div className="overflow-x-auto rounded-2xl border border-gray-200 shadow-card bg-white">
+    <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white">
       <table className="w-full border-collapse text-sm" dir={locale === 'he' ? 'rtl' : 'ltr'}>
         <thead>
-          <tr className="bg-gradient-to-l from-navy-600 to-navy-700">
+          <tr className="bg-navy-700">
             {cols.map((col) => (
               <th
                 key={col}
@@ -284,7 +284,7 @@ export function ProfilesTable({ profiles, gender, locale = 'he', activeIds }: Pr
                       ? 'bg-red-50/30 hover:bg-red-50/50'
                       : isEven
                         ? 'bg-white hover:bg-navy-50/30'
-                        : 'bg-[#f1f1f1]/50 hover:bg-navy-50/30',
+                        : 'bg-sand/50 hover:bg-navy-50/30',
                   )}
                 >
                   {/* Name */}

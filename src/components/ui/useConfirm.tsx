@@ -53,7 +53,7 @@ export function useConfirm(he: boolean): { confirm: (message: string, opts?: Con
     >
       <div
         dir={he ? 'rtl' : 'ltr'}
-        className="w-full max-w-md rounded-[28px] bg-white shadow-luxury p-6"
+        className="w-full max-w-md rounded-[28px] bg-white p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <p className="text-navy-800 text-[15px] leading-relaxed whitespace-pre-line">{state.message}</p>

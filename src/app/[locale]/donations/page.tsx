@@ -28,7 +28,7 @@ export default function DonationsPage({ params: { locale } }: { params: { locale
   ]
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-[#f1f1f1]" dir={isHe ? 'rtl' : 'ltr'}>
+    <div className="min-h-[calc(100vh-4rem)] bg-sand" dir={isHe ? 'rtl' : 'ltr'}>
 
       {/* Hero */}
       <div className="hero-burgundy text-white text-center px-4 py-16 sm:py-20">
@@ -60,7 +60,7 @@ export default function DonationsPage({ params: { locale } }: { params: { locale
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {causes.map((c) => (
-                <div key={c.title} className="bg-white rounded-2xl border border-gray-100 shadow-sm px-5 py-4 flex gap-3 items-start">
+                <div key={c.title} className="bg-white rounded-2xl border border-gray-100 px-5 py-4 flex gap-3 items-start">
                   <div>
                     <p className="text-sm font-semibold text-navy-700">{c.title}</p>
                     <p className="text-xs text-gray-400 mt-0.5 leading-relaxed">{c.desc}</p>
@@ -85,7 +85,7 @@ export default function DonationsPage({ params: { locale } }: { params: { locale
           </div>
 
           {/* Right — form */}
-          <div className="bg-white rounded-2xl border border-gray-200 shadow-luxury px-6 sm:px-8 py-8">
+          <div className="bg-white rounded-2xl border border-gray-200 px-6 sm:px-8 py-8">
             <h2 className="text-lg font-bold text-gray-800 mb-6 text-center">
               {isHe ? 'פרטי התרומה' : 'Donation Details'}
             </h2>

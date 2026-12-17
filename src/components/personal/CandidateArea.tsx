@@ -117,7 +117,7 @@ export function CandidateArea({ locale }: { locale: string }) {
   }
 
   const shell = (children: React.ReactNode) => (
-    <div className="min-h-[calc(100vh-4rem)] bg-[#f1f1f1]" dir={he ? 'rtl' : 'ltr'}>
+    <div className="min-h-[calc(100vh-4rem)] bg-sand" dir={he ? 'rtl' : 'ltr'}>
       <div className="hero-dark text-white text-center px-4 py-14 sm:py-20 mb-10">
         <h1 className="text-3xl sm:text-4xl font-bold">{he ? 'האזור האישי' : 'My area'}</h1>
       </div>
@@ -134,7 +134,7 @@ export function CandidateArea({ locale }: { locale: string }) {
   // Not signed in as a candidate
   if (state.status === 'signed_out' || state.status === 'not_candidate') {
     return shell(
-      <div className="rounded-[32px] bg-white shadow-card px-6 py-12 text-center">
+      <div className="rounded-[32px] bg-white px-6 py-12 text-center">
         <div className="w-16 h-16 mx-auto rounded-full bg-navy-800 text-white flex items-center justify-center text-2xl mb-5">✓</div>
         {isStaff ? (
           <>
@@ -178,7 +178,7 @@ export function CandidateArea({ locale }: { locale: string }) {
     const pendingMe = (
       <div className="flex flex-col gap-5">
         <MyPackage he={he} />
-        <div className="rounded-[32px] bg-white shadow-card px-6 py-10 sm:px-10 text-center">
+        <div className="rounded-[32px] bg-white px-6 py-10 sm:px-10 text-center">
           <div className="w-16 h-16 mx-auto rounded-full bg-navy-800 text-white flex items-center justify-center text-2xl mb-5">✓</div>
           <h2 className="text-2xl font-bold text-navy-800 mb-2">
             {he ? `שלום ${a.fullName ?? ''}` : `Hello ${a.fullName ?? ''}`}
@@ -193,8 +193,8 @@ export function CandidateArea({ locale }: { locale: string }) {
               <span className="text-sm font-semibold text-navy-700">{he ? 'השאלון מולא' : 'Questionnaire completed'}</span>
               <span className="text-2xl font-bold text-burgundy-500 tabular-nums" dir="ltr">{progress.percent}%</span>
             </div>
-            <div className="h-3 rounded-full bg-[#f1f1f1] overflow-hidden">
-              <div className="h-full rounded-full bg-gradient-to-l from-burgundy-400 to-burgundy-500 transition-all duration-500" style={{ width: `${progress.percent}%` }} />
+            <div className="h-3 rounded-full bg-sand overflow-hidden">
+              <div className="h-full rounded-full bg-burgundy-500 transition-all duration-500" style={{ width: `${progress.percent}%` }} />
             </div>
           </div>
           <ul className="max-w-md mx-auto mt-6 flex flex-col gap-2 text-sm text-start">
@@ -224,7 +224,7 @@ export function CandidateArea({ locale }: { locale: string }) {
       </div>
     )
     const pendingPrompt = (
-      <div className="rounded-[32px] bg-white shadow-card px-6 py-12 text-center">
+      <div className="rounded-[32px] bg-white px-6 py-12 text-center">
         <h2 className="text-xl font-bold text-navy-800 mb-2">{he ? 'צריך להשלים את השאלון' : 'Please complete the questionnaire'}</h2>
         <p className="text-navy-500 mb-6">
           {he ? 'אחרי שתשלימו את שאלון ההיכרות עד 100% יופיעו כאן הצעות.' : 'Once you complete the questionnaire to 100%, suggestions will appear here.'}
@@ -255,7 +255,7 @@ export function CandidateArea({ locale }: { locale: string }) {
   if (editing && state.gender) {
     return app(
       <div className="flex flex-col gap-4">
-        <div className="rounded-[32px] bg-white shadow-card px-6 py-5">
+        <div className="rounded-[32px] bg-white px-6 py-5">
           <h2 className="text-xl font-bold text-navy-800">{he ? 'עריכת הפרופיל' : 'Edit your profile'}</h2>
           <p className="text-sm text-navy-500 mt-1">
             {he
@@ -289,13 +289,13 @@ export function CandidateArea({ locale }: { locale: string }) {
         const at = Math.max(0, list.findIndex((x) => x.url === state.photoUrl))
         return <PhotoViewer photos={urls} start={at} onClose={() => setViewHeader(false)} />
       })()}
-      <div className="rounded-[32px] bg-white shadow-card p-6 sm:p-8">
+      <div className="rounded-[32px] bg-white p-6 sm:p-8">
         <div className="flex items-center gap-4 mb-3">
           {state.photoUrl && (
             // Signed URL from private storage, so next/image is not used.
             // eslint-disable-next-line @next/next/no-img-element
             <button type="button" onClick={() => setViewHeader(true)} aria-label={he ? 'הגדלת התמונה' : 'View photo'} className="cursor-zoom-in">
-              <img src={state.photoUrl} alt="" className="w-24 h-24 rounded-3xl object-cover bg-[#f1f1f1]" />
+              <img src={state.photoUrl} alt="" className="w-24 h-24 rounded-3xl object-cover bg-sand" />
             </button>
           )}
           <div>
@@ -331,13 +331,13 @@ export function CandidateArea({ locale }: { locale: string }) {
       </div>
 
       {p?.aboutMe && (
-        <div className="rounded-[32px] bg-white shadow-card p-6 sm:p-8">
+        <div className="rounded-[32px] bg-white p-6 sm:p-8">
           <h3 className="font-bold text-navy-800 mb-2">{he ? 'על עצמי' : 'About me'}</h3>
           <p className="whitespace-pre-wrap break-words text-sm text-navy-700 leading-relaxed">{p.aboutMe}</p>
         </div>
       )}
       {p?.aboutPartner && (
-        <div className="rounded-[32px] bg-white shadow-card p-6 sm:p-8">
+        <div className="rounded-[32px] bg-white p-6 sm:p-8">
           <h3 className="font-bold text-navy-800 mb-2">{he ? (state.gender === 'female' ? 'מה אני מחפשת' : 'מה אני מחפש') : 'What I am looking for'}</h3>
           <p className="whitespace-pre-wrap break-words text-sm text-navy-700 leading-relaxed">{p.aboutPartner}</p>
         </div>

@@ -150,7 +150,7 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
 
   if (done) {
     return (
-      <div ref={topRef} dir={he ? 'rtl' : 'ltr'} className="rounded-[32px] bg-white shadow-card px-6 py-16 text-center">
+      <div ref={topRef} dir={he ? 'rtl' : 'ltr'} className="rounded-[32px] bg-white px-6 py-16 text-center">
         <div className="w-16 h-16 mx-auto rounded-full bg-navy-800 text-white flex items-center justify-center text-3xl mb-5">✓</div>
         <h2 className="text-2xl font-bold text-navy-800 mb-2">{t('בקשתך התקבלה!', 'Request received!')}</h2>
         <p className="text-navy-500 max-w-md mx-auto">
@@ -182,18 +182,18 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
       <div ref={topRef} className="scroll-mt-28" />
 
       {googleEmail ? (
-        <p className="rounded-2xl bg-white shadow-card px-5 py-4 text-sm text-navy-600">
+        <p className="rounded-2xl bg-white px-5 py-4 text-sm text-navy-600">
           {t('מחוברים עם גוגל: ', 'Signed in with Google: ')}<span dir="ltr" className="font-semibold">{googleEmail}</span>. {t('אין צורך בסיסמה.', 'No password needed.')}
         </p>
       ) : (
-        <div className="rounded-[32px] bg-white shadow-card p-6 flex flex-col gap-2">
+        <div className="rounded-[32px] bg-white p-6 flex flex-col gap-2">
           <GoogleButton label={t('הרשמה מהירה עם גוגל', 'Quick sign-up with Google')} nextPath={typeof window !== 'undefined' ? window.location.pathname : '/he/register/matchmaker'} />
         </div>
       )}
 
-      <p className="self-center rounded-full bg-white shadow-card px-4 py-1.5 text-xs text-navy-500">{t('שדות המסומנים ב-* הם חובה', 'Fields marked * are required')}</p>
+      <p className="self-center rounded-full bg-white px-4 py-1.5 text-xs text-navy-500">{t('שדות המסומנים ב-* הם חובה', 'Fields marked * are required')}</p>
 
-      <div className="rounded-[32px] bg-white shadow-card p-6 sm:p-9 flex flex-col gap-6">
+      <div className="rounded-[32px] bg-white p-6 sm:p-9 flex flex-col gap-6">
         {/* Gender */}
         <fieldset className="flex flex-col gap-2">
           <legend><Label req>{t('שדכן/שדכנית', 'Matchmaker')}</Label></legend>
@@ -350,7 +350,7 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
       </div>
 
       {/* Sign-in password */}
-      {!googleEmail && <div className="rounded-[32px] bg-white shadow-card p-6 sm:p-9 flex flex-col gap-4">
+      {!googleEmail && <div className="rounded-[32px] bg-white p-6 sm:p-9 flex flex-col gap-4">
         <div>
           <h2 className="text-lg font-bold text-navy-800">{t('סיסמה לכניסה', 'Sign-in password')}</h2>
           <p className="text-sm text-navy-400">{t('תשמש אתכם לכניסה אחרי שהמנהל יאשר את הבקשה', 'You will use it to sign in once the administrator approves your request')}</p>
@@ -369,7 +369,7 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
         </div>
       </div>}
 
-      <div className="rounded-2xl bg-white shadow-card px-5 py-4">
+      <div className="rounded-2xl bg-white px-5 py-4">
         <label className="flex items-start gap-3 cursor-pointer">
           <input
             type="checkbox" checked={consent} className="mt-1 w-5 h-5 accent-burgundy-500 shrink-0"

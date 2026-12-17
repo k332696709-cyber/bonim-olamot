@@ -1,8 +1,13 @@
 import type { Metadata } from 'next'
 import '../globals.css'
+import { Secular_One, Assistant, IBM_Plex_Mono } from 'next/font/google'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { FloatingDock } from '@/components/layout/FloatingDock'
+
+const display = Secular_One({ subsets: ['hebrew', 'latin'], weight: '400', variable: '--font-display', display: 'swap' })
+const body = Assistant({ subsets: ['hebrew', 'latin'], variable: '--font-body', display: 'swap' })
+const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' })
 
 export const metadata: Metadata = {
   title: 'בונים עולמות – שידוכים',
@@ -18,7 +23,7 @@ export default function LocaleLayout({
 }) {
   const dir = locale === 'he' ? 'rtl' : 'ltr'
   return (
-    <html lang={locale} dir={dir}>
+    <html lang={locale} dir={dir} className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body>
         <a href="#main-content" className="skip-link">
           {locale === 'he' ? 'דלג לתוכן הראשי' : 'Skip to main content'}

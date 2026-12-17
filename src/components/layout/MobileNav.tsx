@@ -54,8 +54,8 @@ export function MobileNav({ locale }: MobileNavProps) {
         className={`
           fixed top-3 bottom-3 w-[84vw] max-w-[340px]
           bg-navy-800 text-[#f1f1f1] flex flex-col rounded-[32px] overflow-hidden
-          ${isHe ? 'right-3 shadow-[-8px_0_40px_rgba(0,0,0,0.35)]'
-                  : 'left-3  shadow-[8px_0_40px_rgba(0,0,0,0.35)]'}
+          ${isHe ? 'right-3'
+                  : 'left-3 '}
         `}
       >
         {/* Header bar */}

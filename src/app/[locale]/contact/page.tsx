@@ -21,7 +21,7 @@ function ContactCard({ icon, title, subtitle, href, label, color }: ContactCardP
       target={href.startsWith('http') ? '_blank' : undefined}
       rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
       className="group flex flex-col items-center gap-4 bg-white rounded-2xl border border-gray-100
-        shadow-sm p-7 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 text-center"
+        p-7 transition-all duration-200 text-center"
     >
       <div className={`w-14 h-14 rounded-2xl flex items-center justify-center ${color}`}>
         {icon}
@@ -82,7 +82,7 @@ export default function ContactPage({ params: { locale } }: { params: { locale: 
   ]
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-[#f1f1f1]" dir={isHe ? 'rtl' : 'ltr'}>
+    <div className="min-h-[calc(100vh-4rem)] bg-sand" dir={isHe ? 'rtl' : 'ltr'}>
 
       {/* ── Hero ───────────────────────────────────────────────────── */}
       <div className="hero-dark text-white text-center px-4 py-16 sm:py-24">
@@ -120,7 +120,7 @@ export default function ContactPage({ params: { locale } }: { params: { locale: 
               ? 'מלאו את הטופס ונחזור אליכם בהקדם האפשרי.'
               : 'Fill in the form and we\'ll get back to you as soon as possible.'}
           </p>
-          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-8">
+          <div className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-8">
             <ContactForm locale={locale} />
           </div>
         </section>

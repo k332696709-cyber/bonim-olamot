@@ -54,7 +54,7 @@ export function AISummary({ profile, gender, locale = 'he' }: AISummaryProps) {
   }, [profile.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div className="bg-white rounded-2xl shadow-card border border-gray-100 px-6 py-5">
+    <div className="bg-white rounded-2xl border border-gray-100 px-6 py-5">
       <div className="flex items-center justify-between mb-4">
         <h2 className="font-semibold text-navy-500 text-base flex items-center gap-2">
           <span className="text-lg">✦</span>

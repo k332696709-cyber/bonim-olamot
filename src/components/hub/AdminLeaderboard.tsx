@@ -18,7 +18,7 @@ export function AdminLeaderboard({ entries, locale }: AdminLeaderboardProps) {
   const sorted = [...entries].sort((a, b) => score(b) - score(a))
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 shadow-card p-5" dir={isHe ? 'rtl' : 'ltr'}>
+    <div className="bg-white rounded-2xl border border-gray-200 p-5" dir={isHe ? 'rtl' : 'ltr'}>
       <div className="flex items-center gap-2 mb-4 flex-wrap">
         <h2 className="text-sm font-bold text-navy-600">
           {isHe ? 'לוח מובילים – שדכנים' : 'Matchmaker Leaderboard'}
@@ -43,7 +43,7 @@ export function AdminLeaderboard({ entries, locale }: AdminLeaderboardProps) {
           </thead>
           <tbody>
             {sorted.map((entry, i) => (
-              <tr key={entry.email} className="border-b border-gray-50 hover:bg-[#f1f1f1]/60 transition-colors">
+              <tr key={entry.email} className="border-b border-gray-50 hover:bg-sand/60 transition-colors">
                 <td className="py-3 pe-3">
                   {i < 3
                     ? <span className="text-base leading-none">{MEDALS[i]}</span>
@@ -72,7 +72,7 @@ export function AdminLeaderboard({ entries, locale }: AdminLeaderboardProps) {
                       ? 'bg-green-50  text-green-700  border-green-200'
                       : entry.successfulMatchesCount >= 1
                         ? 'bg-orange-50 text-orange-700 border-orange-200'
-                        : 'bg-[#f1f1f1]   text-gray-500   border-gray-200'
+                        : 'bg-sand   text-gray-500   border-gray-200'
                   }`}>
                     {entry.successfulMatchesCount}
                   </span>

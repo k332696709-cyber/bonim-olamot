@@ -58,7 +58,7 @@ export default function AboutPage({ params: { locale } }: { params: { locale: st
   ]
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-[#f1f1f1]" dir={isHe ? 'rtl' : 'ltr'}>
+    <div className="min-h-[calc(100vh-4rem)] bg-sand" dir={isHe ? 'rtl' : 'ltr'}>
 
       {/* ── Hero ──────────────────────────────────────────────────── */}
       <div className="hero-dark text-white text-center px-4 py-16 sm:py-24">
@@ -79,7 +79,7 @@ export default function AboutPage({ params: { locale } }: { params: { locale: st
           <h2 className="text-2xl font-serif font-bold text-navy-800 mb-5">
             {isHe ? 'מי אנחנו' : 'Who We Are'}
           </h2>
-          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-8 leading-relaxed text-gray-700 text-[15px] flex flex-col gap-4">
+          <div className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-8 leading-relaxed text-gray-700 text-[15px] flex flex-col gap-4">
             <p>
               {isHe
                 ? 'בונים עולמות הוא ארגון שידוכים מקצועי המשרת את הקהילה החרדית בישראל. הארגון הוקם מתוך הכרה עמוקה ששידוך הוא מהמעשים הנעלים ביותר שאדם יכול לעשות — בניית עולם חדש.'
@@ -106,7 +106,7 @@ export default function AboutPage({ params: { locale } }: { params: { locale: st
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {values.map((v) => (
               <div key={v.title}
-                className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 flex flex-col gap-3">
+                className="bg-white rounded-2xl border border-gray-100 p-6 flex flex-col gap-3">
                 <div>
                   <h3 className="text-base font-bold text-navy-700">{v.title}</h3>
                   <p className="text-xs text-navy-400 font-medium mt-0.5">{v.subtitle}</p>
@@ -125,7 +125,7 @@ export default function AboutPage({ params: { locale } }: { params: { locale: st
           <div className="flex flex-col gap-4">
             {steps.map((s) => (
               <div key={s.n}
-                className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-6 flex gap-5 items-start">
+                className="bg-white rounded-2xl border border-gray-100 p-5 sm:p-6 flex gap-5 items-start">
                 <span className="shrink-0 w-10 h-10 rounded-xl bg-navy-700 text-white flex items-center
                   justify-center text-xs font-bold font-mono">
                   {s.n}

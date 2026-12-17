@@ -10,8 +10,7 @@ export const metadata: Metadata = {
 export default function AssistantPage({ params: { locale } }: { params: { locale: string } }) {
   const he = locale === 'he'
   return (
-    <div className="relative min-h-[calc(100dvh-4rem)] bg-navy-800 text-[#f1f1f1] px-4 py-6 sm:py-10" dir={he ? 'rtl' : 'ltr'}>
-      <div className="absolute inset-0 bg-grid-dark" aria-hidden="true" />
+    <div className="relative min-h-[calc(100dvh-4rem)] bg-navy-800 text-sand px-4 py-6 sm:py-10" dir={he ? 'rtl' : 'ltr'}>
       <div className="relative max-w-3xl mx-auto flex flex-col gap-4">
         <Link href={`/${locale}`} className="self-start text-sm text-navy-100 hover:text-white underline-offset-4 hover:underline">
           {he ? '→ חזרה לדף הבית' : '← Back to the home page'}

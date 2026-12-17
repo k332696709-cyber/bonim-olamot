@@ -106,7 +106,7 @@ export function ProposalsList({ locale, me }: { locale: string; me: AnyProfile }
       {datesId && <DateIdeasModal id={datesId} he={he} onClose={() => setDatesId(null)} />}
       {passFor && (
         <div className="fixed inset-0 z-[90] bg-black/60 flex items-end sm:items-center justify-center" onClick={() => setPassFor(null)} dir={he ? 'rtl' : 'ltr'}>
-          <div role="dialog" aria-modal="true" className="bg-white w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-[32px] sm:rounded-[32px] shadow-luxury p-6 flex flex-col gap-4" onClick={(e) => e.stopPropagation()}>
+          <div role="dialog" aria-modal="true" className="bg-white w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-none sm:rounded-[32px] p-6 flex flex-col gap-4" onClick={(e) => e.stopPropagation()}>
             <h3 className="text-xl font-bold text-navy-800">{he ? 'למה זה לא מתאים?' : 'Why is this not a fit?'}</h3>
             <p className="text-sm text-navy-500">
               {he ? 'חובה לבחור סיבה. כך העוזר החכם ילמד להציע לך הצעות מתאימות יותר. הסיבה לא נחשפת לצד השני.' : 'Please choose a reason. It helps the assistant suggest better matches. It is not shown to the other side.'}
@@ -147,7 +147,7 @@ export function ProposalsList({ locale, me }: { locale: string; me: AnyProfile }
         </div>
       )}
 
-      <div className="rounded-[32px] bg-navy-800 text-white shadow-luxury px-6 py-6 sm:px-8 flex flex-col sm:flex-row sm:items-center gap-4">
+      <div className="rounded-[32px] bg-navy-800 text-white px-6 py-6 sm:px-8 flex flex-col sm:flex-row sm:items-center gap-4">
         <div className="flex-1">
           <p className="text-xs font-semibold tracking-widest text-burgundy-300 mb-1">{he ? 'ההצעות שלי' : 'MY SUGGESTIONS'}</p>
           <h2 className="text-2xl font-bold">
@@ -186,7 +186,7 @@ export function ProposalsList({ locale, me }: { locale: string; me: AnyProfile }
       )}
 
       {learned.length > 0 && (
-        <p className="text-sm text-navy-600 bg-white rounded-2xl shadow-sm px-4 py-3">
+        <p className="text-sm text-navy-600 bg-white rounded-2xl px-4 py-3">
           <span className="font-semibold">{he ? 'העוזר התאים את ההצעות לפי מה שענית: ' : 'The assistant adjusted your suggestions: '}</span>
           {learned.join(' · ')}
         </p>
@@ -194,7 +194,7 @@ export function ProposalsList({ locale, me }: { locale: string; me: AnyProfile }
 
       {filterText && (
         <div className="flex items-center gap-2 flex-wrap text-sm text-navy-600">
-          <span className="rounded-full bg-white shadow-sm px-4 py-1.5">
+          <span className="rounded-full bg-white px-4 py-1.5">
             {he ? 'סינון מהעוזר: ' : 'Assistant filter: '}{filterText}
           </span>
           <button
@@ -206,24 +206,24 @@ export function ProposalsList({ locale, me }: { locale: string; me: AnyProfile }
         </div>
       )}
 
-      <p className="text-xs text-navy-500 bg-white rounded-full px-4 py-2 self-start shadow-sm">
+      <p className="text-xs text-navy-500 bg-white rounded-full px-4 py-2 self-start">
         {he
           ? 'בכרטיס המלא אפשר לראות תמונות ורזומה. טלפון ומייל אינם נחשפים, ומספרים לבירורים נחשפים רק אחרי עניין הדדי.'
           : 'The full card shows photos and a resume. Phone and email are never shown, and inquiry contacts appear only after mutual interest.'}
       </p>
 
       {loadError && (
-        <div className="rounded-[28px] bg-white p-8 text-center text-navy-500 shadow-card">
+        <div className="rounded-[28px] bg-white p-8 text-center text-navy-500">
           {he ? 'לא הצלחנו לטעון הצעות. נסו לרענן את העמוד.' : 'We could not load suggestions. Please refresh.'}
         </div>
       )}
       {all !== null && all.length === 0 && (
-        <div className="rounded-[28px] bg-white p-8 text-center text-navy-500 shadow-card">
+        <div className="rounded-[28px] bg-white p-8 text-center text-navy-500">
           {he ? 'כרגע אין התאמה של 88% ומעלה. כשתהיה התאמה גבוהה באמת, נעדכן אותך והיא תופיע כאן.' : 'There is no 88%+ match right now. When a truly high match appears, we will tell you and it will show here.'}
         </div>
       )}
       {all !== null && all.length > 0 && shown.length === 0 && (
-        <div className="rounded-[28px] bg-white p-8 text-center text-navy-500 shadow-card">
+        <div className="rounded-[28px] bg-white p-8 text-center text-navy-500">
           {he ? 'אין הצעות שמתאימות לסינון הזה. אפשר לנקות אותו.' : 'No suggestions match this filter. You can clear it.'}
         </div>
       )}
@@ -233,7 +233,7 @@ export function ProposalsList({ locale, me }: { locale: string; me: AnyProfile }
         const reasons = he ? p.highlightsHe : p.highlightsEn
         const watch = he ? p.conflictsHe : p.conflictsEn
         return (
-          <article key={p.id} className="rounded-[28px] bg-white shadow-card p-6 flex flex-col gap-4">
+          <article key={p.id} className="rounded-[28px] bg-white p-6 flex flex-col gap-4">
             <div className="flex items-start gap-4">
               <span className="w-14 h-14 shrink-0 rounded-2xl bg-navy-800 text-white flex items-center justify-center text-2xl font-light">
                 {p.initial}
@@ -257,8 +257,8 @@ export function ProposalsList({ locale, me }: { locale: string; me: AnyProfile }
               </div>
             </div>
 
-            <div className="h-1.5 rounded-full bg-[#f1f1f1] overflow-hidden">
-              <div className="h-full rounded-full bg-gradient-to-l from-burgundy-400 to-burgundy-500" style={{ width: `${p.score}%` }} />
+            <div className="h-1.5 rounded-full bg-sand overflow-hidden">
+              <div className="h-full rounded-full bg-burgundy-500" style={{ width: `${p.score}%` }} />
             </div>
 
             <div className="flex flex-wrap gap-1.5">
@@ -278,7 +278,7 @@ export function ProposalsList({ locale, me }: { locale: string; me: AnyProfile }
               </div>
             )}
             {watch.length > 0 && (
-              <div className="rounded-2xl bg-[#f1f1f1] px-4 py-3">
+              <div className="rounded-2xl bg-sand px-4 py-3">
                 <p className="text-xs font-semibold text-navy-400 mb-1">{he ? 'שווה לברר' : 'WORTH CHECKING'}</p>
                 {watch.map((w) => <p key={w} className="text-sm text-navy-600">• {w}</p>)}
               </div>
@@ -292,7 +292,7 @@ export function ProposalsList({ locale, me }: { locale: string; me: AnyProfile }
             </button>
 
             {!st && (p.busy || meBusy) && (
-              <p className="rounded-full bg-[#f1f1f1] text-navy-500 text-sm px-5 py-3 text-center">
+              <p className="rounded-full bg-sand text-navy-500 text-sm px-5 py-3 text-center">
                 {meBusy
                   ? (he ? (vg === 'female' ? 'את באמצע תהליך שידוך, ולכן אי אפשר לסמן עניין כרגע.' : 'אתה באמצע תהליך שידוך, ולכן אי אפשר לסמן עניין כרגע.') : 'You are in the middle of a match, so you cannot show interest right now.')
                   : (he ? (p.gender === 'female' ? 'המיועדת באמצע תהליך, ולכן אי אפשר לסמן עניין כרגע.' : 'המיועד באמצע תהליך, ולכן אי אפשר לסמן עניין כרגע.') : 'This person is in the middle of a process, so interest cannot be sent right now.')}

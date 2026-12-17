@@ -45,13 +45,13 @@ export function RegistrationWithPackages({ form, endpoint }: { form: Registratio
   if (chosen === null) {
     return (
       <div dir="rtl" className="flex flex-col gap-6">
-        <div className="rounded-[32px] bg-white shadow-card px-6 py-8 text-center flex flex-col gap-2">
-          <p className="text-xs font-semibold tracking-widest text-burgundy-500">שלב 1 מתוך 2</p>
-          <h2 className="text-2xl sm:text-3xl font-bold text-navy-800">בוחרים חבילה</h2>
-          <p className="text-navy-500 text-sm sm:text-base">
+        <div className="flex flex-col gap-3">
+          <p className="font-mono text-xs tracking-widest text-burgundy-500">שלב 1 מתוך 2</p>
+          <h2 className="text-5xl sm:text-6xl leading-none text-navy-800">בוחרים חבילה</h2>
+          <p className="text-navy-700 text-lg max-w-2xl leading-snug">
             כל חבילה כוללת את כל מה שיש בחבילה שלפניה, ומוסיפה עוד. מתחילים בחינם, או בוחרים חבילה עם ליווי אישי.
           </p>
-          <p className="mx-auto inline-flex items-center rounded-full bg-amber-50 text-amber-800 ring-1 ring-amber-200 text-xs sm:text-sm font-semibold px-4 py-2 mt-1">
+          <p className="rounded-2xl bg-amber-50 text-amber-800 ring-1 ring-amber-200 text-sm font-semibold px-4 py-3 max-w-2xl">
             המחירים בבנייה. חבילה בתשלום מתחילה אחרי שנחזור אליכם עם המחיר ופרטי התשלום, ועד אז הפרופיל נפתח בחבילה החינמית.
           </p>
         </div>
@@ -63,7 +63,7 @@ export function RegistrationWithPackages({ form, endpoint }: { form: Registratio
             type="button"
             disabled={pick === null}
             onClick={() => pick !== null && confirm(pick)}
-            className="h-12 px-10 rounded-full bg-burgundy-500 hover:bg-burgundy-600 text-white text-sm font-bold disabled:opacity-50"
+            className="h-14 px-10 rounded-full border-2 border-burgundy-500 bg-burgundy-500 hover:bg-transparent hover:text-burgundy-500 text-white text-lg font-display transition-colors disabled:opacity-50"
           >
             {pick === null ? 'בחרו חבילה כדי להמשיך' : 'המשך להרשמה'}
           </button>
@@ -80,7 +80,7 @@ export function RegistrationWithPackages({ form, endpoint }: { form: Registratio
   const info = PACKAGES.find((p) => p.level === chosen)!
   return (
     <div className="flex flex-col gap-4">
-      <div dir="rtl" className="rounded-full bg-white shadow-card px-5 py-3 flex items-center justify-between gap-3 text-sm">
+      <div dir="rtl" className="rounded-2xl bg-white px-5 py-3 flex items-center justify-between gap-3 text-sm">
         <span className="text-navy-700">
           <span className="text-navy-400">החבילה שבחרתם: </span>
           <span className="font-bold">{info.nameHe}</span>

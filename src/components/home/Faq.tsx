@@ -66,7 +66,7 @@ export function Faq({ he }: { he: boolean }) {
           {ITEMS.map((it, n) => {
             const on = open === n
             return (
-              <div key={n} className={`rounded-2xl border transition-colors ${on ? 'bg-[#f1f1f1] border-navy-100' : 'bg-white border-navy-100 hover:border-navy-300'}`}>
+              <div key={n} className={`rounded-2xl border transition-colors ${on ? 'bg-sand border-navy-100' : 'bg-white border-navy-100 hover:border-navy-300'}`}>
                 <button
                   type="button" aria-expanded={on} onClick={() => setOpen(on ? null : n)}
                   className="w-full flex items-center justify-between gap-4 px-5 py-4 text-start"

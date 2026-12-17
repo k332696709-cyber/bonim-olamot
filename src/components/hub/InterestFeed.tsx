@@ -100,7 +100,7 @@ export function InterestFeed({
   const mutualCount = (list ?? []).filter((i) => i.mutual).length
 
   return (
-    <div className="rounded-[28px] bg-white shadow-card p-6 flex flex-col gap-4">
+    <div className="rounded-[28px] bg-white p-6 flex flex-col gap-4">
       <div>
         <h2 className="text-xl font-bold text-navy-800">{he ? 'התעניינויות של מועמדים' : 'Candidate interest'}</h2>
         <p className="text-sm text-navy-400">

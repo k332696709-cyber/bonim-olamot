@@ -34,7 +34,7 @@ function ReviewVisual({ he, live }: { he: boolean; live: boolean }) {
   return (
     <div className="rounded-3xl bg-[#f6f6f6] p-4 w-full flex flex-col gap-2.5">
       {items.map((t, i) => (
-        <div key={t} className="flex items-center gap-3 rounded-2xl bg-white px-3 py-2.5 shadow-sm transition-all duration-500"
+        <div key={t} className="flex items-center gap-3 rounded-2xl bg-white px-3 py-2.5 transition-all duration-500"
           style={{ opacity: i <= step ? 1 : 0.4, transform: i <= step ? 'translateX(0)' : 'translateX(-8px)' }}>
           <span className={`w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center transition-colors duration-500 ${i <= step ? 'bg-green-500 text-white' : 'bg-navy-100 text-navy-400'}`}>{i <= step ? '✓' : ''}</span>
           <span className="text-sm text-navy-800">{t}</span>
@@ -124,13 +124,10 @@ export function HowItWorks({ locale }: { locale: string }) {
   ]
 
   return (
-    <section className="px-3 sm:px-4 pt-10 sm:pt-16 pb-24 bg-[#f1f1f1]" dir={he ? 'rtl' : 'ltr'}>
-      <div className="text-center mb-10 sm:mb-14 max-w-2xl mx-auto">
+    <section className="px-3 sm:px-4 pt-10 sm:pt-16 pb-24 bg-sand" dir={he ? 'rtl' : 'ltr'}>
+      <div className="mb-10 sm:mb-14 max-w-5xl mx-auto">
         <p className="text-sm font-semibold tracking-widest text-burgundy-500 mb-3">{he ? 'התהליך' : 'THE PROCESS'}</p>
-        <h2 className="text-3xl sm:text-5xl text-navy-800 leading-tight">
-          <span className="font-light">{he ? 'איך זה ' : 'How it '}</span>
-          <span className="font-bold text-burgundy-500">{he ? 'עובד.' : 'works.'}</span>
-        </h2>
+        <h2 className="text-5xl sm:text-7xl text-navy-800 leading-none">{he ? 'איך זה עובד.' : 'How it works.'}</h2>
       </div>
 
       <div ref={listRef} className="max-w-5xl mx-auto flex flex-col gap-6">
@@ -151,22 +148,21 @@ function StepCard({ index, total, tone, title, text, visual }: {
     <div
       ref={ref}
       data-stack
-      className={`sticky rounded-[36px] overflow-hidden shadow-[0_30px_70px_rgba(0,21,41,0.22)] origin-top will-change-transform ${dark ? 'bg-navy-800 text-white' : 'bg-white text-navy-800'}`}
+      className={`sticky overflow-hidden origin-top will-change-transform rounded-[2rem] ${dark ? 'panel-dark text-white' : 'bg-white text-navy-800'}`}
       style={{ top: `calc(6rem + ${index * 0.9}rem)`, zIndex: index + 1 }}
     >
-      {dark && <div className="absolute inset-0 bg-grid-dark opacity-60" aria-hidden="true" />}
       <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8 lg:gap-12 items-center p-5 sm:p-10 lg:p-14 lg:min-h-[360px]">
         <div className="text-start">
           <div className="flex items-center gap-3 mb-3 sm:mb-5">
-            <span className={`w-14 h-14 rounded-full flex items-center justify-center text-lg font-bold tabular-nums ${dark ? 'bg-burgundy-400 text-white' : 'bg-navy-800 text-white'}`} dir="ltr">
+            <span className={`font-display text-6xl sm:text-7xl leading-none tabular-nums ${dark ? 'text-burgundy-300' : 'text-burgundy-500'}`} dir="ltr">
               {String(index + 1).padStart(2, '0')}
             </span>
-            <span className={`text-xs tabular-nums ${dark ? 'text-navy-300' : 'text-navy-300'}`} dir="ltr">
+            <span className="font-mono text-xs tabular-nums opacity-60" dir="ltr">
               {index + 1} / {total}
             </span>
           </div>
-          <h3 className="text-[1.75rem] sm:text-4xl font-bold leading-[1.15] mb-3">{title}</h3>
-          <p className={`text-sm sm:text-lg max-w-md ${dark ? 'text-navy-100' : 'text-navy-500'}`}>{text}</p>
+          <h3 className="text-[2rem] sm:text-5xl leading-[1.05] mb-3">{title}</h3>
+          <p className={`text-base sm:text-lg max-w-md ${dark ? 'text-navy-100' : 'text-navy-500'}`}>{text}</p>
         </div>
         <div className="w-full max-w-md mx-auto lg:max-w-none">{visual(inView)}</div>
       </div>

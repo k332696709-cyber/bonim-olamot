@@ -41,7 +41,7 @@ function StatCard({ value, label, color }: StatCardProps) {
   }
   const c = colorMap[color]
   return (
-    <div className={`rounded-2xl border ${c.bg} ${c.border} px-5 py-4 flex items-center gap-4 shadow-sm`}>
+    <div className={`rounded-2xl border ${c.bg} ${c.border} px-5 py-4 flex items-center gap-4`}>
       <div>
         <p className={`text-2xl font-bold tabular-nums ${c.val}`}>{value}</p>
         <p className={`text-xs font-medium ${c.text} mt-0.5`}>{label}</p>
@@ -402,14 +402,14 @@ export default function MatchmakerPage({ params }: { params: { locale: string } 
 
   if (!sessionChecked) {
     return (
-      <div className="min-h-screen bg-[#f1f1f1] flex items-center justify-center">
+      <div className="min-h-screen bg-sand flex items-center justify-center">
         <p className="text-sm text-gray-400">{isHe ? 'טוען...' : 'Loading...'}</p>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-[#f1f1f1]" dir={isHe ? 'rtl' : 'ltr'}>
+    <div className="min-h-screen bg-sand" dir={isHe ? 'rtl' : 'ltr'}>
 
       {/* ── Page header ── */}
       <header>
@@ -429,7 +429,7 @@ export default function MatchmakerPage({ params }: { params: { locale: string } 
           </div>
         </div>
         <div className="max-w-7xl mx-auto px-6 -mt-10 relative">
-          <div className="rounded-[28px] bg-white shadow-card px-6 py-5 flex items-center justify-between gap-4 flex-wrap">
+          <div className="rounded-[28px] bg-white px-6 py-5 flex items-center justify-between gap-4 flex-wrap">
             <div className="flex items-center gap-4 flex-wrap">
               {isAdmin && <AdminLinks locale={locale} />}
               <Link href={`/${locale}/matchmaker/colleagues`} className="inline-flex items-center rounded-full border border-navy-200 text-navy-700 hover:bg-navy-50 text-sm font-semibold px-5 h-10 transition-colors">
@@ -549,7 +549,7 @@ export default function MatchmakerPage({ params }: { params: { locale: string } 
                 className={`
                   px-5 py-2.5 rounded-xl text-sm font-semibold border transition-all duration-150
                   ${tab === which
-                    ? 'bg-navy-600 text-white border-navy-600 shadow-md'
+                    ? 'bg-navy-600 text-white border-navy-600'
                     : 'bg-white text-navy-500 border-navy-200 hover:bg-navy-50'
                   }
                 `}
@@ -565,7 +565,7 @@ export default function MatchmakerPage({ params }: { params: { locale: string } 
           </div>
 
           {loadingProfiles ? (
-            <div className="rounded-2xl border border-gray-200 bg-white py-16 text-center text-gray-400 text-sm shadow-card">
+            <div className="rounded-2xl border border-gray-200 bg-white py-16 text-center text-gray-400 text-sm">
               {isHe ? 'טוען מועמדים...' : 'Loading profiles...'}
             </div>
           ) : (
@@ -580,7 +580,7 @@ export default function MatchmakerPage({ params }: { params: { locale: string } 
         </section>
 
         {/* ── Status guide ── */}
-        <section className="bg-white rounded-2xl border border-gray-200 shadow-card px-6 py-5">
+        <section className="bg-white rounded-2xl border border-gray-200 px-6 py-5">
           <h2 className="text-sm font-bold text-navy-600 mb-4">{d.statusGuide}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[

@@ -152,7 +152,7 @@ export function ReceivedList({ locale }: { locale: string }) {
       {openId && <ProposalDetailModal id={openId} he={he} onClose={() => setOpenId(null)} />}
       {datesId && <DateIdeasModal id={datesId} he={he} onClose={() => setDatesId(null)} />}
 
-      <div className="rounded-[32px] bg-navy-800 text-white shadow-luxury px-6 py-6 sm:px-8">
+      <div className="rounded-[32px] bg-navy-800 text-white px-6 py-6 sm:px-8">
         <p className="text-xs font-semibold tracking-widest text-burgundy-300 mb-1">{he ? 'ההצעות שקיבלתי' : 'PROPOSALS I RECEIVED'}</p>
         <h2 className="text-2xl font-bold">
           {list === null && !error
@@ -166,15 +166,15 @@ export function ReceivedList({ locale }: { locale: string }) {
         </p>
       </div>
 
-      {error && <div className="rounded-[28px] bg-white p-8 text-center text-navy-500 shadow-card">{he ? 'לא הצלחנו לטעון. נסו לרענן.' : 'Could not load. Please refresh.'}</div>}
+      {error && <div className="rounded-[28px] bg-white p-8 text-center text-navy-500">{he ? 'לא הצלחנו לטעון. נסו לרענן.' : 'Could not load. Please refresh.'}</div>}
       {list && list.length === 0 && (
-        <div className="rounded-[28px] bg-white p-8 text-center text-navy-500 shadow-card">
+        <div className="rounded-[28px] bg-white p-8 text-center text-navy-500">
           {he ? 'כשתעניין אותך הצעה בהתאמות, שדכן או שדכנית יכולים לפתוח אותה והיא תופיע כאן.' : 'When you are interested in a match, a matchmaker can open it and it will appear here.'}
         </div>
       )}
 
       {(list ?? []).map((r) => (
-        <article key={r.matchId} className="rounded-[28px] bg-white shadow-card p-6 flex flex-col gap-4">
+        <article key={r.matchId} className="rounded-[28px] bg-white p-6 flex flex-col gap-4">
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="text-lg font-bold text-navy-800">
@@ -199,7 +199,7 @@ export function ReceivedList({ locale }: { locale: string }) {
           </div>
 
           {!r.matchmaker && (
-            <p className="rounded-2xl bg-[#f1f1f1] text-navy-600 text-sm px-4 py-3">
+            <p className="rounded-2xl bg-sand text-navy-600 text-sm px-4 py-3">
               {he ? 'יש עניין הדדי! שדכן או שדכנית יצטרפו בקרוב לטפל בהצעה, והפרטים שלהם יופיעו כאן.' : 'Mutual interest! A matchmaker will join soon, and their details will appear here.'}
             </p>
           )}

@@ -96,7 +96,7 @@ export default function PoolPage({ params: { locale } }: { params: { locale: str
   const btn = 'h-11 px-6 rounded-full text-sm font-bold transition-colors'
 
   return (
-    <div className="min-h-screen bg-[#f1f1f1]" dir={he ? 'rtl' : 'ltr'}>
+    <div className="min-h-screen bg-sand" dir={he ? 'rtl' : 'ltr'}>
       <div className="hero-dark text-white px-4 py-14 text-center">
         <h1 className="text-3xl sm:text-4xl font-bold mb-3">המאגר האישי שלי</h1>
         <p className="text-navy-100 max-w-2xl mx-auto">
@@ -113,7 +113,7 @@ export default function PoolPage({ params: { locale } }: { params: { locale: str
           <Link href={`/${locale}/matchmaker`} className="text-sm text-navy-600 underline">← חזרה ללוח</Link>
         </div>
 
-        {notice && <p className="rounded-2xl bg-white shadow-card text-navy-700 text-sm px-5 py-4" role="status">{notice}</p>}
+        {notice && <p className="rounded-2xl bg-white text-navy-700 text-sm px-5 py-4" role="status">{notice}</p>}
         {error && <p className="rounded-2xl bg-burgundy-50 border border-burgundy-200 text-burgundy-600 text-sm px-5 py-4" role="alert">{error}</p>}
 
         {adding && (
@@ -135,13 +135,13 @@ export default function PoolPage({ params: { locale } }: { params: { locale: str
 
         {!adding && entries === null && !error && <p className="text-center text-navy-400 py-10">טוען...</p>}
         {!adding && entries && entries.length === 0 && (
-          <p className="rounded-[28px] bg-white shadow-card p-8 text-center text-navy-500">המאגר ריק. אפשר להוסיף מיועד או מיועדת בכפתורים למעלה.</p>
+          <p className="rounded-[28px] bg-white p-8 text-center text-navy-500">המאגר ריק. אפשר להוסיף מיועד או מיועדת בכפתורים למעלה.</p>
         )}
 
         {!adding && entries?.map((e) => {
           const list = sugg[e.id]
           return (
-            <article key={e.id} className="rounded-[28px] bg-white shadow-card p-6 flex flex-col gap-4">
+            <article key={e.id} className="rounded-[28px] bg-white p-6 flex flex-col gap-4">
               <div className="flex items-start gap-4">
                 {e.photoUrl
                   ? <img src={e.photoUrl} alt="" className="w-16 h-16 rounded-2xl object-cover shrink-0" />
@@ -153,7 +153,7 @@ export default function PoolPage({ params: { locale } }: { params: { locale: str
                 </div>
                 {e.inMatch && <span className="rounded-full bg-burgundy-50 text-burgundy-600 text-xs font-semibold px-3 py-1 shrink-0">באמצע שידוך</span>}
               </div>
-              {e.notes && <p className="text-sm text-navy-600 whitespace-pre-wrap rounded-2xl bg-[#f1f1f1] px-4 py-3">{e.notes}</p>}
+              {e.notes && <p className="text-sm text-navy-600 whitespace-pre-wrap rounded-2xl bg-sand px-4 py-3">{e.notes}</p>}
 
               {!e.inMatch && (
                 <div className="flex flex-wrap gap-3">

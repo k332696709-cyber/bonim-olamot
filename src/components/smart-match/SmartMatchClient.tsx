@@ -34,7 +34,7 @@ export function SmartMatchClient({ locale }: { locale: string }) {
     const pending = cand.status === 'pending'
     return (
       <div className="max-w-xl mx-auto px-4 pb-24">
-        <div className="rounded-[32px] bg-white shadow-card px-6 py-12 sm:px-10 text-center">
+        <div className="rounded-[32px] bg-white px-6 py-12 sm:px-10 text-center">
           <div className="w-16 h-16 mx-auto rounded-full bg-navy-800 text-white flex items-center justify-center text-2xl mb-5">✦</div>
           <h2 className="text-2xl font-bold text-navy-800 mb-2">
             {pending
@@ -172,7 +172,7 @@ function SmartMatchView({ locale, me, gender }: { locale: string; me: AnyProfile
       {datesId && <DateIdeasModal id={datesId} he={he} onClose={() => setDatesId(null)} />}
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
         {/* ── Assistant ───────────────────────────────────────────── */}
-        <aside className="lg:col-span-2 lg:sticky lg:top-24 rounded-[32px] bg-navy-800 text-[#f1f1f1] shadow-luxury overflow-hidden flex flex-col">
+        <aside className="lg:col-span-2 lg:sticky lg:top-24 rounded-[32px] bg-navy-800 text-sand overflow-hidden flex flex-col">
           <div className="px-6 py-5 flex items-center gap-3 border-b border-white/10">
             <span className="w-11 h-11 rounded-full bg-burgundy-500 flex items-center justify-center text-lg">✦</span>
             <div className="leading-tight">
@@ -263,7 +263,7 @@ function SmartMatchView({ locale, me, gender }: { locale: string; me: AnyProfile
 
         {/* ── Summary: the suggestions themselves are in the personal area ── */}
         <section className="lg:col-span-3 flex flex-col gap-5">
-          <div className="rounded-[28px] bg-white shadow-card p-8 flex flex-col gap-4">
+          <div className="rounded-[28px] bg-white p-8 flex flex-col gap-4">
             <h2 className="text-2xl text-navy-800 font-bold">{he ? 'דיוק ההצעות' : 'Refine your suggestions'}</h2>
             <p className="text-navy-600">
               {he

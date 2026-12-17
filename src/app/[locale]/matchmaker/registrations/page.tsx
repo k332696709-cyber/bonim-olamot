@@ -147,7 +147,7 @@ export default function RegistrationsPage({ params: { locale } }: { params: { lo
   if (!isAdmin) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-4" dir={he ? 'rtl' : 'ltr'}>
-        <div className="rounded-[32px] bg-white shadow-card p-10 text-center max-w-md">
+        <div className="rounded-[32px] bg-white p-10 text-center max-w-md">
           <h1 className="text-xl font-bold text-navy-800 mb-2">{he ? 'ההרשמות פתוחות למנהל המערכת בלבד' : 'Registrations are for the system administrator only'}</h1>
           <Link href={`/${locale}/matchmaker`} className="text-sm text-navy-500 underline">{he ? 'חזרה ללוח הבקרה' : 'Back to dashboard'}</Link>
         </div>
@@ -164,11 +164,11 @@ export default function RegistrationsPage({ params: { locale } }: { params: { lo
   const fmt = (iso: string) => new Date(iso).toLocaleString(he ? 'he-IL' : 'en-GB', { dateStyle: 'short', timeStyle: 'short' })
 
   return (
-    <div className="min-h-screen bg-[#f1f1f1]" dir={he ? 'rtl' : 'ltr'}>
+    <div className="min-h-screen bg-sand" dir={he ? 'rtl' : 'ltr'}>
       {dialog}
       {delRow && (
         <div className="fixed inset-0 z-[90] bg-black/50 flex items-center justify-center px-4" onClick={() => setDelRow(null)} dir={he ? 'rtl' : 'ltr'}>
-          <div role="dialog" aria-modal="true" className="bg-white rounded-[28px] shadow-luxury w-full max-w-md p-6 flex flex-col gap-4" onClick={(e) => e.stopPropagation()}>
+          <div role="dialog" aria-modal="true" className="bg-white rounded-[28px] w-full max-w-md p-6 flex flex-col gap-4" onClick={(e) => e.stopPropagation()}>
             <h3 className="text-xl font-bold text-navy-800">{he ? 'למחוק את המועמד?' : 'Delete this candidate?'}</h3>
             <p className="text-sm text-navy-600">
               {he
@@ -225,12 +225,12 @@ export default function RegistrationsPage({ params: { locale } }: { params: { lo
 
       <main className="max-w-4xl mx-auto px-6 py-8 flex flex-col gap-3">
         {loading && <p className="text-center text-gray-400 py-10">{he ? 'טוען...' : 'Loading…'}</p>}
-        {notice && <p className="rounded-2xl bg-white shadow-card text-navy-700 text-sm px-5 py-3" role="status">{notice}</p>}
+        {notice && <p className="rounded-2xl bg-white text-navy-700 text-sm px-5 py-3" role="status">{notice}</p>}
         {error && <p className="rounded-2xl bg-burgundy-50 border border-burgundy-200 text-burgundy-600 text-sm px-5 py-4" role="alert">{error}</p>}
         {!loading && !error && rows.length === 0 && <p className="text-center text-gray-400 py-16">{he ? 'עדיין אין הרשמות' : 'No registrations yet'}</p>}
 
         {rows.map((r) => (
-          <article key={r.id} className="rounded-[24px] bg-white shadow-card overflow-hidden">
+          <article key={r.id} className="rounded-[24px] bg-white overflow-hidden">
             <button onClick={() => toggle(r)} className="w-full text-start px-6 py-4 flex items-center gap-3">
               <div className="flex-1 min-w-0">
                 <p className="font-bold text-navy-800 truncate">
@@ -283,7 +283,7 @@ export default function RegistrationsPage({ params: { locale } }: { params: { lo
                     {photos[r.id].map((u, i) => (
                       <button key={i} type="button" onClick={() => setView({ list: photos[r.id], at: i })} aria-label={he ? 'הגדלת התמונה' : 'View photo'} className="cursor-zoom-in">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={u} alt="" className="h-48 rounded-2xl object-contain bg-[#f1f1f1]" />
+                        <img src={u} alt="" className="h-48 rounded-2xl object-contain bg-sand" />
                       </button>
                     ))}
                   </div>

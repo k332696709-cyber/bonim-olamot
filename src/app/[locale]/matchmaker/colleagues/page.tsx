@@ -53,7 +53,7 @@ export default function ColleaguesPage({ params: { locale } }: { params: { local
   })
 
   return (
-    <div className="min-h-screen bg-[#f1f1f1]" dir={he ? 'rtl' : 'ltr'}>
+    <div className="min-h-screen bg-sand" dir={he ? 'rtl' : 'ltr'}>
       <div className="hero-dark text-white px-4 py-14 text-center">
         <h1 className="text-3xl sm:text-4xl font-bold mb-3">{he ? 'צוות השדכנים' : 'The matchmakers'}</h1>
         <p className="text-navy-100 max-w-2xl mx-auto">
@@ -72,7 +72,7 @@ export default function ColleaguesPage({ params: { locale } }: { params: { local
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder={he ? 'חיפוש לפי שם, עיר, התמחות או שפה' : 'Search by name, city, specialty or language'}
-            className="h-11 w-full sm:w-96 rounded-full bg-white shadow-card px-5 text-sm focus:outline-none focus:ring-2 focus:ring-navy-400"
+            className="h-11 w-full sm:w-96 rounded-full bg-white px-5 text-sm focus:outline-none focus:ring-2 focus:ring-navy-400"
           />
           <Link href={`/${locale}/matchmaker`} className="text-sm text-navy-600 underline">{he ? '← חזרה ללוח' : '← Back to the hub'}</Link>
         </div>
@@ -83,7 +83,7 @@ export default function ColleaguesPage({ params: { locale } }: { params: { local
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {shown.map((m) => (
-            <article key={m.id} className="rounded-[28px] bg-white shadow-card p-6 flex flex-col gap-3">
+            <article key={m.id} className="rounded-[28px] bg-white p-6 flex flex-col gap-3">
               <div className="flex items-start gap-4">
                 <span className="w-14 h-14 shrink-0 rounded-2xl bg-navy-800 text-white flex items-center justify-center text-2xl font-light">
                   {m.name.charAt(0)}

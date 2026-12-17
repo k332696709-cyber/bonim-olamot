@@ -28,10 +28,10 @@ export function Footer({ locale }: FooterProps) {
   ]
 
   const linkClass =
-    'text-navy-200 text-sm hover:text-white hover:underline underline-offset-2 transition-colors duration-150'
+    'text-sand/75 text-sm hover:text-sand underline-offset-4 decoration-burgundy-300 decoration-2 hover:underline transition-colors duration-150'
 
   return (
-    <footer className="bg-navy-800 text-white rounded-t-[40px]">
+    <footer className="bg-navy-800 text-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-6">
 
         {/* ── Main grid ─────────────────────────────────────────── */}
@@ -39,15 +39,15 @@ export function Footer({ locale }: FooterProps) {
 
           {/* Brand column */}
           <div className="flex flex-col gap-3">
-            <span className="font-serif text-2xl font-bold text-white leading-tight">
+            <span className="font-serif text-3xl text-sand leading-tight">
               {T.brand.name}
             </span>
-            <p className="text-navy-400 text-xs leading-relaxed">{T.brand.subtitle}</p>
+            <p className="text-sand/60 text-xs leading-relaxed">{T.brand.subtitle}</p>
           </div>
 
           {/* Navigation column */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-navy-400 mb-4">
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-sand/50 mb-4">
               {isHe ? 'ניווט' : 'Navigation'}
             </h3>
             <ul className="flex flex-col gap-2.5">
@@ -66,7 +66,7 @@ export function Footer({ locale }: FooterProps) {
 
           {/* Registration column */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-navy-400 mb-4">
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-sand/50 mb-4">
               {isHe ? 'הרשמה' : 'Registration'}
             </h3>
             <ul className="flex flex-col gap-2.5">
@@ -83,8 +83,8 @@ export function Footer({ locale }: FooterProps) {
         </div>
 
         {/* ── Copyright bar ─────────────────────────────────────── */}
-        <div className="border-t border-navy-700 pt-5 text-center">
-          <p className="text-navy-400 text-xs">
+        <div className="border-t border-sand/20 pt-5 text-center">
+          <p className="text-sand/50 text-xs">
             © 2026 Bonim Olamot.{' '}
             {isHe ? 'כל הזכויות שמורות.' : 'All rights reserved.'}
           </p>

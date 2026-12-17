@@ -27,7 +27,7 @@ export function ContactForm({ locale }: Props) {
   }
 
   const inputClass =
-    'w-full rounded-xl border border-gray-200 bg-[#f1f1f1] px-4 py-3 text-sm text-gray-800 ' +
+    'w-full rounded-xl border border-gray-200 bg-sand px-4 py-3 text-sm text-gray-800 ' +
     'placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-navy-400 focus:border-transparent ' +
     'transition-all duration-150'
 

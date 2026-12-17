@@ -58,7 +58,7 @@ function CandidateMockup({ he, live }: { he: boolean; live: boolean }) {
   const phase = useCycle(live, 4, 1800)
   const pct = [25, 55, 85, 100][phase]
   return (
-    <div className="rounded-3xl bg-white shadow-card p-5 w-full">
+    <div className="rounded-3xl bg-white p-5 w-full">
       <div className="flex items-center justify-between mb-4">
         <span className="text-sm font-bold text-navy-800">{he ? 'שאלון הכרות' : 'Intro form'}</span>
         <span className="text-xs text-navy-400">{he ? 'עמוד 1 מתוך 2' : 'Page 1 of 2'}</span>
@@ -93,7 +93,7 @@ function SpotsMockup({ he, live }: { he: boolean; live: boolean }) {
     ? [['קפה הנחל', 'בני ברק · תל אביב וגוש דן'], ['לובי מלון הים', 'אשדוד · לכיש'], ['פארק הגן', 'ירושלים']]
     : [['Nahal Cafe', 'Bnei Brak · Gush Dan'], ['Sea Hotel Lobby', 'Ashdod · Lachish'], ['Garden Park', 'Jerusalem']]
   return (
-    <div className="rounded-3xl bg-white shadow-card p-5 w-full">
+    <div className="rounded-3xl bg-white p-5 w-full">
       <div className="rounded-full border border-navy-100 px-4 py-2.5 text-sm text-navy-800 flex items-center gap-2 mb-3">
         <span className="w-3.5 h-3.5 rounded-full border-2 border-navy-300" />
         <span className="min-h-[20px]">{q}</span>
@@ -178,12 +178,11 @@ export function Showcase({ locale }: { locale: string }) {
   useStackScale(listRef)
 
   return (
-    <section className="px-3 sm:px-4 pt-20 sm:pt-28 pb-24 bg-[#f1f1f1]" dir={he ? 'rtl' : 'ltr'}>
-      <div className="text-center mb-12 sm:mb-16 max-w-2xl mx-auto">
+    <section className="px-3 sm:px-4 pt-20 sm:pt-28 pb-24 bg-sand" dir={he ? 'rtl' : 'ltr'}>
+      <div className="mb-10 sm:mb-14 max-w-5xl mx-auto">
         <p className="text-sm font-semibold tracking-widest text-burgundy-500 mb-3">{he ? 'מה יש כאן' : 'WHAT IS HERE'}</p>
-        <h2 className="text-3xl sm:text-5xl text-navy-800 leading-tight">
-          <span className="font-light">{he ? 'מערכת אחת, ' : 'One system, '}</span>
-          <span className="font-bold text-burgundy-500">{he ? 'לכולם.' : 'for everyone.'}</span>
+        <h2 className="text-5xl sm:text-7xl text-navy-800 leading-none">
+          {he ? 'מערכת אחת, לכולם.' : 'One system, for everyone.'}
         </h2>
       </div>
 
@@ -203,29 +202,26 @@ function StackCard({ card, index, total, he, locale }: { card: Card; index: numb
     <div
       ref={ref}
       data-stack
-      className={`sticky rounded-[36px] overflow-hidden shadow-[0_30px_70px_rgba(0,21,41,0.22)] origin-top will-change-transform
-        ${dark ? 'bg-navy-800 text-white' : 'bg-white text-navy-800'}`}
+      className={`sticky overflow-hidden origin-top will-change-transform rounded-[2rem] ${dark ? 'panel-dark text-white' : 'bg-white text-navy-800'}`}
       style={{ top: `calc(6rem + ${index * 0.9}rem)`, zIndex: index + 1 }}
     >
-      {dark && <div className="absolute inset-0 bg-grid-dark opacity-60" aria-hidden="true" />}
-      {dark && <div className="absolute -top-16 end-[-4rem] w-72 h-72 rounded-full bg-burgundy-400/25 blur-3xl animate-float" aria-hidden="true" />}
       <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8 lg:gap-12 items-center p-5 sm:p-10 lg:p-14 lg:min-h-[420px]">
         <div className="text-start">
           <div className="flex items-center gap-3 mb-3 sm:mb-5">
             <span className={`text-xs font-semibold rounded-full px-3 py-1.5 ${dark ? 'bg-white/10 text-burgundy-100 ring-1 ring-white/15' : 'bg-burgundy-50 text-burgundy-600'}`}>{card.badge}</span>
-            <span className={`text-xs tabular-nums ${dark ? 'text-navy-300' : 'text-navy-300'}`} dir="ltr">
+            <span className="font-mono text-xs tabular-nums text-navy-300" dir="ltr">
               {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
             </span>
           </div>
-          <h3 className="text-[1.75rem] sm:text-5xl leading-[1.1] mb-3 sm:mb-4">
-            <span className="font-light">{card.title[0]}</span>
-            <span className={`font-bold ${dark ? 'text-burgundy-300' : 'text-burgundy-500'}`}>{card.title[1]}</span>
+          <h3 className="text-[2.1rem] sm:text-6xl leading-[1.02] mb-3 sm:mb-4">
+            {card.title[0]}
+            <span className={dark ? 'text-burgundy-300' : 'text-burgundy-500'}>{card.title[1]}</span>
           </h3>
-          <p className={`text-sm sm:text-lg max-w-md mb-4 sm:mb-7 ${dark ? 'text-navy-100' : 'text-navy-500'}`}>{card.text}</p>
+          <p className={`text-base sm:text-lg max-w-md mb-4 sm:mb-7 ${dark ? 'text-navy-100' : 'text-navy-500'}`}>{card.text}</p>
           <Link
             href={card.cta.href}
-            className={`inline-flex items-center gap-2 rounded-full h-11 sm:h-12 px-6 sm:px-7 text-sm font-bold transition-colors ${
-              dark ? 'bg-burgundy-400 hover:bg-burgundy-300 text-white glow-burgundy' : 'bg-navy-800 hover:bg-navy-700 text-white'
+            className={`inline-flex items-center gap-2 rounded-full h-11 sm:h-12 px-6 sm:px-7 text-base font-display transition-colors ${
+              dark ? 'bg-burgundy-400 hover:bg-burgundy-300 text-white' : 'bg-navy-800 hover:bg-navy-700 text-white'
             }`}
           >
             {card.cta.label} <span aria-hidden>{he ? '←' : '→'}</span>
