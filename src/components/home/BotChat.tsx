@@ -17,7 +17,7 @@ const LIMIT = 400
  * Real chatbot for the home hero. Answers automatically (Claude when configured,
  * rule-based otherwise) and sends the registration form for men / women / matchmakers.
  */
-export function BotChat({ locale }: { locale: string }) {
+export function BotChat({ locale, onClose }: { locale: string; onClose?: () => void }) {
   const he = locale === 'he'
   const [msgs, setMsgs] = useState<Msg[]>([])
   const [input, setInput] = useState('')
@@ -114,18 +114,30 @@ export function BotChat({ locale }: { locale: string }) {
           <span className="w-10 h-10 rounded-full bg-burgundy-500 flex items-center justify-center font-bold text-sm">
             {he ? 'בע' : 'BO'}
           </span>
-          <div className="leading-tight">
+          <div className="leading-tight flex-1">
             <p className="font-bold text-sm">{he ? 'העוזר של בונים עולמות' : 'Bonim Olamot assistant'}</p>
             <p className="text-xs text-navy-200 flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
               {typing ? (he ? 'מקליד...' : 'typing…') : he ? 'מחובר' : 'online now'}
             </p>
           </div>
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={he ? 'סגירת העוזר' : 'Close assistant'}
+              className="w-9 h-9 rounded-full hover:bg-white/10 flex items-center justify-center"
+            >
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          )}
         </div>
 
         <div
           ref={boxRef}
-          className="px-4 py-5 flex flex-col gap-3 text-sm h-[340px] overflow-y-auto"
+          className="px-4 py-5 flex flex-col gap-3 text-sm h-[300px] sm:h-[340px] overflow-y-auto"
           aria-live="polite"
         >
           {msgs.map((m, i) =>
