@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { BotChat } from '@/components/home/BotChat'
 import { MyProposalsButton } from '@/components/home/MyProposalsButton'
 import { EngagementsSection } from '@/components/engagements/EngagementsSection'
 import { Showcase } from '@/components/home/Showcase'
@@ -40,12 +39,12 @@ export default async function HomePage({ params: { locale } }: { params: { local
         <div className="absolute -top-24 start-[-8rem] w-[28rem] h-[28rem] rounded-full bg-navy-400/30 blur-3xl animate-float" aria-hidden="true" />
         <div className="absolute bottom-[-10rem] end-[-6rem] w-[26rem] h-[26rem] rounded-full bg-burgundy-400/30 blur-3xl animate-float" aria-hidden="true" />
 
-        <div className="relative max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-8 items-center">
-         <div className="text-center lg:text-start">
-          <p className="flex items-center justify-center lg:justify-start gap-4 text-sm sm:text-base text-burgundy-100 mb-8">
+        <div className="relative max-w-6xl mx-auto grid grid-cols-1 gap-14 items-center">
+         <div className="text-center max-w-3xl mx-auto">
+          <p className="flex items-center justify-center gap-4 text-sm sm:text-base text-burgundy-100 mb-8">
             <span className="h-px w-10 bg-burgundy-300/70" aria-hidden="true" />
             {isHe ? 'אתר שידוכים מתקדם לקהילה החרדית' : 'Advanced matchmaking for the Haredi community'}
-            <span className="h-px w-10 bg-burgundy-300/70 lg:hidden" aria-hidden="true" />
+            <span className="h-px w-10 bg-burgundy-300/70" aria-hidden="true" />
           </p>
 
           <h1 className="leading-[1.1] mb-6">
@@ -57,7 +56,7 @@ export default async function HomePage({ params: { locale } }: { params: { local
             </span>
           </h1>
 
-          <p className="text-lg sm:text-xl text-navy-100 max-w-xl mx-auto lg:mx-0 mb-10">
+          <p className="text-lg sm:text-xl text-navy-100 max-w-xl mx-auto mb-10">
             {isHe
               ? 'ארגון בונים עולמות: הרשמה פשוטה, שדכנים מקצועיים והתאמה חכמה. הכל במקום אחד.'
               : 'Bonim Olamot: simple registration, professional matchmakers and smart matching, all in one place.'}
@@ -65,7 +64,7 @@ export default async function HomePage({ params: { locale } }: { params: { local
 
           <MyProposalsButton locale={locale} />
 
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
               href={`/${locale}/register/male`}
               className={`${pill} h-14 px-8 text-lg bg-burgundy-400 text-white hover:bg-burgundy-300 glow-burgundy`}
@@ -87,7 +86,6 @@ export default async function HomePage({ params: { locale } }: { params: { local
           </div>
          </div>
 
-         <BotChat locale={locale} />
         </div>
       </section>
 

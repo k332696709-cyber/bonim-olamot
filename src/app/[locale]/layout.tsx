@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import '../globals.css'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
+import { FloatingDock } from '@/components/layout/FloatingDock'
 
 export const metadata: Metadata = {
   title: 'בונים עולמות – שידוכים',
@@ -22,6 +23,7 @@ export default function LocaleLayout({
         <Header locale={locale} />
         {children}
         <Footer locale={locale} />
+        <FloatingDock locale={locale} />
       </body>
     </html>
   )
