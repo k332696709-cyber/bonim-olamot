@@ -65,7 +65,9 @@ export function PackageCards({
 
             {prev && (
               <p className="text-xs font-bold text-burgundy-600 bg-burgundy-50 rounded-xl px-3 py-2">
-                {he ? `כל מה שיש ב${prev.nameHe.split(' · ')[0]}, ובנוסף:` : `Everything in ${prev.nameEn.split(' · ')[0]}, plus:`}
+                {pkg.level >= 3
+                  ? (he ? 'כל מה שיש בחבילות הקודמות, ובנוסף:' : 'Everything in the previous packages, plus:')
+                  : (he ? `כל מה שיש ב${prev.nameHe.split(' · ')[0]}, ובנוסף:` : `Everything in ${prev.nameEn.split(' · ')[0]}, plus:`)}
               </p>
             )}
 
