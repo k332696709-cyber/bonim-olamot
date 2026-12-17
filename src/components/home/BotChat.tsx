@@ -17,7 +17,7 @@ const LIMIT = 400
  * Real chatbot for the home hero. Answers automatically (Claude when configured,
  * rule-based otherwise) and sends the registration form for men / women / matchmakers.
  */
-export function BotChat({ locale, onClose }: { locale: string; onClose?: () => void }) {
+export function BotChat({ locale, onClose, fullPage = false }: { locale: string; onClose?: () => void; fullPage?: boolean }) {
   const he = locale === 'he'
   const [msgs, setMsgs] = useState<Msg[]>([])
   const [input, setInput] = useState('')
@@ -108,7 +108,7 @@ export function BotChat({ locale, onClose }: { locale: string; onClose?: () => v
   }
 
   return (
-    <div className="relative w-full max-w-sm mx-auto">
+    <div className={`relative w-full mx-auto ${fullPage ? 'max-w-3xl' : 'max-w-sm'}`}>
       <div className="rounded-[32px] bg-[#f1f1f1] text-navy-800 shadow-[0_40px_80px_rgba(0,0,0,0.45)] overflow-hidden">
         <div className="bg-navy-700 text-white px-5 py-4 flex items-center gap-3">
           <span className="w-10 h-10 rounded-full bg-burgundy-500 flex items-center justify-center font-bold text-sm">
@@ -137,7 +137,9 @@ export function BotChat({ locale, onClose }: { locale: string; onClose?: () => v
 
         <div
           ref={boxRef}
-          className="px-4 py-5 flex flex-col gap-3 text-sm h-[300px] sm:h-[340px] overflow-y-auto"
+          className={`px-4 py-5 flex flex-col gap-3 overflow-y-auto ${
+            fullPage ? 'text-base h-[calc(100dvh-20rem)] min-h-[280px]' : 'text-sm h-[300px] sm:h-[340px]'
+          }`}
           aria-live="polite"
         >
           {msgs.map((m, i) =>
