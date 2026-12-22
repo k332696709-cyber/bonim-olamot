@@ -265,6 +265,7 @@ export type Database = {
           tagged_profiles: Json
           is_announcement: boolean
           created_at: string
+          edited_at?: string | null
         }
         Insert: {
           id?: string

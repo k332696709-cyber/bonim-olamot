@@ -175,6 +175,7 @@ export default function MatchmakerPage({ params }: { params: { locale: string } 
           content: row.content,
           taggedProfiles: (row.tagged_profiles as TaggedProfile[]) ?? [],
           createdAt: new Date(row.created_at),
+          editedAt: row.edited_at ? new Date(row.edited_at) : null,
           isAnnouncement: row.is_announcement ?? false,
         }))
         const latestAnnouncement = mapped.find(p => p.isAnnouncement)
@@ -479,6 +480,7 @@ export default function MatchmakerPage({ params }: { params: { locale: string } 
                 currentMatchmakerId={session?.matchmakerId ?? ''}
                 isAdmin={isAdmin}
                 onDeletePost={(id) => setPosts(prev => prev.filter(p => p.id !== id))}
+                onEditPost={(id, content, editedAt) => setPosts(prev => prev.map(p => (p.id === id ? { ...p, content, editedAt } : p)))}
                 locale={locale}
                 onNewPost={handleNewPost}
                 taggableProfiles={taggableProfiles}

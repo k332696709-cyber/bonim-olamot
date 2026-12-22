@@ -22,6 +22,8 @@ export interface SocialPost {
   content: string
   taggedProfiles: TaggedProfile[]
   createdAt: Date
+  /** Set when the author edited the text after sending it. */
+  editedAt?: Date | null
   isAnnouncement: boolean
 }
 
