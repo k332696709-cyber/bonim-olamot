@@ -16,7 +16,7 @@ export async function EngagementsSection({ locale }: { locale: string }) {
             {he ? 'שידוכים שנסגרו' : 'MATCHES MADE'}
           </p>
           <h2 className="text-3xl sm:text-5xl text-navy-800 leading-tight">
-            <span className="font-light">{he ? 'מזל ' : 'Mazal '}</span>
+            <span className="font-light">{he ? 'מזל' : 'Mazal'}</span>{' '}
             <span className="font-bold">{he ? 'טוב.' : 'tov.'}</span>
           </h2>
           <p className="text-navy-500 text-base sm:text-lg max-w-lg mx-auto mt-3">

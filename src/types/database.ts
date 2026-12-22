@@ -296,6 +296,8 @@ export type Database = {
           address: string | null
           google_maps_url: string | null
           kosher: boolean | null
+          kashrut_body?: string | null
+          kashrut_checked_on?: string | null
           price_range: '₪' | '₪₪' | '₪₪₪' | null
           average_rating: number
           review_count: number

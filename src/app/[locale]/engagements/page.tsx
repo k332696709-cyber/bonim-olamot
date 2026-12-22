@@ -1,7 +1,10 @@
+import { pageTitle } from '@/lib/seo'
 import Link from 'next/link'
 import { PageHero } from '@/components/layout/PageHero'
 import { fetchPublishedEngagements } from '@/lib/engagements'
 import { EngagementCard } from '@/components/engagements/EngagementCard'
+
+export const generateMetadata = pageTitle("שידוכים שנסגרו", "Matches made", "מודעות מאורסים שאושרו לפרסום.", "Engagement announcements approved for publishing.")
 
 export const dynamic = 'force-dynamic'
 

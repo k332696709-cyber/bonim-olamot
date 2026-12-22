@@ -21,6 +21,9 @@ const DEFAULT_FILTERS: FilterState = {
 export function DateSpotsClient({ spots, locale = 'he' }: DateSpotsClientProps) {
   const isHe = locale === 'he'
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS)
+  // Offer only categories and regions that have a place, so nobody lands on an empty list.
+  const availableCategories = useMemo(() => Array.from(new Set(spots.map((s) => s.category))), [spots])
+  const availableRegions = useMemo(() => Array.from(new Set(spots.map((s) => s.region))), [spots])
 
   const filtered = useMemo(() => {
     return spots.filter((spot) => {
@@ -54,6 +57,8 @@ export function DateSpotsClient({ spots, locale = 'he' }: DateSpotsClientProps) 
           onChange={setFilters}
           totalShown={filtered.length}
           totalAll={spots.length}
+          availableCategories={availableCategories}
+          availableRegions={availableRegions}
           locale={locale}
         />
       </div>

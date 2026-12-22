@@ -7,6 +7,7 @@ import { GoogleButton } from '@/components/forms/GoogleButton'
 import { currentGoogleEmail } from '@/lib/auth/google'
 import { createClient } from '@/lib/supabase/client'
 import { ChoiceDropdown } from '@/components/forms/ChoiceDropdown'
+import { DatePicker } from '@/components/ui/DatePicker'
 import { LANGUAGES, MAX_PHOTO_BYTES, MIN_AGE, SPECIALTIES } from '@/constants/matchmakerForm'
 
 type Gender = 'male' | 'female' | ''
@@ -92,7 +93,7 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())) err.email = t('כתובת מייל לא תקינה', 'Invalid email')
     if (!v.birthDate) err.birthDate = t('יש לבחור תאריך לידה', 'Please pick a date of birth')
     else if (v.birthDate > maxBirth) err.birthDate = t(`גיל מינימלי: ${MIN_AGE}`, `Minimum age: ${MIN_AGE}`)
-    if (v.biography.trim().length < 10) err.biography = t('נא לכתוב כמה מילים על עצמך', 'Please write a few words about yourself')
+    if (v.biography.trim().length < 10) err.biography = t('נא לכתוב כמה מילים על עצמכם', 'Please write a few words about yourself')
     if (v.yearsExperience === '') err.yearsExperience = req
     if (v.matchesClosed === '') err.matchesClosed = req
     if (v.city.trim().length < 2) err.city = req
@@ -152,7 +153,7 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
     return (
       <div ref={topRef} dir={he ? 'rtl' : 'ltr'} className="rounded-3xl bg-white px-6 py-16 text-center">
         <div className="w-16 h-16 mx-auto rounded-full bg-navy-800 text-white flex items-center justify-center text-3xl mb-5">✓</div>
-        <h2 className="text-2xl font-bold text-navy-800 mb-2">{t('בקשתך התקבלה!', 'Request received!')}</h2>
+        <h2 className="text-2xl font-bold text-navy-800 mb-2">{t('הבקשה התקבלה', 'Request received')}</h2>
         <p className="text-navy-500 max-w-md mx-auto">
           {googleEmail
             ? t('הבקשה ממתינה לאישור מנהל המערכת. אחרי האישור תוכלו להיכנס עם גוגל, באותו חשבון.', 'Your request is waiting for the administrator’s approval. Once approved you can sign in with Google, using the same account.')
@@ -186,7 +187,7 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
           {t('מחוברים עם גוגל: ', 'Signed in with Google: ')}<span dir="ltr" className="font-semibold">{googleEmail}</span>. {t('אין צורך בסיסמה.', 'No password needed.')}
         </p>
       ) : (
-        <div className="rounded-3xl bg-white p-6 flex flex-col gap-2">
+        <div className="rounded-3xl bg-white p-6 flex flex-col gap-2 empty:hidden">
           <GoogleButton label={t('הרשמה מהירה עם גוגל', 'Quick sign-up with Google')} nextPath={typeof window !== 'undefined' ? window.location.pathname : '/he/register/matchmaker'} />
         </div>
       )}
@@ -242,7 +243,11 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
           </div>
           <div className="flex flex-col gap-1.5">
             <Label req>{t('תאריך לידה', 'Date of birth')}</Label>
-            <input className={`${input} ${border('birthDate')}`} type="date" max={maxBirth} min="1920-01-01" value={v.birthDate} onChange={(e) => set('birthDate', e.target.value)} autoComplete="bday" />
+            <DatePicker
+              invalid={!!errors.birthDate} value={v.birthDate} max={maxBirth}
+              years={Array.from({ length: Number(maxBirth.slice(0, 4)) - 1919 }, (_, i) => Number(maxBirth.slice(0, 4)) - i)}
+              onChange={(iso) => set('birthDate', iso)}
+            />
             <Err k="birthDate" />
           </div>
           <div className="flex flex-col gap-1.5">
@@ -255,7 +260,7 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
         {/* Photo (optional) */}
         <div className="flex flex-col gap-1.5">
           <Label>{t('תמונה', 'Photo')}</Label>
-          <input ref={fileRef} type="file" accept="image/*" className="sr-only" onChange={(e) => pickPhoto(e.target.files?.[0] ?? null)} />
+          <input ref={fileRef} type="file" accept="image/*" className="sr-only" tabIndex={-1} aria-hidden="true" onChange={(e) => pickPhoto(e.target.files?.[0] ?? null)} />
           <button
             type="button"
             onClick={() => fileRef.current?.click()}
@@ -266,7 +271,7 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
             {photo ? (
               <span className="block text-navy-800 font-medium">✓ {photo.name}</span>
             ) : (
-              <span className="block text-navy-600 font-medium">{t('לחץ כדי לבחור תמונה או גרור לכאן', 'Click to choose a photo or drag it here')}</span>
+              <span className="block text-navy-600 font-medium">{t('לחצו כאן לבחירת תמונה, או גררו אותה לכאן', 'Click to choose a photo or drag it here')}</span>
             )}
             <span className="block text-sm text-navy-400 mt-1">{t('לא חובה · עד 10 מגה-בייט', 'Optional · up to 10 MB')}</span>
           </button>
@@ -290,7 +295,9 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
               he
                 ? gender === 'female'
                   ? 'לדוגמה: אני שדכנית כבר 4 שנים. עובדת בעיקר מול המגזר החסידי.'
-                  : 'לדוגמה: אני שדכן כבר 4 שנים. עובד בעיקר מול המגזר החסידי.'
+                  : gender === 'male'
+                    ? 'לדוגמה: אני שדכן כבר 4 שנים. עובד בעיקר מול המגזר החסידי.'
+                    : 'לדוגמה: ניסיון של 4 שנים בשידוכים, בעיקר מול המגזר החסידי.'
                 : 'For example: I have been a matchmaker for 4 years, working mainly with the Hasidic community.'
             }
             value={v.biography} onChange={(e) => set('biography', e.target.value)}
@@ -343,7 +350,7 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
           <ChoiceDropdown
             id="languages" options={LANGUAGES} multi custom search hasError={!!errors.languages}
             value={v.languages} onChange={(val) => set('languages', val)}
-            placeholder={t('בחרו את השפות שאתם דוברים', 'Choose the languages you speak')}
+            placeholder={t('בחרו את השפות', 'Choose the languages you speak')}
           />
           <Err k="languages" />
         </div>
@@ -377,7 +384,7 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
           />
           <span className="text-sm text-navy-700 leading-relaxed">
             {he ? (
-              <>קראתי ואני {gender === 'female' ? 'מסכימה' : 'מסכים'} ל<Link href="/he/privacy" target="_blank" className="underline text-navy-800">מדיניות הפרטיות</Link> ול<Link href="/he/terms" target="_blank" className="underline text-navy-800">תקנון</Link>, ו{gender === 'female' ? 'מאשרת' : 'מאשר'} שהפרטים שמסרתי (כולל התמונה, אם העליתי) ישמשו לבדיקת הבקשה, ולהצגתי למשתמשי האתר אם אאושר. </>
+              <>קראתי ואני {gender === 'female' ? 'מסכימה' : 'מסכים'} ל<Link href="/he/privacy" target="_blank" className="underline text-navy-800">מדיניות הפרטיות</Link> ול<Link href="/he/terms" target="_blank" className="underline text-navy-800">תקנון</Link>, ו{gender === 'female' ? 'מאשרת' : 'מאשר'} שהפרטים שמסרתי (כולל התמונה, אם העליתי) ישמשו לבדיקת הבקשה, ולהצגת הפרופיל שלי למשתמשי האתר אם הבקשה תאושר. </>
             ) : (
               <>I have read and accept the <Link href="/en/privacy" target="_blank" className="underline text-navy-800">Privacy Policy</Link> and <Link href="/en/terms" target="_blank" className="underline text-navy-800">Terms</Link>, and agree that the details I provided (including the photo, if uploaded) are used to review my request and shown to site users if I am approved. </>
             )}

@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef } from 'react'
+import { SUPPORT_SCOPE_EN, SUPPORT_SCOPE_HE } from '@/constants/packages'
 import { useInView } from './useInView'
 import { useCycle, useStackScale } from './motion'
 
@@ -106,19 +107,19 @@ export function HowItWorks({ locale }: { locale: string }) {
     {
       tone: 'light' as const,
       title: he ? 'סקירה אישית על ידי שדכן או שדכנית' : 'Personal review by a matchmaker',
-      text: he ? 'שדכן או שדכנית עוברים על הפרופיל ומתאימים מועמדים עם ראייה מקצועית.' : 'A matchmaker reviews the profile and finds compatible candidates with professional insight.',
+      text: he ? 'שדכן או שדכנית עוברים על הפרופיל ובודקים אילו מועמדים עשויים להתאים.' : 'A matchmaker reviews the profile and checks which candidates may be a fit.',
       visual: (live: boolean) => <ReviewVisual he={he} live={live} />,
     },
     {
       tone: 'dark' as const,
       title: he ? 'הצעת שידוך' : 'Match proposal',
-      text: he ? 'ההצעה מוצגת לשני הצדדים בדיסקרטיות ובכבוד. כל הכרעה בידי המועמד או המועמדת.' : 'The proposal is presented to both parties with discretion and respect. Every decision belongs to the candidate.',
+      text: he ? 'ההצעה מוצגת לשני הצדדים בכבוד, בלי פרטי קשר. כל הכרעה בידי המועמד או המועמדת.' : 'The proposal is presented to both parties with respect, without contact details. Every decision belongs to the candidate.',
       visual: (live: boolean) => <ProposalVisual he={he} live={live} />,
     },
     {
       tone: 'light' as const,
-      title: he ? 'ליווי עד לסיום' : 'Support until conclusion',
-      text: he ? 'אנו עומדים לצד המועמדים לאורך כל התהליך, עד לסיום מוצלח.' : 'We stand by candidates throughout the entire process, until a successful conclusion.',
+      title: he ? 'ליווי לפי החבילה' : 'Support by package',
+      text: he ? `אנו לצד המועמדים בשלבי התהליך, לפי החבילה שנבחרה. ${SUPPORT_SCOPE_HE}` : `We are at candidates’ side through the stages of the process, according to the chosen package. ${SUPPORT_SCOPE_EN}`,
       visual: (live: boolean) => <SupportVisual he={he} live={live} />,
     },
   ]

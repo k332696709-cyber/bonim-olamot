@@ -1,4 +1,8 @@
+import { pageTitle } from '@/lib/seo'
 import Link from 'next/link'
+import { FREE_START_EN, FREE_START_HE, SUPPORT_SCOPE_EN, SUPPORT_SCOPE_HE } from '@/constants/packages'
+
+export const generateMetadata = pageTitle("אודות", "About", "מי אנחנו, הערכים והדרך שבה אנחנו עובדים.", "Who we are, our values and how we work.")
 
 export default function AboutPage({ params: { locale } }: { params: { locale: string } }) {
   const isHe = locale === 'he'
@@ -7,7 +11,7 @@ export default function AboutPage({ params: { locale } }: { params: { locale: st
     {
       icon: '',
       title:    isHe ? 'יראת שמיים'          : 'Heavenly Fear',
-      subtitle: isHe ? 'Torah-guided matching' : 'Torah-guided matching',
+      subtitle: isHe ? 'שידוך מתוך תורה' : 'Torah-guided matching',
       desc: isHe
         ? 'כל שידוך מתנהל מתוך מודעות עמוקה לחשיבות המעשה. אנו רואים בכל זוג עולם ומלואו, ופועלים מתוך יראת שמיים אמיתית.'
         : 'Every match is guided by a deep awareness of its sacred significance. We see each couple as an entire world, and act with genuine reverence.',
@@ -15,18 +19,18 @@ export default function AboutPage({ params: { locale } }: { params: { locale: st
     {
       icon: '',
       title:    isHe ? 'כבוד האדם'     : 'Human Dignity',
-      subtitle: isHe ? 'Every person matters' : 'Every person matters',
+      subtitle: isHe ? 'כל אדם חשוב' : 'Every person matters',
       desc: isHe
-        ? 'כל מועמד ומועמדת הם בראש ובראשונה בני אדם עם כבוד, תקוות וחלומות. אנו מתחייבים ליחס שוויוני, מכבד ואנושי בכל שלב.'
-        : 'Every candidate is first and foremost a person with dignity, hopes, and dreams. We commit to fair, respectful, and humane treatment at every stage.',
+        ? 'כל מועמד ומועמדת הם בראש ובראשונה בני אדם עם כבוד, תקוות וחלומות. אנו שואפים ליחס מכבד ואנושי בכל שלב.'
+        : 'Every candidate is first and foremost a person with dignity, hopes, and dreams. We aim for respectful and humane treatment at every stage.',
     },
     {
       icon: '',
-      title:    isHe ? 'דיסקרטיות מוחלטת' : 'Absolute Discretion',
-      subtitle: isHe ? 'Your privacy is sacred' : 'Your privacy is sacred',
+      title:    isHe ? 'דיסקרטיות ופרטיות' : 'Discretion & Privacy',
+      subtitle: isHe ? 'הפרטיות שלכם חשובה לנו' : 'Your privacy matters to us',
       desc: isHe
-        ? 'פרטי המועמדים מוגנים בקפידה. מידע אישי לא יועבר לשום גורם ללא הסכמה מפורשת. הדיסקרטיות היא ערך יסוד, לא אפשרות.'
-        : 'Candidate details are guarded with care. Personal information is never shared without explicit consent. Discretion is a core value, not an option.',
+        ? 'אנו שומרים על פרטי המועמדים ומעבירים מידע אישי רק במסגרת התהליך, כפי שמפורט במדיניות הפרטיות: פרטי קשר נמסרים רק אחרי עניין הדדי.'
+        : 'We look after candidates’ details and share personal information only within the process, as set out in the privacy policy: contact details are passed on only after mutual interest.',
     },
   ]
 
@@ -40,20 +44,20 @@ export default function AboutPage({ params: { locale } }: { params: { locale: st
     {
       n: '02',
       title: isHe ? 'סקירה אישית על ידי שדכן או שדכנית' : 'Personal Review by a Matchmaker',
-      desc:  isHe ? 'שדכן או שדכנית עוברים על הפרופיל ומתאימים מועמדים עם ראייה מקצועית.'
-                  : 'A matchmaker reviews the profile and finds compatible candidates with professional insight.',
+      desc:  isHe ? 'שדכן או שדכנית עוברים על הפרופיל ובודקים אילו מועמדים עשויים להתאים.'
+                  : 'A matchmaker reviews the profile and checks which candidates may be a fit.',
     },
     {
       n: '03',
       title: isHe ? 'הצעת שידוך'       : 'Match Proposal',
-      desc:  isHe ? 'הצעה מוצגת לשני הצדדים בדיסקרטיות ובכבוד. כל הכרעה — בידי המועמד או המועמדת.'
-                  : 'The proposal is presented to both parties with discretion and respect. Every decision belongs to the candidate.',
+      desc:  isHe ? 'הצעה מוצגת לשני הצדדים בכבוד, בלי פרטי קשר. כל הכרעה — בידי המועמד או המועמדת.'
+                  : 'The proposal is presented to both parties with respect, without contact details. Every decision belongs to the candidate.',
     },
     {
       n: '04',
-      title: isHe ? 'ליווי עד לסיום'   : 'Support Until Conclusion',
-      desc:  isHe ? 'אנו עומדים לצד המועמדים לאורך כל התהליך — עד לסיום מוצלח.'
-                  : 'We stand by candidates throughout the entire process — until a successful conclusion.',
+      title: isHe ? 'ליווי לפי החבילה'  : 'Support by Package',
+      desc:  isHe ? `אנו לצד המועמדים בשלבי התהליך, לפי החבילה שנבחרה. ${SUPPORT_SCOPE_HE}`
+                  : `We are at candidates’ side through the stages of the process, according to the chosen package. ${SUPPORT_SCOPE_EN}`,
     },
   ]
 
@@ -67,8 +71,8 @@ export default function AboutPage({ params: { locale } }: { params: { locale: st
         </h1>
         <p className="text-white font-medium text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
           {isHe
-            ? 'ארגון שידוכים מקצועי, ערכי ואנושי — המחויב לבניית בתים יהודיים על אדני אמת, כבוד ויראת שמיים.'
-            : 'A professional, values-driven matchmaking organization — committed to building Jewish homes on foundations of truth, dignity, and reverence.'}
+            ? 'ארגון שידוכים ערכי ואנושי, שפועל לבניית בתים יהודיים על אדני אמת, כבוד ויראת שמיים.'
+            : 'A values-driven, human matchmaking organization, working to build Jewish homes on foundations of truth, dignity, and reverence.'}
         </p>
       </div>
 
@@ -146,8 +150,8 @@ export default function AboutPage({ params: { locale } }: { params: { locale: st
           </h2>
           <p className="text-navy-200 text-sm sm:text-base max-w-lg mx-auto leading-relaxed">
             {isHe
-              ? 'ההרשמה חינם, ואפשר להתחיל כבר עכשיו.'
-              : 'Registration is free, and you can start right now.'}
+              ? FREE_START_HE
+              : FREE_START_EN}
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center mt-2">
             <Link href={`/${locale}/register/female`}

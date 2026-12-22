@@ -8,7 +8,7 @@ export function SmartNavLink({
 }: { locale: string; className?: string; onClick?: () => void; children?: React.ReactNode }) {
   return (
     <Link href={`/${locale}/smart-match`} className={className} onClick={onClick}>
-      {children ?? (locale === 'he' ? 'עוזר חכם' : 'Smart Assistant')}
+      {children ?? (locale === 'he' ? 'העוזר החכם' : 'Smart assistant')}
     </Link>
   )
 }

@@ -1,3 +1,4 @@
+import { pageTitle } from '@/lib/seo'
 import Link from 'next/link'
 import { ContactForm } from './ContactForm'
 import { WHATSAPP_NUMBER, PHONE_NUMBER } from '@/constants/contact'
@@ -36,6 +37,8 @@ function ContactCard({ icon, title, subtitle, href, label, color }: ContactCardP
     </a>
   )
 }
+
+export const generateMetadata = pageTitle("צור קשר", "Contact", "וואטסאפ, טלפון, אימייל וטופס יצירת קשר.", "WhatsApp, phone, email and a contact form.")
 
 export default function ContactPage({ params: { locale } }: { params: { locale: string } }) {
   const isHe = locale === 'he'
@@ -86,11 +89,11 @@ export default function ContactPage({ params: { locale } }: { params: { locale: 
       {/* ── Hero ───────────────────────────────────────────────────── */}
       <div className="hero-dark text-white text-center px-4 py-16 sm:py-24">
         <h1 className="text-3xl sm:text-4xl font-serif font-bold mb-4 leading-tight">
-          {isHe ? 'אנחנו כאן בשבילך' : 'We Are Here for You'}
+          {isHe ? 'אנחנו כאן בשבילכם' : 'We Are Here for You'}
         </h1>
         <p className="text-white font-medium text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
           {isHe
-            ? 'יש לך שאלה, בקשה או רצון ליצור קשר? נשמח לשמוע ממך — בכל אמצעי שנוח לך.'
+            ? 'יש לכם שאלה, בקשה או רצון ליצור קשר? נשמח לשמוע מכם, בכל אמצעי שנוח לכם.'
             : 'Have a question, request, or just want to reach out? We\'d love to hear from you — in whatever way works best.'}
         </p>
       </div>

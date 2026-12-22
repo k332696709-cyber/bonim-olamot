@@ -1,12 +1,15 @@
+import { pageTitle } from '@/lib/seo'
 import { PageHero } from '@/components/layout/PageHero'
 import { SmartMatchClient } from '@/components/smart-match/SmartMatchClient'
+
+export const generateMetadata = pageTitle("העוזר החכם: הצעות מותאמות", "Smart assistant: matched suggestions", "הצעות מדורגות לפי הקריטריונים שלכם, לאחר השלמת השאלון.", "Suggestions ranked by your criteria, after completing the questionnaire.")
 
 export default function SmartMatchPage({ params: { locale } }: { params: { locale: string } }) {
   const isHe = locale === 'he'
   return (
     <div className="min-h-[calc(100vh-4rem)] bg-sand" dir={isHe ? 'rtl' : 'ltr'}>
       <PageHero
-        badge={isHe ? 'בינה מלאכותית · דיסקרטי' : 'AI-assisted · confidential'}
+        badge={isHe ? 'העוזר החכם · מבוסס בינה מלאכותית' : 'Smart assistant · AI-based'}
         title={
           <>
             <span className="block text-3xl sm:text-5xl font-light">{isHe ? 'ההצעות מגיעות אליך,' : 'Suggestions come to you,'}</span>
@@ -14,9 +17,9 @@ export default function SmartMatchPage({ params: { locale } }: { params: { local
           </>
         }
         subtitle={isHe
-          ? 'המערכת מדרגת הצעות לפי התאמה, והעוזר החכם מדייק אותן לפי מה שחשוב לך. כשיש עניין הדדי, שדכנית נכנסת לתמונה.'
-          : 'The system ranks suggestions by compatibility and the smart assistant refines them to what matters to you. When interest is mutual, a matchmaker steps in.'}
-        chips={isHe ? ['התאמה 94%', 'עניין הדדי', 'בלי טלפון ומייל', 'הצעה חדשה'] : ['94% match', 'Mutual interest', 'No phone or email', 'New suggestion']}
+          ? 'המערכת מדרגת הצעות לפי הקריטריונים שלך (הערכה, לא הבטחה), והעוזר החכם עוזר לדייק אותן. כשיש עניין הדדי, שדכן או שדכנית נכנסים לתמונה.'
+          : 'The system ranks suggestions by your criteria (an estimate, not a promise) and the smart assistant helps refine them. When interest is mutual, a matchmaker steps in.'}
+        chips={isHe ? ['לדוגמה: דירוג התאמה', 'לדוגמה: עניין הדדי', 'בלי טלפון ומייל באתר', 'לדוגמה: הצעה חדשה'] : ['Example: match rank', 'Example: mutual interest', 'No phone or email on the site', 'Example: new suggestion']}
         className="mb-10"
       />
       <SmartMatchClient locale={locale} />

@@ -13,6 +13,8 @@ export interface DateSpotRow {
   website_url: string | null
   phone: string | null
   kosher: boolean | null
+  kashrut_body?: string | null
+  kashrut_checked_on?: string | null
   price_range: PriceRange | null
   price_min?: number | null
   price_max?: number | null
@@ -46,6 +48,8 @@ export function rowToSpot(r: DateSpotRow): DateSpot {
     websiteUrl: r.website_url ?? undefined,
     phone: r.phone ?? undefined,
     kosher: r.kosher ?? undefined,
+    kashrutBody: r.kashrut_body ?? undefined,
+    kashrutCheckedOn: r.kashrut_checked_on ?? undefined,
     suitableDates: r.suitable_dates ?? [],
     priceRange: formatPrice(r.price_min, r.price_max, r.price_range),
     sponsored: r.is_sponsored && (!r.sponsor_until || new Date(r.sponsor_until) >= new Date(new Date().toDateString())),

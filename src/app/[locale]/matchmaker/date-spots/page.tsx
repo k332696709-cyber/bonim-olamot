@@ -19,6 +19,8 @@ interface Draft {
   website_url: string
   phone: string
   kosher: '' | 'yes' | 'no'
+  kashrut_body: string
+  kashrut_checked_on: string
   price_min: string
   price_max: string
   suitable_dates: DateStage[]
@@ -30,7 +32,7 @@ interface Draft {
 
 const EMPTY: Draft = {
   name: '', city: '', region: 'jerusalem', category: 'restaurant', vibe: '', address: '',
-  google_maps_url: '', website_url: '', phone: '', kosher: '', price_min: '', price_max: '', suitable_dates: [],
+  google_maps_url: '', website_url: '', phone: '', kosher: '', kashrut_body: '', kashrut_checked_on: '', price_min: '', price_max: '', suitable_dates: [],
   is_published: true, is_sponsored: false, sponsor_until: '', admin_notes: '',
 }
 
@@ -38,6 +40,7 @@ const toDraft = (r: DateSpotRow): Draft => ({
   name: r.name, city: r.city, region: r.region, category: r.category, vibe: r.vibe,
   address: r.address ?? '', google_maps_url: r.google_maps_url ?? '', website_url: r.website_url ?? '', phone: r.phone ?? '',
   kosher: r.kosher == null ? '' : r.kosher ? 'yes' : 'no',
+  kashrut_body: r.kashrut_body ?? '', kashrut_checked_on: r.kashrut_checked_on ?? '',
   price_min: r.price_min == null ? '' : String(r.price_min), price_max: r.price_max == null ? '' : String(r.price_max), suitable_dates: r.suitable_dates ?? [], is_published: r.is_published, is_sponsored: r.is_sponsored,
   sponsor_until: r.sponsor_until ?? '', admin_notes: r.admin_notes ?? '',
 })
@@ -117,6 +120,9 @@ export default function DateSpotsAdminPage({ params: { locale } }: { params: { l
     if (!draft.name.trim() || !draft.city.trim()) return setError(he ? 'שם ועיר הם שדות חובה.' : 'Name and city are required.')
     if (draft.google_maps_url && !isHttp(draft.google_maps_url)) return setError(he ? 'קישור המפה חייב להתחיל ב-https://' : 'Map link must start with https://')
     if (draft.website_url && !isHttp(draft.website_url)) return setError(he ? 'קישור האתר חייב להתחיל ב-https://' : 'Website link must start with https://')
+    if (draft.kosher === 'yes' && (!draft.kashrut_body.trim() || !draft.kashrut_checked_on)) {
+      return setError(he ? 'כדי לסמן "כשר" צריך למלא גם את גוף ההשגחה וגם את תאריך הבדיקה. אחרת האתר לא יציג כשרות.' : 'To mark "Kosher" fill in both the certifying body and the date it was checked. Otherwise the site shows no kashrut.')
+    }
     if (draft.price_min !== '' && draft.price_max !== '' && Number(draft.price_min) > Number(draft.price_max)) return setError(he ? 'המחיר ההתחלתי גדול מהמחיר העליון.' : 'The lowest price is higher than the highest.')
     const payload = {
       name: draft.name.trim(),
@@ -129,6 +135,8 @@ export default function DateSpotsAdminPage({ params: { locale } }: { params: { l
       website_url: draft.website_url.trim() || null,
       phone: draft.phone.trim() || null,
       kosher: draft.kosher === '' ? null : draft.kosher === 'yes',
+      kashrut_body: draft.kosher === 'yes' ? draft.kashrut_body.trim() || null : null,
+      kashrut_checked_on: draft.kosher === 'yes' && draft.kashrut_checked_on ? draft.kashrut_checked_on : null,
       price_min: draft.price_min === '' ? null : Number(draft.price_min),
       price_max: draft.price_max === '' ? null : Number(draft.price_max),
       ...(draft.price_min !== '' || draft.price_max !== '' ? { price_range: null } : {}),
@@ -260,6 +268,14 @@ export default function DateSpotsAdminPage({ params: { locale } }: { params: { l
                   <option value="yes">{he ? 'כשר' : 'Kosher'}</option>
                   <option value="no">{he ? 'לא כשר' : 'Not kosher'}</option>
                 </select></div>
+              {draft.kosher === 'yes' && (
+                <>
+                  <div className="flex flex-col gap-1.5"><label className={label}>{he ? 'גוף ההשגחה (חובה)' : 'Certifying body (required)'}</label>
+                    <input className={input} value={draft.kashrut_body} maxLength={80} placeholder={he ? 'למשל: רבנות העיר, בד״ץ...' : 'e.g. city rabbinate'} onChange={(e) => set('kashrut_body', e.target.value)} /></div>
+                  <div className="flex flex-col gap-1.5"><label className={label}>{he ? 'תאריך הבדיקה האחרונה (חובה)' : 'Date last checked (required)'}</label>
+                    <input className={input} type="date" dir="ltr" value={draft.kashrut_checked_on} max={new Date().toISOString().slice(0, 10)} onChange={(e) => set('kashrut_checked_on', e.target.value)} /></div>
+                </>
+              )}
               <div className="flex flex-col gap-1.5"><label className={label}>{he ? 'טווח מחירים (ש"ח לאדם)' : 'Price range (NIS per person)'}</label>
                 <div className="flex items-center gap-2">
                   <input className={input} dir="ltr" inputMode="numeric" placeholder={he ? 'מ-' : 'from'} value={draft.price_min} maxLength={4}

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import type { RegistrationForm } from '@/constants/registrationForms'
-import { PACKAGES, packageLevel, type PackageLevel } from '@/constants/packages'
+import { FREE_START_HE, PACKAGES, packageLevel, type PackageLevel } from '@/constants/packages'
 import { PackageCards } from '@/components/packages/PackageCards'
 import { TallyRegistrationForm } from './TallyRegistrationForm'
 
@@ -58,7 +58,7 @@ export function RegistrationWithPackages({ form, endpoint }: { form: Registratio
           <p className="font-bold text-sm text-burgundy-500">שלב 1 מתוך 2</p>
           <h2 className="text-5xl sm:text-6xl leading-none text-navy-800">בוחרים חבילה</h2>
           <p className="text-navy-700 text-lg max-w-2xl leading-snug">
-            כל חבילה כוללת את כל מה שיש בחבילה שלפניה, ומוסיפה עוד. מתחילים בחינם, או בוחרים חבילה עם ליווי אישי.
+            כל חבילה כוללת את כל מה שיש בחבילה שלפניה, ומוסיפה עוד. {FREE_START_HE} אפשר גם לבחור חבילה עם ליווי אישי.
           </p>
           <p className="rounded-2xl bg-amber-50 text-amber-800 ring-1 ring-amber-200 text-sm font-semibold px-4 py-3 max-w-2xl">
             התשלום עדיין לא מחובר באתר. חבילה בתשלום מתחילה אחרי שנחזור אליכם עם פרטי התשלום, ועד אז הפרופיל נפתח בחבילה 1.

@@ -26,8 +26,9 @@ export const CLOSING_HE = 'סגירת ווארט: החיוב החודשי נעצ
 export const CLOSING_EN = 'Closing a vort: the monthly charge stops. On the one-time track, the balance for the full months remaining is deducted from that side’s matchmaking fee. Any amount above the matchmaking fee expires.'
 
 /**
- * TODO (owner decision needed, do NOT publish as final wording and do not invent binding text).
- * Keep the terms page structured so the final wording can be inserted here after a decision and legal advice.
+ * TODO(owner): decisions still open with the advisor. Do NOT publish as final wording and do not invent binding text.
+ * Cancellation and refund (the first item) is the main one. The terms page does not show these on purpose.
+ * Once decided, put the final wording in `draftHe` (rename it) and render it in the terms page, section 3.
  */
 export const PENDING_POLICIES: { key: string; titleHe: string; draftHe: string }[] = [
   {

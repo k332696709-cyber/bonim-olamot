@@ -1,3 +1,6 @@
+import { FREE_START_EN, FREE_START_HE, SUPPORT_SCOPE_EN, SUPPORT_SCOPE_HE } from '@/constants/packages'
+import { CONTACT_DETAILS_EN, CONTACT_DETAILS_HE, OTHER_SIDE_SEES_EN, OTHER_SIDE_SEES_HE } from '@/constants/privacy'
+
 export type BotAction = 'form_male' | 'form_female' | 'form_matchmaker' | 'contact' | null
 
 export interface BotReply {
@@ -7,18 +10,18 @@ export interface BotReply {
 
 export const BOT_ACTIONS: BotAction[] = ['form_male', 'form_female', 'form_matchmaker', 'contact', null]
 
-/** Facts the bot may state. Taken from the site's own About page; nothing else is promised. */
-export const BOT_FACTS_HE = `בונים עולמות הוא ארגון שידוכים מקצועי לקהילה החרדית בישראל.
-תהליך: 1) הרשמה ויצירת פרופיל באמצעות שאלון מפורט. 2) שדכן או שדכנית סוקרים את הפרופיל ומתאימים מועמדים. 3) הצעת שידוך מוצגת לשני הצדדים בדיסקרטיות ובכבוד, וכל הכרעה היא בידי המועמד או המועמדת. 4) ליווי עד לסיום.
-פרטיות: פרטי המועמדים מוגנים, ומידע אישי לא מועבר לשום גורם ללא הסכמה מפורשת.
+/** Facts the bot may state. Taken from the site's own pages; nothing else is promised. */
+export const BOT_FACTS_HE = `בונים עולמות הוא ארגון שידוכים לקהילה החרדית בישראל.
+תהליך: 1) הרשמה ויצירת פרופיל באמצעות שאלון מפורט. 2) שדכן או שדכנית סוקרים את הפרופיל ובודקים אילו מועמדים עשויים להתאים. 3) הצעת שידוך מוצגת לשני הצדדים בכבוד, וכל הכרעה היא בידי המועמד או המועמדת. 4) ליווי לפי החבילה שנבחרה. ${SUPPORT_SCOPE_HE} השירות מתחייב לתהליך ולליווי, לא למספר הצעות ולא לסגירת שידוך.
+פרטיות: ${OTHER_SIDE_SEES_HE} ${CONTACT_DETAILS_HE}
 הרשמה: יש טופס נפרד למיועדים ולמיועדות, וגם הרשמה לשדכנים ולשדכניות.
-אין מידע על מחירים. לשאלות נוספות אפשר ליצור קשר דרך עמוד "צור קשר".`
+מחיר: ${FREE_START_HE} ליווי אישי הוא חבילות בתשלום שבוחרים בהרשמה, והתשלום עדיין לא מחובר באתר. לשאלות נוספות אפשר ליצור קשר דרך עמוד "צור קשר".`
 
-export const BOT_FACTS_EN = `Bonim Olamot is a professional matchmaking organization serving the Haredi community in Israel.
-Process: 1) Register and create a profile via a detailed questionnaire. 2) A matchmaker reviews the profile and finds compatible candidates. 3) A proposal is presented to both sides with discretion and respect, and every decision belongs to the candidate. 4) Support until a successful conclusion.
-Privacy: candidate details are protected and personal information is never shared without explicit consent.
+export const BOT_FACTS_EN = `Bonim Olamot is a matchmaking organization serving the Haredi community in Israel.
+Process: 1) Register and create a profile via a detailed questionnaire. 2) A matchmaker reviews the profile and checks which candidates may be a fit. 3) A proposal is presented to both sides with respect, and every decision belongs to the candidate. 4) Support according to the chosen package. ${SUPPORT_SCOPE_EN} The service commits to a process and support, not to a number of proposals or to closing a match.
+Privacy: ${OTHER_SIDE_SEES_EN} ${CONTACT_DETAILS_EN}
 Registration: separate forms for men and for women, plus matchmaker registration.
-There is no pricing information. For anything else, use the "Contact" page.`
+Price: ${FREE_START_EN} Personal guidance is paid packages chosen at registration, and online payment is not connected yet. For anything else, use the "Contact" page.`
 
 const has = (t: string, words: string[]) => words.some((w) => t.includes(w))
 
@@ -72,8 +75,8 @@ export function ruleReply(text: string, he: boolean): BotReply {
     return {
       action: null,
       reply: he
-        ? 'הדיסקרטיות היא ערך יסוד אצלנו. פרטי המועמדים מוגנים, ומידע אישי לא מועבר לשום גורם ללא הסכמה מפורשת.'
-        : 'Discretion is a core value for us. Candidate details are protected and personal information is never shared without explicit consent.',
+        ? `אנחנו שומרים על פרטי המועמדים. ${OTHER_SIDE_SEES_HE} ${CONTACT_DETAILS_HE}`
+        : `We look after candidates’ details. ${OTHER_SIDE_SEES_EN} ${CONTACT_DETAILS_EN}`,
     }
   }
 
@@ -81,8 +84,8 @@ export function ruleReply(text: string, he: boolean): BotReply {
     return {
       action: null,
       reply: he
-        ? 'התהליך בארבעה שלבים: 1) הרשמה ויצירת פרופיל. 2) שדכן או שדכנית סוקרים את הפרופיל ומתאימים מועמדים. 3) הצעה מוצגת לשני הצדדים בדיסקרטיות, וההכרעה תמיד בידך. 4) ליווי עד לסיום. רוצה שאשלח לך את טופס ההרשמה?'
-        : 'Four steps: 1) Register and create a profile. 2) A matchmaker reviews it and finds compatible candidates. 3) A proposal is presented to both sides discreetly, and the decision is always yours. 4) Support until the end. Shall I send you the registration form?',
+        ? 'התהליך בארבעה שלבים: 1) הרשמה ויצירת פרופיל. 2) שדכן או שדכנית סוקרים את הפרופיל ובודקים אילו מועמדים עשויים להתאים. 3) הצעה מוצגת לשני הצדדים בכבוד, וההכרעה תמיד בידך. 4) ליווי לפי החבילה: ' + SUPPORT_SCOPE_HE + ' רוצה שאשלח לך את טופס ההרשמה?'
+        : 'Four steps: 1) Register and create a profile. 2) A matchmaker reviews it and checks which candidates may be a fit. 3) A proposal is presented to both sides with respect, and the decision is always yours. 4) Support by package: ' + SUPPORT_SCOPE_EN + ' Shall I send you the registration form?',
     }
   }
 
@@ -90,8 +93,8 @@ export function ruleReply(text: string, he: boolean): BotReply {
     return {
       action: 'contact',
       reply: he
-        ? 'אין לי כאן מידע על עלויות. את השאלה הזו כדאי לברר ישירות עם הצוות דרך עמוד צור קשר.'
-        : 'I don’t have pricing information here. It’s best to ask the team directly via the Contact page.',
+        ? `${FREE_START_HE} ליווי אישי מתחיל בחבילות בתשלום, ובוחרים אותן בהרשמה. התשלום עדיין לא מחובר באתר. פרטים נוספים אפשר לברר דרך עמוד צור קשר.`
+        : `${FREE_START_EN} Personal guidance starts with the paid packages, chosen when you register. Online payment is not connected yet. For more details, use the Contact page.`,
     }
   }
 

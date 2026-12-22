@@ -5,10 +5,10 @@ import { Showcase } from '@/components/home/Showcase'
 import { HowItWorks } from '@/components/home/HowItWorks'
 import { Reveal } from '@/components/home/Reveal'
 import { WordBand } from '@/components/home/WordBand'
-import { IntroSplash } from '@/components/home/IntroSplash'
 import { ContactRise } from '@/components/home/ContactRise'
 import { Faq } from '@/components/home/Faq'
 import { getT } from '@/lib/i18n/translations'
+import { FREE_START_EN, FREE_START_HE } from '@/constants/packages'
 import { fetchPublishedSpots } from '@/lib/dateSpots'
 import { CATEGORY_LABELS } from '@/types/dateSpots'
 
@@ -30,9 +30,7 @@ export default async function HomePage({ params: { locale } }: { params: { local
 
   return (
     <div className="flex flex-col" dir={isHe ? 'rtl' : 'ltr'}>
-      <IntroSplash title={isHe ? 'בונים עולמות' : 'Bonim Olamot'} subtitle={isHe ? 'אתר שידוכים מתקדם לקהילה החרדית' : 'Advanced matchmaking for the Haredi community'} />
-
-      {/* ══ 1. Hero: one flat field in the brand blue ═══════════════════════════ */}
+            {/* ══ 1. Hero: one flat field in the brand blue ═══════════════════════════ */}
       <section className="relative overflow-hidden hero-dark text-white px-4 pt-16 pb-20 sm:pt-24 sm:pb-28">
         <div className="relative max-w-6xl mx-auto">
           <p className="font-bold text-sm sm:text-sm text-white/70 border-b border-white/25 pb-3 mb-10 sm:mb-14">
@@ -46,8 +44,8 @@ export default async function HomePage({ params: { locale } }: { params: { local
 
           <p className="mt-8 max-w-lg text-lg sm:text-xl leading-snug text-white/90">
             {isHe
-              ? 'ארגון בונים עולמות: הרשמה פשוטה, שדכנים מקצועיים והתאמה חכמה. הכל במקום אחד.'
-              : 'Bonim Olamot: simple registration, professional matchmakers and smart matching, all in one place.'}
+              ? 'ארגון בונים עולמות: הרשמה פשוטה, שדכנים שמלווים את התהליך וכלים חכמים להתאמה. הכל במקום אחד.'
+              : 'Bonim Olamot: simple registration, matchmakers who guide the process, and smart tools for matching, all in one place.'}
           </p>
 
           <div className="mt-8"><MyProposalsButton locale={locale} /></div>
@@ -73,12 +71,14 @@ export default async function HomePage({ params: { locale } }: { params: { local
             </Link>
           </div>
 
+          <p className="mt-6 max-w-xl text-sm sm:text-base leading-snug text-white/75">{isHe ? FREE_START_HE : FREE_START_EN}</p>
+
           {/* one round sticker per page: the only circle on the site */}
           <div
             className="hidden sm:flex absolute bottom-2 end-4 lg:end-10 w-36 h-36 rounded-full bg-burgundy-400 text-white items-center justify-center text-center text-xl leading-tight -rotate-12 font-display"
             aria-hidden="true"
           >
-            {isHe ? <>להתחיל<br />בחינם</> : <>Start<br />free</>}
+            {isHe ? <>הרשמה<br />חינם</> : <>Free<br />sign-up</>}
           </div>
         </div>
       </section>

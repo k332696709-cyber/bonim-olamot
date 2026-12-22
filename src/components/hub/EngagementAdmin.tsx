@@ -8,6 +8,8 @@ interface Row {
   id: string; status: 'pending' | 'published' | 'hidden'; source: string; engaged_on: string
   groom_name: string; groom_father: string | null; groom_community: string | null; groom_city: string | null
   bride_name: string; bride_father: string | null; bride_community: string | null; bride_city: string | null
+  consent_confirmed_at: string | null; verified_at: string | null
+  submitter: { name: string; contact: string; relation: string } | null
 }
 
 async function authed(path: string, init: RequestInit = {}) {
@@ -23,6 +25,7 @@ const STATUS_HE = { pending: 'ממתינה לאישור', published: 'מפורס
 /** Engagement announcements for the matchmakers: approve, hide, delete, and fill in what is missing. */
 export function EngagementAdmin() {
   const [rows, setRows] = useState<Row[] | null>(null)
+  const [isAdmin, setIsAdmin] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState<string | null>(null)
   const [edits, setEdits] = useState<Record<string, Partial<Row>>>({})
@@ -31,7 +34,9 @@ export function EngagementAdmin() {
     try {
       const res = await authed('/api/matchmaker/engagements')
       if (!res.ok) throw new Error('bad')
-      setRows((await res.json()).engagements ?? [])
+      const json = await res.json()
+      setRows(json.engagements ?? [])
+      setIsAdmin(!!json.isAdmin)
     } catch {
       setError('לא הצלחנו לטעון את המודעות.')
     }
@@ -67,7 +72,7 @@ export function EngagementAdmin() {
       <div>
         <h2 className="text-xl font-bold text-navy-800">מודעות מאורסים</h2>
         <p className="text-sm text-navy-400">
-          {'מודעה מופיעה בדף הבית רק אחרי שמפרסמים אותה. כששידוך מגיע ל"סגירת ווארט" נוצרת מודעה לאישור, ואפשר להשלים בה שם אב וחסידות.'}
+          {'מודעה מופיעה באתר רק אחרי שלושה שלבים: השולח אישר שבני הזוג מסכימים, איש צוות בדק עם בני הזוג וסימן "נבדק", ומנהל האתר פרסם. כששידוך מגיע ל"סגירת ווארט" נוצרת מודעה, וגם אותה צריך לבדוק עם בני הזוג.'}
           {pending > 0 && <span className="font-semibold text-burgundy-600"> {pending} ממתינות.</span>}
         </p>
       </div>
@@ -84,6 +89,15 @@ export function EngagementAdmin() {
               </span>
             </div>
             <p className="text-xs text-navy-400">{hebrewDate(r.engaged_on)}</p>
+            <div className="rounded-xl bg-sand px-3 py-2 text-sm text-navy-700 flex flex-col gap-1">
+              {r.submitter
+                ? <p>נשלחה על ידי <strong>{r.submitter.name}</strong> ({r.submitter.relation}), ליצירת קשר: <span dir="ltr">{r.submitter.contact}</span></p>
+                : <p>{r.source === 'match' ? 'נוצרה אוטומטית משידוך שנסגר: אין שולח, וצריך לבדוק עם בני הזוג.' : 'אין פרטי שולח.'}</p>}
+              <p>{r.consent_confirmed_at ? '✓ השולח אישר שבני הזוג מסכימים לפרסום.' : 'אין אישור כתוב של השולח על הסכמת בני הזוג.'}</p>
+              <p className={r.verified_at ? 'font-semibold text-green-700' : 'font-semibold text-burgundy-600'}>
+                {r.verified_at ? '✓ נבדק מול בני הזוג' : 'עדיין לא נבדק מול בני הזוג'}
+              </p>
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {field(r, 'groom_name', 'שם החתן')}
               {field(r, 'bride_name', 'שם הכלה')}
@@ -99,9 +113,17 @@ export function EngagementAdmin() {
                 <button type="button" disabled={busy === r.id} onClick={() => act(r.id, { fields: edits[r.id] }).then(() => setEdits((s) => { const n = { ...s }; delete n[r.id]; return n }))}
                   className="h-10 px-5 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-xs font-bold disabled:opacity-60">שמירת שינויים</button>
               )}
-              {r.status !== 'published' && (
+              {r.status !== 'published' && !r.verified_at && (
+                <button type="button" disabled={busy === r.id}
+                  onClick={() => { if (window.confirm('לסמן שבדקתם עם בני הזוג, והם מסכימים לפרסום המודעה?')) act(r.id, { verified: true }) }}
+                  className="h-10 px-5 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-xs font-bold disabled:opacity-60">סימון: נבדק מול בני הזוג</button>
+              )}
+              {r.status !== 'published' && r.verified_at && isAdmin && (
                 <button type="button" disabled={busy === r.id} onClick={() => act(r.id, { status: 'published' })}
-                  className="h-10 px-5 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white text-xs font-bold disabled:opacity-60">פרסום בדף הבית</button>
+                  className="h-10 px-5 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white text-xs font-bold disabled:opacity-60">פרסום באתר</button>
+              )}
+              {r.status !== 'published' && r.verified_at && !isAdmin && (
+                <span className="self-center text-xs font-semibold text-navy-500">ממתינה לאישור מנהל האתר</span>
               )}
               {r.status === 'published' && (
                 <button type="button" disabled={busy === r.id} onClick={() => act(r.id, { status: 'hidden' })}

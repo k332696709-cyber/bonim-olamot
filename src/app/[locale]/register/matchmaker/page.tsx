@@ -1,5 +1,8 @@
+import { pageTitle } from '@/lib/seo'
 import { PageHero } from '@/components/layout/PageHero'
 import { MatchmakerRegistrationForm } from '@/components/forms/MatchmakerRegistrationForm'
+
+export const generateMetadata = pageTitle("הרשמת שדכנים", "Matchmaker registration", "בקשת הצטרפות לרשת השדכנים. המנהל מאשר כל בקשה.", "A request to join the matchmakers' network. The administrator approves every request.")
 
 export default function MatchmakerRegisterPage({ params: { locale } }: { params: { locale: string } }) {
   const he = locale === 'he'

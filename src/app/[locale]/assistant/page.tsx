@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { AssistantFullPage } from '@/components/home/AssistantFullPage'
 
 export const metadata: Metadata = {
-  title: 'העוזר החכם – בונים עולמות',
+  title: 'העוזר החכם: שאלות על האתר – בונים עולמות',
   description: 'שואלים את העוזר החכם על התהליך והפרטיות, ומקבלים ישר את טופס ההרשמה.',
 }
 

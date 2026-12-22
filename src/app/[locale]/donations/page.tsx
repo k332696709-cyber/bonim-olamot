@@ -1,32 +1,14 @@
+import { pageTitle } from '@/lib/seo'
 import Link from 'next/link'
 import { PHONE_NUMBER, WHATSAPP_NUMBER } from '@/constants/contact'
-import { PAYMENT_PURPOSE_EN, PAYMENT_PURPOSE_HE } from '@/constants/packages'
+import { DONATION_PURPOSE_EN, DONATION_PURPOSE_HE } from '@/constants/packages'
+
+// TODO(owner): do not add claims about a legal entity (עמותה / מלכ"ר), tax-deductible receipts (סעיף 46), annual
+// reports or specific uses of funds until the owner and the advisor approve exact wording.
+export const generateMetadata = pageTitle("תרומות", "Donations", "אפשרויות לתמוך בפעילות ובליווי.", "Ways to support the activity and guidance.")
 
 export default function DonationsPage({ params: { locale } }: { params: { locale: string } }) {
   const isHe = locale === 'he'
-
-  const causes = [
-    {
-      icon: '',
-      title: isHe ? 'סיוע לחתן וכלה' : 'Support for Chatan & Kallah',
-      desc: isHe ? 'עזרה לזוגות מתחתנים במצב כלכלי קשה' : 'Help for couples getting married in financial difficulty',
-    },
-    {
-      icon: '',
-      title: isHe ? 'פעילות הקהילה' : 'Community Activities',
-      desc: isHe ? 'מימון אירועי שידוכים וכנסי הכרות' : 'Funding matchmaking events and introduction conferences',
-    },
-    {
-      icon: '',
-      title: isHe ? 'הכשרת שדכנים' : 'Matchmaker Training',
-      desc: isHe ? 'הכשרה מקצועית לשדכנים חדשים' : 'Professional training for new matchmakers',
-    },
-    {
-      icon: '',
-      title: isHe ? 'ייעוץ זוגי' : 'Couples Counseling',
-      desc: isHe ? 'מימון ייעוץ לזוגות זקוקים' : 'Funding counseling for couples in need',
-    },
-  ]
 
   return (
     <div className="min-h-[calc(100vh-4rem)] bg-sand" dir={isHe ? 'rtl' : 'ltr'}>
@@ -34,12 +16,12 @@ export default function DonationsPage({ params: { locale } }: { params: { locale
       {/* Hero */}
       <div className="hero-burgundy text-white text-center px-4 py-16 sm:py-20">
         <h1 className="text-3xl sm:text-4xl font-serif font-bold mb-3">
-          {isHe ? 'תרומה לארגון בונים עולמות' : 'Donate to Bonim Olamot'}
+          {isHe ? 'תרומה לבונים עולמות' : 'Donate to Bonim Olamot'}
         </h1>
         <p className="text-burgundy-200 text-base sm:text-lg max-w-xl mx-auto">
           {isHe
-            ? 'כל תרומה עוזרת לנו לבנות עולמות חדשים ולשמח לבבות'
-            : 'Every donation helps us build new worlds and bring joy to hearts'}
+            ? 'תודה על הרצון לתמוך בפעילות ובליווי.'
+            : 'Thank you for wanting to support the activity and the guidance.'}
         </p>
       </div>
 
@@ -50,23 +32,13 @@ export default function DonationsPage({ params: { locale } }: { params: { locale
           <div className="flex flex-col gap-6">
             <div>
               <h2 className="text-xl font-bold text-navy-700 font-serif mb-1">
-                {isHe ? 'לאן הולכת תרומתך?' : 'Where does your donation go?'}
+                {isHe ? 'למה מיועדת התרומה' : 'What a donation is for'}
               </h2>
               <p className="text-sm text-gray-500">
-                {isHe ? PAYMENT_PURPOSE_HE : PAYMENT_PURPOSE_EN}
+                {isHe ? DONATION_PURPOSE_HE : DONATION_PURPOSE_EN}
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {causes.map((c) => (
-                <div key={c.title} className="bg-white rounded-2xl border border-gray-100 px-5 py-4 flex gap-3 items-start">
-                  <div>
-                    <p className="text-sm font-semibold text-navy-700">{c.title}</p>
-                    <p className="text-xs text-gray-400 mt-0.5 leading-relaxed">{c.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
 
           {/* Right — online donations are not open yet: no card details are collected on this site */}

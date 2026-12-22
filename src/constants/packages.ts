@@ -28,14 +28,26 @@ export interface PackageInfo {
   price: PackagePrice
 }
 
-/** Every paid package covers this many months. */
+/** Every paid package covers this many months ("half a year" in the wording below). */
 export const PACKAGE_PERIOD_MONTHS = 6
+
+/** Package 1: a one-time fee for activating the file, credited in full on an upgrade within the period. */
+export const ACTIVATION_FEE = 100
+
+/**
+ * The one true sentence about what is free and what is not. Use it, word for word, wherever the site says
+ * that registration is free, so that no page says "free" without the activation fee next to it.
+ */
+export const FREE_START_HE = `הרשמה ופתיחת כרטיס חינם. הפעלת תיק: ${ACTIVATION_FEE} ₪ חד-פעמי, מזוכה במלואו בשדרוג תוך חצי שנה.`
+export const FREE_START_EN = `Registration and opening a profile card are free. File activation: ${ACTIVATION_FEE} ₪ one-time, credited in full when you upgrade within half a year.`
 
 /** One extra mentor meeting, beyond what a package includes, in shekels. */
 export const EXTRA_MENTOR_MEETING_PRICE = 290
 
 /** Safe wording for what a payment is for. Do not promise tax recognition or public-institution status here. */
 export const PAYMENT_PURPOSE_HE = 'התשלום מיועד להמשך פעילות הארגון והליווי.'
+export const DONATION_PURPOSE_HE = 'התרומה מיועדת להמשך הפעילות והליווי.'
+export const DONATION_PURPOSE_EN = 'A donation goes toward continued activity and guidance.'
 export const PAYMENT_PURPOSE_EN = 'The payment goes toward the organization’s continued activity and guidance.'
 
 /** Shown wherever prices are shown, until payment is connected. */
@@ -58,6 +70,14 @@ export const SERVICE_LIMITS_EN = [
 export const SERVICE_PROMISE_HE = 'השירות מתחייב לתהליך וללוות אותך, ולא למספר הצעות ולא לסגירת שידוך.'
 export const SERVICE_PROMISE_EN = 'The service commits to a process and support, not to a number of proposals or to closing a match.'
 
+/** How long the support lasts: one wording everywhere (never "until the end" or "until the wedding"). */
+export const SUPPORT_SCOPE_HE = 'הליווי נמשך עד תום החבילה או עד הווארט, המוקדם מביניהם.'
+export const SUPPORT_SCOPE_EN = 'Support lasts until the end of the package or until the vort, whichever comes first.'
+
+/** Equal respect for everyone; the scope of service and promotion follow the package. No promise of identical service. */
+export const RESPECT_HE = 'כל מועמד ומועמדת זוכים ליחס מכבד ולשיח הוגן, ללא אפליה על בסיס מוצא או מצב כלכלי. היקף השירות נקבע לפי החבילה שנבחרה: חבילות גבוהות יותר כוללות עדיפות בבדיקה ובמענה, ותווית VIP או VIP פלוס. כך הוא מפורט בחבילות.'
+export const RESPECT_EN = 'Every candidate gets respectful, fair treatment, without discrimination based on origin or financial status. The scope of service follows the chosen package: higher packages include priority in review and in answers, and a VIP or VIP plus label, as listed in the packages.'
+
 /** How many days a VIP profile may go without a matchmaker's attention before a reminder pops up. */
 export const CARE_INTERVAL_DAYS = 14
 
@@ -66,8 +86,8 @@ export const PACKAGES: PackageInfo[] = [
     level: 1,
     nameHe: 'חבילה 1 · בסיס',
     nameEn: 'Package 1 · Basic',
-    taglineHe: 'הרשמה חינם. הכניסה לעולם השידוכים.',
-    taglineEn: 'Free registration. Your way into matchmaking.',
+    taglineHe: 'הרשמה ופתיחת כרטיס חינם. הכניסה לעולם השידוכים.',
+    taglineEn: 'Registration and a profile card are free. Your way into matchmaking.',
     addsHe: [
       'פתיחת כרטיס רזומה',
       'מפת התאמות AI מהעוזר החכם',
@@ -84,7 +104,7 @@ export const PACKAGES: PackageInfo[] = [
     ],
     shortHe: ['כרטיס רזומה ומפת התאמות AI', 'עבודה מול שדכן: הצעות והתכתבות', 'שיחת התקדמות חודשית של 20 דקות', 'מקומות לדייט: חיפוש וביקורות'],
     shortEn: ['Profile card and AI match map', 'Work with a matchmaker: proposals and messages', 'A monthly 20-minute progress call', 'Date places: search and reviews'],
-    price: { activation: 100 },
+    price: { activation: ACTIVATION_FEE },
   },
   {
     level: 2,
@@ -169,13 +189,18 @@ export function packagePriceLines(pkg: PackageInfo, he: boolean): { main: string
   const fmt = (n?: number) => (n ?? 0).toLocaleString('en-US')
   if (activation !== undefined) {
     return he
-      ? { main: 'הרשמה חינם', sub: `הפעלת תיק: ${activation} ₪ חד-פעמי, מתקזז במלואו בשדרוג תוך ${months} חודשים` }
-      : { main: 'Free registration', sub: `File activation: ${activation} ₪ one-time, credited in full when you upgrade within ${months} months` }
+      ? { main: 'הרשמה וכרטיס חינם', sub: `הפעלת תיק: ${activation} ₪ חד-פעמי, מזוכה במלואו בשדרוג תוך חצי שנה` }
+      : { main: 'Registration and card: free', sub: `File activation: ${activation} ₪ one-time, credited in full when you upgrade within half a year` }
   }
+  // The monthly track is a commitment for the whole period, so its real price is the total for the period.
+  const total = fmt((monthly ?? 0) * months)
   return he
-    ? { main: `${fmt(oneTime)} ₪`, sub: `חד-פעמי ל-${months} חודשים, או ${monthly} ₪ לחודש בהתחייבות ל-${months} חודשים` }
-    : { main: `${fmt(oneTime)} ₪`, sub: `One-time for ${months} months, or ${monthly} ₪ a month with a ${months}-month commitment` }
+    ? { main: `${fmt(oneTime)} ₪`, sub: `חד-פעמי ל-${months} חודשים, או ${monthly} ₪ לחודש בהתחייבות ל-${months} חודשים (סה״כ ${total} ₪)` }
+    : { main: `${fmt(oneTime)} ₪`, sub: `One-time for ${months} months, or ${monthly} ₪ a month with a ${months}-month commitment (${total} ₪ in total)` }
 }
+
+/** What the monthly track adds up to over the whole period, in shekels. */
+export const packageMonthlyTotal = (pkg: PackageInfo) => (pkg.price.monthly ?? 0) * PACKAGE_PERIOD_MONTHS
 
 /** Normalises whatever the database returned into a valid level (anything unknown is the free package). */
 export function packageLevel(v: unknown): PackageLevel {

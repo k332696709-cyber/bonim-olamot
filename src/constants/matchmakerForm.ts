@@ -15,7 +15,7 @@ export const SPECIALTIES = [
   { value: 'chabad',         he: 'חב"ד',             en: 'Chabad' },
   { value: 'modern',        he: 'מודרניים',         en: 'Modern' },
   { value: 'open',          he: 'פתוחים',           en: 'Open-minded' },
-  { value: 'chaniukim',     he: 'חניוקים',          en: 'Chanukim' },
+  { value: 'chaniukim',     he: 'חניכי ישיבות',      en: 'Yeshiva students' },
   { value: 'academic',       he: 'אקדמאים',          en: 'Academics' },
   { value: 'abroad',         he: 'שידוכים מחו"ל',    en: 'From abroad' },
   { value: 'converts',       he: 'גרים',             en: 'Converts' },

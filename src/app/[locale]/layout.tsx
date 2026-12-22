@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import '../globals.css'
 import { Secular_One, Assistant, IBM_Plex_Mono } from 'next/font/google'
 import { Header } from '@/components/layout/Header'
@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   title: 'בונים עולמות – שידוכים',
   description: 'אתר שידוכים לקהילה החרדית',
 }
+
+// viewport-fit=cover lets the page know the phone's safe areas (env(safe-area-inset-*)), used by the floating button.
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' }
 
 export default function LocaleLayout({
   children,

@@ -11,7 +11,7 @@ const daysIn = (year: number, month: number) => new Date(year || 2000, month, 0)
  * year, which a calendar makes slow. The value is "YYYY-MM-DD", or "" until all three are chosen.
  */
 export function DatePicker({
-  value, onChange, years, id, className = '', invalid,
+  value, onChange, years, id, className = '', invalid, max,
 }: {
   value: string
   onChange: (iso: string) => void
@@ -20,6 +20,8 @@ export function DatePicker({
   id?: string
   className?: string
   invalid?: boolean
+  /** The latest date that can be chosen, "YYYY-MM-DD". Later days and months are greyed out. */
+  max?: string
 }) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value)
   const [d, setD] = useState(m ? String(Number(m[3])) : '')
@@ -32,10 +34,16 @@ export function DatePicker({
     if (mm) { setD(String(Number(mm[3]))); setMo(String(Number(mm[2]))); setY(mm[1]) }
   }, [value])
 
+  const mx = max ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(max) : null
+  const [maxY, maxM, maxD] = mx ? [Number(mx[1]), Number(mx[2]), Number(mx[3])] : [9999, 12, 31]
+
   const push = (nd: string, nmo: string, ny: string) => {
     if (!nd || !nmo || !ny) return onChange('')
     const day = Math.min(Number(nd), daysIn(Number(ny), Number(nmo)))
-    onChange(`${ny}-${String(Number(nmo)).padStart(2, '0')}-${String(day).padStart(2, '0')}`)
+    const iso = `${ny}-${String(Number(nmo)).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+    // Never later than the latest allowed date: pull the parts back to it.
+    if (max && mx && iso > max) { setD(String(maxD)); setMo(String(maxM)); setY(String(maxY)); return onChange(max) }
+    onChange(iso)
   }
 
   const maxDay = mo ? daysIn(Number(y), Number(mo)) : 31
@@ -45,11 +53,11 @@ export function DatePicker({
     <div className="grid grid-cols-[1fr_1.6fr_1.2fr] gap-2" role="group" aria-label="תאריך">
       <select id={id} aria-label="יום" className={sel} value={d} onChange={(e) => { setD(e.target.value); push(e.target.value, mo, y) }}>
         <option value="">יום</option>
-        {Array.from({ length: maxDay }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}
+        {Array.from({ length: maxDay }, (_, i) => i + 1).map((n) => <option key={n} value={n} disabled={Number(y) === maxY && Number(mo) === maxM && n > maxD}>{n}</option>)}
       </select>
       <select aria-label="חודש" className={sel} value={mo} onChange={(e) => { setMo(e.target.value); push(d, e.target.value, y) }}>
         <option value="">חודש</option>
-        {MONTHS.map((name, i) => <option key={name} value={i + 1}>{name}</option>)}
+        {MONTHS.map((name, i) => <option key={name} value={i + 1} disabled={Number(y) === maxY && i + 1 > maxM}>{name}</option>)}
       </select>
       <select aria-label="שנה" className={sel} value={y} onChange={(e) => { setY(e.target.value); push(d, mo, e.target.value) }}>
         <option value="">שנה</option>

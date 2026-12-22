@@ -15,25 +15,26 @@ interface SpotFiltersProps {
   onChange:   (f: FilterState) => void
   totalShown: number
   totalAll:   number
+  /** Only categories and regions that have at least one place are offered. */
+  availableCategories: SpotCategory[]
+  availableRegions:    SpotRegion[]
   locale?:    string
 }
 
-export function SpotFilters({ filters, onChange, totalShown, totalAll, locale = 'he' }: SpotFiltersProps) {
+export function SpotFilters({ filters, onChange, totalShown, totalAll, availableCategories, availableRegions, locale = 'he' }: SpotFiltersProps) {
   const isHe = locale === 'he'
   const set = (patch: Partial<FilterState>) => onChange({ ...filters, ...patch })
 
   const CATEGORIES: Array<{ value: SpotCategory | 'all'; label: string }> = [
     { value: 'all',         label: isHe ? 'הכל' : 'All' },
-    { value: 'restaurant',  label: isHe ? CATEGORY_LABELS.restaurant.he  : CATEGORY_LABELS.restaurant.en },
-    { value: 'hotel_lobby', label: isHe ? CATEGORY_LABELS.hotel_lobby.he : CATEGORY_LABELS.hotel_lobby.en },
-    { value: 'park',        label: isHe ? CATEGORY_LABELS.park.he        : CATEGORY_LABELS.park.en },
-    { value: 'quiet',       label: isHe ? CATEGORY_LABELS.quiet.he       : CATEGORY_LABELS.quiet.en },
-    { value: 'other',       label: isHe ? CATEGORY_LABELS.other.he       : CATEGORY_LABELS.other.en },
+    ...(Object.keys(CATEGORY_LABELS) as SpotCategory[])
+      .filter((value) => availableCategories.includes(value))
+      .map((value) => ({ value, label: isHe ? CATEGORY_LABELS[value].he : CATEGORY_LABELS[value].en })),
   ]
 
   const REGIONS: Array<{ value: SpotRegion | 'all'; label: string }> = [
     { value: 'all', label: isHe ? 'כל הארץ' : 'All Regions' },
-    ...REGION_ORDER.map((value) => ({ value, label: isHe ? REGION_LABELS[value].he : REGION_LABELS[value].en })),
+    ...REGION_ORDER.filter((value) => availableRegions.includes(value)).map((value) => ({ value, label: isHe ? REGION_LABELS[value].he : REGION_LABELS[value].en })),
   ]
 
   const activeCategory = filters.category !== 'all' ? CATEGORY_LABELS[filters.category] : null

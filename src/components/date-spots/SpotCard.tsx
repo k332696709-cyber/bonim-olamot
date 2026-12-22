@@ -116,6 +116,21 @@ export function SpotCard({ spot, locale = 'he' }: SpotCardProps) {
 
   const cat = CATEGORY_LABELS[spot.category]
 
+  // "Kosher" only with the certifying body and the date it was checked; otherwise say to check on site.
+  // Places with no food (parks and the like) show nothing about kashrut.
+  const serves = spot.category === 'restaurant' || spot.category === 'hotel_lobby'
+  const kashrutLine: { text: string; verified: boolean } | null =
+    spot.kosher && spot.kashrutBody && spot.kashrutCheckedOn
+      ? {
+          verified: true,
+          text: isHe
+            ? `✓ כשר, בהשגחת ${spot.kashrutBody} (נבדק ב-${spot.kashrutCheckedOn.split('-').reverse().join('.')})`
+            : `✓ Kosher, supervised by ${spot.kashrutBody} (checked ${spot.kashrutCheckedOn})`,
+        }
+      : serves && spot.kosher !== false
+        ? { verified: false, text: isHe ? 'כשרות: יש לוודא במקום' : 'Kashrut: please check on site' }
+        : null
+
   const recompute = (list: DateSpot['reviews']) => {
     setLocalReviews(list)
     setLocalRating(list.length ? Math.round((list.reduce((sum, r) => sum + r.rating, 0) / list.length) * 10) / 10 : 0)
@@ -155,14 +170,8 @@ export function SpotCard({ spot, locale = 'he' }: SpotCardProps) {
             {isHe ? 'שותף' : 'Partner'}
           </span>
         )}
-        {spot.kosher !== undefined && (
-          <span className={`text-[10px] font-bold rounded-full px-2 py-0.5 ${
-            spot.kosher ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'
-          }`}>
-            {spot.kosher
-              ? (isHe ? '✓ כשר' : '✓ Kosher')
-              : (isHe ? 'לא כשר' : 'Not Kosher')}
-          </span>
+        {spot.kosher === false && (
+          <span className="text-[10px] font-bold rounded-full px-2 py-0.5 bg-gray-100 text-gray-500">{isHe ? 'לא כשר' : 'Not kosher'}</span>
         )}
         {spot.priceRange && (
           <span className="text-xs text-gray-500 ms-auto font-mono">{spot.priceRange}</span>
@@ -173,8 +182,12 @@ export function SpotCard({ spot, locale = 'he' }: SpotCardProps) {
       <div className="flex flex-col gap-3 px-5 py-4 flex-1">
         <div>
           <h3 className="text-base font-bold text-navy-800 leading-snug">{spot.name}</h3>
-          <p className="text-xs text-gray-500 mt-0.5">{spot.city}</p>
+          <p className="text-xs text-gray-500 mt-0.5">{spot.address ? `${spot.city}, ${spot.address}` : spot.city}</p>
         </div>
+
+        {kashrutLine && (
+          <p className={`text-xs ${kashrutLine.verified ? 'text-green-700 font-semibold' : 'text-gray-500'}`}>{kashrutLine.text}</p>
+        )}
 
         {localReviews.length > 0 && <StarDisplay rating={localRating} reviewCount={localReviews.length} size="sm" />}
 

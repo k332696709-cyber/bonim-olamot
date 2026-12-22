@@ -28,6 +28,7 @@ export default function LoginPage({ params: { locale } }: { params: { locale: st
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
   const [forgot, setForgot] = useState(false)
   const [resetSent, setResetSent] = useState(false)
   const [needsRegistration, setNeedsRegistration] = useState(false)
@@ -64,7 +65,7 @@ export default function LoginPage({ params: { locale } }: { params: { locale: st
       })
 
       if (authError || !authData.user) {
-        setError(isHe ? 'פרטי הכניסה שגויים. נסה שוב.' : 'Incorrect credentials. Please try again.')
+        setError(isHe ? 'פרטי הכניסה שגויים. נסו שוב.' : 'Incorrect credentials. Please try again.')
         return
       }
 
@@ -95,7 +96,7 @@ export default function LoginPage({ params: { locale } }: { params: { locale: st
 
       await supabase.auth.signOut()
       setError(isHe
-        ? 'החשבון עדיין לא אושר. אם נרשמת כשדכן או כשדכנית, הבקשה ממתינה לאישור מנהל המערכת.'
+        ? 'החשבון עדיין לא אושר. אם נרשמתם כשדכן או כשדכנית, הבקשה ממתינה לאישור מנהל האתר.'
         : 'This account is not approved yet. If you applied as a matchmaker, your request is waiting for the administrator.')
       return
 
@@ -155,14 +156,15 @@ export default function LoginPage({ params: { locale } }: { params: { locale: st
           <GoogleButton label={isHe ? 'כניסה עם גוגל' : 'Sign in with Google'} nextPath={`/${locale}/login`} />
           <form onSubmit={handleLogin} className="flex flex-col gap-4" dir={isHe ? 'rtl' : 'ltr'}>
             <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-medium text-gray-700">
+              <label htmlFor="login-email" className="text-sm font-medium text-gray-700">
                 {isHe ? 'כתובת דוא"ל' : 'Email address'}
               </label>
               <input
+                id="login-email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder={isHe ? 'שדכן@bonim-olamot.co.il' : 'matchmaker@bonim-olamot.co.il'}
+                placeholder="name@example.com"
                 className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm text-gray-700
                   placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-navy-300
                   focus:border-navy-400 transition"
@@ -173,20 +175,32 @@ export default function LoginPage({ params: { locale } }: { params: { locale: st
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-medium text-gray-700">
+              <label htmlFor="login-password" className="text-sm font-medium text-gray-700">
                 {isHe ? 'סיסמה' : 'Password'}
               </label>
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm text-gray-700
-                  placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-navy-300
-                  focus:border-navy-400 transition"
-                autoComplete="current-password"
-                required
-              />
+              <div className="relative">
+                <input
+                  id="login-password"
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full ps-4 pe-20 py-2.5 rounded-xl border border-gray-200 text-sm text-gray-700
+                    placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-navy-300
+                    focus:border-navy-400 transition"
+                  dir="ltr"
+                  autoComplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  aria-pressed={showPassword}
+                  className="absolute inset-y-0 end-0 px-4 text-xs font-semibold text-navy-600 hover:text-navy-800"
+                >
+                  {showPassword ? (isHe ? 'הסתרה' : 'Hide') : (isHe ? 'הצגה' : 'Show')}
+                </button>
+              </div>
             </div>
 
             {error && (
@@ -207,6 +221,16 @@ export default function LoginPage({ params: { locale } }: { params: { locale: st
               {isHe ? 'שכחתי סיסמה' : 'Forgot password?'}
             </button>
           </form>
+          <div className="border-t border-navy-100 pt-4 text-center text-sm text-navy-700">
+            <p className="mb-1">{isHe ? 'עדיין אין לכם חשבון? ההרשמה חינם.' : 'No account yet? Registration is free.'}</p>
+            <p>
+              <Link href={`/${locale}/register/male`} className="underline font-semibold">{isHe ? 'הרשמה למיועד' : 'Register: men'}</Link>
+              {' · '}
+              <Link href={`/${locale}/register/female`} className="underline font-semibold">{isHe ? 'הרשמה למיועדת' : 'Register: women'}</Link>
+              {' · '}
+              <Link href={`/${locale}/register/matchmaker`} className="underline font-semibold">{isHe ? 'הרשמה לשדכנים' : 'Matchmakers'}</Link>
+            </p>
+          </div>
           </div>
           )}
         </div>

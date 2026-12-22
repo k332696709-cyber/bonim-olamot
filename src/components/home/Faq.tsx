@@ -2,16 +2,27 @@
 
 import { useState } from 'react'
 import { Reveal } from './Reveal'
+import { CONTACT_DETAILS_EN, CONTACT_DETAILS_HE, DELETE_ACCOUNT_EN, DELETE_ACCOUNT_HE, OTHER_SIDE_SEES_EN, OTHER_SIDE_SEES_HE } from '@/constants/privacy'
+import { FREE_START_EN, FREE_START_HE, PACKAGES, PACKAGE_PERIOD_MONTHS, packageMonthlyTotal } from '@/constants/packages'
 import { FEE_SHORT_EN, FEE_SHORT_HE, FREEZE_EN, FREEZE_HE, CLOSING_EN, CLOSING_HE } from '@/constants/policies'
+
+// The paid packages, written from the single source of prices (constants/packages.ts), with the total for the period.
+const [, P2, P3, P4] = PACKAGES
+const fmt = (n: number) => n.toLocaleString('en-US')
+const priceHe = (p: typeof P2) => `${fmt(p.price.oneTime ?? 0)} ₪ חד-פעמי או ${p.price.monthly} ₪ לחודש (סה״כ ${fmt(packageMonthlyTotal(p))} ₪)`
+const priceEn = (p: typeof P2) => `${fmt(p.price.oneTime ?? 0)} ₪ one-time or ${p.price.monthly} ₪ a month (${fmt(packageMonthlyTotal(p))} ₪ in total)`
 
 const ITEMS: { q: [string, string]; a: [string, string] }[] = [
   {
     q: ['האם כולם רואים את הפרטים שלי?', 'Can everyone see my details?'],
-    a: ['לא. הפרטים המלאים נראים לשדכנים בלבד. מועמדים אחרים רואים רק מה שנחוץ להתאמה, ובלי טלפון, מייל ותאריך לידה.', 'No. Your full details are visible to matchmakers only. Other candidates see only what the match needs, without phone, email or date of birth.'],
+    a: [`לא. הפרטים המלאים נראים לשדכנים בלבד. ${OTHER_SIDE_SEES_HE} ${CONTACT_DETAILS_HE} הטבלה המלאה במדיניות הפרטיות.`, `No. Your full details are visible to matchmakers only. ${OTHER_SIDE_SEES_EN} ${CONTACT_DETAILS_EN} The full table is in the privacy policy.`],
   },
   {
     q: ['כמה עולה ההרשמה?', 'How much does registration cost?'],
-    a: ['ההרשמה בחינם. מי שרוצה ליווי אישי בוחר אחת מארבע החבילות בזמן ההרשמה: ליווי אישי 540 ₪ חד-פעמי או 99 ₪ לחודש, ליווי מורחב וקהילה 890 ₪ או 190 ₪ לחודש, יהלום 2,190 ₪ או 390 ₪ לחודש, לתקופה של 6 חודשים. התשלום עדיין לא מחובר באתר, ולכן בחירה בחבילה בתשלום נשלחת כבקשה ולא מחייבים אותך.', 'Registration is free. Anyone who wants personal guidance picks one of four packages when registering: personal guidance 540 ₪ one-time or 99 ₪ a month, extended guidance and community 890 ₪ or 190 ₪ a month, Diamond 2,190 ₪ or 390 ₪ a month, for a period of 6 months. Online payment is not connected yet, so choosing a paid package sends a request and you are not charged.'],
+    a: [
+      `${FREE_START_HE} מי שרוצה ליווי אישי בוחר חבילה בתשלום בזמן ההרשמה, לתקופה של ${PACKAGE_PERIOD_MONTHS} חודשים: ליווי אישי ${priceHe(P2)}, ליווי מורחב וקהילה ${priceHe(P3)}, יהלום ${priceHe(P4)}. התשלום עדיין לא מחובר באתר, ולכן בחירה בחבילה בתשלום נשלחת כבקשה ולא מחייבים אותך.`,
+      `${FREE_START_EN} Anyone who wants personal guidance picks a paid package when registering, for a period of ${PACKAGE_PERIOD_MONTHS} months: personal guidance ${priceEn(P2)}, extended guidance and community ${priceEn(P3)}, Diamond ${priceEn(P4)}. Online payment is not connected yet, so choosing a paid package sends a request and you are not charged.`,
+    ],
   },
   {
     q: ['האם אני חייב להעלות תמונה?', 'Do I have to upload a photo?'],
@@ -23,7 +34,7 @@ const ITEMS: { q: [string, string]; a: [string, string] }[] = [
   },
   {
     q: ['מי רואה את התמונה שלי?', 'Who sees my photo?'],
-    a: ['אתם בוחרים. אם בחרתם שהתמונה תוצג רק אחרי עניין הדדי, השדכנים והצד השני יראו אותה רק אז. אם בחרתם שלא תוצג, רק שדכנים יראו אותה, והצד השני אחרי עניין הדדי.', 'You choose. If you chose to show it only after mutual interest, matchmakers and the other side see it only then. If you chose not to show it, only matchmakers see it, and the other side after mutual interest.'],
+    a: ['אתם בוחרים. כברירת מחדל התמונה מוצגת לצד השני בהצעה, אחרי שמנהל האתר אישר אותה. אם בחרתם להסתיר אותה עד עניין הדדי, הצד השני יראה אותה רק כששני הצדדים סימנו עניין. שדכנים רואים תמונה שאושרה בכל מקרה.', 'You choose. By default your photo is shown to the other side in a proposal, once the site administrator has approved it. If you chose to hide it until mutual interest, the other side sees it only when both sides have marked interest. Matchmakers see an approved photo either way.'],
   },
   {
     q: ['מה קורה אחרי שמילאתי את השאלון?', 'What happens after I finish the questionnaire?'],
@@ -31,7 +42,7 @@ const ITEMS: { q: [string, string]; a: [string, string] }[] = [
   },
   {
     q: ['איך נעשית ההתאמה?', 'How is the matching done?'],
-    a: ['המערכת מדרגת את ההצעות לפי התאמה ומציגה רק התאמות גבוהות. אפשר לדייק אותן עם העוזר החכם.', 'The system ranks suggestions by compatibility and shows only high matches. You can refine them with the smart assistant.'],
+    a: ['המערכת מדרגת את ההצעות לפי הקריטריונים שמילאתם ומציגה קודם את אלה שנראות מתאימות יותר. הדירוג הוא הערכה ולא הבטחה, ואפשר לדייק אותו עם העוזר החכם.', 'The system ranks suggestions by the criteria you filled in and shows the ones that look like a better fit first. The ranking is an estimate, not a promise, and you can refine it with the smart assistant.'],
   },
   {
     q: ['האם העוזר החכם מחליף שדכן?', 'Does the smart assistant replace a matchmaker?'],
@@ -47,7 +58,7 @@ const ITEMS: { q: [string, string]; a: [string, string] }[] = [
   },
   {
     q: ['האם אפשר למחוק את החשבון?', 'Can I delete my account?'],
-    a: ['כן, בכל רגע מהאזור האישי. אם השידוך נסגר דרך האתר, אפשר למחוק רק אחרי ששילמתם את דמי השידוך והשדכן או השדכנית אישרו שהתקבלו.', 'Yes, at any time from your personal area. If your match closed through the site, you can delete only after the fee is paid and the matchmaker confirmed it was received.'],
+    a: [DELETE_ACCOUNT_HE, DELETE_ACCOUNT_EN],
   },
 ]
 
@@ -61,7 +72,7 @@ export function Faq({ he }: { he: boolean }) {
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-12">
           <h2 className="text-3xl sm:text-5xl text-navy-800 leading-tight">
-            <span className="font-light">{he ? 'שאלות ' : 'Common '}</span>
+            <span className="font-light">{he ? 'שאלות' : 'Common'}</span>{' '}
             <span className="font-bold">{he ? 'נפוצות' : 'questions'}</span>
           </h2>
           <p className="text-navy-500 mt-3">{he ? 'תשובות קצרות לדברים שהכי שואלים.' : 'Short answers to what people ask most.'}</p>

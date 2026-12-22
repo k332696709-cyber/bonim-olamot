@@ -1,13 +1,23 @@
+import { pageTitle } from '@/lib/seo'
 import Link from 'next/link'
 import { fetchPublishedSpots } from '@/lib/dateSpots'
 import { PageHero } from '@/components/layout/PageHero'
 import { DateSpotsClient } from '@/components/date-spots/DateSpotsClient'
+import { DATE_SPOTS_NOTICE_EN, DATE_SPOTS_NOTICE_HE } from '@/constants/dateSpotsNotice'
+
+export const generateMetadata = pageTitle("מקומות לדייטים", "Date places", "רשימה ראשונית של מקומות לפגישה ראשונה, לפי עיר וסוג.", "An initial list of places for a first date, by city and type.")
 
 export const dynamic = 'force-dynamic'
 
 export default async function DateSpotsPage({ params: { locale } }: { params: { locale: string } }) {
   const isHe = locale === 'he'
   const spots = await fetchPublishedSpots()
+  const regionCount = new Set(spots.map((s) => s.region)).size
+  const categoryCount = new Set(spots.map((s) => s.category)).size
+  // The cities that really have places, most places first (never a city with none).
+  const cityCounts = new Map<string, number>()
+  for (const s of spots) cityCounts.set(s.city, (cityCounts.get(s.city) ?? 0) + 1)
+  const topCities = Array.from(cityCounts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([c]) => c)
 
   return (
     <div className="min-h-screen bg-sand" dir={isHe ? 'rtl' : 'ltr'}>
@@ -16,9 +26,9 @@ export default async function DateSpotsPage({ params: { locale } }: { params: { 
       <PageHero
         title={isHe ? 'מנוע חיפוש מקומות לדייטים' : 'Date-Spot Finder'}
         subtitle={isHe
-          ? 'מצאו את המקום המושלם לפגישה ראשונה: מסעדות, לוביות מלון, פארקים ומקומות שקטים ברחבי הארץ'
-          : 'Find the perfect spot for a first date across Israel'}
-        chips={isHe ? ['בני ברק', 'אשדוד', 'חיפה', 'ירושלים', 'לובי מלון'] : ['Bnei Brak', 'Ashdod', 'Haifa', 'Jerusalem', 'Hotel lobby']}
+          ? 'רעיונות למקומות לפגישה ראשונה: לוביות מלון, פארקים ומקומות שקטים, לפי עיר וסוג'
+          : 'Ideas for places for a first date: hotel lobbies, parks and quiet spots, by city and type'}
+        chips={topCities}
       >
         <div className="flex items-center justify-center gap-8 text-sm text-navy-200">
           <div className="flex flex-col items-center">
@@ -27,12 +37,12 @@ export default async function DateSpotsPage({ params: { locale } }: { params: { 
           </div>
           <div className="w-px h-8 bg-navy-600" />
           <div className="flex flex-col items-center">
-            <span className="text-2xl font-bold text-white">17</span>
+            <span className="text-2xl font-bold text-white">{regionCount}</span>
             <span>{isHe ? 'אזורים' : 'Regions'}</span>
           </div>
           <div className="w-px h-8 bg-navy-600" />
           <div className="flex flex-col items-center">
-            <span className="text-2xl font-bold text-white">5</span>
+            <span className="text-2xl font-bold text-white">{categoryCount}</span>
             <span>{isHe ? 'קטגוריות' : 'Categories'}</span>
           </div>
         </div>
@@ -48,6 +58,12 @@ export default async function DateSpotsPage({ params: { locale } }: { params: { 
               : 'For a first date — a hotel lobby or quiet café. For later dates — a chef restaurant or nature walk.'}
           </span>
         </div>
+      </div>
+
+      {/* ── The list is a sample for now: say so ── */}
+      <div className="bg-white border-b border-navy-100 px-4 py-3 text-center text-sm text-navy-700">
+        <strong className="font-bold">{isHe ? 'רשימה לדוגמה. ' : 'Sample list. '}</strong>
+        {isHe ? DATE_SPOTS_NOTICE_HE : DATE_SPOTS_NOTICE_EN}
       </div>
 
       {/* ── Main content ── */}

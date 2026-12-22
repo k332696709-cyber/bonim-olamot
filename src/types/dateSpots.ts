@@ -53,6 +53,9 @@ export interface DateSpot {
   /** Paid partner: shown first with a badge. */
   sponsored?: boolean
   kosher?: boolean
+  /** Who certifies the kashrut and when it was last checked. "Kosher" is shown only when both are known. */
+  kashrutBody?: string
+  kashrutCheckedOn?: string
   /** Which date(s) the place suits: first, second, third. */
   suitableDates?: DateStage[]
   /** Shown as text: a typed range such as "₪40–70", or the old ₪ levels. */

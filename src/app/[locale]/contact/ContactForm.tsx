@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { Turnstile, TURNSTILE_ENABLED } from '@/components/forms/Turnstile'
 
 interface Props {
@@ -21,9 +22,9 @@ export function ContactForm({ locale }: Props) {
     phone:   isHe ? 'טלפון'     : 'Phone',
     subject: isHe ? 'נושא'      : 'Subject',
     message: isHe ? 'הודעה'     : 'Message',
-    send:    isHe ? 'שלח הודעה' : 'Send Message',
-    sent:    isHe ? 'ההודעה נשלחה! נחזור אליך בהקדם.' : 'Message sent! We\'ll get back to you shortly.',
-    error:   isHe ? 'שגיאה בשליחה. נסה שוב.' : 'Send failed. Please try again.',
+    send:    isHe ? 'שליחת הודעה' : 'Send Message',
+    sent:    isHe ? 'ההודעה נשלחה. נחזור אליכם בהקדם.' : 'Message sent. We\'ll get back to you shortly.',
+    error:   isHe ? 'השליחה נכשלה. נסו שוב.' : 'Send failed. Please try again.',
   }
 
   const inputClass =
@@ -123,7 +124,7 @@ export function ContactForm({ locale }: Props) {
           className={`${inputClass} resize-none`}
           rows={5}
           required
-          placeholder={isHe ? 'כתוב את הודעתך כאן...' : 'Write your message here...'}
+          placeholder={isHe ? 'כתבו כאן את ההודעה...' : 'Write your message here...'}
           value={form.message}
           onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
         />
@@ -137,6 +138,13 @@ export function ContactForm({ locale }: Props) {
           {isHe ? 'אפשר גם לפנות בוואטסאפ או בטלפון: 053-379-0008' : 'You can also reach us on WhatsApp or by phone: 053-379-0008'}
         </p>
       )}
+
+      <p className="text-xs text-gray-500 leading-relaxed">
+        {isHe
+          ? 'הפרטים שתשאירו משמשים רק כדי לחזור אליכם, ואינם מוצגים לאף אחד באתר. פרטים נוספים במדיניות הפרטיות.'
+          : 'The details you leave are used only to get back to you and are not shown to anyone on the site. More in the privacy policy.'}{' '}
+        <Link href={`/${locale}/privacy`} className="underline text-navy-700">{isHe ? 'מדיניות הפרטיות' : 'Privacy policy'}</Link>
+      </p>
 
       <button
         type="submit"

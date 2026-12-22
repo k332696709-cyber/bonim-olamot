@@ -1,11 +1,15 @@
 import Link from 'next/link'
+import { VisibilityTable } from '@/components/layout/VisibilityTable'
+import {
+  CONTACT_DETAILS_EN, CONTACT_DETAILS_HE, DELETE_ACCOUNT_EN, DELETE_ACCOUNT_HE, OTHER_SIDE_SEES_EN, OTHER_SIDE_SEES_HE,
+} from '@/constants/privacy'
 
 export const metadata = { title: 'מדיניות פרטיות – בונים עולמות' }
 
 const PHONE = '053-379-0008'
 const EMAIL = 'b.w008833@gmail.com'
 
-interface Section { title: string; body: string[] }
+interface Section { title: string; body: string[]; /** Show the "who sees what" table after the text. */ table?: boolean }
 
 const HE: Section[] = [
   {
@@ -37,10 +41,13 @@ const HE: Section[] = [
     body: [
       'מנהל המערכת רואה את כל ההרשמות והפניות.',
       'שדכנים שאושרו על ידי מנהל המערכת רואים פרטי מועמדים במידה הנדרשת לשידוך.',
-      'מועמדים אחרים רואים בהצעות את השם הפרטי ושם המשפחה, תמונות (אלא אם בחרת להסתיר אותן עד עניין הדדי) וכרטיס היכרות, בלי הפירוט הרפואי והנפשי. טלפון וכתובת מייל אינם נחשפים למועמדים אחרים בשום שלב. שמות ומספרי טלפון של מי שאפשר לברר עליך אצלם נחשפים רק לאחר עניין הדדי.',
+      OTHER_SIDE_SEES_HE,
+      CONTACT_DETAILS_HE,
+      'שמות ומספרי טלפון של מי שאפשר לברר עליכם אצלם נחשפים לצד השני רק אחרי עניין הדדי.',
       'תמונת שדכן או שדכנית עשויה להיות מוצגת למשתמשי האתר.',
-      'תמונות המועמדים נבדקות על ידי מנהל המערכת. עד שהתמונה אושרה רק המועמד או המועמדת ומנהל המערכת רואים אותה.',
+      'הטבלה הבאה מסכמת מי רואה מה:',
     ],
+    table: true,
   },
   {
     title: '5. איפה המידע נשמר ואיך הוא מוגן',
@@ -54,7 +61,8 @@ const HE: Section[] = [
   {
     title: '6. כמה זמן נשמר המידע ואיך מוחקים',
     body: [
-      'המידע נשמר כל עוד אתם פעילים במערכת. אפשר לבקש בכל עת למחוק את הפרופיל והתמונה, בפנייה בטלפון או במייל שלמעלה.',
+      'המידע נשמר כל עוד אתם פעילים במערכת.',
+      DELETE_ACCOUNT_HE,
     ],
   },
   {
@@ -103,10 +111,13 @@ const EN: Section[] = [
     body: [
       'The system administrator sees all registrations and messages.',
       'Matchmakers approved by the administrator see candidate details as needed for matchmaking.',
-      'Other candidates see your first and last name, photos (unless you chose to hide them until mutual interest) and your profile card, without the medical and psychological details, in proposals. Your phone number and email are never shown to other candidates. Names and phone numbers of people who can be asked about you are shown only after mutual interest.',
+      OTHER_SIDE_SEES_EN,
+      CONTACT_DETAILS_EN,
+      'Names and phone numbers of people who can be asked about you are shown to the other side only after mutual interest.',
       'A matchmaker’s photo may be shown to users of the site.',
-      'Candidates’ photos are reviewed by the system administrator. Until a photo is approved only the candidate and the administrator can see it.',
+      'The following table sums up who sees what:',
     ],
+    table: true,
   },
   {
     title: '5. Where it is stored and how it is protected',
@@ -119,7 +130,7 @@ const EN: Section[] = [
   },
   {
     title: '6. Retention and deletion',
-    body: ['Data is kept while you are active. You can ask at any time to delete your profile and photo by phone or email above.'],
+    body: ['Data is kept while you are active.', DELETE_ACCOUNT_EN],
   },
   {
     title: '7. Your rights',
@@ -147,7 +158,7 @@ export default function PrivacyPage({ params: { locale } }: { params: { locale: 
             ? 'איזה מידע אנחנו אוספים, למה, מי רואה אותו, ואיך אפשר לבקש לעיין בו או למחוק אותו.'
             : 'What we collect, why, who sees it, and how you can ask to see or delete it.'}
         </p>
-        <p className="text-navy-300 text-xs mt-4">{he ? 'עדכון אחרון: נובמבר 2026' : 'Last updated: November 2026'}</p>
+        <p className="text-navy-300 text-xs mt-4">{he ? 'עדכון אחרון: דצמבר 2026' : 'Last updated: December 2026'}</p>
       </div>
 
       <div className="max-w-3xl mx-auto px-4 py-14 flex flex-col gap-6">
@@ -156,6 +167,7 @@ export default function PrivacyPage({ params: { locale } }: { params: { locale: 
             <h2 className="text-xl font-bold text-navy-800 mb-3">{s.title}</h2>
             <div className="flex flex-col gap-3 text-[15px] leading-relaxed text-navy-700">
               {s.body.map((p) => <p key={p}>{p}</p>)}
+              {s.table && <VisibilityTable he={he} />}
             </div>
           </section>
         ))}

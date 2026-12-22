@@ -1,9 +1,17 @@
+import { pageTitle } from '@/lib/seo'
 import Link from 'next/link'
+import { FREE_START_EN, FREE_START_HE, RESPECT_EN, RESPECT_HE, SUPPORT_SCOPE_EN, SUPPORT_SCOPE_HE } from '@/constants/packages'
+import { VisibilityTable } from '@/components/layout/VisibilityTable'
+import {
+  CONTACT_DETAILS_EN, CONTACT_DETAILS_HE, DELETE_ACCOUNT_EN, DELETE_ACCOUNT_HE, OTHER_SIDE_SEES_EN, OTHER_SIDE_SEES_HE,
+} from '@/constants/privacy'
 import { CLOSING_EN, CLOSING_HE, FEE_RULES_EN, FEE_RULES_HE, FREEZE_EN, FREEZE_HE } from '@/constants/policies'
 import {
   EXTRA_MENTOR_MEETING_PRICE, PACKAGES, PACKAGE_PERIOD_MONTHS, PAYMENT_NOT_CONNECTED_EN, PAYMENT_NOT_CONNECTED_HE,
   PAYMENT_PURPOSE_EN, PAYMENT_PURPOSE_HE, SERVICE_LIMITS_EN, SERVICE_LIMITS_HE, SERVICE_PROMISE_EN, SERVICE_PROMISE_HE, packagePriceLines,
 } from '@/constants/packages'
+
+export const generateMetadata = pageTitle("תקנון ותנאי שימוש", "Terms of service", "כללי הפעילות, החבילות, הפרטיות ואמנת האתיקה.", "Operating rules, packages, privacy and the code of ethics.")
 
 export default function TermsPage({ params: { locale } }: { params: { locale: string } }) {
   const isHe = locale === 'he'
@@ -14,7 +22,7 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
         'המועמד או המועמדת מתחייבים שכל המידע שמסרו בטופס ההרשמה הוא אמיתי, מדויק ומלא.',
         'הכניסה לאזור האישי היא אישית. המועמד או המועמדת אחראים לשמירת הסיסמה ולא להעבירה לאחר.',
         'התמונות שמועלות הן של המועמד או המועמדת עצמם. כל תמונה נבדקת על ידי מנהל המערכת לפני שהיא מוצגת לאחרים, והארגון רשאי לדחות תמונה שאינה מתאימה.',
-        'בהצעות באתר מוצגים פרטים בסיסיים בלבד, ללא טלפון, מייל ותאריך לידה. סימון "מעוניין" או "מעוניינת" נשמר במערכת ואינו גלוי לצד השני. רק כששני הצדדים מסמנים עניין, שדכן או שדכנית יוצרים קשר ופרטי הקשר נמסרים בליווי.',
+        `${OTHER_SIDE_SEES_HE} סימון "מעוניין" או "מעוניינת" נשמר במערכת ואינו גלוי לצד השני. ${CONTACT_DETAILS_HE}`,
         'אסור לפרסם, לצלם או להעביר הלאה פרטים או תמונות של מועמדים אחרים שהוצגו באתר.',
         'חל איסור מוחלט להעביר פרטים של מועמדים אחרים לגורמים שלישיים ללא אישור הארגון.',
         'המועמד או המועמדת מתחייבים לנהוג בכבוד ובאדיבות כלפי כל הנוגעים בתהליך השידוך.',
@@ -27,7 +35,7 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
         'The candidate commits that all information provided in the registration form is truthful, accurate, and complete.',
         'Access to the personal area is personal. The candidate is responsible for keeping the password safe and not sharing it.',
         'Uploaded photos must be of the candidate. Every photo is reviewed by the administrator before it is shown to others, and the organization may reject a photo that is not suitable.',
-        'Proposals on the site show basic details only, without surname or phone. Marking "Interested" is saved in the system and is not visible to the other side. Only when both sides mark interest does a matchmaker get in touch and contact details are passed on with guidance.',
+        `${OTHER_SIDE_SEES_EN} Marking "Interested" is saved in the system and is not visible to the other side. ${CONTACT_DETAILS_EN}`,
         'Details or photos of other candidates shown on the site must not be published, photographed or passed on.',
         'It is strictly forbidden to pass other candidates\' details to third parties without the organization\'s approval.',
         'The candidate commits to acting with respect and courtesy toward all parties involved in the matchmaking process.',
@@ -39,25 +47,29 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
   const privacyPoints = isHe
     ? [
         'פרטים אישיים נשמרים במערכת עם הרשאות לפי תפקיד ואינם נחשפים לציבור.',
-        'לצד השני מוצגים רק פרטים בסיסיים במסגרת הצעה (בלי טלפון, מייל ותאריך לידה). פרטי קשר נמסרים רק לאחר עניין הדדי ובליווי שדכן או שדכנית.',
+        OTHER_SIDE_SEES_HE,
+        CONTACT_DETAILS_HE,
         'הארגון לא ימכור, ישכיר או ישתף מידע אישי לצרכי פרסום. ספקי תשתית (אחסון ושירותי בינה מלאכותית) מעבדים מידע בשם הארגון, כמפורט במדיניות הפרטיות.',
-        'מועמד או מועמדת רשאים לבקש לעיין במידע, לתקן אותו או למחוק אותו בכל עת.',
+        'מועמד או מועמדת רשאים לבקש לעיין במידע ולתקן אותו.',
+        DELETE_ACCOUNT_HE,
       ]
     : [
         'Personal details are stored in a system with role-based access and are not exposed to the public.',
-        'The other side sees only basic details in a proposal (no surname, no phone). Contact details are passed on only after mutual interest, with a matchmaker\'s involvement.',
+        OTHER_SIDE_SEES_EN,
+        CONTACT_DETAILS_EN,
         'The organization will not sell, rent, or share personal information for advertising. Infrastructure providers (hosting and AI services) process data on its behalf, as set out in the privacy policy.',
-        'Candidates may ask to see, correct or delete their data at any time.',
+        'Candidates may ask to see and correct their data.',
+        DELETE_ACCOUNT_EN,
       ]
 
   const feeTerms = isHe
     ? [
-        'ההרשמה לאתר ללא עלות. חבילות בתשלום ותנאיהן מפורטים בסעיף 3.',
+        `${FREE_START_HE} חבילות בתשלום ותנאיהן מפורטים בסעיף 3.`,
         'דמי השידוך משולמים רק אחרי הווארט או האירוסין, ולא בשלבים קודמים. הם אינם כלולים בחבילה בתשלום.',
         ...FEE_RULES_HE,
       ]
     : [
-        'Registering on the site is free. Paid packages and their terms are in section 3.',
+        `${FREE_START_EN} Paid packages and their terms are in section 3.`,
         'The matchmaking fee is paid only after the vort or the engagement, and not at earlier stages. It is not included in a paid package.',
         ...FEE_RULES_EN,
       ]
@@ -104,7 +116,7 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
         {
           icon: '',
           title: 'פרטיות וסודיות',
-          body: 'שמירה על סודיות מוחלטת. פרטי מועמדים לא יועברו לאף גורם מחוץ למערכת. דיווח ייעשה אך ורק להנהלת הארגון.',
+          body: 'השדכן או השדכנית מחויבים לשמור על סודיות. פרטי מועמדים לא יועברו לגורם מחוץ למערכת, מלבד מה שמפורט בטבלת הפרטיות (למשל מסירת פרטי קשר אחרי עניין הדדי). דיווח ייעשה להנהלת הארגון בלבד.',
         },
         {
           icon: '',
@@ -113,8 +125,8 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
         },
         {
           icon: '',
-          title: 'ליווי מלא עד לסיום',
-          body: 'השדכן או השדכנית מתחייבים ללוות את המועמדים לאורך כל שלבי התהליך — מהצגת ההצעה ועד לסיומו, בין אם בהצלחה ובין אם לאו.',
+          title: 'ליווי לפי החבילה',
+          body: `השדכן או השדכנית מלווים את המועמדים בשלבי התהליך לפי החבילה שנבחרה, מהצגת ההצעה ואילך. ${SUPPORT_SCOPE_HE}`,
         },
         {
           icon: '',
@@ -123,8 +135,8 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
         },
         {
           icon: '',
-          title: 'יושרה ושוויון',
-          body: 'כל מועמד ומועמדת יטופלו בשוויון ובכבוד, ללא אפליה על בסיס מוצא, מצב כלכלי או כל שיקול זר אחר.',
+          title: 'יחס מכבד לכולם',
+          body: RESPECT_HE,
         },
       ]
     : [
@@ -136,7 +148,7 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
         {
           icon: '',
           title: 'Privacy & Confidentiality',
-          body: 'Absolute confidentiality is maintained. Candidate details will not be passed to any party outside the system. Reporting is done exclusively to organizational management.',
+          body: 'Matchmakers are committed to confidentiality. Candidate details will not be passed to any party outside the system, except as set out in the privacy table (for example contact details after mutual interest). Reporting is done to organizational management only.',
         },
         {
           icon: '',
@@ -145,8 +157,8 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
         },
         {
           icon: '',
-          title: 'Full Support Until Conclusion',
-          body: 'Matchmakers commit to accompanying candidates through every stage of the process — from presenting the proposal until its conclusion, whether successful or not.',
+          title: 'Support According to the Package',
+          body: `Matchmakers accompany candidates through the stages of the process according to the chosen package, from presenting a proposal onward. ${SUPPORT_SCOPE_EN}`,
         },
         {
           icon: '',
@@ -155,8 +167,8 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
         },
         {
           icon: '',
-          title: 'Integrity & Equality',
-          body: 'Every candidate is treated with equality and dignity, without discrimination based on origin, financial status, or any other irrelevant consideration.',
+          title: 'Respect for Everyone',
+          body: RESPECT_EN,
         },
       ]
 
@@ -221,6 +233,7 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
                 </li>
               ))}
             </ul>
+            <div className="mt-6"><VisibilityTable he={isHe} /></div>
             <Link href={`/${locale}/privacy`} className="inline-block mt-5 text-sm underline text-navy-700">
               {isHe ? 'למדיניות הפרטיות המלאה' : 'Read the full privacy policy'}
             </Link>

@@ -23,12 +23,12 @@ export function FloatingDock({ locale }: { locale: string }) {
   const assistantLabel = he ? 'העוזר החכם של בונים עולמות' : 'Bonim Olamot smart assistant'
 
   return (
-    <div className="a11y-dock fixed z-40 bottom-4 start-4 pointer-events-none">
+    <div className="a11y-dock fixed z-40 bottom-[max(1rem,env(safe-area-inset-bottom))] start-[max(1rem,env(safe-area-inset-left))] pointer-events-none">
       <Link
         href={`/${locale}/assistant`}
         aria-label={assistantLabel}
         title={assistantLabel}
-        className="pointer-events-auto group relative w-11 h-11 rounded-full text-white bg-burgundy-500 hover:bg-burgundy-600
+        className="pointer-events-auto group relative w-12 h-12 rounded-full text-white bg-burgundy-500 hover:bg-burgundy-600
           flex items-center justify-center transition-transform duration-200
           hover:scale-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-navy-300"
       >

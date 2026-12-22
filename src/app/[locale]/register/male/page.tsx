@@ -1,12 +1,15 @@
+import { pageTitle } from '@/lib/seo'
 import { PageHero } from '@/components/layout/PageHero'
 import { MaleRegistrationForm } from '@/components/forms/MaleRegistrationForm'
+
+export const generateMetadata = pageTitle("הרשמה למיועד", "Registration for men", "הרשמה וכרטיס חינם, ובחירת חבילה.", "Free registration and card, and a choice of package.")
 
 export default function Page({ params: { locale } }: { params: { locale: string } }) {
   return (
     <div>
       <PageHero
         badge="הרשמה"
-        chips={['עד 5 תמונות', 'פרופיל מיידי', 'העוזר החכם', 'שדכנים מלווים']}
+        chips={['עד 5 תמונות', 'שאלון אחד', 'העוזר החכם', 'ליווי לפי החבילה']}
         title={"שאלון הכרות 'בונים עולמות' מיועדים"}
         subtitle="ממלאים פעם אחת, והשדכנים והעוזר החכם עושים את השאר."
       />

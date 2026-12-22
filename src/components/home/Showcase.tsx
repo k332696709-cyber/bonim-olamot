@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useInView } from './useInView'
 import { useCycle, useStackScale, useTyping } from './motion'
 import { SmartAssistantMockup } from './SmartAssistantMockup'
-import { PACKAGES, PAYMENT_NOT_CONNECTED_EN, PAYMENT_NOT_CONNECTED_HE, packagePriceLines } from '@/constants/packages'
+import { FREE_START_EN, FREE_START_HE, PACKAGES, PAYMENT_NOT_CONNECTED_EN, PAYMENT_NOT_CONNECTED_HE, packagePriceLines } from '@/constants/packages'
 
 /* ── helpers ─────────────────────────────────────────────────────────────── */
 
@@ -221,10 +221,10 @@ export function Showcase({ locale }: { locale: string }) {
     {
       id: 'assistant', tone: 'light',
       badge: he ? 'העוזר החכם' : 'Smart assistant',
-      title: he ? ['ספרו מה מחפשים. ', 'העוזר ימצא.'] : ['Tell us what you look for. ', 'The assistant finds.'],
+      title: he ? ['ספרו מה מחפשים. ', 'העוזר יעזור לדייק.'] : ['Tell us what you look for. ', 'The assistant helps refine.'],
       text: he
-        ? 'אחרי ההרשמה, העוזר החכם מציע הצעות שמתאימות לבקשות שלכם. פרטי הקשר מוסתרים עד שהשדכנים מחברים.'
-        : 'After sign-up, the smart assistant suggests matches for what you describe. Contact details stay hidden until a matchmaker connects you.',
+        ? 'אחרי ההרשמה, העוזר החכם מדרג הצעות לפי הבקשות שלכם. פרטי הקשר לא מוצגים באתר, ונמסרים רק אחרי עניין הדדי.'
+        : 'After sign-up, the smart assistant ranks suggestions by what you describe. Contact details are not shown on the site and are passed on only after mutual interest.',
       cta: { label: he ? 'לעוזר החכם' : 'Open the assistant', href: `/${locale}/smart-match` },
       mock: (_h, _l, loc) => <SmartAssistantMockup locale={loc} />,
     },
@@ -233,8 +233,8 @@ export function Showcase({ locale }: { locale: string }) {
       badge: he ? 'החבילות' : 'Packages',
       title: he ? ['ארבע חבילות. ', 'בוחרים אחת.'] : ['Four packages. ', 'Pick one.'],
       text: he
-        ? 'ההרשמה חינם. מי שרוצה ליווי אישי מוסיף חבילה. את החבילה בוחרים בהרשמה, אחרי שבוחרים מיועד או מיועדת.'
-        : 'Registration is free. Add a package for personal guidance. You pick it when you register, after choosing man or woman.',
+        ? `${FREE_START_HE} מי שרוצה ליווי אישי מוסיף חבילה. את החבילה בוחרים בהרשמה, אחרי שבוחרים מיועד או מיועדת.`
+        : `${FREE_START_EN} Add a package for personal guidance. You pick it when you register, after choosing man or woman.`,
       note: he ? PAYMENT_NOT_CONNECTED_HE : PAYMENT_NOT_CONNECTED_EN,
       mock: (h, l) => <PackagesMockup he={h} live={l} />,
     },
@@ -279,7 +279,7 @@ function StackCard({ card, index, total, he, locale }: { card: Card; index: numb
             </span>
           </div>
           <h3 className="text-[2.1rem] sm:text-6xl leading-[1.02] mb-3 sm:mb-4">
-            {card.title[0]}
+            {card.title[0].trimEnd()}{' '}
             <span className={dark ? 'text-burgundy-300' : 'text-burgundy-500'}>{card.title[1]}</span>
           </h3>
           <p className={`text-base sm:text-lg max-w-md mb-4 sm:mb-7 ${dark ? 'text-navy-100' : 'text-navy-500'}`}>{card.text}</p>
