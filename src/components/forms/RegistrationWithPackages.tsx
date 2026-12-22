@@ -20,6 +20,15 @@ export function RegistrationWithPackages({ form, endpoint }: { form: Registratio
   const [pick, setPick] = useState<PackageLevel | null>(null)
 
   useEffect(() => {
+    // A link from the home page (?package=2) opens the packages screen with that package already picked.
+    const wanted = new URLSearchParams(window.location.search).get('package')
+    if (wanted && ['1', '2', '3', '4'].includes(wanted)) {
+      try { localStorage.removeItem(storeKey) } catch { /* ignore */ }
+      setChosen(null)
+      setPick(packageLevel(wanted))
+      setReady(true)
+      return
+    }
     try {
       const saved = localStorage.getItem(storeKey)
       if (saved) setChosen(packageLevel(saved))

@@ -7,6 +7,8 @@ import { ProposalDetailModal } from '@/components/smart-match/ProposalDetailModa
 import { DateIdeasModal } from '@/components/smart-match/DateIdeasModal'
 import { pick, useViewerGender } from '@/lib/i18n/gender'
 import { VipBadge } from '@/components/ui/VipBadge'
+import { ProposalChat, ProposalResponseBox } from '@/components/personal/ProposalActions'
+import type { ProposalResponse } from '@/lib/proposalStatus'
 
 interface MatchmakerCard {
   name: string; city: string; biography: string; specialties: string[]
@@ -18,6 +20,7 @@ interface Received {
   matchmaker: MatchmakerCard | null
   coMatchmaker: MatchmakerCard | null
   fee: { amount: number; sentAt: string; acknowledged: boolean } | null
+  myResponse: ProposalResponse | null
 }
 
 const STAGE_HE: Record<string, string> = {
@@ -35,58 +38,6 @@ async function authed(path: string, init: RequestInit = {}) {
     ...init,
     headers: { 'Content-Type': 'application/json', ...(init.headers ?? {}), Authorization: `Bearer ${data.session?.access_token ?? ''}` },
   })
-}
-
-function AskMatchmaker({ matchId, name, he }: { matchId: string; name: string; he: boolean }) {
-  const vg = useViewerGender()
-  const [open, setOpen] = useState(false)
-  const [text, setText] = useState('')
-  const [busy, setBusy] = useState(false)
-  const [note, setNote] = useState('')
-
-  const send = async () => {
-    if (!text.trim()) return
-    setBusy(true)
-    setNote('')
-    try {
-      const res = await authed('/api/candidate/messages', { method: 'POST', body: JSON.stringify({ matchId, body: text }) })
-      const json = await res.json().catch(() => ({}))
-      if (!res.ok) throw new Error(json?.message ?? 'bad')
-      setText('')
-      setOpen(false)
-      setNote(he ? `ההודעה נשלחה${name ? ` ל${name}` : ''}. התשובה תופיע בלשונית "הודעות".` : 'Message sent. The answer will appear in the Messages tab.')
-    } catch (e) {
-      setNote(e instanceof Error && e.message !== 'bad' ? e.message : he ? 'השליחה נכשלה. נסו שוב.' : 'Sending failed. Try again.')
-    } finally {
-      setBusy(false)
-    }
-  }
-
-  return (
-    <div className="flex flex-col gap-2">
-      {!open && (
-        <button type="button" onClick={() => { setOpen(true); setNote('') }} className="self-start text-sm font-semibold text-navy-500 underline">
-          {he ? 'שאלה? לכתוב לשדכן או לשדכנית' : 'Question? Write to the matchmaker'}
-        </button>
-      )}
-      {open && (
-        <div className="flex flex-col gap-2">
-          <textarea
-            value={text} onChange={(e) => setText(e.target.value)} rows={3} maxLength={2000} autoFocus
-            placeholder={he ? pick(vg, 'כתוב את השאלה שלך...', 'כתבי את השאלה שלך...') : 'Write your question…'}
-            className="rounded-2xl border border-navy-100 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-navy-300"
-          />
-          <div className="flex items-center gap-3">
-            <button type="button" disabled={busy || !text.trim()} onClick={send} className="h-11 px-6 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-40 text-white text-sm font-bold">
-              {busy ? (he ? 'שולח...' : 'Sending…') : he ? 'שליחה' : 'Send'}
-            </button>
-            <button type="button" onClick={() => setOpen(false)} className="text-sm text-navy-500 underline">{he ? 'ביטול' : 'Cancel'}</button>
-          </div>
-        </div>
-      )}
-      {note && <p className="text-sm text-navy-600" role="status">{note}</p>}
-    </div>
-  )
 }
 
 function MatchmakerInfo({ m, title }: { m: MatchmakerCard; title: string }) {
@@ -115,7 +66,7 @@ function MatchmakerInfo({ m, title }: { m: MatchmakerCard; title: string }) {
  * other person, the matchmaker handling it (never a phone number) and the matchmaking fee for that
  * specific match, which the candidate confirms they saw.
  */
-export function ReceivedList({ locale }: { locale: string }) {
+export function ReceivedList({ locale, onUnreadChange }: { locale: string; onUnreadChange?: (n: number) => void }) {
   const vg = useViewerGender()
   const he = locale === 'he'
   const [list, setList] = useState<Received[] | null>(null)
@@ -123,6 +74,15 @@ export function ReceivedList({ locale }: { locale: string }) {
   const [openId, setOpenId] = useState<string | null>(null)
   const [datesId, setDatesId] = useState<string | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
+  // Unread messages per proposal (the conversation about each proposal is separate from the general messages).
+  const [unreadByMatch, setUnreadByMatch] = useState<Record<string, number>>({})
+
+  const loadUnread = useCallback(async () => {
+    try {
+      const res = await authed('/api/candidate/messages')
+      if (res.ok) setUnreadByMatch((await res.json()).unreadByMatch ?? {})
+    } catch { /* the badge just stays as it was */ }
+  }, [])
 
   const load = useCallback(async () => {
     try {
@@ -135,7 +95,13 @@ export function ReceivedList({ locale }: { locale: string }) {
     }
   }, [])
 
-  useEffect(() => { load() }, [load])
+  useEffect(() => { load(); loadUnread() }, [load, loadUnread])
+  useEffect(() => {
+    onUnreadChange?.(Object.values(unreadByMatch).reduce((a, b) => a + b, 0))
+  }, [unreadByMatch, onUnreadChange])
+
+  const setResponse = (matchId: string, r: ProposalResponse) =>
+    setList((l) => (l ? l.map((x) => (x.matchId === matchId ? { ...x, myResponse: r } : x)) : l))
 
   const acknowledge = async (matchId: string) => {
     setBusy(matchId)
@@ -229,7 +195,13 @@ export function ReceivedList({ locale }: { locale: string }) {
             </div>
           )}
 
-          <AskMatchmaker matchId={r.matchId} name={r.matchmaker?.name ?? ''} he={he} />
+          <ProposalResponseBox matchId={r.matchId} he={he} current={r.myResponse} hasMatchmaker={!!r.matchmaker} onSaved={(resp) => setResponse(r.matchId, resp)} />
+
+          <ProposalChat
+            matchId={r.matchId} he={he} matchmakerName={r.matchmaker?.name ?? ''} hasMatchmaker={!!r.matchmaker}
+            unread={unreadByMatch[r.matchId] ?? 0}
+            onRead={() => setUnreadByMatch((u) => ({ ...u, [r.matchId]: 0 }))}
+          />
         </article>
       ))}
     </section>

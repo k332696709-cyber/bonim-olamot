@@ -49,6 +49,9 @@ export interface MatchProgress {
   /** When the matchmaker confirmed the fee was received (after the engagement closed). */
   feePaidAt?: string | null
   maleAck?: boolean
+  /** How each candidate answered the proposal (null until they do). */
+  femaleResponse?: 'interested' | 'more_info' | 'declined' | null
+  maleResponse?: 'interested' | 'more_info' | 'declined' | null
   /** The matchmaker who opened the match, and an optional colleague working on it with them. */
   /** "rejected" means the proposal came down and the match will not go forward. */
   status?: 'active' | 'closed' | 'rejected'

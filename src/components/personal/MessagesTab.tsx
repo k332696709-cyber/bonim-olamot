@@ -5,7 +5,7 @@ import { createClient } from '@/lib/supabase/client'
 import { pick, useViewerGender } from '@/lib/i18n/gender'
 
 interface Msg { id: string; mine: boolean; body: string; at: string }
-interface Thread { matchmakerId: string; name: string; messages: Msg[] }
+interface Thread { matchmakerId: string; name: string; isAdmin: boolean; messages: Msg[] }
 
 async function authed(path: string, init: RequestInit = {}) {
   const { data } = await createClient().auth.getSession()
@@ -15,7 +15,11 @@ async function authed(path: string, init: RequestInit = {}) {
   })
 }
 
-/** Messages from the matchmakers. The candidate can answer, but cannot start a conversation. */
+/**
+ * Messages from the site team that are not about one proposal (the administration, or a matchmaker writing
+ * in general). Conversations about a proposal live inside that proposal, under "proposals I received".
+ * The candidate can answer, but cannot start a conversation.
+ */
 export function MessagesTab({ he, onRead }: { he: boolean; onRead?: () => void }) {
   const vg = useViewerGender()
   const [threads, setThreads] = useState<Thread[] | null>(null)
@@ -61,12 +65,14 @@ export function MessagesTab({ he, onRead }: { he: boolean; onRead?: () => void }
   return (
     <div className="flex flex-col gap-5">
       <div className="rounded-[32px] bg-navy-800 text-white px-6 py-6">
-        <p className="text-xs font-semibold tracking-widest text-burgundy-300 mb-1">{he ? 'הודעות' : 'MESSAGES'}</p>
+        <p className="text-xs font-semibold tracking-widest text-burgundy-300 mb-1">{he ? 'הודעות מהאתר' : 'MESSAGES FROM THE SITE'}</p>
         <h2 className="text-2xl font-bold">
-          {threads === null && !error ? (he ? 'טוענים...' : 'Loading…') : (threads ?? []).length === 0 ? (he ? 'עדיין אין הודעות' : 'No messages yet') : he ? 'ההודעות שלך' : 'Your messages'}
+          {threads === null && !error ? (he ? 'טוענים...' : 'Loading…') : (threads ?? []).length === 0 ? (he ? 'עדיין אין הודעות מהאתר' : 'No messages from the site yet') : he ? 'הודעות מצוות האתר' : 'Messages from the site team'}
         </h2>
         <p className="text-sm text-navy-100 mt-1">
-          {he ? 'כאן שדכנים כותבים לך, ואפשר להשיב להם.' : 'Matchmakers write to you here, and you can answer them.'}
+          {he
+            ? 'כאן מופיעות הודעות כלליות מהנהלת האתר ומהצוות. הודעות על הצעה מסוימת נמצאות בתוך ההצעה, בלשונית "ההצעות שקיבלתי".'
+            : 'General messages from the site administration and team appear here. Messages about a specific proposal are inside that proposal, under "Received".'}
         </p>
       </div>
 
@@ -74,7 +80,12 @@ export function MessagesTab({ he, onRead }: { he: boolean; onRead?: () => void }
 
       {(threads ?? []).map((t) => (
         <section key={t.matchmakerId} className="rounded-[28px] bg-white p-5 flex flex-col gap-4">
-          <h3 className="font-bold text-navy-800">{t.name || (he ? 'שדכן או שדכנית' : 'Matchmaker')}</h3>
+          <div className="flex items-center gap-2 flex-wrap">
+            <h3 className="font-bold text-navy-800">{t.name || (he ? 'שדכן או שדכנית' : 'Matchmaker')}</h3>
+            <span className={`rounded-full text-[11px] font-bold px-2.5 py-1 ${t.isAdmin ? 'bg-navy-800 text-white' : 'bg-navy-50 text-navy-600'}`}>
+              {t.isAdmin ? (he ? 'הנהלת האתר' : 'Site administration') : (he ? 'שדכן או שדכנית' : 'Matchmaker')}
+            </span>
+          </div>
           <ul className="flex flex-col gap-2.5">
             {t.messages.map((m) => (
               <li key={m.id} className={`max-w-[88%] rounded-2xl px-4 py-2.5 text-sm ${m.mine ? 'self-end bg-burgundy-500 text-white' : 'self-start bg-sand text-navy-800'}`}>

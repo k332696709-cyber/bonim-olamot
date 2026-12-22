@@ -188,3 +188,11 @@ html.a11y-cursor, html.a11y-cursor * {
 /* Keep the hamburger lines visible in the high-contrast modes */
 html.a11y-contrast-dark button > span.block[class*='h-[2px]'] { background-color: #fff !important; }
 html.a11y-contrast-light button > span.block[class*='h-[2px]'] { background-color: #000 !important; }
+
+/* Stacked cards: when they do not all fit on the screen, they follow each other instead of sliding over one another. */
+[data-fit='false'] > [data-stack] {
+  position: relative !important;
+  top: auto !important;
+  transform: none !important;
+  filter: none !important;
+}

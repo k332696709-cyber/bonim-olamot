@@ -12,6 +12,8 @@ export interface ReceivedMatch {
   matchmaker: MatchmakerCard | null
   coMatchmaker: MatchmakerCard | null
   fee: { amount: number; sentAt: string; acknowledged: boolean } | null
+  /** This candidate's own answer to the proposal (never the other side's). */
+  myResponse: 'interested' | 'more_info' | 'declined' | null
 }
 
 export interface MatchmakerCard {
@@ -28,7 +30,7 @@ export async function loadReceived(admin: any, myProfileId: string, myGender: 'm
   const col = myGender === 'female' ? 'female_id' : 'male_id'
   const { data: rows } = await admin
     .from('matches')
-    .select('id, female_id, male_id, stage, updated_at, fee_amount, fee_sent_at, fee_female_ack_at, fee_male_ack_at, matchmakers!matches_matchmaker_id_fkey(email, first_name, last_name), co:matchmakers!matches_co_matchmaker_id_fkey(email, first_name, last_name)')
+    .select('id, female_id, male_id, stage, updated_at, fee_amount, fee_sent_at, fee_female_ack_at, fee_male_ack_at, female_response, male_response, matchmakers!matches_matchmaker_id_fkey(email, first_name, last_name), co:matchmakers!matches_co_matchmaker_id_fkey(email, first_name, last_name)')
     .eq(col, myProfileId)
     .neq('status', 'rejected')
     .order('updated_at', { ascending: false })
@@ -87,6 +89,7 @@ export async function loadReceived(admin: any, myProfileId: string, myGender: 'm
       matchmaker: card(r.matchmakers),
       coMatchmaker: card(r.co),
       fee: r.fee_sent_at ? { amount: r.fee_amount, sentAt: r.fee_sent_at, acknowledged: !!ack } : null,
+      myResponse: (myGender === 'female' ? r.female_response : r.male_response) ?? null,
     })
   }
   return out

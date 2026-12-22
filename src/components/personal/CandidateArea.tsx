@@ -55,12 +55,18 @@ export function CandidateArea({ locale }: { locale: string }) {
   }, [])
   // How many messages from matchmakers are waiting (the badge on the Messages tab).
   const [unread, setUnread] = useState(0)
+  // Unread messages inside proposals (the badge on "proposals I received").
+  const [receivedUnread, setReceivedUnread] = useState(0)
   const refreshUnread = async () => {
     try {
       const { data } = await createClient().auth.getSession()
       if (!data.session) return
       const res = await fetch('/api/candidate/messages', { headers: { Authorization: `Bearer ${data.session.access_token}` } })
-      if (res.ok) setUnread((await res.json()).unread ?? 0)
+      if (res.ok) {
+        const json = await res.json()
+        setUnread(json.unread ?? 0)
+        setReceivedUnread(Object.values((json.unreadByMatch ?? {}) as Record<string, number>).reduce((a, b) => a + b, 0))
+      }
     } catch { /* no badge */ }
   }
   useEffect(() => { refreshUnread() }, [])
@@ -126,7 +132,7 @@ export function CandidateArea({ locale }: { locale: string }) {
   )
 
   const app = (content: React.ReactNode) => (
-    <AppShell he={he} locale={locale} tab={tab} onTab={goTab} unread={unread} receivedNew={receivedNew}>{content}</AppShell>
+    <AppShell he={he} locale={locale} tab={tab} onTab={goTab} unread={unread} receivedNew={receivedNew} receivedUnread={receivedUnread}>{content}</AppShell>
   )
 
   if (!state) return shell(<p className="text-center text-navy-400 py-10">{he ? 'טוען...' : 'Loading…'}</p>)
@@ -361,7 +367,7 @@ export function CandidateArea({ locale }: { locale: string }) {
     tab === 'matches'
       ? (state.profile ? <ProposalsList locale={locale} me={state.profile as unknown as AnyProfile} /> : null)
       : tab === 'received'
-        ? <ReceivedList locale={locale} />
+        ? <ReceivedList locale={locale} onUnreadChange={setReceivedUnread} />
         : tab === 'messages'
           ? <MessagesTab he={he} onRead={() => setUnread(0)} />
           : meView,

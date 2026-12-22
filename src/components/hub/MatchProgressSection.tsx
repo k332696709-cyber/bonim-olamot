@@ -5,6 +5,8 @@ import { createClient } from '@/lib/supabase/client'
 import type { MatchProgress, MatchStage } from '@/types/hub'
 import { MATCH_STAGES } from '@/types/hub'
 import { FEE_INVALID_EN, FEE_INVALID_HE, isValidFeeAmount } from '@/constants/policies'
+import { proposalStatus, SIDE_RESPONSE_LABEL, STATUS_LABEL, type ProposalStatus } from '@/lib/proposalStatus'
+import { MatchConversation } from '@/components/hub/MatchConversation'
 
 const STAGE_LABELS_HE: Record<MatchStage, string> = {
   checking: 'בירורים',
@@ -248,6 +250,28 @@ function Collaboration({
   )
 }
 
+/** The status of the proposal from the two answers, with each side's own answer next to it. */
+function ResponseStatus({ match, isHe }: { match: MatchProgress; isHe: boolean }) {
+  const status: ProposalStatus = proposalStatus(match.femaleResponse, match.maleResponse)
+  const tone: Record<ProposalStatus, string> = {
+    waiting: 'bg-gray-100 text-gray-600 border-gray-200',
+    both_interested: 'bg-green-50 text-green-700 border-green-200',
+    one_declined: 'bg-burgundy-50 text-burgundy-600 border-burgundy-200',
+  }
+  const side = (g: 'female' | 'male', r: MatchProgress['femaleResponse']) => (
+    <span>
+      {isHe ? (g === 'female' ? 'מיועדת' : 'מיועד') : (g === 'female' ? 'Woman' : 'Man')}:{' '}
+      <span className={r ? 'font-semibold text-navy-700' : ''}>{r ? SIDE_RESPONSE_LABEL[g][r] : (isHe ? 'עוד לא ענו' : 'no answer yet')}</span>
+    </span>
+  )
+  return (
+    <div className="mt-3 flex items-center gap-2 flex-wrap" dir={isHe ? 'rtl' : 'ltr'}>
+      <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full border ${tone[status]}`}>{STATUS_LABEL[status][isHe ? 'he' : 'en']}</span>
+      <span className="text-[11px] text-gray-500 flex gap-3 flex-wrap">{side('female', match.femaleResponse)}{side('male', match.maleResponse)}</span>
+    </div>
+  )
+}
+
 function TrashIcon() {
   return (
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -350,6 +374,9 @@ function MatchCard({
 
       <ProgressBar stage={match.stage} locale={locale} />
 
+      {/* How the two candidates answered the proposal, as one status */}
+      {!dropped && <ResponseStatus match={match} isHe={isHe} />}
+
       {dropped && (
         <div className="mt-3 flex items-center justify-between gap-2 flex-wrap" dir={isHe ? 'rtl' : 'ltr'}>
           <p className="text-xs text-gray-500">
@@ -363,6 +390,11 @@ function MatchCard({
             </button>
           )}
         </div>
+      )}
+
+      {/* The conversation about this proposal, kept apart from the general messages */}
+      {canEdit && !dropped && (
+        <MatchConversation matchId={match.id} femaleId={match.femaleId} femaleName={match.femaleName} maleId={match.maleId} maleName={match.maleName} />
       )}
 
       {/* Matchmaking fee */}
@@ -494,7 +526,7 @@ export function MatchProgressSection({
   )
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 p-5" dir={isHe ? 'rtl' : 'ltr'}>
+    <div id="matches" className="bg-white rounded-2xl border border-gray-200 p-5 scroll-mt-20" dir={isHe ? 'rtl' : 'ltr'}>
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-sm font-bold text-navy-600 flex items-center gap-2">
           <span>{isHe ? 'מעקב התקדמות שידוכים' : 'Match Progress Tracker'}</span>

@@ -22,6 +22,9 @@ export interface PackageInfo {
   /** Only what this package adds on top of the previous one (package 1 lists the basics). */
   addsHe: string[]
   addsEn: string[]
+  /** Three or four short lines for the cards on the home page. */
+  shortHe: string[]
+  shortEn: string[]
   price: PackagePrice
 }
 
@@ -79,6 +82,8 @@ export const PACKAGES: PackageInfo[] = [
       'A monthly progress call of 20 minutes',
       'Date places: browse, search and write reviews',
     ],
+    shortHe: ['כרטיס רזומה ומפת התאמות AI', 'עבודה מול שדכן: הצעות והתכתבות', 'שיחת התקדמות חודשית של 20 דקות', 'מקומות לדייט: חיפוש וביקורות'],
+    shortEn: ['Profile card and AI match map', 'Work with a matchmaker: proposals and messages', 'A monthly 20-minute progress call', 'Date places: search and reviews'],
     price: { activation: 100 },
   },
   {
@@ -105,6 +110,8 @@ export const PACKAGES: PackageInfo[] = [
       'Upgraded date places: recommendations by city, and a place chosen by how close it is to both sides',
       'Monthly webinars and workshops',
     ],
+    shortHe: ['שדכן או שדכנית אישיים שמנהלים את התיק', 'תווית VIP, פגישת היכרות ובניית פרופיל', 'חיפוש יזום ועדכון שוטף עד סגירת ווארט', 'וובינרים וסדנאות חודשיות'],
+    shortEn: ['A personal matchmaker who runs your file', 'VIP label, intro meeting and profile writing', 'Proactive search and regular updates', 'Monthly webinars and workshops'],
     price: { oneTime: 540, monthly: 99 },
   },
   {
@@ -123,6 +130,8 @@ export const PACKAGES: PackageInfo[] = [
       'One personal mentor meeting with a mentor or matchmaking advisor',
       'A monthly gathering by style and age',
     ],
+    shortHe: ['צילום תדמית טבעי לדייטים', 'מפגש מנטור אחד', 'גיבוש חודשי לפי סגנון וגיל'],
+    shortEn: ['A natural profile photo session', 'One mentor meeting', 'A monthly gathering by style and age'],
     price: { oneTime: 890, monthly: 190 },
   },
   {
@@ -147,6 +156,8 @@ export const PACKAGES: PackageInfo[] = [
       'Priority in getting an answer',
       'Recommendations for groom and bride guides',
     ],
+    shortHe: ['תווית VIP פלוס ועדיפות במענה', '4 מפגשי מנטור בחצי שנה', 'צ׳ק-אין אחרי דייט ראשון או שני', 'מפגש ייעוץ הורים אחד'],
+    shortEn: ['VIP plus label and priority answers', '4 mentor meetings over six months', 'A check-in after a first or second date', 'One parents’ guidance meeting'],
     price: { oneTime: 2190, monthly: 390 },
   },
 ]
