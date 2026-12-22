@@ -5,6 +5,7 @@ import { notifyOwner } from '@/lib/server/notify'
 import { notifyCandidate } from '@/lib/server/candidateNotify'
 import { PASS_REASON_CODES } from '@/constants/passReasons'
 import { busyFor, busyProfiles } from '@/lib/server/matches'
+import { wasDropped } from '@/lib/server/dropped'
 
 export const runtime = 'nodejs'
 
@@ -91,6 +92,9 @@ export async function POST(req: NextRequest) {
         // Someone already in the middle of a match is not matched again; the owner decides what to do.
         if ((await busyProfiles(admin, [femaleId, maleId])).size > 0) {
           busyNote = 'אחד מהם כבר באמצע שידוך פעיל, ולכן השידוך לא נפתח אוטומטית.'
+        } else if (await wasDropped(admin, femaleId, maleId)) {
+          // A matchmaker took this proposal down before: it does not open again by itself.
+          busyNote = 'ההצעה ביניהם כבר ירדה בעבר, ולכן השידוך לא נפתח אוטומטית. אפשר לפתוח אותו מחדש מההתעניינויות בלוח הבקרה.'
         } else {
           const { error: mErr } = await admin.from('matches').insert({ female_id: femaleId, male_id: maleId })
           if (mErr) console.error('auto match failed:', mErr.message)

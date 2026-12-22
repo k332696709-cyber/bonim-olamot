@@ -53,7 +53,7 @@ export interface MatchProgress {
   femaleResponse?: 'interested' | 'more_info' | 'declined' | null
   maleResponse?: 'interested' | 'more_info' | 'declined' | null
   /** The matchmaker who opened the match, and an optional colleague working on it with them. */
-  /** "rejected" means the proposal came down and the match will not go forward. */
+  /** Old marker: a proposal that comes down is now deleted, so "rejected" no longer appears on the site. */
   status?: 'active' | 'closed' | 'rejected'
   matchmakerId?: string | null
   coId?: string | null

@@ -67,15 +67,19 @@ export function OpenMatchPanel({ profileId, gender, name }: { profileId: string;
     setSending(true)
     setError('')
     try {
-      const res = await authed('/api/matchmaker/match-fee', {
-        method: 'POST',
-        body: JSON.stringify({
-          amount: n,
-          femaleId: gender === 'female' ? profileId : chosen.id,
-          maleId: gender === 'male' ? profileId : chosen.id,
-        }),
-      })
-      const json = await res.json().catch(() => ({}))
+      const payload = {
+        amount: n,
+        femaleId: gender === 'female' ? profileId : chosen.id,
+        maleId: gender === 'male' ? profileId : chosen.id,
+      }
+      let res = await authed('/api/matchmaker/match-fee', { method: 'POST', body: JSON.stringify(payload) })
+      let json = await res.json().catch(() => ({}))
+      // This proposal came down before: open it again only if the matchmaker confirms.
+      if (!res.ok && json?.code === 'previously_dropped') {
+        if (!window.confirm(json?.message ?? '')) { setSending(false); return }
+        res = await authed('/api/matchmaker/match-fee', { method: 'POST', body: JSON.stringify({ ...payload, retry: true }) })
+        json = await res.json().catch(() => ({}))
+      }
       if (!res.ok) throw new Error(json?.message ?? 'bad')
       setDone(`השידוך נפתח והסכום נשלח לשני הצדדים. ההתקדמות מופיעה בלוח הבקרה, במעקב השידוכים.`)
       setPick(null)

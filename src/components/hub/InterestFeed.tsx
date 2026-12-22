@@ -12,6 +12,8 @@ interface MatchInfo {
 interface Interest {
   at: string; mutual: boolean; from: Brief; to: Brief
   femaleId: string; maleId: string; matchId: string | null; match: MatchInfo | null
+  /** A proposal between these two came down before. */
+  dropped?: boolean
 }
 
 async function authed(path: string, init: RequestInit = {}) {
@@ -62,8 +64,15 @@ export function InterestFeed({
     setBusy(key)
     setError('')
     try {
-      const res = await authed('/api/matchmaker/open-match', { method: 'POST', body: JSON.stringify({ femaleId: i.femaleId, maleId: i.maleId }) })
-      const json = await res.json().catch(() => ({}))
+      const send = (retry: boolean) => authed('/api/matchmaker/open-match', { method: 'POST', body: JSON.stringify({ femaleId: i.femaleId, maleId: i.maleId, retry }) })
+      let res = await send(false)
+      let json = await res.json().catch(() => ({}))
+      // This proposal came down before: open it again only if the matchmaker confirms.
+      if (!res.ok && json?.code === 'previously_dropped') {
+        if (!window.confirm(json?.message ?? '')) return
+        res = await send(true)
+        json = await res.json().catch(() => ({}))
+      }
       if (!res.ok) throw new Error(json?.message ?? 'bad')
       await load()
     } catch (e) {
@@ -124,6 +133,7 @@ export function InterestFeed({
                   <span className="text-navy-400">{i.mutual ? '↔' : he ? 'מעוניין ב' : '→'}</span>
                   {person(i.to)}
                   {i.mutual && <span className="rounded-md bg-burgundy-500 text-white text-[11px] font-bold px-2.5 py-0.5">{he ? 'הדדי' : 'Mutual'}</span>}
+                  {i.dropped && !i.matchId && <span className="rounded-md border border-gray-300 text-gray-600 text-[11px] font-bold px-2.5 py-0.5">{he ? 'ההצעה ביניהם ירדה בעבר' : 'Came down before'}</span>}
                 </div>
                 <div className="flex items-center gap-3 shrink-0">
                   <span className="text-xs text-navy-400">{new Date(i.at).toLocaleDateString(he ? 'he-IL' : 'en-GB')}</span>
@@ -134,8 +144,6 @@ export function InterestFeed({
                     >
                       {he ? 'לקחת את השידוך' : 'Take this match'}
                     </button>
-                  ) : i.match?.status === 'rejected' ? (
-                    <span className="text-xs font-semibold text-gray-500">{he ? 'ההצעה ירדה' : 'Proposal came down'}</span>
                   ) : i.matchId ? (
                     <span className="text-xs font-semibold text-green-700">
                       {he ? `✓ בטיפול${i.match?.matchmakerName ? `: ${i.match.matchmakerName}` : ''}` : '✓ Being handled'}

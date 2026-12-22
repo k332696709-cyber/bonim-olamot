@@ -279,16 +279,16 @@ export default function MatchmakerPage({ params }: { params: { locale: string } 
     })()
   }, [matchProgress])
 
-  // The proposal came down (or is put back): the server checks that the match is theirs.
-  const handleDrop = useCallback(async (matchId: string, dropped: boolean) => {
+  // The proposal comes down and is deleted for good: the server checks that the match is theirs.
+  const handleDrop = useCallback(async (matchId: string) => {
     const { data } = await createClient().auth.getSession()
     const res = await fetch('/api/matchmaker/match-status', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${data.session?.access_token ?? ''}` },
-      body: JSON.stringify({ matchId, dropped }),
+      body: JSON.stringify({ matchId, dropped: true }),
     })
     if (res.ok) {
-      setMatchProgress((prev) => prev.map((m) => (m.id === matchId ? { ...m, status: dropped ? 'rejected' : 'active', updatedAt: new Date() } : m)))
+      setMatchProgress((prev) => prev.filter((m) => m.id !== matchId))
     }
     return res.ok
   }, [])

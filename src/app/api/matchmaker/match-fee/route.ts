@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js'
 import { notifyCandidate } from '@/lib/server/candidateNotify'
 import { matchmakerGender } from '@/lib/server/gender'
 import { BUSY_MESSAGE, busyProfiles } from '@/lib/server/matches'
+import { droppedAnswer, forgetDropped, wasDropped } from '@/lib/server/dropped'
 import { FEE_INVALID_HE, FEE_LOCKED_HE, isValidFeeAmount } from '@/constants/policies'
 
 export const runtime = 'nodejs'
@@ -12,7 +13,9 @@ export const runtime = 'nodejs'
  * amount is sent to both candidates by email and shown in their personal area, where each
  * confirms they saw it. Sending the amount again resets both confirmations.
  *
- * Body: { amount, matchId } for an existing match, or { amount, femaleId, maleId } to open one.
+ * Body: { amount, matchId } for an existing match, or { amount, femaleId, maleId, retry? } to open one.
+ * If a proposal between the two came down before, opening answers 409 with code "previously_dropped" until
+ * the matchmaker confirms by sending retry: true.
  */
 export async function POST(req: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -21,7 +24,7 @@ export async function POST(req: NextRequest) {
   const token = req.headers.get('authorization')?.replace(/^Bearer\s+/i, '')
   if (!token) return NextResponse.json({ message: 'נדרשת התחברות.' }, { status: 401 })
 
-  let body: { amount?: unknown; matchId?: unknown; femaleId?: unknown; maleId?: unknown }
+  let body: { amount?: unknown; matchId?: unknown; femaleId?: unknown; maleId?: unknown; retry?: unknown }
   try {
     body = await req.json()
   } catch {
@@ -63,6 +66,8 @@ export async function POST(req: NextRequest) {
     } else {
       // Someone in the middle of a match cannot be matched again.
       if ((await busyProfiles(admin, [femaleId, maleId])).size > 0) return NextResponse.json({ message: BUSY_MESSAGE }, { status: 409 })
+      // The same proposal came down before: ask first. The caller confirms by sending retry: true.
+      if (body.retry !== true && (await wasDropped(admin, femaleId, maleId))) return NextResponse.json(droppedAnswer(), { status: 409 })
       const { data: created, error } = await admin
         .from('matches').insert({ female_id: femaleId, male_id: maleId, matchmaker_id: mm.id }).select('*').single()
       if (error || !created) {
@@ -70,6 +75,7 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ message: 'פתיחת השידוך נכשלה. נסו שוב.' }, { status: 502 })
       }
       match = created
+      await forgetDropped(admin, femaleId, maleId)
     }
   }
 

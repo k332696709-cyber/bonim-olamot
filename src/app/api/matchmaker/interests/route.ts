@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
+import { droppedPairs } from '@/lib/server/dropped'
 
 export const runtime = 'nodejs'
 
@@ -35,6 +36,7 @@ export async function GET(req: NextRequest) {
     .select('id, female_id, male_id, stage, status, updated_at, matchmaker_id, matchmakers!matches_matchmaker_id_fkey(first_name, last_name, email)')
     .in('female_id', ids)
   const matchOf = new Map<string, any>((matches ?? []).map((m: any) => [`${m.female_id}|${m.male_id}`, m]))
+  const dropped = await droppedPairs(admin, ids as string[])
 
   const key = (a: string, b: string) => [a, b].sort().join('|')
   const seen = new Set<string>()
@@ -58,6 +60,7 @@ export async function GET(req: NextRequest) {
       femaleId: female.id,
       maleId: male.id,
       matchId: matchOf.get(`${female.id}|${male.id}`)?.id ?? null,
+      dropped: dropped.has(`${female.id}|${male.id}`),
       match: (() => {
         const m = matchOf.get(`${female.id}|${male.id}`)
         if (!m) return null

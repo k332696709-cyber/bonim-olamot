@@ -3,13 +3,16 @@ import { createClient } from '@supabase/supabase-js'
 import { notifyCandidate } from '@/lib/server/candidateNotify'
 import { matchmakerGender } from '@/lib/server/gender'
 import { BUSY_MESSAGE, busyProfiles } from '@/lib/server/matches'
+import { droppedAnswer, forgetDropped, wasDropped } from '@/lib/server/dropped'
 
 export const runtime = 'nodejs'
 
 /**
  * A matchmaker opens a match between two candidates (for example from the interest feed). From then
  * on it appears in both candidates' "proposals I received", with the matchmaker's details.
- * Body: { femaleId, maleId }.
+ * If a proposal between the two came down before, the answer is 409 with code "previously_dropped" until the
+ * matchmaker confirms by sending retry: true.
+ * Body: { femaleId, maleId, retry? }.
  */
 export async function POST(req: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -18,7 +21,7 @@ export async function POST(req: NextRequest) {
   const token = req.headers.get('authorization')?.replace(/^Bearer\s+/i, '')
   if (!token) return NextResponse.json({ message: 'נדרשת התחברות.' }, { status: 401 })
 
-  let body: { femaleId?: string; maleId?: string }
+  let body: { femaleId?: string; maleId?: string; retry?: boolean }
   try {
     body = await req.json()
   } catch {
@@ -47,6 +50,8 @@ export async function POST(req: NextRequest) {
 
   // Someone in the middle of a match cannot be matched again.
   if ((await busyProfiles(admin, [femaleId, maleId])).size > 0) return NextResponse.json({ message: BUSY_MESSAGE }, { status: 409 })
+  // The same proposal came down before: ask first.
+  if (body.retry !== true && (await wasDropped(admin, femaleId, maleId))) return NextResponse.json(droppedAnswer(), { status: 409 })
 
   const { data: created, error } = await admin
     .from('matches').insert({ female_id: femaleId, male_id: maleId, matchmaker_id: mm.id }).select('id').single()
@@ -55,6 +60,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ message: 'פתיחת השידוך נכשלה. נסו שוב.' }, { status: 502 })
   }
 
+  await forgetDropped(admin, femaleId, maleId)
   const who = `${mm.first_name ?? ''} ${mm.last_name ?? ''}`.trim()
   const mg = await matchmakerGender(admin, mm.email)
   await Promise.all([

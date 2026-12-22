@@ -76,7 +76,7 @@ function ProgressBar({ stage, locale }: { stage: MatchStage; locale: string }) {
   )
 }
 
-async function sendFee(payload: Record<string, unknown>): Promise<{ ok: boolean; message?: string; match?: any; emailed?: number }> {
+async function sendFee(payload: Record<string, unknown>): Promise<{ ok: boolean; message?: string; code?: string; match?: any; emailed?: number }> {
   try {
     const { data } = await createClient().auth.getSession()
     const res = await fetch('/api/matchmaker/match-fee', {
@@ -85,7 +85,7 @@ async function sendFee(payload: Record<string, unknown>): Promise<{ ok: boolean;
       body: JSON.stringify(payload),
     })
     const json = await res.json().catch(() => ({}))
-    return res.ok ? { ok: true, match: json.match, emailed: json.emailed } : { ok: false, message: json.message }
+    return res.ok ? { ok: true, match: json.match, emailed: json.emailed } : { ok: false, message: json.message, code: json.code }
   } catch {
     return { ok: false, message: 'השליחה נכשלה. בדקו את החיבור ונסו שוב.' }
   }
@@ -294,7 +294,7 @@ function MatchCard({
   locale: string
   canEdit: boolean
   onAdvance: (id: string, next: MatchStage) => void
-  onDrop: (id: string, dropped: boolean) => Promise<boolean>
+  onDrop: (id: string) => Promise<boolean>
   onMatchSaved: (m: any) => void
   isAdmin: boolean
   currentUserEmail: string
@@ -304,7 +304,6 @@ function MatchCard({
   const [paidBusy, setPaidBusy] = useState(false)
   const [paidError, setPaidError] = useState('')
   const isHe = locale === 'he'
-  const dropped = match.status === 'rejected'
   // Only the matchmaker who opened the match (or an admin) sets and sends the fee; a colleague added to it cannot.
   const canSetFee = isAdmin || match.matchmakerEmail === currentUserEmail
   // The matchmaker of the match, their colleague on it, or an admin confirms that the fee was received.
@@ -334,7 +333,7 @@ function MatchCard({
   const nextStage = hasNext ? MATCH_STAGES[currentIdx + 1] : null
 
   return (
-    <div className={`rounded-xl border p-4 transition-shadow ${dropped ? 'bg-[#f5f5f5] border-gray-200 opacity-80' : 'bg-white border-gray-200'}`}>
+    <div className="rounded-xl border p-4 transition-shadow bg-white border-gray-200">
       <div className="flex items-start justify-between gap-2 mb-3" dir={isHe ? 'rtl' : 'ltr'}>
         <div>
           <div className="flex items-center gap-1.5 text-sm font-semibold text-navy-700 flex-wrap">
@@ -347,22 +346,16 @@ function MatchCard({
           </p>
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          {dropped ? (
-            <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md border border-gray-300 bg-white text-gray-600">
-              <TrashIcon /> {isHe ? 'ההצעה ירדה' : 'Proposal came down'}
-            </span>
-          ) : (
-            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${STAGE_BADGE[match.stage]}`}>
-              {labels[match.stage]}
-            </span>
-          )}
-          {canEdit && !dropped && (
+          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${STAGE_BADGE[match.stage]}`}>
+            {labels[match.stage]}
+          </span>
+          {canEdit && (
             <button
-              type="button" disabled={dropBusy} title={isHe ? 'לא יתקדם: להוריד את ההצעה' : 'Will not go forward: take the proposal down'}
-              aria-label={isHe ? 'לא יתקדם, להוריד את ההצעה' : 'Take the proposal down'}
+              type="button" disabled={dropBusy} title={isHe ? 'למחוק את ההצעה' : 'Delete the proposal'}
+              aria-label={isHe ? 'למחוק את ההצעה' : 'Delete the proposal'}
               onClick={async () => {
-                if (!window.confirm(isHe ? 'להוריד את ההצעה? השידוך לא יתקדם, וההצעה תסומן "ההצעה ירדה".' : 'Take this proposal down? The match will not go forward.')) return
-                setDropBusy(true); await onDrop(match.id, true); setDropBusy(false)
+                if (!window.confirm(isHe ? 'להוריד את ההצעה ולמחוק אותה לגמרי? גם הסכום והשיחה על ההצעה יימחקו, ואי אפשר להחזיר אותה. אם תנסו לפתוח אותה שוב, תקבלו על כך הודעה.' : 'Take this proposal down and delete it for good? The fee and the conversation go too, and it cannot be put back. If you open it again you will be told it came down before.')) return
+                setDropBusy(true); await onDrop(match.id); setDropBusy(false)
               }}
               className="w-8 h-8 rounded-full border border-gray-200 text-gray-500 hover:text-burgundy-600 hover:border-burgundy-300 flex items-center justify-center disabled:opacity-50"
             >
@@ -375,30 +368,14 @@ function MatchCard({
       <ProgressBar stage={match.stage} locale={locale} />
 
       {/* How the two candidates answered the proposal, as one status */}
-      {!dropped && <ResponseStatus match={match} isHe={isHe} />}
-
-      {dropped && (
-        <div className="mt-3 flex items-center justify-between gap-2 flex-wrap" dir={isHe ? 'rtl' : 'ltr'}>
-          <p className="text-xs text-gray-500">
-            {isHe ? `ההצעה ירדה בשלב: ${labels[match.stage]}` : `The proposal came down at: ${labels[match.stage]}`}
-          </p>
-          {canEdit && (
-            <button type="button" disabled={dropBusy}
-              onClick={async () => { setDropBusy(true); await onDrop(match.id, false); setDropBusy(false) }}
-              className="text-xs font-medium text-navy-600 hover:text-navy-800 border border-navy-200 rounded-lg px-3 py-1 hover:bg-navy-50 disabled:opacity-50">
-              {isHe ? 'החזרת ההצעה' : 'Put it back'}
-            </button>
-          )}
-        </div>
-      )}
+      <ResponseStatus match={match} isHe={isHe} />
 
       {/* The conversation about this proposal, kept apart from the general messages */}
-      {canEdit && !dropped && (
+      {canEdit && (
         <MatchConversation matchId={match.id} femaleId={match.femaleId} femaleName={match.femaleName} maleId={match.maleId} maleName={match.maleName} />
       )}
 
       {/* Matchmaking fee */}
-      {!dropped && (
       <div className="mt-3 border-t border-gray-100 pt-3" dir={isHe ? 'rtl' : 'ltr'}>
         {match.feeAmount && !editingFee ? (
           <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -440,9 +417,8 @@ function MatchCard({
           <p className="text-xs text-gray-400">{isHe ? 'דמי השידוך נקבעים ונשלחים על ידי מי שפתח את השידוך, השדכן או השדכנית' : 'The fee is set and sent by the matchmaker who opened the match'}</p>
         )}
       </div>
-      )}
 
-      {!dropped && match.stage === 'closing' && match.feeAmount && (
+      {match.stage === 'closing' && match.feeAmount && (
         <div className="mt-3 border-t border-gray-100 pt-3 flex items-center justify-between gap-2 flex-wrap" dir={isHe ? 'rtl' : 'ltr'}>
           <p className={`text-xs font-semibold ${match.feePaidAt ? 'text-green-700' : 'text-burgundy-600'}`}>
             {match.feePaidAt
@@ -459,7 +435,6 @@ function MatchCard({
         </div>
       )}
 
-      {!dropped && (
       <Collaboration
         match={match}
         isHe={isHe}
@@ -468,9 +443,8 @@ function MatchCard({
         isCo={!!match.coEmail && match.coEmail === currentUserEmail}
         onChange={(patch) => onMatchSaved({ id: match.id, patch })}
       />
-      )}
 
-      {canEdit && !dropped && nextStage && (
+      {canEdit && nextStage && (
         <button
           type="button"
           onClick={() => onAdvance(match.id, nextStage)}
@@ -491,7 +465,7 @@ interface MatchProgressSectionProps {
   currentUserEmail: string
   locale: string
   onStageUpdate: (matchId: string, newStage: MatchStage) => void
-  onDrop: (matchId: string, dropped: boolean) => Promise<boolean>
+  onDrop: (matchId: string) => Promise<boolean>
   onMatchSaved: (m: any) => void
   people: { id: string; name: string; gender: 'female' | 'male' }[]
   /** Candidates in the middle of an active match: they cannot be chosen for a new one. */
@@ -515,9 +489,8 @@ export function MatchProgressSection({
   const [maleId, setMaleId] = useState('')
   // A match on the table can be touched only by the matchmaker handling it, the colleague added to it, and an administrator.
   const mine = isAdmin ? matches : matches.filter(m => m.matchmakerEmail === currentUserEmail || (!!m.coEmail && m.coEmail === currentUserEmail))
-  // Matches that came down go to the end of the list and do not count as active.
-  const visible = mine.filter((m) => m.status !== 'rejected')
-  const cameDown = mine.filter((m) => m.status === 'rejected')
+  // A proposal that came down is deleted, so everything here is active.
+  const visible = mine
 
   const labels = isHe ? STAGE_LABELS_HE : STAGE_LABELS_EN
   const stageCounts = MATCH_STAGES.reduce(
@@ -567,7 +540,11 @@ export function MatchProgressSection({
               label={isHe ? 'פתיחת שידוך ושליחת הסכום' : 'Open match and send fee'}
               onSend={async (amount) => {
                 if (!femaleId || !maleId) return isHe ? 'יש לבחור מיועדת ומיועד.' : 'Pick a woman and a man.'
-                const r = await sendFee({ femaleId, maleId, amount })
+                let r = await sendFee({ femaleId, maleId, amount })
+                // This proposal came down before: open it again only if the matchmaker confirms.
+                if (!r.ok && r.code === 'previously_dropped' && window.confirm(r.message ?? '')) {
+                  r = await sendFee({ femaleId, maleId, amount, retry: true })
+                }
                 if (!r.ok) return r.message ?? (isHe ? 'השליחה נכשלה.' : 'Sending failed.')
                 onMatchSaved(r.match)
                 setFemaleId(''); setMaleId(''); setOpening(false)
@@ -603,7 +580,7 @@ export function MatchProgressSection({
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {[...visible, ...cameDown].map(match => (
+          {visible.map(match => (
             <MatchCard
               key={match.id}
               match={match}
