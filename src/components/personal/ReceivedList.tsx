@@ -198,7 +198,7 @@ export function ReceivedList({ locale, onUnreadChange }: { locale: string; onUnr
           <ProposalResponseBox matchId={r.matchId} he={he} current={r.myResponse} hasMatchmaker={!!r.matchmaker} onSaved={(resp) => setResponse(r.matchId, resp)} />
 
           <ProposalChat
-            matchId={r.matchId} he={he} matchmakerName={r.matchmaker?.name ?? ''} hasMatchmaker={!!r.matchmaker}
+            matchId={r.matchId} he={he} hasMatchmaker={!!r.matchmaker}
             unread={unreadByMatch[r.matchId] ?? 0}
             onRead={() => setUnreadByMatch((u) => ({ ...u, [r.matchId]: 0 }))}
           />

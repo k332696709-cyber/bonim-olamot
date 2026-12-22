@@ -121,8 +121,8 @@ interface Msg { id: string; mine: boolean; body: string; at: string }
  * proposal. It stays open after the proposal was answered. Messages here are not mixed with the general messages.
  */
 export function ProposalChat({
-  matchId, he, matchmakerName, hasMatchmaker, unread, onRead,
-}: { matchId: string; he: boolean; matchmakerName: string; hasMatchmaker: boolean; unread: number; onRead: () => void }) {
+  matchId, he, hasMatchmaker, unread, onRead,
+}: { matchId: string; he: boolean; hasMatchmaker: boolean; unread: number; onRead: () => void }) {
   const vg = useViewerGender()
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState<Msg[] | null>(null)
@@ -186,8 +186,8 @@ export function ProposalChat({
         <div className="rounded-2xl border border-navy-100 p-4 flex flex-col gap-3">
           <p className="text-xs text-navy-400">
             {he
-              ? `שיחה ישירה עם ${matchmakerName || 'השדכן או השדכנית'} על ההצעה הזאת בלבד. היא נשארת פתוחה גם אחרי שענית להצעה.`
-              : `A direct conversation with ${matchmakerName || 'the matchmaker'} about this proposal only. It stays open after you answer.`}
+              ? 'כאן כותבים לשדכן או לשדכנית שהציעו לך את ההצעה הזאת.'
+              : 'Write here to the matchmaker who made you this proposal.'}
           </p>
           {messages === null && !error && <p className="text-sm text-navy-400">{he ? 'טוענים...' : 'Loading…'}</p>}
           {messages && messages.length === 0 && <p className="text-sm text-navy-400">{he ? 'עדיין לא נכתבו הודעות בשיחה הזאת.' : 'No messages in this conversation yet.'}</p>}
