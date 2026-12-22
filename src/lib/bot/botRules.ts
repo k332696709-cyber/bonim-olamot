@@ -9,13 +9,13 @@ export const BOT_ACTIONS: BotAction[] = ['form_male', 'form_female', 'form_match
 
 /** Facts the bot may state. Taken from the site's own About page; nothing else is promised. */
 export const BOT_FACTS_HE = `בונים עולמות הוא ארגון שידוכים מקצועי לקהילה החרדית בישראל.
-תהליך: 1) הרשמה ויצירת פרופיל באמצעות שאלון מפורט. 2) שדכן או שדכנית מוסמכים סוקרים את הפרופיל ומתאימים מועמדים. 3) הצעת שידוך מוצגת לשני הצדדים בדיסקרטיות ובכבוד, וכל הכרעה היא בידי המועמד או המועמדת. 4) ליווי עד לסיום.
+תהליך: 1) הרשמה ויצירת פרופיל באמצעות שאלון מפורט. 2) שדכן או שדכנית סוקרים את הפרופיל ומתאימים מועמדים. 3) הצעת שידוך מוצגת לשני הצדדים בדיסקרטיות ובכבוד, וכל הכרעה היא בידי המועמד או המועמדת. 4) ליווי עד לסיום.
 פרטיות: פרטי המועמדים מוגנים, ומידע אישי לא מועבר לשום גורם ללא הסכמה מפורשת.
 הרשמה: יש טופס נפרד למיועדים ולמיועדות, וגם הרשמה לשדכנים ולשדכניות.
 אין מידע על מחירים. לשאלות נוספות אפשר ליצור קשר דרך עמוד "צור קשר".`
 
 export const BOT_FACTS_EN = `Bonim Olamot is a professional matchmaking organization serving the Haredi community in Israel.
-Process: 1) Register and create a profile via a detailed questionnaire. 2) A certified matchmaker reviews the profile and finds compatible candidates. 3) A proposal is presented to both sides with discretion and respect, and every decision belongs to the candidate. 4) Support until a successful conclusion.
+Process: 1) Register and create a profile via a detailed questionnaire. 2) A matchmaker reviews the profile and finds compatible candidates. 3) A proposal is presented to both sides with discretion and respect, and every decision belongs to the candidate. 4) Support until a successful conclusion.
 Privacy: candidate details are protected and personal information is never shared without explicit consent.
 Registration: separate forms for men and for women, plus matchmaker registration.
 There is no pricing information. For anything else, use the "Contact" page.`
@@ -81,8 +81,8 @@ export function ruleReply(text: string, he: boolean): BotReply {
     return {
       action: null,
       reply: he
-        ? 'התהליך בארבעה שלבים: 1) הרשמה ויצירת פרופיל. 2) שדכן או שדכנית מוסמכים סוקרים את הפרופיל ומתאימים מועמדים. 3) הצעה מוצגת לשני הצדדים בדיסקרטיות, וההכרעה תמיד בידך. 4) ליווי עד לסיום. רוצה שאשלח לך את טופס ההרשמה?'
-        : 'Four steps: 1) Register and create a profile. 2) A certified matchmaker reviews it and finds compatible candidates. 3) A proposal is presented to both sides discreetly, and the decision is always yours. 4) Support until the end. Shall I send you the registration form?',
+        ? 'התהליך בארבעה שלבים: 1) הרשמה ויצירת פרופיל. 2) שדכן או שדכנית סוקרים את הפרופיל ומתאימים מועמדים. 3) הצעה מוצגת לשני הצדדים בדיסקרטיות, וההכרעה תמיד בידך. 4) ליווי עד לסיום. רוצה שאשלח לך את טופס ההרשמה?'
+        : 'Four steps: 1) Register and create a profile. 2) A matchmaker reviews it and finds compatible candidates. 3) A proposal is presented to both sides discreetly, and the decision is always yours. 4) Support until the end. Shall I send you the registration form?',
     }
   }
 
@@ -99,8 +99,8 @@ export function ruleReply(text: string, he: boolean): BotReply {
     return {
       action: null,
       reply: he
-        ? 'שדכנים ושדכניות מוסמכים סוקרים כל פרופיל ומתאימים מועמדים בראייה מקצועית. מי שהוא שדכן או שדכנית ורוצה להצטרף, יכול לכתוב לי “אני שדכנית” ואשלח את הטופס.'
-        : 'Certified matchmakers review every profile and match candidates with professional insight. If you are a matchmaker and want to join, tell me “I’m a matchmaker” and I’ll send the form.',
+        ? 'שדכנים ושדכניות סוקרים כל פרופיל ומתאימים מועמדים בראייה מקצועית. מי שהוא שדכן או שדכנית ורוצה להצטרף, יכול לכתוב לי “אני שדכנית” ואשלח את הטופס.'
+        : 'Matchmakers review every profile and match candidates with professional insight. If you are a matchmaker and want to join, tell me “I’m a matchmaker” and I’ll send the form.',
     }
   }
 

@@ -1,7 +1,17 @@
-// The four packages of "בונים עולמות". Each package includes everything in the one before it and adds more.
-// Prices are not decided yet: the site shows "בבנייה" until they are.
+// The four packages of "בונים עולמות": the single source for names, contents, prices and service limits.
+// Each package includes everything in the one before it and adds more.
+// There is NO online payment yet: choosing a paid package is a request that an admin approves by hand.
 
 export type PackageLevel = 1 | 2 | 3 | 4
+
+export interface PackagePrice {
+  /** One-time price for the whole period, in shekels. */
+  oneTime?: number
+  /** Monthly price with a commitment for the whole period, in shekels. */
+  monthly?: number
+  /** Package 1 only: a one-time fee for activating the file, credited in full when upgrading within the period. */
+  activation?: number
+}
 
 export interface PackageInfo {
   level: PackageLevel
@@ -12,10 +22,38 @@ export interface PackageInfo {
   /** Only what this package adds on top of the previous one (package 1 lists the basics). */
   addsHe: string[]
   addsEn: string[]
+  price: PackagePrice
 }
 
-export const PRICE_PENDING_HE = 'בבנייה'
-export const PRICE_PENDING_EN = 'Under construction'
+/** Every paid package covers this many months. */
+export const PACKAGE_PERIOD_MONTHS = 6
+
+/** One extra mentor meeting, beyond what a package includes, in shekels. */
+export const EXTRA_MENTOR_MEETING_PRICE = 290
+
+/** Safe wording for what a payment is for. Do not promise tax recognition or public-institution status here. */
+export const PAYMENT_PURPOSE_HE = 'התשלום מיועד להמשך פעילות הארגון והליווי.'
+export const PAYMENT_PURPOSE_EN = 'The payment goes toward the organization’s continued activity and guidance.'
+
+/** Shown wherever prices are shown, until payment is connected. */
+export const PAYMENT_NOT_CONNECTED_HE = 'התשלום עדיין לא מחובר באתר. בחירה בחבילה בתשלום נשלחת כבקשה, ולא מחייבים אותך.'
+export const PAYMENT_NOT_CONNECTED_EN = 'Online payment is not connected yet. Choosing a paid package sends a request, and you are not charged.'
+
+/** How the service works in every package. The service promises a process and support, not results. */
+export const SERVICE_LIMITS_HE = [
+  'שיחת היכרות של 20 עד 30 דקות',
+  'בדיקה יזומה אחת לשבועיים, עם עדכון גם כשאין הצעה',
+  'שיחת התקדמות חודשית של 20 דקות',
+  'פגישת מנטור נוספת מעבר לחבילה: 290 ₪',
+]
+export const SERVICE_LIMITS_EN = [
+  'An introductory call of 20 to 30 minutes',
+  'A proactive check-in every two weeks, with an update even when there is no proposal',
+  'A monthly progress call of 20 minutes',
+  'An extra mentor meeting beyond the package: 290 ₪',
+]
+export const SERVICE_PROMISE_HE = 'השירות מתחייב לתהליך וללוות אותך, ולא למספר הצעות ולא לסגירת שידוך.'
+export const SERVICE_PROMISE_EN = 'The service commits to a process and support, not to a number of proposals or to closing a match.'
 
 /** How many days a VIP profile may go without a matchmaker's attention before a reminder pops up. */
 export const CARE_INTERVAL_DAYS = 14
@@ -25,22 +63,23 @@ export const PACKAGES: PackageInfo[] = [
     level: 1,
     nameHe: 'חבילה 1 · בסיס',
     nameEn: 'Package 1 · Basic',
-    taglineHe: 'חינם. הכניסה לעולם השידוכים.',
-    taglineEn: 'Free. Your way into matchmaking.',
+    taglineHe: 'הרשמה חינם. הכניסה לעולם השידוכים.',
+    taglineEn: 'Free registration. Your way into matchmaking.',
     addsHe: [
       'פתיחת כרטיס רזומה',
       'מפת התאמות AI מהעוזר החכם',
       'עבודה מול שדכן: קבלת הצעות, שליחת הצעות והתכתבות',
-      'שיחת התקדמות כשצריך',
+      'שיחת התקדמות חודשית של 20 דקות',
       'מקומות לדייט: כניסה, חיפוש מקום וכתיבת ביקורות',
     ],
     addsEn: [
       'Open a profile card',
       'AI match map from the smart assistant',
       'Work with a matchmaker: receive and send proposals, and correspondence',
-      'A progress call when needed',
+      'A monthly progress call of 20 minutes',
       'Date places: browse, search and write reviews',
     ],
+    price: { activation: 100 },
   },
   {
     level: 2,
@@ -52,8 +91,8 @@ export const PACKAGES: PackageInfo[] = [
       'תווית VIP על הפרופיל',
       'פגישת היכרות ואפיון עומק עם שדכן או שדכנית',
       'בניית פרופיל ודיוק מסרים',
-      'קידום והעדפה בהצעות ה-AI',
-      'חיפוש יזום וליווי צמוד עד סגירת ווארט',
+      'עדיפות בבדיקה האנושית ובהצגה לשדכנים; ההתאמה לפי קריטריונים',
+      'חיפוש יזום ועדכון שוטף לאורך תקופת החבילה, עד סגירת ווארט או תום התקופה, המוקדם מביניהם',
       'מקומות לדייט משודרגים: המלצות לפי ערים, ובחירת מקום לפי הקרבה בין שני הצדדים',
       'וובינרים וסדנאות חודשיות',
     ],
@@ -61,11 +100,12 @@ export const PACKAGES: PackageInfo[] = [
       'A VIP label on the profile',
       'An in-depth intro meeting with a matchmaker',
       'Profile writing and message polish',
-      'Promotion and priority in AI suggestions',
-      'Proactive search and close guidance until the engagement',
+      'Priority in the human review and in being shown to matchmakers; matching follows your criteria',
+      'Proactive search and regular updates through the package period, until a match closes or the period ends, whichever comes first',
       'Upgraded date places: recommendations by city, and a place chosen by how close it is to both sides',
       'Monthly webinars and workshops',
     ],
+    price: { oneTime: 540, monthly: 99 },
   },
   {
     level: 3,
@@ -75,14 +115,15 @@ export const PACKAGES: PackageInfo[] = [
     taglineEn: 'First impression, a mentor and community.',
     addsHe: [
       'צילום תדמית טבעי לדייטים',
-      'פגישה אישית עם מנטור או יועץ שידוכים',
+      'מפגש מנטור אחד, אישי, עם מנטור או יועץ שידוכים',
       'גיבוש חודשי לפי סגנון וגיל',
     ],
     addsEn: [
       'A natural profile photo session',
-      'A personal meeting with a mentor or matchmaking advisor',
+      'One personal mentor meeting with a mentor or matchmaking advisor',
       'A monthly gathering by style and age',
     ],
+    price: { oneTime: 890, monthly: 190 },
   },
   {
     level: 4,
@@ -92,20 +133,38 @@ export const PACKAGES: PackageInfo[] = [
     taglineEn: 'The full package, for the family too.',
     addsHe: [
       'תווית VIP פלוס על הפרופיל',
-      'סדרת פגישות עם מנטור או יועץ שידוכים',
+      '4 מפגשי מנטור בסך הכול בחצי שנה (המפגש מחבילה 3 נספר בתוכם)',
       'צ׳ק-אין של 10 דקות אחרי דייט ראשון או שני',
-      'ייעוץ והכוונה להורים',
+      'מפגש ייעוץ הורים אחד, בהסכמת הבחור או הבחורה',
+      'עדיפות במענה',
       'המלצות על מדריכי חתנים וכלות',
     ],
     addsEn: [
       'A VIP plus label on the profile',
-      'A series of meetings with a mentor or matchmaking advisor',
+      '4 mentor meetings in total over the six months (the one from package 3 counts among them)',
       'A 10-minute check-in after a first or second date',
-      'Guidance and counselling for parents',
+      'One parents’ guidance meeting, with the candidate’s consent',
+      'Priority in getting an answer',
       'Recommendations for groom and bride guides',
     ],
+    price: { oneTime: 2190, monthly: 390 },
   },
 ]
+
+/** The price of a package as short lines for a card: a main line, and a second line with the other way to pay. */
+export function packagePriceLines(pkg: PackageInfo, he: boolean): { main: string; sub?: string } {
+  const { oneTime, monthly, activation } = pkg.price
+  const months = PACKAGE_PERIOD_MONTHS
+  const fmt = (n?: number) => (n ?? 0).toLocaleString('en-US')
+  if (activation !== undefined) {
+    return he
+      ? { main: 'הרשמה חינם', sub: `הפעלת תיק: ${activation} ₪ חד-פעמי, מתקזז במלואו בשדרוג תוך ${months} חודשים` }
+      : { main: 'Free registration', sub: `File activation: ${activation} ₪ one-time, credited in full when you upgrade within ${months} months` }
+  }
+  return he
+    ? { main: `${fmt(oneTime)} ₪`, sub: `חד-פעמי ל-${months} חודשים, או ${monthly} ₪ לחודש בהתחייבות ל-${months} חודשים` }
+    : { main: `${fmt(oneTime)} ₪`, sub: `One-time for ${months} months, or ${monthly} ₪ a month with a ${months}-month commitment` }
+}
 
 /** Normalises whatever the database returned into a valid level (anything unknown is the free package). */
 export function packageLevel(v: unknown): PackageLevel {

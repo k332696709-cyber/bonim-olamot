@@ -80,8 +80,8 @@ export function MyPackage({ he }: { he: boolean }) {
       {requested && (
         <p className="rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-sm px-4 py-3" role="status">
           {he
-            ? `ביקשתם את ${requested.nameHe}. המחירים עדיין בבנייה: נחזור אליכם עם המחיר ופרטי התשלום, והחבילה תתחיל אחרי האישור.`
-            : `You asked for ${requested.nameEn}. Prices are still under construction: we will get back to you with the price and payment details, and the package starts once approved.`}
+            ? `ביקשתם את ${requested.nameHe}. התשלום עדיין לא מחובר באתר: נחזור אליכם עם פרטי התשלום, והחבילה תתחיל אחרי האישור.`
+            : `You asked for ${requested.nameEn}. Online payment is not connected yet: we will get back to you with the payment details, and the package starts once approved.`}
         </p>
       )}
 

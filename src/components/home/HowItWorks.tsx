@@ -106,7 +106,7 @@ export function HowItWorks({ locale }: { locale: string }) {
     {
       tone: 'light' as const,
       title: he ? 'סקירה אישית על ידי שדכן או שדכנית' : 'Personal review by a matchmaker',
-      text: he ? 'שדכן או שדכנית מוסמכים עוברים על הפרופיל ומתאימים מועמדים עם ראייה מקצועית.' : 'A certified matchmaker reviews the profile and finds compatible candidates with professional insight.',
+      text: he ? 'שדכן או שדכנית עוברים על הפרופיל ומתאימים מועמדים עם ראייה מקצועית.' : 'A matchmaker reviews the profile and finds compatible candidates with professional insight.',
       visual: (live: boolean) => <ReviewVisual he={he} live={live} />,
     },
     {

@@ -6,6 +6,8 @@ import { EngagementCard } from '@/components/engagements/EngagementCard'
 export async function EngagementsSection({ locale }: { locale: string }) {
   const list = await fetchPublishedEngagements(3)
   const he = locale === 'he'
+  // No announcements yet: hide the whole section until there are real ones (never show an empty "mazal tov").
+  if (list.length === 0) return null
   return (
     <section className="px-4 py-20 sm:py-28 bg-white" dir={he ? 'rtl' : 'ltr'}>
       <div className="max-w-5xl mx-auto">
@@ -22,15 +24,9 @@ export async function EngagementsSection({ locale }: { locale: string }) {
           </p>
         </div>
 
-        {list.length === 0 ? (
-          <div className="rounded-[28px] bg-sand p-10 text-center text-navy-500">
-            {he ? 'כאן יופיעו מודעות מאורסים. נשמח לפרסם גם את שלכם.' : 'Engagement announcements will appear here.'}
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {list.map((e) => <EngagementCard key={e.id} e={e} />)}
-          </div>
-        )}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {list.map((e) => <EngagementCard key={e.id} e={e} />)}
+        </div>
 
         <div className="flex flex-wrap items-center justify-center gap-3 mt-10">
           <Link

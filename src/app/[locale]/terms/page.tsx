@@ -1,4 +1,9 @@
 import Link from 'next/link'
+import { CLOSING_EN, CLOSING_HE, FEE_RULES_EN, FEE_RULES_HE, FREEZE_EN, FREEZE_HE } from '@/constants/policies'
+import {
+  EXTRA_MENTOR_MEETING_PRICE, PACKAGES, PACKAGE_PERIOD_MONTHS, PAYMENT_NOT_CONNECTED_EN, PAYMENT_NOT_CONNECTED_HE,
+  PAYMENT_PURPOSE_EN, PAYMENT_PURPOSE_HE, SERVICE_LIMITS_EN, SERVICE_LIMITS_HE, SERVICE_PROMISE_EN, SERVICE_PROMISE_HE, packagePriceLines,
+} from '@/constants/packages'
 
 export default function TermsPage({ params: { locale } }: { params: { locale: string } }) {
   const isHe = locale === 'he'
@@ -47,18 +52,46 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
 
   const feeTerms = isHe
     ? [
-        'ההרשמה לאתר והשימוש הרגיל בו ללא עלות.',
-        'דמי השידוך משולמים רק לאחר סגירת האירוסין, ולא בשלבים קודמים.',
-        'גובה דמי השידוך משתנה לפי מורכבות השידוך ולפי השדכן או השדכנית המטפלים, והוא נע בין 5,000 ל-10,000 ש"ח.',
-        'לפני שהשידוך נפתח, השדכן או השדכנית המטפלים מעדכנים את המיועד ואת המיועדת בסכום שהם מבקשים.',
-        'ככל שיוצע בעתיד מנוי פרימיום, דמי השידוך שלאחר סגירת האירוסין אינם כלולים בו.',
+        'ההרשמה לאתר ללא עלות. חבילות בתשלום ותנאיהן מפורטים בסעיף 3.',
+        'דמי השידוך משולמים רק אחרי הווארט או האירוסין, ולא בשלבים קודמים. הם אינם כלולים בחבילה בתשלום.',
+        ...FEE_RULES_HE,
       ]
     : [
-        'Registering and using the site as usual is free of charge.',
-        'The matchmaking fee is paid only after the engagement is finalized, and not at earlier stages.',
-        'The fee depends on how complex the match is and on the matchmaker handling it, and ranges from NIS 5,000 to NIS 10,000.',
-        'Before the match begins, the matchmaker handling it informs both the man and the woman of the amount requested.',
-        'If a premium subscription is offered in the future, the matchmaking fee due after the engagement is not included in it.',
+        'Registering on the site is free. Paid packages and their terms are in section 3.',
+        'The matchmaking fee is paid only after the vort or the engagement, and not at earlier stages. It is not included in a paid package.',
+        ...FEE_RULES_EN,
+      ]
+
+  // Package terms. Prices and wording come from the single source in constants/packages.ts.
+  // TODO (owner decision needed, not published until decided): cancellation and refunds, a meeting not cancelled
+  // 24 hours ahead, long non-response, and renewal after six months. See PENDING_POLICIES in constants/policies.ts:
+  // when decided, add the final wording to the list below.
+  const packageTerms = isHe
+    ? [
+        `חבילות בתשלום הן לתקופה של ${PACKAGE_PERIOD_MONTHS} חודשים.`,
+        ...PACKAGES.map((p) => {
+          const pr = packagePriceLines(p, true)
+          return `${p.nameHe}: ${pr.main}, ${pr.sub ?? ''}`.trim()
+        }),
+        `פגישת מנטור נוספת מעבר למה שהחבילה כוללת: ${EXTRA_MENTOR_MEETING_PRICE} ₪.`,
+        ...SERVICE_LIMITS_HE.slice(0, 3),
+        SERVICE_PROMISE_HE,
+        FREEZE_HE,
+        CLOSING_HE,
+        PAYMENT_PURPOSE_HE + ' ' + PAYMENT_NOT_CONNECTED_HE,
+      ]
+    : [
+        `Paid packages cover a period of ${PACKAGE_PERIOD_MONTHS} months.`,
+        ...PACKAGES.map((p) => {
+          const pr = packagePriceLines(p, false)
+          return `${p.nameEn}: ${pr.main}, ${pr.sub ?? ''}`.trim()
+        }),
+        `An extra mentor meeting beyond what the package includes: ${EXTRA_MENTOR_MEETING_PRICE} ₪.`,
+        ...SERVICE_LIMITS_EN.slice(0, 3),
+        SERVICE_PROMISE_EN,
+        FREEZE_EN,
+        CLOSING_EN,
+        PAYMENT_PURPOSE_EN + ' ' + PAYMENT_NOT_CONNECTED_EN,
       ]
 
   const charterPoints = isHe
@@ -148,7 +181,7 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
             : 'This document outlines the organization\'s operating rules, candidates\' rights, and the matchmakers\' code of ethics.'}
         </p>
         <p className="text-gray-500 text-xs mt-4">
-          {isHe ? 'עדכון אחרון: נובמבר 2026' : 'Last updated: November 2026'}
+          {isHe ? 'עדכון אחרון: דצמבר 2026' : 'Last updated: December 2026'}
         </p>
       </div>
 
@@ -194,10 +227,27 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
           </div>
         </section>
 
-        {/* ── Section 3: Matchmaking fee ────────────────────────── */}
+        {/* ── Section 3: Packages ───────────────────────────────── */}
         <section>
           <SectionTitle>
-            {isHe ? '3. דמי שידוך' : '3. Matchmaking Fee'}
+            {isHe ? '3. החבילות והתשלום עליהן' : '3. Packages and Payment'}
+          </SectionTitle>
+          <div className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-8">
+            <ul className="flex flex-col gap-4">
+              {packageTerms.map((t, i) => (
+                <li key={i} className="flex gap-3 text-sm text-gray-600 leading-relaxed">
+                  <span className="text-navy-500 font-bold shrink-0 mt-0.5">✓</span>
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* ── Section 4: Matchmaking fee ────────────────────────── */}
+        <section>
+          <SectionTitle>
+            {isHe ? '4. דמי שידוך' : '4. Matchmaking Fee'}
           </SectionTitle>
           <div className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-8">
             <ul className="flex flex-col gap-4">
@@ -211,10 +261,10 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
           </div>
         </section>
 
-        {/* ── Section 4: Matchmaker Charter ─────────────────────── */}
+        {/* ── Section 5: Matchmaker Charter ─────────────────────── */}
         <section>
           <SectionTitle>
-            {isHe ? '4. אמנת השדכניות' : '4. Matchmaker Code of Ethics'}
+            {isHe ? '5. אמנת השדכניות' : '5. Matchmaker Code of Ethics'}
           </SectionTitle>
 
           {/* Intro callout */}
@@ -239,10 +289,10 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
           </div>
         </section>
 
-        {/* ── Section 4: Disclaimer ─────────────────────────────── */}
+        {/* ── Section 6: Disclaimer ─────────────────────────────── */}
         <section>
           <SectionTitle>
-            {isHe ? '5. הגבלת אחריות' : '5. Limitation of Liability'}
+            {isHe ? '6. הגבלת אחריות' : '6. Limitation of Liability'}
           </SectionTitle>
           <div className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-8
             text-sm text-gray-500 leading-relaxed flex flex-col gap-3">

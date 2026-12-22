@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { DonationsForm } from '@/components/ui/DonationsForm'
+import { PHONE_NUMBER, WHATSAPP_NUMBER } from '@/constants/contact'
+import { PAYMENT_PURPOSE_EN, PAYMENT_PURPOSE_HE } from '@/constants/packages'
 
 export default function DonationsPage({ params: { locale } }: { params: { locale: string } }) {
   const isHe = locale === 'he'
@@ -52,9 +53,7 @@ export default function DonationsPage({ params: { locale } }: { params: { locale
                 {isHe ? 'לאן הולכת תרומתך?' : 'Where does your donation go?'}
               </h2>
               <p className="text-sm text-gray-500">
-                {isHe
-                  ? '100% מהתרומות מגיעות ישירות לפעילות הארגון'
-                  : '100% of donations go directly to organizational activities'}
+                {isHe ? PAYMENT_PURPOSE_HE : PAYMENT_PURPOSE_EN}
               </p>
             </div>
 
@@ -68,28 +67,40 @@ export default function DonationsPage({ params: { locale } }: { params: { locale
                 </div>
               ))}
             </div>
-
-            {/* Trust badges */}
-            <div className="bg-navy-50 border border-navy-100 rounded-2xl px-5 py-4 flex flex-col gap-2">
-              <p className="text-xs font-bold text-navy-600 mb-1">
-                {isHe ? 'אנחנו מחויבים לשקיפות' : 'We are committed to transparency'}
-              </p>
-              {[
-                isHe ? '✓ ארגון רשום ומפוקח' : '✓ Registered and regulated organization',
-                isHe ? '✓ דוחות כספיים שנתיים פומביים' : '✓ Public annual financial reports',
-                isHe ? '✓ אישור מוסד ציבורי לתרומות' : '✓ Public institution approval for donations',
-              ].map((t) => (
-                <p key={t} className="text-xs text-navy-500">{t}</p>
-              ))}
-            </div>
           </div>
 
-          {/* Right — form */}
-          <div className="bg-white rounded-2xl border border-gray-200 px-6 sm:px-8 py-8">
-            <h2 className="text-lg font-bold text-gray-800 mb-6 text-center">
-              {isHe ? 'פרטי התרומה' : 'Donation Details'}
+          {/* Right — online donations are not open yet: no card details are collected on this site */}
+          <div className="bg-white rounded-2xl border border-gray-200 px-6 sm:px-8 py-8 text-center">
+            <h2 className="text-lg font-bold text-gray-800 mb-3">
+              {isHe ? 'תרומה אונליין תיפתח בקרוב' : 'Online donations open soon'}
             </h2>
-            <DonationsForm locale={locale} />
+            <p className="text-sm text-gray-600 leading-relaxed">
+              {isHe
+                ? 'כרגע אי אפשר לתרום דרך האתר, ואנחנו לא אוספים כאן פרטי כרטיס אשראי. לתרומה או לשאלה אפשר לפנות אלינו ישירות:'
+                : 'You cannot donate through the site yet, and we do not collect card details here. To donate or ask a question, contact us directly:'}
+            </p>
+            <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center rounded-full bg-burgundy-500 text-white text-sm font-semibold px-6 py-3 hover:bg-burgundy-600 transition-colors"
+              >
+                {isHe ? 'וואטסאפ' : 'WhatsApp'}
+              </a>
+              <a
+                href={`tel:${PHONE_NUMBER.replace(/[^+\d]/g, '')}`}
+                className="inline-flex items-center justify-center rounded-full border-2 border-navy-800 text-navy-800 text-sm font-semibold px-6 py-3 hover:bg-navy-50 transition-colors"
+                dir="ltr"
+              >
+                {PHONE_NUMBER}
+              </a>
+            </div>
+            <p className="mt-4 text-xs">
+              <Link href={`/${locale}/contact`} className="text-navy-500 underline underline-offset-2">
+                {isHe ? 'לדף צור קשר' : 'Go to the contact page'}
+              </Link>
+            </p>
           </div>
         </div>
       </div>

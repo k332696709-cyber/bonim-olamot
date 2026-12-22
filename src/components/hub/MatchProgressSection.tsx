@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import type { MatchProgress, MatchStage } from '@/types/hub'
 import { MATCH_STAGES } from '@/types/hub'
+import { FEE_INVALID_EN, FEE_INVALID_HE, isValidFeeAmount } from '@/constants/policies'
 
 const STAGE_LABELS_HE: Record<MatchStage, string> = {
   checking: 'בירורים',
@@ -73,9 +74,6 @@ function ProgressBar({ stage, locale }: { stage: MatchStage; locale: string }) {
   )
 }
 
-const FEE_MIN = 5000
-const FEE_MAX = 10000
-
 async function sendFee(payload: Record<string, unknown>): Promise<{ ok: boolean; message?: string; match?: any; emailed?: number }> {
   try {
     const { data } = await createClient().auth.getSession()
@@ -108,8 +106,8 @@ function FeeEditor({
   const submit = async () => {
     setErr(''); setMsg('')
     const n = Number(value.replace(/[^0-9]/g, ''))
-    if (!Number.isInteger(n) || n < FEE_MIN || n > FEE_MAX) {
-      setErr(isHe ? `הסכום חייב להיות בין ${FEE_MIN.toLocaleString('he-IL')} ל-${FEE_MAX.toLocaleString('he-IL')} ש"ח` : `Amount must be between ${FEE_MIN} and ${FEE_MAX} NIS`)
+    if (!isValidFeeAmount(n)) {
+      setErr(isHe ? FEE_INVALID_HE : FEE_INVALID_EN)
       return
     }
     setBusy(true)
@@ -384,7 +382,9 @@ function MatchCard({
                 <span className={match.maleAck ? 'text-green-700 font-semibold' : ''}>{isHe ? 'מיועד' : 'man'} {match.maleAck ? '✓' : '—'}</span>
               </p>
             </div>
-            {canSetFee && (
+            {match.femaleAck && match.maleAck ? (
+              <p className="text-[11px] text-green-700 font-semibold">{isHe ? 'הסכום ננעל: שני הצדדים אישרו' : 'Locked: both sides approved'}</p>
+            ) : canSetFee && (
               <button type="button" onClick={() => setEditingFee(true)}
                 className="text-xs font-medium text-navy-600 hover:text-navy-800 border border-navy-200 rounded-lg px-3 py-1 hover:bg-navy-50">
                 {isHe ? 'עדכון סכום' : 'Change amount'}

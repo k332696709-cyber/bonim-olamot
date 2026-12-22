@@ -40,8 +40,8 @@ export default function AboutPage({ params: { locale } }: { params: { locale: st
     {
       n: '02',
       title: isHe ? 'סקירה אישית על ידי שדכן או שדכנית' : 'Personal Review by a Matchmaker',
-      desc:  isHe ? 'שדכן או שדכנית מוסמכים עוברים על הפרופיל ומתאימים מועמדים עם ראייה מקצועית.'
-                  : 'A certified matchmaker reviews the profile and finds compatible candidates with professional insight.',
+      desc:  isHe ? 'שדכן או שדכנית עוברים על הפרופיל ומתאימים מועמדים עם ראייה מקצועית.'
+                  : 'A matchmaker reviews the profile and finds compatible candidates with professional insight.',
     },
     {
       n: '03',
@@ -87,13 +87,13 @@ export default function AboutPage({ params: { locale } }: { params: { locale: st
             </p>
             <p>
               {isHe
-                ? 'הצוות שלנו מורכב משדכנים ושדכניות מוסמכים, המחויבים לאמנת הארגון ולעקרונות מקצועיים ואתיים ברורים. אנו מאמינים שכל אדם ראוי לתהליך שידוך מכבד, שקוף ואישי.'
-                : 'Our team consists of certified matchmakers, committed to the organization\'s charter and clear professional and ethical principles. We believe every person deserves a respectful, transparent, and personal matchmaking process.'}
+                ? 'הצוות שלנו מורכב משדכנים ושדכניות, המחויבים לאמנת הארגון ולעקרונות מקצועיים ואתיים ברורים. אנו מאמינים שכל אדם ראוי לתהליך שידוך מכבד, שקוף ואישי.'
+                : 'Our team consists of matchmakers, committed to the organization\'s charter and clear professional and ethical principles. We believe every person deserves a respectful, transparent, and personal matchmaking process.'}
             </p>
             <p>
               {isHe
-                ? 'מאות זוגות בנו את ביתם בעזרת בונים עולמות. כל שידוך הוא עולם ומלואו — ואנו גאים להיות שותפים לבנייתו.'
-                : 'Hundreds of couples have built their homes with the help of Bonim Olamot. Each match is an entire world — and we are proud to be partners in building it.'}
+                ? 'כל שידוך הוא עולם ומלואו, ואנו שואפים להיות שותפים לבנייתו.'
+                : 'Each match is an entire world, and we aim to be partners in building it.'}
             </p>
           </div>
         </section>
@@ -146,8 +146,8 @@ export default function AboutPage({ params: { locale } }: { params: { locale: st
           </h2>
           <p className="text-navy-200 text-sm sm:text-base max-w-lg mx-auto leading-relaxed">
             {isHe
-              ? 'הצטרפו לאלפי מועמדים שבוטחים בבונים עולמות להוביל אותם למציאת זיווגם.'
-              : 'Join thousands of candidates who trust Bonim Olamot to guide them to their match.'}
+              ? 'ההרשמה חינם, ואפשר להתחיל כבר עכשיו.'
+              : 'Registration is free, and you can start right now.'}
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center mt-2">
             <Link href={`/${locale}/register/female`}

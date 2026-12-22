@@ -3,11 +3,9 @@ import { createClient } from '@supabase/supabase-js'
 import { notifyCandidate } from '@/lib/server/candidateNotify'
 import { matchmakerGender } from '@/lib/server/gender'
 import { BUSY_MESSAGE, busyProfiles } from '@/lib/server/matches'
+import { FEE_INVALID_HE, FEE_LOCKED_HE, isValidFeeAmount } from '@/constants/policies'
 
 export const runtime = 'nodejs'
-
-const FEE_MIN = 5000
-const FEE_MAX = 10000
 
 /**
  * A matchmaker opens a match (or updates an existing one) and sets the matchmaking fee. The
@@ -30,8 +28,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ message: 'בקשה לא תקינה.' }, { status: 400 })
   }
   const amount = Number(body.amount)
-  if (!Number.isInteger(amount) || amount < FEE_MIN || amount > FEE_MAX) {
-    return NextResponse.json({ message: `הסכום חייב להיות בין ${FEE_MIN.toLocaleString('he-IL')} ל-${FEE_MAX.toLocaleString('he-IL')} ש"ח.` }, { status: 422 })
+  if (!isValidFeeAmount(amount)) {
+    return NextResponse.json({ message: FEE_INVALID_HE }, { status: 422 })
   }
 
   const admin = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } }) as any
@@ -78,6 +76,13 @@ export async function POST(req: NextRequest) {
   // Only the matchmaker who handles the match (or the administrator) may set its fee.
   if (!mm.is_admin && match.matchmaker_id && match.matchmaker_id !== mm.id) {
     return NextResponse.json({ message: 'השידוך הזה מטופל על ידי שדכן אחר או שדכנית אחרת.' }, { status: 403 })
+  }
+
+  // Once both candidates approved the amount it is locked, for everyone, in the interface and here in the API.
+  // A change needs a new, explicit agreement of both sides, documented in the system.
+  // TODO: build that documented re-agreement flow (the owner has not decided how); until then there is no way to change it here.
+  if (match.fee_amount && match.fee_female_ack_at && match.fee_male_ack_at) {
+    return NextResponse.json({ message: FEE_LOCKED_HE }, { status: 409 })
   }
 
   const now = new Date().toISOString()

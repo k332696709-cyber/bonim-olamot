@@ -72,8 +72,8 @@ export function PackageRequests({ locale, isAdmin }: { locale: string; isAdmin: 
         <h2 className="text-xl font-bold text-navy-800">{he ? `בקשות לחבילה (${list.length})` : `Package requests (${list.length})`}</h2>
         <p className="text-sm text-navy-500 mt-1">
           {he
-            ? 'מועמדים שבחרו חבילה בתשלום. מאשרים אחרי שהמחיר והתשלום הוסדרו איתם, והחבילה והתווית VIP נכנסות לתוקף.'
-            : 'Candidates who picked a paid package. Approve once the price and payment are arranged with them.'}
+            ? 'מועמדים שבחרו חבילה בתשלום. מאשרים אחרי שהתשלום הוסדר איתם (אין עדיין תשלום באתר), והחבילה והתווית VIP נכנסות לתוקף.'
+            : 'Candidates who picked a paid package. Approve once the payment is arranged with them (there is no online payment yet).'}
         </p>
       </div>
       <ul className="flex flex-col gap-2">

@@ -52,7 +52,7 @@ export function RegistrationWithPackages({ form, endpoint }: { form: Registratio
             כל חבילה כוללת את כל מה שיש בחבילה שלפניה, ומוסיפה עוד. מתחילים בחינם, או בוחרים חבילה עם ליווי אישי.
           </p>
           <p className="rounded-2xl bg-amber-50 text-amber-800 ring-1 ring-amber-200 text-sm font-semibold px-4 py-3 max-w-2xl">
-            המחירים בבנייה. חבילה בתשלום מתחילה אחרי שנחזור אליכם עם המחיר ופרטי התשלום, ועד אז הפרופיל נפתח בחבילה החינמית.
+            התשלום עדיין לא מחובר באתר. חבילה בתשלום מתחילה אחרי שנחזור אליכם עם פרטי התשלום, ועד אז הפרופיל נפתח בחבילה 1.
           </p>
         </div>
 

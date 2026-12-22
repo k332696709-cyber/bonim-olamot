@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
+import { FEE_INVALID_HE, isValidFeeAmount } from '@/constants/policies'
 
 interface Match {
   id: string
@@ -15,9 +16,6 @@ interface Match {
   conflicts: string[]
   violations: string[]
 }
-
-const FEE_MIN = 5000
-const FEE_MAX = 10000
 
 async function authed(path: string, init: RequestInit = {}) {
   const { data } = await createClient().auth.getSession()
@@ -61,8 +59,8 @@ export function OpenMatchPanel({ profileId, gender, name }: { profileId: string;
   const send = async () => {
     if (!chosen) return
     const n = Number(amount)
-    if (!Number.isInteger(n) || n < FEE_MIN || n > FEE_MAX) {
-      setError(`הסכום חייב להיות בין ${FEE_MIN.toLocaleString('he-IL')} ל-${FEE_MAX.toLocaleString('he-IL')} ש"ח.`)
+    if (!isValidFeeAmount(n)) {
+      setError(FEE_INVALID_HE)
       return
     }
     if (chosen.violations.length > 0 && !window.confirm('יש אי-התאמה לדרישות שנכתבו בשאלון. להמשיך בכל זאת?')) return
@@ -150,11 +148,11 @@ export function OpenMatchPanel({ profileId, gender, name }: { profileId: string;
 
                     <div className="rounded-xl bg-sand px-4 py-3 flex flex-col gap-2">
                       <p className="text-sm font-bold text-navy-700">פתיחת שידוך ושליחת הסכום</p>
-                      <p className="text-xs text-gray-500">הסכום נשלח לשני הצדדים במייל ובאזור האישי, והם מאשרים אותו. התשלום עצמו עד שבוע אחרי סגירת הווארט או האירוסין.</p>
+                      <p className="text-xs text-gray-500">הסכום הוא החלטתך לכל צד. הוא נשלח לשני הצדדים במייל ובאזור האישי, ונועל אחרי שהם מאשרים אותו. התשלום עד שבוע אחרי הווארט או האירוסין.</p>
                       <div className="flex items-center gap-2 flex-wrap">
                         <input
-                          value={amount} onChange={(e) => setAmount(e.target.value.replace(/[^0-9]/g, ''))} inputMode="numeric" dir="ltr" maxLength={5}
-                          placeholder={`${FEE_MIN}-${FEE_MAX}`} aria-label="סכום בש״ח"
+                          value={amount} onChange={(e) => setAmount(e.target.value.replace(/[^0-9]/g, ''))} inputMode="numeric" dir="ltr" maxLength={7}
+                          placeholder="סכום" aria-label="סכום בש״ח"
                           className="h-10 w-32 rounded-lg border border-gray-200 bg-white px-3 text-sm"
                         />
                         <span className="text-sm text-gray-500">{'ש"ח'}</span>

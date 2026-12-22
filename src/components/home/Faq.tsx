@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Reveal } from './Reveal'
+import { FEE_SHORT_EN, FEE_SHORT_HE, FREEZE_EN, FREEZE_HE, CLOSING_EN, CLOSING_HE } from '@/constants/policies'
 
 const ITEMS: { q: [string, string]; a: [string, string] }[] = [
   {
@@ -10,7 +11,7 @@ const ITEMS: { q: [string, string]; a: [string, string] }[] = [
   },
   {
     q: ['כמה עולה ההרשמה?', 'How much does registration cost?'],
-    a: ['ההרשמה בחינם. בהמשך יתווסף גם מסלול פרימיום עם עוד אפשרויות.', 'Registration is free. A premium plan with more options will be added later.'],
+    a: ['ההרשמה בחינם. מי שרוצה ליווי אישי בוחר אחת מארבע החבילות בזמן ההרשמה: ליווי אישי 540 ₪ חד-פעמי או 99 ₪ לחודש, ליווי מורחב וקהילה 890 ₪ או 190 ₪ לחודש, יהלום 2,190 ₪ או 390 ₪ לחודש, לתקופה של 6 חודשים. התשלום עדיין לא מחובר באתר, ולכן בחירה בחבילה בתשלום נשלחת כבקשה ולא מחייבים אותך.', 'Registration is free. Anyone who wants personal guidance picks one of four packages when registering: personal guidance 540 ₪ one-time or 99 ₪ a month, extended guidance and community 890 ₪ or 190 ₪ a month, Diamond 2,190 ₪ or 390 ₪ a month, for a period of 6 months. Online payment is not connected yet, so choosing a paid package sends a request and you are not charged.'],
   },
   {
     q: ['האם אני חייב להעלות תמונה?', 'Do I have to upload a photo?'],
@@ -38,7 +39,11 @@ const ITEMS: { q: [string, string]; a: [string, string] }[] = [
   },
   {
     q: ['כמה עולים דמי השידוך, ומתי משלמים?', 'What is the matchmaking fee, and when is it paid?'],
-    a: ['דמי השידוך נקבעים על ידי השדכן או השדכנית ונשלחים אליכם לאישור בתחילת הדרך. התשלום עצמו עד שבוע אחרי סגירת הווארט או האירוסין.', 'The fee is set by the matchmaker and sent to you for confirmation at the start. Payment itself is due within a week after the engagement.'],
+    a: [FEE_SHORT_HE, FEE_SHORT_EN],
+  },
+  {
+    q: ['מה קורה אם אני בקשר רציני או סוגר ווארט, ואני בחבילה בתשלום?', 'What if I am in a serious relationship or close a vort while on a paid package?'],
+    a: [FREEZE_HE + ' ' + CLOSING_HE, FREEZE_EN + ' ' + CLOSING_EN],
   },
   {
     q: ['האם אפשר למחוק את החשבון?', 'Can I delete my account?'],

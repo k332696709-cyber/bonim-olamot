@@ -2,7 +2,10 @@
 
 import { cn } from '@/lib/utils'
 import { VipBadge } from '@/components/ui/VipBadge'
-import { PACKAGES, PRICE_PENDING_EN, PRICE_PENDING_HE, type PackageLevel } from '@/constants/packages'
+import {
+  PACKAGES, packagePriceLines, PAYMENT_NOT_CONNECTED_EN, PAYMENT_NOT_CONNECTED_HE, PAYMENT_PURPOSE_EN, PAYMENT_PURPOSE_HE,
+  SERVICE_LIMITS_EN, SERVICE_LIMITS_HE, SERVICE_PROMISE_EN, SERVICE_PROMISE_HE, PACKAGE_PERIOD_MONTHS, type PackageLevel,
+} from '@/constants/packages'
 
 // One soft colour field per package: white, deep navy, burgundy, and a light gold for the Diamond package.
 const TONES = [
@@ -41,13 +44,13 @@ export function PackageCards({
         const included = current !== undefined && pkg.level < current
         const isRequested = requested === pkg.level
         const canPick = !!onSelect && !isCurrent && !included
-        const price = pkg.level === 1 ? (he ? 'חינם' : 'Free') : he ? PRICE_PENDING_HE : PRICE_PENDING_EN
+        const price = packagePriceLines(pkg, he)
         const name = (he ? pkg.nameHe : pkg.nameEn).split(' · ')[1] ?? (he ? pkg.nameHe : pkg.nameEn)
         return (
           <article
             key={pkg.level}
             className={cn(
-              'rounded-[2rem] px-5 sm:px-8 py-7 grid gap-x-8 gap-y-4 md:grid-cols-[5rem_1fr_13rem] items-start',
+              'rounded-[2rem] px-5 sm:px-8 py-7 grid gap-x-8 gap-y-4 md:grid-cols-[5rem_1fr_15rem] items-start',
               tone.row,
               (isSelected || isRequested) && 'ring-4 ring-offset-4 ring-offset-sand ring-burgundy-400',
               included && 'opacity-70',
@@ -81,7 +84,10 @@ export function PackageCards({
             </div>
 
             <div className="flex md:flex-col items-center md:items-stretch justify-between gap-3">
-              <p className="font-display text-3xl">{price}</p>
+              <div>
+                <p className="font-display text-3xl">{price.main}</p>
+                {price.sub && <p className="mt-1 text-xs leading-snug opacity-80">{price.sub}</p>}
+              </div>
               {(onSelect || current !== undefined) && (
                 isCurrent ? (
                   <p className="rounded-full border-2 border-current text-sm font-display text-center px-4 py-2.5">{he ? 'החבילה שלך' : 'Your package'}</p>
@@ -110,6 +116,16 @@ export function PackageCards({
           </article>
         )
       })}
+
+      <aside className="rounded-[2rem] bg-white text-navy-800 px-5 sm:px-8 py-6 text-sm leading-relaxed">
+        <p className="font-display text-lg">{he ? `איך זה עובד, בכל החבילות (${PACKAGE_PERIOD_MONTHS} חודשים)` : `How it works, in every package (${PACKAGE_PERIOD_MONTHS} months)`}</p>
+        <ul className="mt-2 list-disc ps-5">
+          {(he ? SERVICE_LIMITS_HE : SERVICE_LIMITS_EN).map((t) => <li key={t}>{t}</li>)}
+        </ul>
+        <p className="mt-3">{he ? SERVICE_PROMISE_HE : SERVICE_PROMISE_EN}</p>
+        <p className="mt-3">{he ? PAYMENT_PURPOSE_HE : PAYMENT_PURPOSE_EN}</p>
+        <p className="mt-3 font-semibold">{he ? PAYMENT_NOT_CONNECTED_HE : PAYMENT_NOT_CONNECTED_EN}</p>
+      </aside>
     </div>
   )
 }
