@@ -43,27 +43,26 @@ export function useTyping(text: string, active: boolean, speed = 70, restartMs =
  * For a column of `position: sticky` cards marked with `data-stack`: while the next card slides
  * over a card, that card shrinks and dims a little (the stacked-pages effect).
  *
- * The stacking only happens when every card fits on the screen together with the offset it sticks at. On a screen
- * where a card is taller than that (a small phone), a card would slide over the one before it and hide text that has
- * not been read yet, so the list is marked data-fit="false" and the cards simply follow each other (see globals.css).
+ * Cards stick at 6rem, plus 0.9rem for each card before them. A card that is taller than what is left of the screen
+ * would have its bottom lines cut off for as long as it is stuck, so such a card sticks a little higher instead
+ * (its bottom edge stays on the screen) and every line of it can be read.
  */
 export function useStackScale(listRef: RefObject<HTMLElement>) {
-  // Does every card fit? Cards stick at 6rem + 0.9rem for each card before them.
   useEffect(() => {
     const root = listRef.current
     if (!root) return
-    const measure = () => {
+    const place = () => {
       const els = Array.from(root.querySelectorAll<HTMLElement>('[data-stack]'))
       const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
-      const fits = els.every((el, i) => el.offsetHeight + (6 + 0.9 * i) * rem + 16 <= window.innerHeight)
-      root.dataset.fit = fits ? 'true' : 'false'
-      if (!fits) els.forEach((el) => { el.style.transform = ''; el.style.filter = '' })
+      els.forEach((el, i) => {
+        el.style.top = `${Math.min((6 + 0.9 * i) * rem, window.innerHeight - el.offsetHeight - 16)}px`
+      })
     }
-    measure()
-    window.addEventListener('resize', measure)
-    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null
-    ro?.observe(root)
-    return () => { window.removeEventListener('resize', measure); ro?.disconnect() }
+    place()
+    window.addEventListener('resize', place)
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(place) : null
+    root.querySelectorAll('[data-stack]').forEach((el) => ro?.observe(el))
+    return () => { window.removeEventListener('resize', place); ro?.disconnect() }
   }, [listRef])
 
   useEffect(() => {
@@ -73,7 +72,6 @@ export function useStackScale(listRef: RefObject<HTMLElement>) {
     let raf = 0
     const update = () => {
       raf = 0
-      if (root.dataset.fit === 'false') return
       els.forEach((el, i) => {
         const next = els[i + 1]
         if (!next) return

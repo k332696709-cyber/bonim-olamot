@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { MyProposalsButton } from '@/components/home/MyProposalsButton'
 import { EngagementsSection } from '@/components/engagements/EngagementsSection'
-import { PackagesSection } from '@/components/home/PackagesSection'
 import { Showcase } from '@/components/home/Showcase'
 import { HowItWorks } from '@/components/home/HowItWorks'
 import { Reveal } from '@/components/home/Reveal'
@@ -128,9 +127,6 @@ export default async function HomePage({ params: { locale } }: { params: { local
           </Link>
         </Reveal>
       </section>
-
-      {/* ══ The four packages: short cards; a click leads to registration with that package picked ══ */}
-      <PackagesSection locale={locale} />
 
       {/* ══ Questions and answers ═══════════════════════════════════════════ */}
       <Faq he={isHe} />

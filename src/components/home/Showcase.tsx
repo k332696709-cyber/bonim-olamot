@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useInView } from './useInView'
 import { useCycle, useStackScale, useTyping } from './motion'
 import { SmartAssistantMockup } from './SmartAssistantMockup'
+import { PACKAGES, PAYMENT_NOT_CONNECTED_EN, PAYMENT_NOT_CONNECTED_HE, packagePriceLines } from '@/constants/packages'
 
 /* ── helpers ─────────────────────────────────────────────────────────────── */
 
@@ -116,6 +117,59 @@ function SpotsMockup({ he, live }: { he: boolean; live: boolean }) {
   )
 }
 
+/** The four packages as a demo: a ladder whose steps light up one after another, with what each step adds underneath. */
+function PackagesMockup({ he, live }: { he: boolean; live: boolean }) {
+  const step = useCycle(live, PACKAGES.length, 2800)
+  const active = PACKAGES[step]
+  const activePrice = packagePriceLines(active, he)
+  const activeLines = he ? active.shortHe : active.shortEn
+  return (
+    <div className="rounded-3xl bg-navy-900/70 ring-1 ring-white/10 p-4 w-full">
+      <style>{`@keyframes pkgIn { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }`}</style>
+      <div className="flex items-center justify-between mb-3 text-xs text-navy-200">
+        <span>{he ? 'החבילות' : 'Packages'}</span>
+        <span className="rounded-full bg-white/10 px-2.5 py-1">{he ? 'הדמיה' : 'Preview'}</span>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        {PACKAGES.map((p, i) => {
+          const on = i === step
+          const name = (he ? p.nameHe : p.nameEn).split(' · ')[1] ?? (he ? p.nameHe : p.nameEn)
+          return (
+            <div
+              key={p.level}
+              className={`flex items-center gap-3 rounded-2xl px-3 py-2.5 transition-all duration-700 ${on ? 'bg-white text-navy-800 scale-[1.03]' : 'bg-white/5 text-white'}`}
+            >
+              <span className={`w-8 h-8 shrink-0 rounded-full font-display text-sm flex items-center justify-center transition-colors duration-700 ${on ? 'bg-burgundy-500 text-white' : 'bg-white/10 text-white'}`}>{p.level}</span>
+              <span className="flex-1 min-w-0 text-sm font-semibold leading-tight">{name}</span>
+              <span className="hidden sm:flex gap-1" aria-hidden="true">
+                {[1, 2, 3, 4].map((n) => (
+                  <span key={n} className={`h-1.5 w-4 rounded-full transition-colors duration-700 ${n <= p.level ? (on ? 'bg-burgundy-500' : 'bg-burgundy-300') : (on ? 'bg-navy-100' : 'bg-white/15')}`} />
+                ))}
+              </span>
+              <span className="text-sm font-bold tabular-nums whitespace-nowrap">{packagePriceLines(p, he).main}</span>
+            </div>
+          )
+        })}
+      </div>
+
+      <div className="mt-3 rounded-2xl bg-white/5 p-3.5 min-h-[10.5rem]">
+        <div key={step} style={{ animation: 'pkgIn 0.6s ease both' }}>
+          <p className="text-xs text-navy-200 leading-snug mb-2">{activePrice.sub}</p>
+          <ul className="flex flex-col gap-1.5">
+            {activeLines.map((l) => (
+              <li key={l} className="flex items-start gap-2 text-sm text-white leading-snug">
+                <span className="text-burgundy-300" aria-hidden="true">+</span>
+                {l}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 /* ── stacked cards ───────────────────────────────────────────────────────── */
 
 interface Card {
@@ -124,7 +178,8 @@ interface Card {
   badge: string
   title: [string, string]
   text: string
-  cta: { label: string; href: string }
+  cta?: { label: string; href: string }
+  note?: string
   mock: (he: boolean, live: boolean, locale: string) => React.ReactNode
 }
 
@@ -173,6 +228,16 @@ export function Showcase({ locale }: { locale: string }) {
       cta: { label: he ? 'לעוזר החכם' : 'Open the assistant', href: `/${locale}/smart-match` },
       mock: (_h, _l, loc) => <SmartAssistantMockup locale={loc} />,
     },
+    {
+      id: 'packages', tone: 'dark',
+      badge: he ? 'החבילות' : 'Packages',
+      title: he ? ['ארבע חבילות. ', 'בוחרים אחת.'] : ['Four packages. ', 'Pick one.'],
+      text: he
+        ? 'ההרשמה חינם. מי שרוצה ליווי אישי מוסיף חבילה. את החבילה בוחרים בהרשמה, אחרי שבוחרים מיועד או מיועדת.'
+        : 'Registration is free. Add a package for personal guidance. You pick it when you register, after choosing man or woman.',
+      note: he ? PAYMENT_NOT_CONNECTED_HE : PAYMENT_NOT_CONNECTED_EN,
+      mock: (h, l) => <PackagesMockup he={h} live={l} />,
+    },
   ]
 
   useStackScale(listRef)
@@ -218,14 +283,17 @@ function StackCard({ card, index, total, he, locale }: { card: Card; index: numb
             <span className={dark ? 'text-burgundy-300' : 'text-burgundy-500'}>{card.title[1]}</span>
           </h3>
           <p className={`text-base sm:text-lg max-w-md mb-4 sm:mb-7 ${dark ? 'text-navy-100' : 'text-navy-500'}`}>{card.text}</p>
-          <Link
-            href={card.cta.href}
-            className={`inline-flex items-center gap-2 rounded-full h-11 sm:h-12 px-6 sm:px-7 text-base font-display transition-colors ${
-              dark ? 'bg-burgundy-400 hover:bg-burgundy-300 text-white' : 'bg-navy-800 hover:bg-navy-700 text-white'
-            }`}
-          >
-            {card.cta.label} <span aria-hidden>{he ? '←' : '→'}</span>
-          </Link>
+          {card.cta && (
+            <Link
+              href={card.cta.href}
+              className={`inline-flex items-center gap-2 rounded-full h-11 sm:h-12 px-6 sm:px-7 text-base font-display transition-colors ${
+                dark ? 'bg-burgundy-400 hover:bg-burgundy-300 text-white' : 'bg-navy-800 hover:bg-navy-700 text-white'
+              }`}
+            >
+              {card.cta.label} <span aria-hidden>{he ? '←' : '→'}</span>
+            </Link>
+          )}
+          {card.note && <p className={`text-xs max-w-md leading-snug ${dark ? 'text-navy-200' : 'text-navy-400'}`}>{card.note}</p>}
         </div>
         <div className="w-full max-w-md mx-auto lg:max-w-none">{card.mock(he, inView, locale)}</div>
       </div>
