@@ -100,7 +100,7 @@ export function InterestFeed({
   const mutualCount = (list ?? []).filter((i) => i.mutual).length
 
   return (
-    <div className="rounded-[28px] bg-white p-6 flex flex-col gap-4">
+    <div className="rounded-2xl bg-white p-6 flex flex-col gap-4">
       <div>
         <h2 className="text-xl font-bold text-navy-800">{he ? 'התעניינויות של מועמדים' : 'Candidate interest'}</h2>
         <p className="text-sm text-navy-400">
@@ -123,14 +123,14 @@ export function InterestFeed({
                   {person(i.from)}
                   <span className="text-navy-400">{i.mutual ? '↔' : he ? 'מעוניין ב' : '→'}</span>
                   {person(i.to)}
-                  {i.mutual && <span className="rounded-full bg-burgundy-500 text-white text-[11px] font-bold px-2.5 py-0.5">{he ? 'הדדי' : 'Mutual'}</span>}
+                  {i.mutual && <span className="rounded-md bg-burgundy-500 text-white text-[11px] font-bold px-2.5 py-0.5">{he ? 'הדדי' : 'Mutual'}</span>}
                 </div>
                 <div className="flex items-center gap-3 shrink-0">
                   <span className="text-xs text-navy-400">{new Date(i.at).toLocaleDateString(he ? 'he-IL' : 'en-GB')}</span>
                   {i.matchId && !i.match?.matchmakerId ? (
                     <button
                       type="button" disabled={busy === i.matchId} onClick={() => claim(i)}
-                      className="h-10 px-5 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-xs font-bold"
+                      className="h-10 px-5 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-xs font-bold"
                     >
                       {he ? 'לקחת את השידוך' : 'Take this match'}
                     </button>
@@ -145,7 +145,7 @@ export function InterestFeed({
                   ) : (
                     <button
                       type="button" disabled={busy === key} onClick={() => open(i)}
-                      className="h-10 px-5 rounded-full bg-navy-800 hover:bg-navy-700 disabled:opacity-60 text-white text-xs font-bold"
+                      className="h-10 px-5 rounded-lg bg-navy-800 hover:bg-navy-700 disabled:opacity-60 text-white text-xs font-bold"
                     >
                       {he ? 'פתיחת שידוך' : 'Open match'}
                     </button>

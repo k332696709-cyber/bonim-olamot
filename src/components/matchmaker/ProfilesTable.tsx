@@ -59,7 +59,7 @@ function LockBadge({ lockedAt, locale }: { lockedAt: Date; locale: string }) {
   const m = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60))
 
   return (
-    <span className="inline-flex items-center gap-1 bg-green-50 border border-green-200 text-green-700 text-xs px-2 py-1 rounded-full font-medium">
+    <span className="inline-flex items-center gap-1 bg-green-50 border border-green-200 text-green-700 text-xs px-2 py-1 rounded-md font-medium">
       <svg className="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5}
           d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -335,7 +335,7 @@ export function ProfilesTable({ profiles, gender, locale = 'he', activeIds }: Pr
                   <td className="px-4 py-3.5 whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
                     {activeIds?.has(profile.id) ? (
                       /* In a match: nobody can start work or lock */
-                      <span className="inline-flex items-center rounded-full bg-burgundy-50 text-burgundy-600 text-xs font-semibold px-3 py-1">
+                      <span className="inline-flex items-center rounded-md bg-burgundy-50 text-burgundy-600 text-xs font-semibold px-3 py-1">
                         {gender === 'female' ? 'באמצע שידוך' : 'באמצע שידוך'}
                       </span>
                     ) : lockedByOther ? (

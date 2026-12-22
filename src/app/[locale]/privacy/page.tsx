@@ -152,7 +152,7 @@ export default function PrivacyPage({ params: { locale } }: { params: { locale: 
 
       <div className="max-w-3xl mx-auto px-4 py-14 flex flex-col gap-6">
         {sections.map((s) => (
-          <section key={s.title} className="rounded-[28px] bg-white p-6 sm:p-8">
+          <section key={s.title} className="rounded-2xl bg-white p-6 sm:p-8">
             <h2 className="text-xl font-bold text-navy-800 mb-3">{s.title}</h2>
             <div className="flex flex-col gap-3 text-[15px] leading-relaxed text-navy-700">
               {s.body.map((p) => <p key={p}>{p}</p>)}

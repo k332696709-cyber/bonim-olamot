@@ -64,8 +64,8 @@ export function MessagesTab({ he, onRead }: { he: boolean; onRead?: () => void }
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="rounded-[32px] bg-navy-800 text-white px-6 py-6">
-        <p className="text-xs font-semibold tracking-widest text-burgundy-300 mb-1">{he ? 'הודעות מהאתר' : 'MESSAGES FROM THE SITE'}</p>
+      <div className="rounded-3xl bg-navy-800 text-white px-6 py-6">
+        <p className="text-sm font-semibold text-burgundy-300 mb-1">{he ? 'הודעות מהאתר' : 'MESSAGES FROM THE SITE'}</p>
         <h2 className="text-2xl font-bold">
           {threads === null && !error ? (he ? 'טוענים...' : 'Loading…') : (threads ?? []).length === 0 ? (he ? 'עדיין אין הודעות מהאתר' : 'No messages from the site yet') : he ? 'הודעות מצוות האתר' : 'Messages from the site team'}
         </h2>
@@ -79,10 +79,10 @@ export function MessagesTab({ he, onRead }: { he: boolean; onRead?: () => void }
       {error && <p className="rounded-2xl bg-burgundy-50 border border-burgundy-200 text-burgundy-600 text-sm px-4 py-3" role="alert">{error}</p>}
 
       {(threads ?? []).map((t) => (
-        <section key={t.matchmakerId} className="rounded-[28px] bg-white p-5 flex flex-col gap-4">
+        <section key={t.matchmakerId} className="rounded-2xl bg-white p-5 flex flex-col gap-4">
           <div className="flex items-center gap-2 flex-wrap">
             <h3 className="font-bold text-navy-800">{t.name || (he ? 'שדכן או שדכנית' : 'Matchmaker')}</h3>
-            <span className={`rounded-full text-[11px] font-bold px-2.5 py-1 ${t.isAdmin ? 'bg-navy-800 text-white' : 'bg-navy-50 text-navy-600'}`}>
+            <span className={`rounded-md text-[11px] font-bold px-2.5 py-1 ${t.isAdmin ? 'bg-navy-800 text-white' : 'bg-navy-50 text-navy-600'}`}>
               {t.isAdmin ? (he ? 'הנהלת האתר' : 'Site administration') : (he ? 'שדכן או שדכנית' : 'Matchmaker')}
             </span>
           </div>
@@ -99,9 +99,9 @@ export function MessagesTab({ he, onRead }: { he: boolean; onRead?: () => void }
               value={draft[t.matchmakerId] ?? ''} maxLength={2000}
               onChange={(e) => setDraft((d) => ({ ...d, [t.matchmakerId]: e.target.value }))}
               placeholder={he ? pick(vg, 'כתוב תשובה...', 'כתבי תשובה...') : 'Write a reply…'}
-              className="flex-1 h-12 rounded-full border border-navy-100 px-5 text-sm focus:outline-none focus:ring-2 focus:ring-navy-300"
+              className="flex-1 h-12 rounded-lg border border-navy-200 px-5 text-base focus:outline-none focus:ring-2 focus:ring-navy-300 shadow-sm"
             />
-            <button type="submit" disabled={busy === t.matchmakerId || !(draft[t.matchmakerId] ?? '').trim()} className="h-12 px-6 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-40 text-white text-sm font-bold">
+            <button type="submit" disabled={busy === t.matchmakerId || !(draft[t.matchmakerId] ?? '').trim()} className="h-12 px-6 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-40 text-white text-base font-bold">
               {he ? 'שליחה' : 'Send'}
             </button>
           </form>

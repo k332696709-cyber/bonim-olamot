@@ -106,7 +106,7 @@ export function ProposalsList({ locale, me }: { locale: string; me: AnyProfile }
       {datesId && <DateIdeasModal id={datesId} he={he} onClose={() => setDatesId(null)} />}
       {passFor && (
         <div className="fixed inset-0 z-[90] bg-black/60 flex items-end sm:items-center justify-center" onClick={() => setPassFor(null)} dir={he ? 'rtl' : 'ltr'}>
-          <div role="dialog" aria-modal="true" className="bg-white w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-none sm:rounded-[32px] p-6 flex flex-col gap-4" onClick={(e) => e.stopPropagation()}>
+          <div role="dialog" aria-modal="true" className="bg-white w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-none sm:rounded-3xl p-6 flex flex-col gap-4" onClick={(e) => e.stopPropagation()}>
             <h3 className="text-xl font-bold text-navy-800">{he ? 'למה זה לא מתאים?' : 'Why is this not a fit?'}</h3>
             <p className="text-sm text-navy-500">
               {he ? 'חובה לבחור סיבה. כך העוזר החכם ילמד להציע לך הצעות מתאימות יותר. הסיבה לא נחשפת לצד השני.' : 'Please choose a reason. It helps the assistant suggest better matches. It is not shown to the other side.'}
@@ -135,11 +135,11 @@ export function ProposalsList({ locale, me }: { locale: string; me: AnyProfile }
                 type="button"
                 disabled={!reason || (reason === 'other' && note.trim().length < 2)}
                 onClick={() => { const p = passFor; setPassFor(null); if (p) record(p, 'passed', { reason, note: note.trim() }) }}
-                className="flex-1 h-12 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-40 text-white font-bold text-sm"
+                className="flex-1 h-12 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-40 text-white font-bold text-base"
               >
                 {he ? 'שליחה' : 'Send'}
               </button>
-              <button type="button" onClick={() => setPassFor(null)} className="h-12 px-6 rounded-full border border-navy-200 text-navy-600 hover:bg-navy-50 text-sm font-medium">
+              <button type="button" onClick={() => setPassFor(null)} className="h-12 px-6 rounded-lg border border-navy-200 text-navy-600 hover:bg-navy-50 text-base font-bold shadow-sm">
                 {he ? 'ביטול' : 'Cancel'}
               </button>
             </div>
@@ -147,9 +147,9 @@ export function ProposalsList({ locale, me }: { locale: string; me: AnyProfile }
         </div>
       )}
 
-      <div className="rounded-[32px] bg-navy-800 text-white px-6 py-6 sm:px-8 flex flex-col sm:flex-row sm:items-center gap-4">
+      <div className="rounded-3xl bg-navy-800 text-white px-6 py-6 sm:px-8 flex flex-col sm:flex-row sm:items-center gap-4">
         <div className="flex-1">
-          <p className="text-xs font-semibold tracking-widest text-burgundy-300 mb-1">{he ? 'ההצעות שלי' : 'MY SUGGESTIONS'}</p>
+          <p className="text-sm font-semibold text-burgundy-300 mb-1">{he ? 'ההצעות שלי' : 'MY SUGGESTIONS'}</p>
           <h2 className="text-2xl font-bold">
             {all === null && !loadError
               ? (he ? 'מחפשים הצעות...' : 'Looking for suggestions…')
@@ -169,7 +169,7 @@ export function ProposalsList({ locale, me }: { locale: string; me: AnyProfile }
         </div>
         <Link
           href={`/${locale}/smart-match`}
-          className="h-11 px-6 rounded-full bg-white/10 hover:bg-white/20 ring-1 ring-white/25 text-white text-sm font-semibold inline-flex items-center justify-center"
+          className="h-11 px-6 rounded-lg bg-white/10 hover:bg-white/20 ring-1 ring-white/25 text-white text-base font-bold inline-flex items-center justify-center"
         >
           {he ? '✦ דיוק עם העוזר החכם' : '✦ Refine with the assistant'}
         </Link>
@@ -194,36 +194,36 @@ export function ProposalsList({ locale, me }: { locale: string; me: AnyProfile }
 
       {filterText && (
         <div className="flex items-center gap-2 flex-wrap text-sm text-navy-600">
-          <span className="rounded-full bg-white px-4 py-1.5">
+          <span className="rounded-md bg-white px-4 py-1.5">
             {he ? 'סינון מהעוזר: ' : 'Assistant filter: '}{filterText}
           </span>
           <button
             type="button" onClick={() => { savePrefs({}); setPrefs({}) }}
-            className="rounded-full border border-navy-200 px-4 py-1.5 hover:bg-navy-50"
+            className="rounded-md border border-navy-200 px-4 py-1.5 hover:bg-navy-50"
           >
             {he ? 'ניקוי סינון' : 'Clear filter'}
           </button>
         </div>
       )}
 
-      <p className="text-xs text-navy-500 bg-white rounded-full px-4 py-2 self-start">
+      <p className="text-xs text-navy-500 bg-white rounded-md px-4 py-2 self-start">
         {he
           ? 'בכרטיס המלא אפשר לראות תמונות ורזומה. טלפון ומייל אינם נחשפים, ומספרים לבירורים נחשפים רק אחרי עניין הדדי.'
           : 'The full card shows photos and a resume. Phone and email are never shown, and inquiry contacts appear only after mutual interest.'}
       </p>
 
       {loadError && (
-        <div className="rounded-[28px] bg-white p-8 text-center text-navy-500">
+        <div className="rounded-2xl bg-white p-8 text-center text-navy-500">
           {he ? 'לא הצלחנו לטעון הצעות. נסו לרענן את העמוד.' : 'We could not load suggestions. Please refresh.'}
         </div>
       )}
       {all !== null && all.length === 0 && (
-        <div className="rounded-[28px] bg-white p-8 text-center text-navy-500">
+        <div className="rounded-2xl bg-white p-8 text-center text-navy-500">
           {he ? 'כרגע אין התאמה של 88% ומעלה. כשתהיה התאמה גבוהה באמת, נעדכן אותך והיא תופיע כאן.' : 'There is no 88%+ match right now. When a truly high match appears, we will tell you and it will show here.'}
         </div>
       )}
       {all !== null && all.length > 0 && shown.length === 0 && (
-        <div className="rounded-[28px] bg-white p-8 text-center text-navy-500">
+        <div className="rounded-2xl bg-white p-8 text-center text-navy-500">
           {he ? 'אין הצעות שמתאימות לסינון הזה. אפשר לנקות אותו.' : 'No suggestions match this filter. You can clear it.'}
         </div>
       )}
@@ -233,7 +233,7 @@ export function ProposalsList({ locale, me }: { locale: string; me: AnyProfile }
         const reasons = he ? p.highlightsHe : p.highlightsEn
         const watch = he ? p.conflictsHe : p.conflictsEn
         return (
-          <article key={p.id} className="rounded-[28px] bg-white p-6 flex flex-col gap-4">
+          <article key={p.id} className="rounded-2xl bg-white p-6 flex flex-col gap-4">
             <div className="flex items-start gap-4">
               <span className="w-14 h-14 shrink-0 rounded-2xl bg-navy-800 text-white flex items-center justify-center text-2xl font-light">
                 {p.initial}
@@ -245,7 +245,7 @@ export function ProposalsList({ locale, me }: { locale: string; me: AnyProfile }
                 </p>
                 <p className="text-sm text-navy-500">{p.city} · {p.community}</p>
                 <p className="text-sm text-navy-500">{p.occupation} · {label(styleOpts, p.style, he)}</p>
-                <p className={`mt-1.5 inline-block rounded-full px-3 py-0.5 text-xs font-semibold ${p.busy ? 'bg-burgundy-50 text-burgundy-600' : 'bg-navy-50 text-navy-500'}`}>
+                <p className={`mt-1.5 inline-block rounded-md px-3 py-0.5 text-xs font-semibold ${p.busy ? 'bg-burgundy-50 text-burgundy-600' : 'bg-navy-50 text-navy-500'}`}>
                   {p.busy
                     ? (he ? (p.gender === 'female' ? 'מיועדת באמצע תהליך' : 'מיועד באמצע תהליך') : 'In the middle of a process')
                     : (he ? (p.gender === 'female' ? 'פנויה' : 'פנוי') : 'Available')}
@@ -263,7 +263,7 @@ export function ProposalsList({ locale, me }: { locale: string; me: AnyProfile }
 
             <div className="flex flex-wrap gap-1.5">
               {p.traits.map((tr) => (
-                <span key={tr} className="rounded-full bg-navy-50 text-navy-600 text-xs px-3 py-1">{label(traitOpts, tr, he)}</span>
+                <span key={tr} className="rounded-md bg-navy-50 text-navy-600 text-xs px-3 py-1">{label(traitOpts, tr, he)}</span>
               ))}
             </div>
 
@@ -286,13 +286,13 @@ export function ProposalsList({ locale, me }: { locale: string; me: AnyProfile }
 
             <button
               type="button" onClick={() => setOpenId(p.id)}
-              className="self-start h-11 px-6 rounded-full border border-navy-200 text-navy-700 hover:bg-navy-50 text-sm font-semibold"
+              className="self-start h-11 px-6 rounded-lg border border-navy-200 text-navy-700 hover:bg-navy-50 text-base font-bold shadow-sm"
             >
               {he ? 'לכרטיס המלא ולתמונות' : 'Full card and photos'}
             </button>
 
             {!st && (p.busy || meBusy) && (
-              <p className="rounded-full bg-sand text-navy-500 text-sm px-5 py-3 text-center">
+              <p className="rounded-md bg-sand text-navy-500 text-sm px-5 py-3 text-center">
                 {meBusy
                   ? (he ? (vg === 'female' ? 'את באמצע תהליך שידוך, ולכן אי אפשר לסמן עניין כרגע.' : 'אתה באמצע תהליך שידוך, ולכן אי אפשר לסמן עניין כרגע.') : 'You are in the middle of a match, so you cannot show interest right now.')
                   : (he ? (p.gender === 'female' ? 'המיועדת באמצע תהליך, ולכן אי אפשר לסמן עניין כרגע.' : 'המיועד באמצע תהליך, ולכן אי אפשר לסמן עניין כרגע.') : 'This person is in the middle of a process, so interest cannot be sent right now.')}
@@ -302,20 +302,20 @@ export function ProposalsList({ locale, me }: { locale: string; me: AnyProfile }
               <div className="flex gap-2 pt-1">
                 <button
                   onClick={() => record(p, 'interested')}
-                  className="flex-1 h-12 rounded-full bg-burgundy-500 hover:bg-burgundy-600 text-white font-bold text-sm transition-colors"
+                  className="flex-1 h-12 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white font-bold text-base transition-colors"
                 >
                   {he ? (vg === 'female' ? 'מעוניינת' : 'מעוניין') : 'Interested'}
                 </button>
                 <button
                   onClick={() => { setPassFor(p); setReason(''); setNote('') }}
-                  className="h-12 px-6 rounded-full border border-navy-200 text-navy-600 hover:bg-navy-50 text-sm font-medium transition-colors"
+                  className="h-12 px-6 rounded-lg border border-navy-200 text-navy-600 hover:bg-navy-50 text-base font-bold transition-colors shadow-sm"
                 >
                   {he ? 'לא כרגע' : 'Not now'}
                 </button>
               </div>
             )}
             {st === 'interested' && (
-              <p className="rounded-full bg-navy-50 text-navy-700 text-sm px-5 py-3 text-center">
+              <p className="rounded-md bg-navy-50 text-navy-700 text-sm px-5 py-3 text-center">
                 {he ? '✓ העניין שלך נשלח בדיסקרטיות. ממתינים לצד השני.' : '✓ Your interest was sent discreetly. Waiting for the other side.'}
               </p>
             )}
@@ -326,13 +326,13 @@ export function ProposalsList({ locale, me }: { locale: string; me: AnyProfile }
                 </p>
                 <button
                   type="button" onClick={() => setDatesId(p.id)}
-                  className="h-11 px-6 rounded-full bg-white/10 hover:bg-white/20 ring-1 ring-white/25 text-white font-bold text-sm"
+                  className="h-11 px-6 rounded-lg bg-white/10 hover:bg-white/20 ring-1 ring-white/25 text-white font-bold text-base"
                 >
                   {he ? 'מקומות לדייט' : 'Date places'}
                 </button>
                 <Link
                   href={`/${locale}/contact`}
-                  className="h-11 px-6 rounded-full bg-burgundy-400 hover:bg-burgundy-300 text-white font-bold text-sm inline-flex items-center justify-center"
+                  className="h-11 px-6 rounded-lg bg-burgundy-400 hover:bg-burgundy-300 text-white font-bold text-base inline-flex items-center justify-center"
                 >
                   {he ? 'לדבר עם שדכנית' : 'Talk to a matchmaker'}
                 </Link>

@@ -16,7 +16,7 @@ export interface Engagement {
 function Side({ role, name, father, community, city }: { role: string; name: string; father: string | null; community: string | null; city: string | null }) {
   return (
     <div className="flex flex-col gap-1 min-w-0">
-      <p className="text-xs font-semibold tracking-widest text-burgundy-500">{role}</p>
+      <p className="text-sm font-semibold text-burgundy-500">{role}</p>
       <p className="text-lg sm:text-xl font-bold text-navy-800 break-words">{name}</p>
       {father && <p className="text-sm text-navy-500">בהר״ר {father}</p>}
       {(community || city) && <p className="text-sm text-navy-500">{[community, city].filter(Boolean).join(' · ')}</p>}
@@ -28,7 +28,7 @@ function Side({ role, name, father, community, city }: { role: string; name: str
 export function EngagementCard({ e }: { e: Engagement }) {
   const heb = hebrewDate(e.engaged_on)
   return (
-    <article className="rounded-[28px] bg-white overflow-hidden flex flex-col">
+    <article className="rounded-2xl bg-white overflow-hidden flex flex-col">
       <div className="hero-dark text-white px-6 py-5 flex items-center justify-between gap-3">
         <p className="text-3xl sm:text-4xl font-bold">מאורסים</p>
         {heb && <p className="text-sm text-navy-100 text-end">{`בס״ד, ${heb}`}</p>}

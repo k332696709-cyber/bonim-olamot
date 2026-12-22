@@ -55,7 +55,7 @@ export function RegistrationWithPackages({ form, endpoint }: { form: Registratio
     return (
       <div dir="rtl" className="flex flex-col gap-6">
         <div className="flex flex-col gap-3">
-          <p className="font-mono text-xs tracking-widest text-burgundy-500">שלב 1 מתוך 2</p>
+          <p className="font-bold text-sm text-burgundy-500">שלב 1 מתוך 2</p>
           <h2 className="text-5xl sm:text-6xl leading-none text-navy-800">בוחרים חבילה</h2>
           <p className="text-navy-700 text-lg max-w-2xl leading-snug">
             כל חבילה כוללת את כל מה שיש בחבילה שלפניה, ומוסיפה עוד. מתחילים בחינם, או בוחרים חבילה עם ליווי אישי.
@@ -72,7 +72,7 @@ export function RegistrationWithPackages({ form, endpoint }: { form: Registratio
             type="button"
             disabled={pick === null}
             onClick={() => pick !== null && confirm(pick)}
-            className="h-14 px-10 rounded-full border-2 border-burgundy-500 bg-burgundy-500 hover:bg-transparent hover:text-burgundy-500 text-white text-lg font-display transition-colors disabled:opacity-50"
+            className="h-14 px-10 rounded-lg border-2 border-burgundy-500 bg-burgundy-500 hover:bg-transparent hover:text-burgundy-500 text-white text-lg font-display transition-colors disabled:opacity-50"
           >
             {pick === null ? 'בחרו חבילה כדי להמשיך' : 'המשך להרשמה'}
           </button>

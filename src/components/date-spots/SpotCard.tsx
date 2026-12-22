@@ -147,11 +147,11 @@ export function SpotCard({ spot, locale = 'he' }: SpotCardProps) {
 
       {/* ── Header band ── */}
       <div className="bg-navy-100 px-5 py-3 flex items-center justify-between gap-2">
-        <span className="text-xs font-semibold text-navy-600 bg-white/70 rounded-full px-2.5 py-0.5">
+        <span className="text-xs font-semibold text-navy-600 bg-white/70 rounded-md px-2.5 py-0.5">
           {isHe ? cat.he : cat.en}
         </span>
         {spot.sponsored && (
-          <span className="text-[10px] font-bold rounded-full px-2 py-0.5 bg-burgundy-500 text-white">
+          <span className="text-[10px] font-bold rounded-md px-2 py-0.5 bg-burgundy-500 text-white">
             {isHe ? 'שותף' : 'Partner'}
           </span>
         )}
@@ -182,7 +182,7 @@ export function SpotCard({ spot, locale = 'he' }: SpotCardProps) {
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-[11px] font-semibold text-gray-400">{isHe ? 'מתאים ל:' : 'Suits:'}</span>
             {DATE_STAGES.filter((d) => spot.suitableDates!.includes(d)).map((d) => (
-              <span key={d} className="rounded-full bg-burgundy-50 text-burgundy-600 border border-burgundy-100 text-[11px] font-semibold px-2.5 py-0.5">
+              <span key={d} className="rounded-md bg-burgundy-50 text-burgundy-600 border border-burgundy-100 text-[11px] font-semibold px-2.5 py-0.5">
                 {isHe ? DATE_STAGE_LABELS[d].he : DATE_STAGE_LABELS[d].en}
               </span>
             ))}

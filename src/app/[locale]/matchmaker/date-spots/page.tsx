@@ -183,7 +183,7 @@ export default function DateSpotsAdminPage({ params: { locale } }: { params: { l
   if (!isAdmin) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-4" dir={he ? 'rtl' : 'ltr'}>
-        <div className="rounded-[32px] bg-white p-10 text-center max-w-md">
+        <div className="rounded-3xl bg-white p-10 text-center max-w-md">
           <h1 className="text-xl font-bold text-navy-800 mb-2">{he ? 'ניהול מקומות לדייט למנהל המערכת בלבד' : 'Date spots are for the system administrator only'}</h1>
           <Link href={`/${locale}/matchmaker`} className="text-sm text-navy-500 underline">{he ? 'חזרה ללוח הבקרה' : 'Back to dashboard'}</Link>
         </div>
@@ -214,10 +214,10 @@ export default function DateSpotsAdminPage({ params: { locale } }: { params: { l
               : 'Add, edit, hide and delete spots. A spot marked "Partner" shows first with a badge, optionally until a date.'}
           </p>
           <div className="flex flex-wrap gap-3 mt-6">
-            <button onClick={startNew} className="h-11 px-6 rounded-full bg-burgundy-400 hover:bg-burgundy-300 text-white text-sm font-bold">
+            <button onClick={startNew} className="h-11 px-6 rounded-lg bg-burgundy-400 hover:bg-burgundy-300 text-white text-base font-bold">
               + {he ? 'הוספת מקום' : 'Add a spot'}
             </button>
-            <Link href={`/${locale}/date-spots`} className="h-11 px-6 rounded-full border border-white/30 text-white hover:bg-white/10 text-sm font-medium inline-flex items-center">
+            <Link href={`/${locale}/date-spots`} className="h-11 px-6 rounded-lg border border-white/30 text-white hover:bg-white/10 text-base font-bold inline-flex items-center shadow-sm">
               {he ? 'צפייה בעמוד הציבורי' : 'View public page'}
             </Link>
           </div>
@@ -229,7 +229,7 @@ export default function DateSpotsAdminPage({ params: { locale } }: { params: { l
         {notice && <p className="rounded-2xl bg-green-50 border border-green-200 text-green-700 text-sm px-5 py-4" role="status">{notice}</p>}
 
         {editing && (
-          <form onSubmit={save} className="rounded-[28px] bg-white p-6 sm:p-8 flex flex-col gap-5">
+          <form onSubmit={save} className="rounded-2xl bg-white p-6 sm:p-8 flex flex-col gap-5">
             <h2 className="text-xl font-bold text-navy-800">{editing === 'new' ? (he ? 'מקום חדש' : 'New spot') : he ? 'עריכת מקום' : 'Edit spot'}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div className="flex flex-col gap-1.5"><label className={label}>{he ? 'שם המקום *' : 'Name *'}</label>
@@ -309,10 +309,10 @@ export default function DateSpotsAdminPage({ params: { locale } }: { params: { l
             </div>
 
             <div className="flex gap-3">
-              <button type="submit" disabled={saving} className="h-12 px-8 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-sm font-bold">
+              <button type="submit" disabled={saving} className="h-12 px-8 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-base font-bold">
                 {saving ? (he ? 'שומר...' : 'Saving…') : he ? 'שמירה' : 'Save'}
               </button>
-              <button type="button" onClick={() => setEditing(null)} className="h-12 px-6 rounded-full border border-navy-200 text-navy-700 hover:bg-navy-50 text-sm font-semibold">
+              <button type="button" onClick={() => setEditing(null)} className="h-12 px-6 rounded-lg border border-navy-200 text-navy-700 hover:bg-navy-50 text-base font-bold shadow-sm">
                 {he ? 'ביטול' : 'Cancel'}
               </button>
             </div>
@@ -327,7 +327,7 @@ export default function DateSpotsAdminPage({ params: { locale } }: { params: { l
           <div className="flex gap-2 flex-wrap">
             {filters.map(([k, t]) => (
               <button key={k} onClick={() => setFilter(k)}
-                className={`h-10 px-5 rounded-full text-sm font-medium transition-colors ${filter === k ? 'bg-navy-800 text-white' : 'bg-white text-navy-700 hover:bg-navy-50'}`}>
+                className={`h-10 px-5 rounded-lg text-base font-bold transition-colors ${filter === k ? 'bg-navy-800 text-white' : 'bg-white text-navy-700 hover:bg-navy-50'}`}>
                 {t}
               </button>
             ))}
@@ -344,24 +344,24 @@ export default function DateSpotsAdminPage({ params: { locale } }: { params: { l
           {shown.map((r) => {
             const cat = CATEGORY_LABELS[r.category]
             return (
-              <article key={r.id} className={`rounded-[24px] bg-white p-5 flex flex-col sm:flex-row sm:items-center gap-4 ${r.is_published ? '' : 'opacity-70'}`}>
+              <article key={r.id} className={`rounded-2xl bg-white p-5 flex flex-col sm:flex-row sm:items-center gap-4 ${r.is_published ? '' : 'opacity-70'}`}>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <h3 className="font-bold text-navy-800">{r.name}</h3>
-                    {isActivePartner(r) && <span className="text-[10px] font-bold bg-burgundy-500 text-white rounded-full px-2.5 py-0.5">{he ? 'שותף' : 'Partner'}{r.sponsor_until ? ` · ${r.sponsor_until}` : ''}</span>}
-                    {!r.is_published && <span className="text-[10px] font-bold bg-navy-100 text-navy-600 rounded-full px-2.5 py-0.5">{he ? 'מוסתר' : 'Hidden'}</span>}
-                    {r.is_sponsored && !isActivePartner(r) && <span className="text-[10px] font-bold bg-orange-100 text-orange-700 rounded-full px-2.5 py-0.5">{he ? 'השותפות פגה' : 'Partnership expired'}</span>}
+                    {isActivePartner(r) && <span className="text-[10px] font-bold bg-burgundy-500 text-white rounded-md px-2.5 py-0.5">{he ? 'שותף' : 'Partner'}{r.sponsor_until ? ` · ${r.sponsor_until}` : ''}</span>}
+                    {!r.is_published && <span className="text-[10px] font-bold bg-navy-100 text-navy-600 rounded-md px-2.5 py-0.5">{he ? 'מוסתר' : 'Hidden'}</span>}
+                    {r.is_sponsored && !isActivePartner(r) && <span className="text-[10px] font-bold bg-orange-100 text-orange-700 rounded-md px-2.5 py-0.5">{he ? 'השותפות פגה' : 'Partnership expired'}</span>}
                   </div>
                   <p className="text-xs text-navy-400 mt-1">{r.city} · {he ? REGION_LABELS[r.region]?.he ?? r.region : REGION_LABELS[r.region]?.en ?? r.region} · {he ? cat.he : cat.en}</p>
                   {r.admin_notes && <p className="text-xs text-navy-500 mt-1.5 bg-[#f6f6f6] rounded-xl px-3 py-1.5">{r.admin_notes}</p>}
                 </div>
                 <div className="flex gap-2 flex-wrap">
-                  <button onClick={() => startEdit(r)} className="h-9 px-4 rounded-full border border-navy-200 text-xs font-semibold text-navy-700 hover:bg-navy-50">{he ? 'עריכה' : 'Edit'}</button>
+                  <button onClick={() => startEdit(r)} className="h-9 px-4 rounded-lg border border-navy-200 text-xs font-bold text-navy-700 hover:bg-navy-50 shadow-sm">{he ? 'עריכה' : 'Edit'}</button>
                   <button disabled={busyId === r.id} onClick={() => patchRow(r, { is_published: !r.is_published }, r.is_published ? (he ? 'המקום הוסתר.' : 'Spot hidden.') : he ? 'המקום מוצג באתר.' : 'Spot is visible.')}
-                    className="h-9 px-4 rounded-full border border-navy-200 text-xs font-semibold text-navy-700 hover:bg-navy-50 disabled:opacity-60">
+                    className="h-9 px-4 rounded-lg border border-navy-200 text-xs font-bold text-navy-700 hover:bg-navy-50 disabled:opacity-60 shadow-sm">
                     {r.is_published ? (he ? 'הסתרה' : 'Hide') : he ? 'פרסום' : 'Publish'}
                   </button>
-                  <button disabled={busyId === r.id} onClick={() => remove(r)} className="h-9 px-4 rounded-full border border-burgundy-200 text-xs font-semibold text-burgundy-600 hover:bg-burgundy-50 disabled:opacity-60">{he ? 'מחיקה' : 'Delete'}</button>
+                  <button disabled={busyId === r.id} onClick={() => remove(r)} className="h-9 px-4 rounded-lg border border-burgundy-200 text-xs font-bold text-burgundy-600 hover:bg-burgundy-50 disabled:opacity-60 shadow-sm">{he ? 'מחיקה' : 'Delete'}</button>
                 </div>
               </article>
             )

@@ -28,7 +28,7 @@ function MatchmakerMockup({ he, live }: { he: boolean; live: boolean }) {
     <div className="rounded-3xl bg-navy-900/70 ring-1 ring-white/10 p-4 w-full">
       <div className="flex items-center justify-between mb-3 text-xs text-navy-200">
         <span>{he ? 'המועמדים שלי' : 'My candidates'}</span>
-        <span className="rounded-full bg-white/10 px-2.5 py-1">{he ? 'הדמיה' : 'Preview'}</span>
+        <span className="rounded-md bg-white/10 px-2.5 py-1">{he ? 'הדמיה' : 'Preview'}</span>
       </div>
       <div className="flex flex-col gap-2">
         {rows.map((r, i) => {
@@ -95,13 +95,13 @@ function SpotsMockup({ he, live }: { he: boolean; live: boolean }) {
     : [['Nahal Cafe', 'Bnei Brak · Gush Dan'], ['Sea Hotel Lobby', 'Ashdod · Lachish'], ['Garden Park', 'Jerusalem']]
   return (
     <div className="rounded-3xl bg-white p-5 w-full">
-      <div className="rounded-full border border-navy-100 px-4 py-2.5 text-sm text-navy-800 flex items-center gap-2 mb-3">
+      <div className="rounded-md border border-navy-100 px-4 py-2.5 text-sm text-navy-800 flex items-center gap-2 mb-3">
         <span className="w-3.5 h-3.5 rounded-full border-2 border-navy-300" />
         <span className="min-h-[20px]">{q}</span>
       </div>
       <div className="flex gap-2 flex-wrap mb-3">
         {chips.map((c, i) => (
-          <span key={c} className={`text-xs rounded-full px-3 py-1.5 border transition-all duration-500 ${step === i % 3 ? 'bg-navy-800 text-white border-navy-800 scale-105' : 'border-navy-100 text-navy-500'}`}>{c}</span>
+          <span key={c} className={`text-xs rounded-md px-3 py-1.5 border transition-all duration-500 ${step === i % 3 ? 'bg-navy-800 text-white border-navy-800 scale-105' : 'border-navy-100 text-navy-500'}`}>{c}</span>
         ))}
       </div>
       <div className="flex flex-col gap-2">
@@ -128,7 +128,7 @@ function PackagesMockup({ he, live }: { he: boolean; live: boolean }) {
       <style>{`@keyframes pkgIn { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }`}</style>
       <div className="flex items-center justify-between mb-3 text-xs text-navy-200">
         <span>{he ? 'החבילות' : 'Packages'}</span>
-        <span className="rounded-full bg-white/10 px-2.5 py-1">{he ? 'הדמיה' : 'Preview'}</span>
+        <span className="rounded-md bg-white/10 px-2.5 py-1">{he ? 'הדמיה' : 'Preview'}</span>
       </div>
 
       <div className="flex flex-col gap-2">
@@ -245,7 +245,7 @@ export function Showcase({ locale }: { locale: string }) {
   return (
     <section className="px-3 sm:px-4 pt-20 sm:pt-28 pb-24 bg-sand" dir={he ? 'rtl' : 'ltr'}>
       <div className="mb-10 sm:mb-14 max-w-5xl mx-auto">
-        <p className="text-sm font-semibold tracking-widest text-burgundy-500 mb-3">{he ? 'מה יש כאן' : 'WHAT IS HERE'}</p>
+        <p className="text-sm font-semibold text-burgundy-500 mb-3">{he ? 'מה יש כאן' : 'WHAT IS HERE'}</p>
         <h2 className="text-5xl sm:text-7xl text-navy-800 leading-none">
           {he ? 'מערכת אחת, לכולם.' : 'One system, for everyone.'}
         </h2>
@@ -267,13 +267,13 @@ function StackCard({ card, index, total, he, locale }: { card: Card; index: numb
     <div
       ref={ref}
       data-stack
-      className={`sticky overflow-hidden origin-top will-change-transform rounded-[2rem] ${dark ? 'panel-dark text-white' : 'bg-white text-navy-800'}`}
+      className={`sticky overflow-hidden origin-top will-change-transform rounded-3xl ${dark ? 'panel-dark text-white' : 'bg-white text-navy-800'}`}
       style={{ top: `calc(6rem + ${index * 0.9}rem)`, zIndex: index + 1 }}
     >
       <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8 lg:gap-12 items-center p-5 sm:p-10 lg:p-14 lg:min-h-[420px]">
         <div className="text-start">
           <div className="flex items-center gap-3 mb-3 sm:mb-5">
-            <span className={`text-xs font-semibold rounded-full px-3 py-1.5 ${dark ? 'bg-white/10 text-burgundy-100 ring-1 ring-white/15' : 'bg-burgundy-50 text-burgundy-600'}`}>{card.badge}</span>
+            <span className={`text-xs font-semibold rounded-md px-3 py-1.5 ${dark ? 'bg-white/10 text-burgundy-100 ring-1 ring-white/15' : 'bg-burgundy-50 text-burgundy-600'}`}>{card.badge}</span>
             <span className="font-mono text-xs tabular-nums text-navy-300" dir="ltr">
               {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
             </span>

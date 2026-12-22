@@ -12,7 +12,7 @@ export async function EngagementsSection({ locale }: { locale: string }) {
     <section className="px-4 py-20 sm:py-28 bg-white" dir={he ? 'rtl' : 'ltr'}>
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-12">
-          <p className="text-sm font-semibold tracking-widest text-burgundy-500 mb-3">
+          <p className="text-sm font-semibold text-burgundy-500 mb-3">
             {he ? 'שידוכים שנסגרו' : 'MATCHES MADE'}
           </p>
           <h2 className="text-3xl sm:text-5xl text-navy-800 leading-tight">
@@ -31,13 +31,13 @@ export async function EngagementsSection({ locale }: { locale: string }) {
         <div className="flex flex-wrap items-center justify-center gap-3 mt-10">
           <Link
             href={`/${locale}/engagements`}
-            className="inline-flex h-12 items-center justify-center rounded-full bg-navy-800 hover:bg-navy-700 text-white text-sm font-bold px-8 transition-colors"
+            className="inline-flex h-12 items-center justify-center rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-base font-bold px-8 transition-colors"
           >
             {he ? 'לכל מה שחדש' : 'See all'}
           </Link>
           <Link
             href={`/${locale}/engagements/new`}
-            className="inline-flex h-12 items-center justify-center rounded-full bg-burgundy-500 hover:bg-burgundy-600 text-white text-sm font-bold px-8 transition-colors"
+            className="inline-flex h-12 items-center justify-center rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white text-base font-bold px-8 transition-colors"
           >
             {he ? 'לעדכון מודעת מאורסים' : 'Announce an engagement'}
           </Link>

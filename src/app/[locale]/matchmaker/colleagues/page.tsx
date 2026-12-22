@@ -72,7 +72,7 @@ export default function ColleaguesPage({ params: { locale } }: { params: { local
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder={he ? 'חיפוש לפי שם, עיר, התמחות או שפה' : 'Search by name, city, specialty or language'}
-            className="h-11 w-full sm:w-96 rounded-full bg-white px-5 text-sm focus:outline-none focus:ring-2 focus:ring-navy-400"
+            className="h-11 w-full sm:w-96 rounded-lg bg-white px-5 text-base focus:outline-none focus:ring-2 focus:ring-navy-400"
           />
           <Link href={`/${locale}/matchmaker`} className="text-sm text-navy-600 underline">{he ? '← חזרה ללוח' : '← Back to the hub'}</Link>
         </div>
@@ -83,7 +83,7 @@ export default function ColleaguesPage({ params: { locale } }: { params: { local
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {shown.map((m) => (
-            <article key={m.id} className="rounded-[28px] bg-white p-6 flex flex-col gap-3">
+            <article key={m.id} className="rounded-2xl bg-white p-6 flex flex-col gap-3">
               <div className="flex items-start gap-4">
                 <span className="w-14 h-14 shrink-0 rounded-2xl bg-navy-800 text-white flex items-center justify-center text-2xl font-light">
                   {m.name.charAt(0)}
@@ -91,7 +91,7 @@ export default function ColleaguesPage({ params: { locale } }: { params: { local
                 <div className="min-w-0">
                   <h2 className="text-lg font-bold text-navy-800">
                     {m.name}
-                    {m.isMe && <span className="ms-2 text-[10px] bg-burgundy-500 text-white px-2 py-0.5 rounded-full align-middle">{he ? 'אני' : 'Me'}</span>}
+                    {m.isMe && <span className="ms-2 text-[10px] bg-burgundy-500 text-white px-2 py-0.5 rounded-md align-middle">{he ? 'אני' : 'Me'}</span>}
                   </h2>
                   <p className="text-sm text-navy-500">
                     {[m.city, m.yearsExperience != null ? (he ? `${m.yearsExperience} שנות ניסיון` : `${m.yearsExperience} years' experience`) : ''].filter(Boolean).join(' · ')}
@@ -102,7 +102,7 @@ export default function ColleaguesPage({ params: { locale } }: { params: { local
               {m.specialties.length > 0 && (
                 <div className="flex flex-wrap gap-1.5">
                   {m.specialties.map((s) => (
-                    <span key={s} className="rounded-full bg-navy-50 text-navy-600 text-xs px-3 py-1">{specialtyLabel(s, he)}</span>
+                    <span key={s} className="rounded-md bg-navy-50 text-navy-600 text-xs px-3 py-1">{specialtyLabel(s, he)}</span>
                   ))}
                 </div>
               )}
@@ -112,11 +112,11 @@ export default function ColleaguesPage({ params: { locale } }: { params: { local
               {!m.isMe && (
                 <div className="flex flex-wrap gap-2 pt-1">
                   {m.phone && (
-                    <a href={`tel:${m.phone.replace(/[^+\d]/g, '')}`} className="h-10 px-5 rounded-full bg-navy-800 hover:bg-navy-700 text-white text-sm font-semibold inline-flex items-center" dir="ltr">
+                    <a href={`tel:${m.phone.replace(/[^+\d]/g, '')}`} className="h-10 px-5 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-base font-bold inline-flex items-center" dir="ltr">
                       {m.phone}
                     </a>
                   )}
-                  <a href={`mailto:${m.email}`} className="h-10 px-5 rounded-full border border-navy-200 text-sm text-navy-700 hover:bg-navy-50 inline-flex items-center">
+                  <a href={`mailto:${m.email}`} className="h-10 px-5 rounded-lg border border-navy-200 text-base text-navy-700 hover:bg-navy-50 inline-flex items-center shadow-sm">
                     {he ? 'מייל' : 'Email'}
                   </a>
                 </div>

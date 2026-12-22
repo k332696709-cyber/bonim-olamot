@@ -50,7 +50,7 @@ export function PackageCards({
           <article
             key={pkg.level}
             className={cn(
-              'rounded-[2rem] px-5 sm:px-8 py-7 grid gap-x-8 gap-y-4 md:grid-cols-[5rem_1fr_15rem] items-start',
+              'rounded-3xl px-5 sm:px-8 py-7 grid gap-x-8 gap-y-4 md:grid-cols-[5rem_1fr_15rem] items-start',
               tone.row,
               (isSelected || isRequested) && 'ring-4 ring-offset-4 ring-offset-sand ring-burgundy-400',
               included && 'opacity-70',
@@ -90,9 +90,9 @@ export function PackageCards({
               </div>
               {(onSelect || current !== undefined) && (
                 isCurrent ? (
-                  <p className="rounded-full border-2 border-current text-sm font-display text-center px-4 py-2.5">{he ? 'החבילה שלך' : 'Your package'}</p>
+                  <p className="rounded-md border-2 border-current text-sm font-display text-center px-4 py-2.5">{he ? 'החבילה שלך' : 'Your package'}</p>
                 ) : included ? (
-                  <p className="rounded-full border-2 border-current/50 text-sm text-center px-4 py-2.5 opacity-80">{he ? 'כלולה בחבילה שלך' : 'Included in yours'}</p>
+                  <p className="rounded-md border-2 border-current/50 text-sm text-center px-4 py-2.5 opacity-80">{he ? 'כלולה בחבילה שלך' : 'Included in yours'}</p>
                 ) : (
                   <button
                     type="button"
@@ -100,7 +100,7 @@ export function PackageCards({
                     onClick={() => onSelect?.(pkg.level)}
                     aria-pressed={isSelected || isRequested}
                     className={cn(
-                      'h-12 px-6 rounded-full border-2 font-display text-base transition-colors disabled:opacity-60',
+                      'h-12 px-6 rounded-lg border-2 font-display text-base transition-colors disabled:opacity-60 shadow-sm',
                       isSelected || isRequested ? tone.sel : 'border-current hover:opacity-70',
                     )}
                   >
@@ -117,7 +117,7 @@ export function PackageCards({
         )
       })}
 
-      <aside className="rounded-[2rem] bg-white text-navy-800 px-5 sm:px-8 py-6 text-sm leading-relaxed">
+      <aside className="rounded-3xl bg-white text-navy-800 px-5 sm:px-8 py-6 text-sm leading-relaxed">
         <p className="font-display text-lg">{he ? `איך זה עובד, בכל החבילות (${PACKAGE_PERIOD_MONTHS} חודשים)` : `How it works, in every package (${PACKAGE_PERIOD_MONTHS} months)`}</p>
         <ul className="mt-2 list-disc ps-5">
           {(he ? SERVICE_LIMITS_HE : SERVICE_LIMITS_EN).map((t) => <li key={t}>{t}</li>)}

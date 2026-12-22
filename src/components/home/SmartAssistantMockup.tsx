@@ -35,7 +35,7 @@ export function SmartAssistantMockup({ locale }: { locale: string }) {
 
   return (
     <div ref={ref} className="relative max-w-xl mx-auto w-full" aria-hidden="true">
-      <div className="relative rounded-[32px] bg-white overflow-hidden">
+      <div className="relative rounded-3xl bg-white overflow-hidden">
         <div className="flex items-center gap-3 px-6 py-4 bg-navy-900 text-white">
           <span className="w-10 h-10 rounded-full bg-burgundy-400 flex items-center justify-center text-lg">✦</span>
           <div className="flex-1">
@@ -45,7 +45,7 @@ export function SmartAssistantMockup({ locale }: { locale: string }) {
               {he ? 'מחובר' : 'Online'}
             </p>
           </div>
-          <span className="text-[10px] font-semibold bg-white/10 rounded-full px-3 py-1">{he ? 'הדמיה' : 'Preview'}</span>
+          <span className="text-[10px] font-semibold bg-white/10 rounded-md px-3 py-1">{he ? 'הדמיה' : 'Preview'}</span>
         </div>
 
         <div className="p-4 sm:p-5 flex flex-col gap-3 min-h-[280px] sm:min-h-[360px] bg-[#f6f6f6]">

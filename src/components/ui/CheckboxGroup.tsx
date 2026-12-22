@@ -43,7 +43,7 @@ export function CheckboxGroup({
               onClick={() => toggle(opt.value)}
               disabled={isDisabled}
               className={cn(
-                'px-4 py-2 rounded-full border text-sm font-medium transition-all duration-150 select-none',
+                'px-4 py-2 rounded-md border text-sm font-medium transition-all duration-150 select-none',
                 isSelected
                   ? 'bg-navy-500 border-navy-500 text-white'
                   : isDisabled

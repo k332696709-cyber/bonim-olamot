@@ -101,7 +101,7 @@ export default function PhotosPage({ params: { locale } }: { params: { locale: s
   if (!isAdmin) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-4" dir={he ? 'rtl' : 'ltr'}>
-        <div className="rounded-[32px] bg-white p-10 text-center max-w-md">
+        <div className="rounded-3xl bg-white p-10 text-center max-w-md">
           <h1 className="text-xl font-bold text-navy-800 mb-2">{he ? 'אישור תמונות למנהל המערכת בלבד' : 'Photo review is for the system administrator only'}</h1>
           <Link href={`/${locale}/matchmaker`} className="text-sm text-navy-500 underline">{he ? 'חזרה ללוח הבקרה' : 'Back to dashboard'}</Link>
         </div>
@@ -123,7 +123,7 @@ export default function PhotosPage({ params: { locale } }: { params: { locale: s
                 : 'Each photo is approved or rejected on its own. An approved photo appears on the profile; a rejected one stays with the candidate to replace.'}
             </p>
           </div>
-          <button onClick={load} className="h-10 px-5 rounded-full border border-white/30 text-sm text-white hover:bg-white/10">
+          <button onClick={load} className="h-10 px-5 rounded-lg border border-white/30 text-base text-white hover:bg-white/10 shadow-sm">
             {he ? 'רענון' : 'Refresh'} ({items.length})
           </button>
         </div>
@@ -137,7 +137,7 @@ export default function PhotosPage({ params: { locale } }: { params: { locale: s
         )}
 
         {items.map((it) => (
-          <article key={it.id} className="rounded-[28px] bg-white overflow-hidden flex flex-col">
+          <article key={it.id} className="rounded-2xl bg-white overflow-hidden flex flex-col">
             <div className="bg-sand flex items-center justify-center h-72">
               {it.url ? (
                 // Signed URL from private storage, so next/image is not used.
@@ -153,10 +153,10 @@ export default function PhotosPage({ params: { locale } }: { params: { locale: s
               <div>
                 <p className="font-bold text-navy-800">
                   {it.name || '—'}
-                  <span className="ms-2 text-[10px] bg-navy-800 text-white px-2 py-0.5 rounded-full align-middle">
+                  <span className="ms-2 text-[10px] bg-navy-800 text-white px-2 py-0.5 rounded-md align-middle">
                     {it.gender === 'male' ? (he ? 'מיועד' : 'Man') : he ? 'מיועדת' : 'Woman'}
                   </span>
-                  <span className="ms-2 text-[10px] bg-navy-50 text-navy-600 px-2 py-0.5 rounded-full align-middle">
+                  <span className="ms-2 text-[10px] bg-navy-50 text-navy-600 px-2 py-0.5 rounded-md align-middle">
                     {it.main ? (he ? 'התמונה הראשית' : 'Main photo') : he ? `תמונה ${it.slot + 1}` : `Photo ${it.slot + 1}`}
                   </span>
                 </p>
@@ -165,13 +165,13 @@ export default function PhotosPage({ params: { locale } }: { params: { locale: s
               <div className="flex gap-2">
                 <button
                   onClick={() => review(it, true)} disabled={busy === it.id}
-                  className="flex-1 h-12 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-sm font-bold"
+                  className="flex-1 h-12 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-base font-bold"
                 >
                   {'✓'} {he ? 'אישור' : 'Approve'}
                 </button>
                 <button
                   onClick={() => review(it, false)} disabled={busy === it.id}
-                  className="h-12 px-6 rounded-full border border-navy-200 text-navy-700 hover:bg-navy-50 disabled:opacity-60 text-sm font-semibold"
+                  className="h-12 px-6 rounded-lg border border-navy-200 text-navy-700 hover:bg-navy-50 disabled:opacity-60 text-base font-bold shadow-sm"
                 >
                   {'✗'} {he ? 'דחייה' : 'Reject'}
                 </button>

@@ -39,7 +39,7 @@ export function DatePicker({
   }
 
   const maxDay = mo ? daysIn(Number(y), Number(mo)) : 31
-  const sel = `h-12 rounded-2xl border bg-white px-3 text-sm focus:outline-none focus:ring-2 focus:ring-navy-300 ${invalid ? 'border-burgundy-400' : 'border-navy-100'} ${className}`
+  const sel = `h-12 rounded-lg border bg-white px-3 text-base shadow-sm focus:outline-none focus:ring-2 focus:ring-navy-300 ${invalid ? 'border-burgundy-400' : 'border-navy-100'} ${className}`
 
   return (
     <div className="grid grid-cols-[1fr_1.6fr_1.2fr] gap-2" role="group" aria-label="תאריך">

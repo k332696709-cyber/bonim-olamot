@@ -126,7 +126,7 @@ export function HowItWorks({ locale }: { locale: string }) {
   return (
     <section className="px-3 sm:px-4 pt-10 sm:pt-16 pb-24 bg-sand" dir={he ? 'rtl' : 'ltr'}>
       <div className="mb-10 sm:mb-14 max-w-5xl mx-auto">
-        <p className="text-sm font-semibold tracking-widest text-burgundy-500 mb-3">{he ? 'התהליך' : 'THE PROCESS'}</p>
+        <p className="text-sm font-semibold text-burgundy-500 mb-3">{he ? 'התהליך' : 'THE PROCESS'}</p>
         <h2 className="text-5xl sm:text-7xl text-navy-800 leading-none">{he ? 'איך זה עובד.' : 'How it works.'}</h2>
       </div>
 
@@ -148,7 +148,7 @@ function StepCard({ index, total, tone, title, text, visual }: {
     <div
       ref={ref}
       data-stack
-      className={`sticky overflow-hidden origin-top will-change-transform rounded-[2rem] ${dark ? 'panel-dark text-white' : 'bg-white text-navy-800'}`}
+      className={`sticky overflow-hidden origin-top will-change-transform rounded-3xl ${dark ? 'panel-dark text-white' : 'bg-white text-navy-800'}`}
       style={{ top: `calc(6rem + ${index * 0.9}rem)`, zIndex: index + 1 }}
     >
       <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8 lg:gap-12 items-center p-5 sm:p-10 lg:p-14 lg:min-h-[360px]">

@@ -124,17 +124,17 @@ export function SpotFilters({ filters, onChange, totalShown, totalAll, locale = 
         <div className="flex items-center gap-2 flex-wrap">
           <span className="text-xs text-gray-500">{isHe ? 'סינון פעיל:' : 'Active filters:'}</span>
           {filters.search && (
-            <span className="text-xs bg-navy-50 text-navy-700 border border-navy-200 rounded-full px-2.5 py-0.5">
+            <span className="text-xs bg-navy-50 text-navy-700 border border-navy-200 rounded-md px-2.5 py-0.5">
               &ldquo;{filters.search}&rdquo;
             </span>
           )}
           {activeCategory && (
-            <span className="text-xs bg-navy-50 text-navy-700 border border-navy-200 rounded-full px-2.5 py-0.5">
+            <span className="text-xs bg-navy-50 text-navy-700 border border-navy-200 rounded-md px-2.5 py-0.5">
               {isHe ? activeCategory.he : activeCategory.en}
             </span>
           )}
           {activeRegion && (
-            <span className="text-xs bg-burgundy-50 text-burgundy-700 border border-burgundy-200 rounded-full px-2.5 py-0.5">
+            <span className="text-xs bg-burgundy-50 text-burgundy-700 border border-burgundy-200 rounded-md px-2.5 py-0.5">
               {isHe ? activeRegion.he : activeRegion.en}
             </span>
           )}

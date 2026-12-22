@@ -11,7 +11,7 @@ interface FormSectionProps {
 
 export function FormSection({ title, subtitle, children, className }: FormSectionProps) {
   return (
-    <div className={cn('bg-white rounded-[28px] overflow-hidden', className)}>
+    <div className={cn('bg-white rounded-2xl overflow-hidden', className)}>
       {/* Section Header */}
       <div className="bg-navy-800 px-6 py-4">
         <h2 className="text-white font-bold text-lg">{title}</h2>

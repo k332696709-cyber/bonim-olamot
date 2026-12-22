@@ -333,13 +333,13 @@ export function TallyRegistrationForm({
 
   if (done) {
     return (
-      <div ref={topRef} dir="rtl" className="rounded-[32px] bg-white px-6 py-16 text-center">
+      <div ref={topRef} dir="rtl" className="rounded-3xl bg-white px-6 py-16 text-center">
         <div className="w-16 h-16 mx-auto rounded-full bg-navy-800 text-white flex items-center justify-center text-3xl mb-5">✓</div>
         <h2 className="text-2xl font-bold text-navy-800 mb-2">תודה, החשבון נפתח!</h2>
         <p className="text-navy-500 max-w-md mx-auto">
           הצעד הבא הוא שאלון היכרות קצר, כדי שנכיר אתכם מעבר לרזומה. הפרופיל שלכם יוצג לשדכנים רק אחרי שתמלאו אותו עד 100%. אפשר למלא בשלבים, והכול נשמר.
         </p>
-        <Link href={signedIn ? '/he/personal/questionnaire' : '/he/login'} className="inline-flex mt-6 h-12 items-center px-8 rounded-full bg-burgundy-500 hover:bg-burgundy-600 text-white text-sm font-bold">
+        <Link href={signedIn ? '/he/personal/questionnaire' : '/he/login'} className="inline-flex mt-6 h-12 items-center px-8 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white text-base font-bold">
           {signedIn ? 'להמשך לשאלון' : 'כניסה'}
         </Link>
       </div>
@@ -507,7 +507,7 @@ export function TallyRegistrationForm({
                       type="button"
                       onClick={() => removeChoice(f, o)}
                       aria-label={`הסרת ${o}`}
-                      className="rounded-full border px-4 py-2.5 text-[15px] bg-burgundy-500 border-burgundy-500 text-white font-semibold"
+                      className="rounded-md border px-4 py-2.5 text-[15px] bg-burgundy-500 border-burgundy-500 text-white font-semibold"
                     >
                       {o} <span className="ms-1.5" aria-hidden>{'\u00d7'}</span>
                     </button>
@@ -688,7 +688,7 @@ export function TallyRegistrationForm({
           <button
             type="button"
             onClick={() => setShownGroups((n) => Math.min(10, n + 1))}
-            className="self-start h-11 px-5 rounded-full border border-navy-200 text-navy-700 hover:bg-navy-50 text-sm font-semibold"
+            className="self-start h-11 px-5 rounded-lg border border-navy-200 text-navy-700 hover:bg-navy-50 text-base font-bold shadow-sm"
           >
             + הוספת איש קשר נוסף
           </button>
@@ -705,23 +705,23 @@ export function TallyRegistrationForm({
       <div ref={topRef} className="scroll-mt-28" />
 
       {restored && (
-        <p className="self-center rounded-full bg-white px-4 py-2 text-sm text-navy-700 text-center" role="status">
+        <p className="self-center rounded-md bg-white px-4 py-2 text-sm text-navy-700 text-center" role="status">
           שחזרנו את מה שמילאתם קודם. אפשר להמשיך מאותה נקודה.{' '}
           <button type="button" onClick={startOver} className="underline font-semibold text-navy-800">התחלה מחדש</button>
         </p>
       )}
       {account && googleEmail && (
-        <p className="self-center rounded-full bg-white px-4 py-2 text-sm text-navy-700">
+        <p className="self-center rounded-md bg-white px-4 py-2 text-sm text-navy-700">
           מחוברים עם גוגל: <span dir="ltr" className="font-semibold">{googleEmail}</span>. אין צורך בסיסמה.
         </p>
       )}
       {account && !googleEmail && page === 0 && (
-        <div className="rounded-[32px] bg-white p-5 sm:p-6 flex flex-col gap-3 empty:hidden">
+        <div className="rounded-3xl bg-white p-5 sm:p-6 flex flex-col gap-3 empty:hidden">
           <GoogleButton label="הרשמה מהירה עם גוגל" nextPath={typeof window !== 'undefined' ? window.location.pathname : '/he'} />
         </div>
       )}
 
-      <p className="self-center rounded-full bg-white px-4 py-1.5 text-xs text-navy-500">שדות המסומנים ב-* הם חובה</p>
+      <p className="self-center rounded-md bg-white px-4 py-1.5 text-xs text-navy-500">שדות המסומנים ב-* הם חובה</p>
 
       {pages.length > 1 && (
       <div aria-label={`עמוד ${page + 1} מתוך ${pages.length}`}>
@@ -735,12 +735,12 @@ export function TallyRegistrationForm({
       )}
 
       {pages[page].fields.some((f) => f.ownBox && isVisible(f)) && (
-        <div className="rounded-[32px] bg-white p-6 sm:p-9 flex flex-col gap-6">
+        <div className="rounded-3xl bg-white p-6 sm:p-9 flex flex-col gap-6">
           {pages[page].fields.filter((f) => f.ownBox && isVisible(f)).map(renderField)}
         </div>
       )}
 
-      <div className="rounded-[32px] bg-white p-6 sm:p-9 flex flex-col gap-6">
+      <div className="rounded-3xl bg-white p-6 sm:p-9 flex flex-col gap-6">
         {!isCreate && pages[page].title && (
           <div className="flex flex-col gap-1">
             <h2 className="text-2xl font-bold text-navy-800">{pages[page].title}</h2>
@@ -751,7 +751,7 @@ export function TallyRegistrationForm({
       </div>
 
       {last && account && !googleEmail && (
-        <div className="rounded-[32px] bg-white p-6 sm:p-9 flex flex-col gap-4">
+        <div className="rounded-3xl bg-white p-6 sm:p-9 flex flex-col gap-4">
           <div>
             <h2 className="text-xl font-bold text-navy-800">סיסמה לכניסה</h2>
             <p className="text-sm text-navy-400">
@@ -816,17 +816,17 @@ export function TallyRegistrationForm({
       <div className="flex items-center justify-between gap-3">
         {page > 0 ? (
           <button type="button" onClick={goBack}
-            className="h-12 px-7 rounded-full border border-navy-200 text-navy-700 hover:bg-white text-sm font-semibold transition-colors">
+            className="h-12 px-7 rounded-lg border border-navy-200 text-navy-700 hover:bg-white text-base font-bold transition-colors shadow-sm">
             הקודם
           </button>
         ) : editing && onCancel ? (
           <button type="button" onClick={onCancel}
-            className="h-12 px-7 rounded-full border border-navy-200 text-navy-700 hover:bg-white text-sm font-semibold transition-colors">
+            className="h-12 px-7 rounded-lg border border-navy-200 text-navy-700 hover:bg-white text-base font-bold transition-colors shadow-sm">
             ביטול
           </button>
         ) : <span />}
         <button type="submit" disabled={submitting || saving}
-          className="h-12 min-w-40 px-9 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-sm font-bold transition-colors">
+          className="h-12 min-w-40 px-9 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-base font-bold transition-colors">
           {saving ? 'שומר...' : last ? (submitting ? (editing || questionnaire ? 'שומר...' : 'שולח...') : questionnaire ? 'סיום ושמירה' : editing ? 'שמירת השינויים' : isPool ? 'שמירה במאגר' : 'פתיחת חשבון') : 'הבא'}
         </button>
       </div>

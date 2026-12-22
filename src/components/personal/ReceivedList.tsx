@@ -53,7 +53,7 @@ function MatchmakerInfo({ m, title }: { m: MatchmakerCard; title: string }) {
       </div>
       {m.specialties.length > 0 && (
         <div className="flex flex-wrap gap-1.5 pt-1">
-          {m.specialties.map((s) => <span key={s} className="rounded-full bg-white text-navy-600 text-xs px-3 py-1">{s}</span>)}
+          {m.specialties.map((s) => <span key={s} className="rounded-md bg-white text-navy-600 text-xs px-3 py-1">{s}</span>)}
         </div>
       )}
       {m.biography && <p className="text-sm text-navy-600 pt-1 whitespace-pre-wrap">{m.biography}</p>}
@@ -118,8 +118,8 @@ export function ReceivedList({ locale, onUnreadChange }: { locale: string; onUnr
       {openId && <ProposalDetailModal id={openId} he={he} onClose={() => setOpenId(null)} />}
       {datesId && <DateIdeasModal id={datesId} he={he} onClose={() => setDatesId(null)} />}
 
-      <div className="rounded-[32px] bg-navy-800 text-white px-6 py-6 sm:px-8">
-        <p className="text-xs font-semibold tracking-widest text-burgundy-300 mb-1">{he ? 'ההצעות שקיבלתי' : 'PROPOSALS I RECEIVED'}</p>
+      <div className="rounded-3xl bg-navy-800 text-white px-6 py-6 sm:px-8">
+        <p className="text-sm font-semibold text-burgundy-300 mb-1">{he ? 'ההצעות שקיבלתי' : 'PROPOSALS I RECEIVED'}</p>
         <h2 className="text-2xl font-bold">
           {list === null && !error
             ? (he ? 'טוענים...' : 'Loading…')
@@ -132,15 +132,15 @@ export function ReceivedList({ locale, onUnreadChange }: { locale: string; onUnr
         </p>
       </div>
 
-      {error && <div className="rounded-[28px] bg-white p-8 text-center text-navy-500">{he ? 'לא הצלחנו לטעון. נסו לרענן.' : 'Could not load. Please refresh.'}</div>}
+      {error && <div className="rounded-2xl bg-white p-8 text-center text-navy-500">{he ? 'לא הצלחנו לטעון. נסו לרענן.' : 'Could not load. Please refresh.'}</div>}
       {list && list.length === 0 && (
-        <div className="rounded-[28px] bg-white p-8 text-center text-navy-500">
+        <div className="rounded-2xl bg-white p-8 text-center text-navy-500">
           {he ? 'כשתעניין אותך הצעה בהתאמות, שדכן או שדכנית יכולים לפתוח אותה והיא תופיע כאן.' : 'When you are interested in a match, a matchmaker can open it and it will appear here.'}
         </div>
       )}
 
       {(list ?? []).map((r) => (
-        <article key={r.matchId} className="rounded-[28px] bg-white p-6 flex flex-col gap-4">
+        <article key={r.matchId} className="rounded-2xl bg-white p-6 flex flex-col gap-4">
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="text-lg font-bold text-navy-800">
@@ -150,15 +150,15 @@ export function ReceivedList({ locale, onUnreadChange }: { locale: string; onUnr
               <p className="text-sm text-navy-500">{r.other.city} · {r.other.community}</p>
               <p className="text-sm text-navy-500">{r.other.occupation}</p>
             </div>
-            <span className="rounded-full bg-burgundy-500 text-white text-xs font-bold px-3 py-1.5 shrink-0">{STAGE_HE[r.stage] ?? r.stage}</span>
+            <span className="rounded-md bg-burgundy-500 text-white text-xs font-bold px-3 py-1.5 shrink-0">{STAGE_HE[r.stage] ?? r.stage}</span>
           </div>
 
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => setOpenId(r.other.id)} className="h-11 px-6 rounded-full border border-navy-200 text-navy-700 hover:bg-navy-50 text-sm font-semibold">
+            <button type="button" onClick={() => setOpenId(r.other.id)} className="h-11 px-6 rounded-lg border border-navy-200 text-navy-700 hover:bg-navy-50 text-base font-bold shadow-sm">
               {he ? 'לכרטיס המלא ולתמונות' : 'Full card and photos'}
             </button>
             {r.mutual && (
-              <button type="button" onClick={() => setDatesId(r.other.id)} className="h-11 px-6 rounded-full bg-navy-800 hover:bg-navy-700 text-white text-sm font-semibold">
+              <button type="button" onClick={() => setDatesId(r.other.id)} className="h-11 px-6 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-base font-bold">
                 {he ? 'מקומות לדייט' : 'Date places'}
               </button>
             )}
@@ -187,7 +187,7 @@ export function ReceivedList({ locale, onUnreadChange }: { locale: string; onUnr
               ) : (
                 <button
                   type="button" disabled={busy === r.matchId} onClick={() => acknowledge(r.matchId)}
-                  className="self-start h-11 px-6 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-sm font-bold"
+                  className="self-start h-11 px-6 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-base font-bold"
                 >
                   {he ? pick(vg, 'מאשר את הסכום', 'מאשרת את הסכום') : 'I confirm the amount'}
                 </button>

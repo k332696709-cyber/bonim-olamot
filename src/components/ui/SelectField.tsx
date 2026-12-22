@@ -18,7 +18,7 @@ export const SelectField = forwardRef<HTMLSelectElement, SelectFieldProps>(
         <select
           ref={ref}
           className={cn(
-            'w-full rounded-lg border px-3.5 py-2.5 text-sm text-gray-900 bg-white',
+            'w-full rounded-lg border px-3.5 py-2.5 text-base text-gray-900 bg-white shadow-sm',
             'focus:outline-none focus:ring-2 focus:ring-navy-400 focus:border-navy-400',
             'transition-colors duration-150 cursor-pointer',
             error

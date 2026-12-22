@@ -53,14 +53,14 @@ export function MobileNav({ locale }: MobileNavProps) {
         style={{ zIndex: 9999 }}
         className={`
           fixed top-3 bottom-3 w-[84vw] max-w-[340px]
-          bg-navy-800 text-[#f1f1f1] flex flex-col rounded-[32px] overflow-hidden
+          bg-navy-800 text-[#f1f1f1] flex flex-col rounded-3xl overflow-hidden
           ${isHe ? 'right-3'
                   : 'left-3 '}
         `}
       >
         {/* Header bar */}
         <div className="flex items-center justify-between px-6 pt-6 pb-2 shrink-0">
-          <span className="text-sm font-semibold tracking-widest text-burgundy-300">
+          <span className="text-sm font-semibold text-burgundy-300">
             {isHe ? 'תפריט' : 'MENU'}
           </span>
           <button
@@ -98,7 +98,7 @@ export function MobileNav({ locale }: MobileNavProps) {
           <SmartNavLink
             locale={locale}
             onClick={close}
-            className="flex items-center justify-between px-5 py-4 rounded-full text-[20px] font-medium text-white bg-burgundy-500"
+            className="flex items-center justify-between px-5 py-4 rounded-md text-[20px] font-medium text-white bg-burgundy-500"
           />
         </nav>
 

@@ -35,13 +35,13 @@ export function QuestionnaireClient({ locale }: { locale: string }) {
 
   if (!state.gender) {
     return shell(
-      <div className="rounded-[32px] bg-white px-6 py-12 text-center">
+      <div className="rounded-3xl bg-white px-6 py-12 text-center">
         <h2 className="text-xl font-bold text-navy-800 mb-2">השאלון נפתח אחרי הרשמה</h2>
         <p className="text-navy-500 mb-6">היכנסו עם החשבון שנרשמתם איתו, או הירשמו.</p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <Link href={`/${locale}/login`} className="h-12 px-8 rounded-full bg-burgundy-500 hover:bg-burgundy-600 text-white text-sm font-bold inline-flex items-center justify-center">כניסה</Link>
-          <Link href={`/${locale}/register/male`} className="h-12 px-8 rounded-full bg-navy-800 hover:bg-navy-700 text-white text-sm font-bold inline-flex items-center justify-center">הרשמה למיועדים</Link>
-          <Link href={`/${locale}/register/female`} className="h-12 px-8 rounded-full bg-navy-800 hover:bg-navy-700 text-white text-sm font-bold inline-flex items-center justify-center">הרשמה למיועדות</Link>
+          <Link href={`/${locale}/login`} className="h-12 px-8 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white text-base font-bold inline-flex items-center justify-center">כניסה</Link>
+          <Link href={`/${locale}/register/male`} className="h-12 px-8 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-base font-bold inline-flex items-center justify-center">הרשמה למיועדים</Link>
+          <Link href={`/${locale}/register/female`} className="h-12 px-8 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-base font-bold inline-flex items-center justify-center">הרשמה למיועדות</Link>
         </div>
       </div>,
     )

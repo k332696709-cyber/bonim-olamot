@@ -74,7 +74,7 @@ function UserBadge({ session, locale, onLogout }: { session: MatchmakerSession; 
       <span className="text-xs text-navy-400 shrink-0">{isHe ? 'מחובר כ:' : 'Signed in as:'}</span>
       <span className="text-xs font-semibold text-navy-700">{session.name}</span>
       {session.role === 'admin' && (
-        <span className="text-[10px] bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded-full font-bold uppercase tracking-wide shrink-0">
+        <span className="text-[10px] bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded-md font-bold uppercase tracking-wide shrink-0">
           {isHe ? 'מנהל' : 'Admin'}
         </span>
       )}
@@ -431,13 +431,13 @@ export default function MatchmakerPage({ params }: { params: { locale: string } 
           </div>
         </div>
         <div className="max-w-7xl mx-auto px-6 -mt-10 relative">
-          <div className="rounded-[28px] bg-white px-6 py-5 flex items-center justify-between gap-4 flex-wrap">
+          <div className="rounded-2xl bg-white px-6 py-5 flex items-center justify-between gap-4 flex-wrap">
             <div className="flex items-center gap-4 flex-wrap">
               {isAdmin && <AdminLinks locale={locale} />}
-              <Link href={`/${locale}/matchmaker/colleagues`} className="inline-flex items-center rounded-full border border-navy-200 text-navy-700 hover:bg-navy-50 text-sm font-semibold px-5 h-10 transition-colors">
+              <Link href={`/${locale}/matchmaker/colleagues`} className="inline-flex items-center rounded-lg border border-navy-200 text-navy-700 hover:bg-navy-50 text-base font-bold px-5 h-10 transition-colors shadow-sm">
                 {isHe ? 'צוות השדכנים' : 'The matchmakers'}
               </Link>
-              <Link href={`/${locale}/matchmaker/pool`} className="inline-flex items-center rounded-full bg-navy-800 hover:bg-navy-700 text-white text-sm font-semibold px-5 h-10 transition-colors">
+              <Link href={`/${locale}/matchmaker/pool`} className="inline-flex items-center rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-base font-bold px-5 h-10 transition-colors">
                 {isHe ? 'המאגר האישי שלי' : 'My private pool'}
               </Link>
               {session && <UserBadge session={session} locale={locale} onLogout={handleLogout} />}

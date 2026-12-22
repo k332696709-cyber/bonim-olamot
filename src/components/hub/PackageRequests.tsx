@@ -67,7 +67,7 @@ export function PackageRequests({ locale, isAdmin }: { locale: string; isAdmin: 
   if (!isAdmin || list.length === 0) return null
 
   return (
-    <div className="rounded-[28px] bg-white p-6 flex flex-col gap-3 border-s-4 border-burgundy-500">
+    <div className="rounded-2xl bg-white p-6 flex flex-col gap-3 border-s-4 border-burgundy-500">
       <div>
         <h2 className="text-xl font-bold text-navy-800">{he ? `בקשות לחבילה (${list.length})` : `Package requests (${list.length})`}</h2>
         <p className="text-sm text-navy-500 mt-1">
@@ -90,7 +90,7 @@ export function PackageRequests({ locale, isAdmin }: { locale: string; isAdmin: 
               {r.profileId && (
                 <Link
                   href={`/${locale}/matchmaker/profiles/${r.profileId}`}
-                  className="h-10 px-4 rounded-full border border-navy-200 text-navy-700 hover:bg-navy-50 text-xs font-bold inline-flex items-center"
+                  className="h-10 px-4 rounded-lg border border-navy-200 text-navy-700 hover:bg-navy-50 text-xs font-bold inline-flex items-center shadow-sm"
                 >
                   {he ? 'לפרופיל' : 'Open'}
                 </Link>
@@ -99,7 +99,7 @@ export function PackageRequests({ locale, isAdmin }: { locale: string; isAdmin: 
                 type="button"
                 disabled={busy === r.userId || !r.profileId}
                 onClick={() => act(r, 'approve')}
-                className="h-10 px-4 rounded-full bg-burgundy-500 hover:bg-burgundy-600 text-white text-xs font-bold disabled:opacity-40"
+                className="h-10 px-4 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white text-xs font-bold disabled:opacity-40"
               >
                 {he ? 'אישור החבילה' : 'Approve'}
               </button>
@@ -107,7 +107,7 @@ export function PackageRequests({ locale, isAdmin }: { locale: string; isAdmin: 
                 type="button"
                 disabled={busy === r.userId}
                 onClick={() => act(r, 'dismiss')}
-                className="h-10 px-4 rounded-full border border-navy-200 text-navy-600 hover:bg-navy-50 text-xs font-bold disabled:opacity-50"
+                className="h-10 px-4 rounded-lg border border-navy-200 text-navy-600 hover:bg-navy-50 text-xs font-bold disabled:opacity-50 shadow-sm"
               >
                 {he ? 'ביטול הבקשה' : 'Dismiss'}
               </button>

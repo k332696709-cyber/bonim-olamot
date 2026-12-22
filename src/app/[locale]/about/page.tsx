@@ -140,7 +140,7 @@ export default function AboutPage({ params: { locale } }: { params: { locale: st
         </section>
 
         {/* ── CTA ───────────────────────────────────────────────── */}
-        <section className="bg-navy-800 text-white rounded-[32px] p-8 sm:p-12 text-center flex flex-col gap-4">
+        <section className="bg-navy-800 text-white rounded-3xl p-8 sm:p-12 text-center flex flex-col gap-4">
           <h2 className="text-xl sm:text-2xl font-serif font-bold">
             {isHe ? 'מוכנים להתחיל?' : 'Ready to Begin?'}
           </h2>

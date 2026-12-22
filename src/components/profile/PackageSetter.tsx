@@ -64,7 +64,7 @@ export function PackageSetter({ profileId, current, locale = 'he' }: { profileId
           type="button"
           disabled={busy || level === saved}
           onClick={save}
-          className="h-11 px-5 rounded-full bg-navy-800 hover:bg-navy-700 text-white text-sm font-bold disabled:opacity-40"
+          className="h-11 px-5 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-base font-bold disabled:opacity-40"
         >
           {busy ? (he ? 'שומר...' : 'Saving...') : (he ? 'שמירה' : 'Save')}
         </button>

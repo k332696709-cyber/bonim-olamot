@@ -117,7 +117,7 @@ export function NotificationBell({ locale }: NotificationBellProps) {
         <div className="flex items-center gap-2">
           <span className="font-semibold text-sm">{lang.title}</span>
           {hasUnread && (
-            <span className="text-xs bg-red-500 text-white rounded-full px-2 py-0.5 font-medium leading-none">
+            <span className="text-xs bg-red-500 text-white rounded-md px-2 py-0.5 font-medium leading-none">
               {unreadCount}
             </span>
           )}

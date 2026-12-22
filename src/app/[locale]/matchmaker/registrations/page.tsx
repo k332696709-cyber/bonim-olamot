@@ -147,7 +147,7 @@ export default function RegistrationsPage({ params: { locale } }: { params: { lo
   if (!isAdmin) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-4" dir={he ? 'rtl' : 'ltr'}>
-        <div className="rounded-[32px] bg-white p-10 text-center max-w-md">
+        <div className="rounded-3xl bg-white p-10 text-center max-w-md">
           <h1 className="text-xl font-bold text-navy-800 mb-2">{he ? 'ההרשמות פתוחות למנהל המערכת בלבד' : 'Registrations are for the system administrator only'}</h1>
           <Link href={`/${locale}/matchmaker`} className="text-sm text-navy-500 underline">{he ? 'חזרה ללוח הבקרה' : 'Back to dashboard'}</Link>
         </div>
@@ -168,7 +168,7 @@ export default function RegistrationsPage({ params: { locale } }: { params: { lo
       {dialog}
       {delRow && (
         <div className="fixed inset-0 z-[90] bg-black/50 flex items-center justify-center px-4" onClick={() => setDelRow(null)} dir={he ? 'rtl' : 'ltr'}>
-          <div role="dialog" aria-modal="true" className="bg-white rounded-[28px] w-full max-w-md p-6 flex flex-col gap-4" onClick={(e) => e.stopPropagation()}>
+          <div role="dialog" aria-modal="true" className="bg-white rounded-2xl w-full max-w-md p-6 flex flex-col gap-4" onClick={(e) => e.stopPropagation()}>
             <h3 className="text-xl font-bold text-navy-800">{he ? 'למחוק את המועמד?' : 'Delete this candidate?'}</h3>
             <p className="text-sm text-navy-600">
               {he
@@ -190,11 +190,11 @@ export default function RegistrationsPage({ params: { locale } }: { params: { lo
               <button
                 type="button"
                 onClick={() => { const r = delRow; const why = delReason.trim(); setDelRow(null); removeRegistration(r, why) }}
-                className="flex-1 h-12 rounded-full bg-burgundy-500 hover:bg-burgundy-600 text-white font-bold text-sm"
+                className="flex-1 h-12 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white font-bold text-base"
               >
                 {he ? 'מחיקה' : 'Delete'}
               </button>
-              <button type="button" onClick={() => setDelRow(null)} className="h-12 px-6 rounded-full border border-navy-200 text-navy-600 hover:bg-navy-50 text-sm font-medium">
+              <button type="button" onClick={() => setDelRow(null)} className="h-12 px-6 rounded-lg border border-navy-200 text-navy-600 hover:bg-navy-50 text-base font-bold shadow-sm">
                 {he ? 'ביטול' : 'Cancel'}
               </button>
             </div>
@@ -212,11 +212,11 @@ export default function RegistrationsPage({ params: { locale } }: { params: { lo
           <div className="flex gap-2">
             {(['male', 'female'] as const).map((g) => (
               <button key={g} onClick={() => { setGender(g); setOpen(null) }}
-                className={`h-10 px-5 rounded-full text-sm font-medium transition-colors ${gender === g ? 'bg-white text-navy-800' : 'bg-white/10 text-white hover:bg-white/20'}`}>
+                className={`h-10 px-5 rounded-lg text-base font-bold transition-colors ${gender === g ? 'bg-white text-navy-800' : 'bg-white/10 text-white hover:bg-white/20'}`}>
                 {g === 'male' ? (he ? 'מיועדים' : 'Men') : he ? 'מיועדות' : 'Women'}
               </button>
             ))}
-            <button onClick={() => load(gender)} className="h-10 px-5 rounded-full border border-white/30 text-sm text-white hover:bg-white/10">
+            <button onClick={() => load(gender)} className="h-10 px-5 rounded-lg border border-white/30 text-base text-white hover:bg-white/10 shadow-sm">
               {he ? 'רענון' : 'Refresh'}
             </button>
           </div>
@@ -230,16 +230,16 @@ export default function RegistrationsPage({ params: { locale } }: { params: { lo
         {!loading && !error && rows.length === 0 && <p className="text-center text-gray-400 py-16">{he ? 'עדיין אין הרשמות' : 'No registrations yet'}</p>}
 
         {rows.map((r) => (
-          <article key={r.id} className="rounded-[24px] bg-white overflow-hidden">
+          <article key={r.id} className="rounded-2xl bg-white overflow-hidden">
             <button onClick={() => toggle(r)} className="w-full text-start px-6 py-4 flex items-center gap-3">
               <div className="flex-1 min-w-0">
                 <p className="font-bold text-navy-800 truncate">
                   {r.answers.fullName} {r.answers.lastName}
                   {r.profile_id && (
-                    <span className="ms-2 text-[10px] bg-navy-800 text-white px-2 py-0.5 rounded-full align-middle">{he ? 'בפרופילים' : 'In profiles'}</span>
+                    <span className="ms-2 text-[10px] bg-navy-800 text-white px-2 py-0.5 rounded-md align-middle">{he ? 'בפרופילים' : 'In profiles'}</span>
                   )}
                   {!r.profile_id && (
-                    <span className="ms-2 text-[10px] bg-burgundy-50 text-burgundy-600 border border-burgundy-100 px-2 py-0.5 rounded-full align-middle">
+                    <span className="ms-2 text-[10px] bg-burgundy-50 text-burgundy-600 border border-burgundy-100 px-2 py-0.5 rounded-md align-middle">
                       {he ? `שאלון ${questionnaireProgress(FORMS[gender], r.answers).percent}%` : `Questionnaire ${questionnaireProgress(FORMS[gender], r.answers).percent}%`}
                     </span>
                   )}
@@ -252,12 +252,12 @@ export default function RegistrationsPage({ params: { locale } }: { params: { lo
             {open === r.id && (
               <div className="px-6 pb-6 border-t border-navy-50 pt-4 flex flex-col gap-4">
                 <div className="flex gap-2 flex-wrap">
-                  <a href={`tel:${(r.answers.phone ?? '').replace(/[^+\d]/g, '')}`} className="h-10 px-5 rounded-full bg-navy-800 text-white text-sm font-semibold inline-flex items-center hover:bg-navy-700">{he ? 'התקשרות' : 'Call'}</a>
-                  <a href={`mailto:${r.answers.email}`} className="h-10 px-5 rounded-full border border-navy-200 text-sm text-navy-700 inline-flex items-center hover:bg-navy-50">{he ? 'מייל' : 'Email'}</a>
+                  <a href={`tel:${(r.answers.phone ?? '').replace(/[^+\d]/g, '')}`} className="h-10 px-5 rounded-lg bg-navy-800 text-white text-base font-bold inline-flex items-center hover:bg-navy-700">{he ? 'התקשרות' : 'Call'}</a>
+                  <a href={`mailto:${r.answers.email}`} className="h-10 px-5 rounded-lg border border-navy-200 text-base text-navy-700 inline-flex items-center hover:bg-navy-50 shadow-sm">{he ? 'מייל' : 'Email'}</a>
                   {r.profile_id ? (
                     <Link
                       href={`/${locale}/matchmaker/profiles/${r.profile_id}`}
-                      className="h-10 px-5 rounded-full bg-navy-50 text-navy-800 text-sm font-semibold inline-flex items-center hover:bg-navy-100"
+                      className="h-10 px-5 rounded-lg bg-navy-50 text-navy-800 text-base font-bold inline-flex items-center hover:bg-navy-100"
                     >
                       ✓ {he ? 'נוסף לפרופילים · לפתיחה' : 'In profiles · open'}
                     </Link>
@@ -265,7 +265,7 @@ export default function RegistrationsPage({ params: { locale } }: { params: { lo
                     <button
                       onClick={() => addToProfiles(r)}
                       disabled={busyId === r.id}
-                      className="h-10 px-5 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-sm font-semibold"
+                      className="h-10 px-5 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-base font-bold"
                     >
                       {he ? 'הוסף לפרופילים' : 'Add to profiles'}
                     </button>
@@ -273,7 +273,7 @@ export default function RegistrationsPage({ params: { locale } }: { params: { lo
                   <button
                     onClick={() => { setDelReason(''); setDelRow(r) }}
                     disabled={busyId === r.id}
-                    className="h-10 px-5 rounded-full text-sm text-burgundy-500 hover:bg-burgundy-50 ms-auto disabled:opacity-60"
+                    className="h-10 px-5 rounded-lg text-base text-burgundy-500 hover:bg-burgundy-50 ms-auto disabled:opacity-60"
                   >
                     {he ? 'מחיקה' : 'Delete'}
                   </button>

@@ -118,7 +118,7 @@ export function SocialWall({
   let lastDay = ''
 
   return (
-    <div className="rounded-[28px] bg-white border border-gray-100 overflow-hidden flex flex-col" dir={isHe ? 'rtl' : 'ltr'}>
+    <div className="rounded-2xl bg-white border border-gray-100 overflow-hidden flex flex-col" dir={isHe ? 'rtl' : 'ltr'}>
       {dialog}
 
       {/* Channel header */}
@@ -128,7 +128,7 @@ export function SocialWall({
           <p className="font-bold leading-tight">{isHe ? 'ערוץ השדכנים' : 'Matchmakers channel'}</p>
           <p className="text-xs text-navy-200">{isHe ? 'פנימי: רק שדכנים ומנהל רואים' : 'Internal: matchmakers and admin only'}</p>
         </div>
-        <span className="text-xs bg-white/10 rounded-full px-3 py-1 tabular-nums">{ordered.length}</span>
+        <span className="text-xs bg-white/10 rounded-md px-3 py-1 tabular-nums">{ordered.length}</span>
       </div>
 
       {/* Messages */}
@@ -147,7 +147,7 @@ export function SocialWall({
           return (
             <div key={post.id} className="flex flex-col">
               {showDay && (
-                <div className="self-center my-2 text-[11px] font-medium text-gray-600 bg-white/80 rounded-full px-3 py-1">{label}</div>
+                <div className="self-center my-2 text-[11px] font-medium text-gray-600 bg-white/80 rounded-md px-3 py-1">{label}</div>
               )}
               <div className={`group flex ${own ? 'justify-start' : 'justify-end'}`}>
                 <div className={`relative max-w-[85%] rounded-2xl px-3.5 py-2 ${own ? 'bg-[#d9fdd3] rounded-ss-sm' : 'bg-white rounded-se-sm'}`}>

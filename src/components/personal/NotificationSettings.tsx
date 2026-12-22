@@ -51,7 +51,7 @@ export function NotificationSettings({
   )
 
   return (
-    <div className="rounded-[32px] bg-white p-6 sm:p-8 flex flex-col gap-3">
+    <div className="rounded-3xl bg-white p-6 sm:p-8 flex flex-col gap-3">
       <h3 className="font-bold text-navy-800 text-lg">{he ? 'הודעות בטלפון ובמסרון' : 'Phone and SMS messages'}</h3>
       {row(
         'notifySms', sms,

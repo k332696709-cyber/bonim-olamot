@@ -53,7 +53,7 @@ export function DateIdeasModal({ id, he, onClose }: { id: string; he: boolean; o
     <li key={s.id} className="rounded-2xl border border-navy-100 p-4 flex flex-col gap-1">
       <div className="flex items-start justify-between gap-3">
         <p className="font-bold text-navy-800">{s.name}</p>
-        <span className="text-[11px] rounded-full bg-navy-50 text-navy-600 px-2.5 py-0.5 shrink-0">
+        <span className="text-[11px] rounded-md bg-navy-50 text-navy-600 px-2.5 py-0.5 shrink-0">
           {CATEGORY_LABELS[s.category as SpotCategory]?.[he ? 'he' : 'en'] ?? ''}
         </span>
       </div>
@@ -88,7 +88,7 @@ export function DateIdeasModal({ id, he, onClose }: { id: string; he: boolean; o
     <div className="fixed inset-0 z-[90] bg-black/60 flex items-end sm:items-center justify-center" onClick={onClose} dir={he ? 'rtl' : 'ltr'}>
       <div
         role="dialog" aria-modal="true"
-        className="bg-white w-full sm:max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-none sm:rounded-[32px]"
+        className="bg-white w-full sm:max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-none sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sticky top-0 bg-white flex items-center justify-between px-6 py-4 border-b border-navy-50">

@@ -148,7 +148,7 @@ export function MaleProfileCard({ profile, locale = 'he', femaleCandidates, inAc
             <div className="flex flex-wrap gap-1.5">
               {profile.traits.map((trait) => (
                 <span key={trait}
-                  className="bg-navy-50 text-navy-600 text-xs px-2.5 py-1 rounded-full border border-navy-100 font-medium">
+                  className="bg-navy-50 text-navy-600 text-xs px-2.5 py-1 rounded-md border border-navy-100 font-medium">
                   {getLabel(TRAIT_OPTIONS_MALE, trait, locale)}
                 </span>
               ))}

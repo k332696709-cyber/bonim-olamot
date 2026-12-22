@@ -142,7 +142,7 @@ export function ChoiceDropdown({
           {multi && (
             <div className="p-2 border-t border-navy-50 flex justify-between items-center">
               <span className="text-xs text-navy-400">{chosen.length > 0 ? `${chosen.length} נבחרו` : 'אפשר לבחור כמה'}</span>
-              <button type="button" onClick={() => setOpen(false)} className="h-9 px-5 rounded-full bg-navy-800 text-white text-sm font-semibold">סגירה</button>
+              <button type="button" onClick={() => setOpen(false)} className="h-9 px-5 rounded-lg bg-navy-800 text-white text-base font-bold">סגירה</button>
             </div>
           )}
         </div>
@@ -151,7 +151,7 @@ export function ChoiceDropdown({
       {multi && chosen.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
           {chosen.map((item) => (
-            <span key={item} className="inline-flex items-center gap-1.5 rounded-full bg-navy-50 text-navy-700 text-xs ps-3 pe-1.5 py-1">
+            <span key={item} className="inline-flex items-center gap-1.5 rounded-md bg-navy-50 text-navy-700 text-xs ps-3 pe-1.5 py-1">
               {item}
               <button type="button" onClick={() => remove(item)} aria-label={`הסרת ${item}`} className="w-5 h-5 rounded-full bg-white text-navy-500 hover:text-burgundy-600 text-xs leading-none">×</button>
             </span>

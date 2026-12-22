@@ -49,12 +49,12 @@
     background-image:
       radial-gradient(ellipse at 15% 0%, rgba(51, 108, 175, 0.35), transparent 55%),
       radial-gradient(ellipse at 90% 100%, rgba(220, 38, 38, 0.28), transparent 55%);
-    border-radius: 0 0 40px 40px;
+    border-radius: 0 0 24px 24px;
   }
   .hero-burgundy {
     background-color: #4d0013;
     background-image: radial-gradient(ellipse at 85% 0%, rgba(220, 38, 38, 0.45), transparent 55%);
-    border-radius: 0 0 40px 40px;
+    border-radius: 0 0 24px 24px;
   }
   .panel-dark {
     background-color: #001529;

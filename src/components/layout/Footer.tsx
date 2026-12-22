@@ -47,7 +47,7 @@ export function Footer({ locale }: FooterProps) {
 
           {/* Navigation column */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-sand/50 mb-4">
+            <h3 className="text-sm font-semibold text-sand/50 mb-4">
               {isHe ? 'ניווט' : 'Navigation'}
             </h3>
             <ul className="flex flex-col gap-2.5">
@@ -66,7 +66,7 @@ export function Footer({ locale }: FooterProps) {
 
           {/* Registration column */}
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-sand/50 mb-4">
+            <h3 className="text-sm font-semibold text-sand/50 mb-4">
               {isHe ? 'הרשמה' : 'Registration'}
             </h3>
             <ul className="flex flex-col gap-2.5">

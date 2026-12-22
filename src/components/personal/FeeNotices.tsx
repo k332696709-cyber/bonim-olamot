@@ -58,8 +58,8 @@ export function FeeNotices({ he }: { he: boolean }) {
   if (fees.length === 0) return null
 
   return (
-    <div className="rounded-[32px] bg-white p-6 sm:p-8">
-      <p className="text-xs font-semibold tracking-widest text-burgundy-500 mb-1">{he ? 'דמי שידוך' : 'MATCHMAKING FEE'}</p>
+    <div className="rounded-3xl bg-white p-6 sm:p-8">
+      <p className="text-sm font-semibold text-burgundy-500 mb-1">{he ? 'דמי שידוך' : 'MATCHMAKING FEE'}</p>
       <h2 className="text-xl font-bold text-navy-800 mb-1">{he ? 'עדכון מהשדכן או מהשדכנית' : 'An update from your matchmaker'}</h2>
       <p className="text-sm text-navy-500 mb-4">
         {he
@@ -82,7 +82,7 @@ export function FeeNotices({ he }: { he: boolean }) {
               </p>
             </div>
             {f.acknowledged ? (
-              <span className="rounded-full bg-green-50 border border-green-200 text-green-700 text-sm font-semibold px-5 py-2.5 text-center">
+              <span className="rounded-md bg-green-50 border border-green-200 text-green-700 text-sm font-semibold px-5 py-2.5 text-center">
                 {he ? '✓ אישרתי את הסכום' : '✓ Confirmed'}
               </span>
             ) : (
@@ -90,7 +90,7 @@ export function FeeNotices({ he }: { he: boolean }) {
                 type="button"
                 onClick={() => acknowledge(f.id)}
                 disabled={busy === f.id}
-                className="h-11 px-6 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-sm font-bold"
+                className="h-11 px-6 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-base font-bold"
               >
                 {busy === f.id ? (he ? 'שומר...' : 'Saving…') : (he ? pick(vg, 'מאשר את הסכום', 'מאשרת את הסכום') : 'I confirm the amount')}
               </button>

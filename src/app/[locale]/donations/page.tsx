@@ -84,13 +84,13 @@ export default function DonationsPage({ params: { locale } }: { params: { locale
                 href={`https://wa.me/${WHATSAPP_NUMBER}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-full bg-burgundy-500 text-white text-sm font-semibold px-6 py-3 hover:bg-burgundy-600 transition-colors"
+                className="inline-flex items-center justify-center rounded-md bg-burgundy-500 text-white text-sm font-semibold px-6 py-3 hover:bg-burgundy-600 transition-colors"
               >
                 {isHe ? 'וואטסאפ' : 'WhatsApp'}
               </a>
               <a
                 href={`tel:${PHONE_NUMBER.replace(/[^+\d]/g, '')}`}
-                className="inline-flex items-center justify-center rounded-full border-2 border-navy-800 text-navy-800 text-sm font-semibold px-6 py-3 hover:bg-navy-50 transition-colors"
+                className="inline-flex items-center justify-center rounded-md border-2 border-navy-800 text-navy-800 text-sm font-semibold px-6 py-3 hover:bg-navy-50 transition-colors"
                 dir="ltr"
               >
                 {PHONE_NUMBER}

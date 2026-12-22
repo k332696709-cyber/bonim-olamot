@@ -64,13 +64,13 @@ export default function ResetPasswordPage({ params: { locale } }: { params: { lo
         subtitle={he ? 'הסיסמה צריכה להכיל לפחות 10 תווים.' : 'The password must be at least 10 characters.'}
       />
       <div className="w-full max-w-md mx-auto px-4 pb-16 pt-10 relative">
-        <div className="bg-white rounded-[28px] px-8 py-10">
+        <div className="bg-white rounded-2xl px-8 py-10">
           {done ? (
             <div className="text-center">
               <div className="w-14 h-14 mx-auto rounded-full bg-navy-800 text-white flex items-center justify-center text-2xl mb-4">{'✓'}</div>
               <h2 className="text-xl font-bold text-navy-800 mb-2">{he ? 'הסיסמה עודכנה' : 'Password updated'}</h2>
               <p className="text-sm text-navy-500 mb-6">{he ? 'אפשר להיכנס עכשיו עם הסיסמה החדשה.' : 'You can now sign in with the new password.'}</p>
-              <Link href={`/${locale}/login`} className="inline-flex h-12 items-center px-8 rounded-full bg-burgundy-500 hover:bg-burgundy-600 text-white text-sm font-bold">
+              <Link href={`/${locale}/login`} className="inline-flex h-12 items-center px-8 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white text-base font-bold">
                 {he ? 'כניסה' : 'Sign in'}
               </Link>
             </div>
@@ -79,7 +79,7 @@ export default function ResetPasswordPage({ params: { locale } }: { params: { lo
               <p className="text-sm text-navy-600 mb-5">
                 {he ? 'הקישור חסר או לא תקין. אפשר לבקש קישור חדש מדף הכניסה.' : 'The link is missing or invalid. You can request a new one from the sign-in page.'}
               </p>
-              <Link href={`/${locale}/login`} className="inline-flex h-12 items-center px-8 rounded-full bg-navy-800 hover:bg-navy-700 text-white text-sm font-bold">
+              <Link href={`/${locale}/login`} className="inline-flex h-12 items-center px-8 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-base font-bold">
                 {he ? 'לדף הכניסה' : 'To sign in'}
               </Link>
             </div>
@@ -94,7 +94,7 @@ export default function ResetPasswordPage({ params: { locale } }: { params: { lo
                 <input id="np2" type="password" dir="ltr" autoComplete="new-password" maxLength={72} value={confirm} onChange={(e) => setConfirm(e.target.value)} className={input} required />
               </div>
               {error && <p className="text-sm text-red-500 text-center" role="alert">{error}</p>}
-              <button type="submit" disabled={busy} className="w-full py-3.5 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-sm font-bold transition-all">
+              <button type="submit" disabled={busy} className="w-full py-3.5 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-base font-bold transition-all">
                 {busy ? (he ? 'שומר...' : 'Saving…') : he ? 'שמירת סיסמה' : 'Save password'}
               </button>
             </form>

@@ -93,7 +93,7 @@ export default function PoolPage({ params: { locale } }: { params: { locale: str
     load()
   }
 
-  const btn = 'h-11 px-6 rounded-full text-sm font-bold transition-colors'
+  const btn = 'h-11 px-6 rounded-lg text-base font-bold transition-colors'
 
   return (
     <div className="min-h-screen bg-sand" dir={he ? 'rtl' : 'ltr'}>
@@ -135,13 +135,13 @@ export default function PoolPage({ params: { locale } }: { params: { locale: str
 
         {!adding && entries === null && !error && <p className="text-center text-navy-400 py-10">טוען...</p>}
         {!adding && entries && entries.length === 0 && (
-          <p className="rounded-[28px] bg-white p-8 text-center text-navy-500">המאגר ריק. אפשר להוסיף מיועד או מיועדת בכפתורים למעלה.</p>
+          <p className="rounded-2xl bg-white p-8 text-center text-navy-500">המאגר ריק. אפשר להוסיף מיועד או מיועדת בכפתורים למעלה.</p>
         )}
 
         {!adding && entries?.map((e) => {
           const list = sugg[e.id]
           return (
-            <article key={e.id} className="rounded-[28px] bg-white p-6 flex flex-col gap-4">
+            <article key={e.id} className="rounded-2xl bg-white p-6 flex flex-col gap-4">
               <div className="flex items-start gap-4">
                 {e.photoUrl
                   ? <img src={e.photoUrl} alt="" className="w-16 h-16 rounded-2xl object-cover shrink-0" />
@@ -151,7 +151,7 @@ export default function PoolPage({ params: { locale } }: { params: { locale: str
                   <p className="text-sm text-navy-500">{[e.city, e.community].filter(Boolean).join(' · ')}</p>
                   <p className="text-xs text-navy-400 mt-0.5">הוכנס על ידי: {e.enteredBy || '-'}</p>
                 </div>
-                {e.inMatch && <span className="rounded-full bg-burgundy-50 text-burgundy-600 text-xs font-semibold px-3 py-1 shrink-0">באמצע שידוך</span>}
+                {e.inMatch && <span className="rounded-md bg-burgundy-50 text-burgundy-600 text-xs font-semibold px-3 py-1 shrink-0">באמצע שידוך</span>}
               </div>
               {e.notes && <p className="text-sm text-navy-600 whitespace-pre-wrap rounded-2xl bg-sand px-4 py-3">{e.notes}</p>}
 

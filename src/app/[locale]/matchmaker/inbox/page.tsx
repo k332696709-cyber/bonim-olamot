@@ -78,7 +78,7 @@ export default function InboxPage({ params: { locale } }: { params: { locale: st
   if (!isAdmin) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-4" dir={he ? 'rtl' : 'ltr'}>
-        <div className="rounded-[32px] bg-white p-10 text-center max-w-md">
+        <div className="rounded-3xl bg-white p-10 text-center max-w-md">
           <h1 className="text-xl font-bold text-navy-800 mb-2">{he ? 'לתיבת הפניות יש גישה למנהל המערכת בלבד' : 'The inbox is for the system administrator only'}</h1>
           <Link href={`/${locale}/matchmaker`} className="text-sm text-navy-500 underline">
             {he ? 'חזרה ללוח הבקרה' : 'Back to dashboard'}
@@ -123,7 +123,7 @@ export default function InboxPage({ params: { locale } }: { params: { locale: st
                 {f === 'all' ? (he ? 'הכל' : 'All') : he ? 'לא נקראו' : 'Unread'}
               </button>
             ))}
-            <button onClick={load} className="h-10 px-5 rounded-full border border-white/30 text-sm text-white hover:bg-white/10">
+            <button onClick={load} className="h-10 px-5 rounded-lg border border-white/30 text-base text-white hover:bg-white/10 shadow-sm">
               {he ? 'רענון' : 'Refresh'}
             </button>
           </div>
@@ -140,7 +140,7 @@ export default function InboxPage({ params: { locale } }: { params: { locale: st
         )}
 
         {shown.map((m) => (
-          <article key={m.id} className={`rounded-[24px] bg-white overflow-hidden ${m.is_read ? '' : 'ring-2 ring-burgundy-300'}`}>
+          <article key={m.id} className={`rounded-2xl bg-white overflow-hidden ${m.is_read ? '' : 'ring-2 ring-burgundy-300'}`}>
             <button onClick={() => toggleOpen(m)} className="w-full text-start px-6 py-4 flex items-center gap-3">
               {!m.is_read && <span className="w-2.5 h-2.5 rounded-full bg-burgundy-400 shrink-0" aria-label={he ? 'לא נקרא' : 'Unread'} />}
               <div className="flex-1 min-w-0">
@@ -154,16 +154,16 @@ export default function InboxPage({ params: { locale } }: { params: { locale: st
               <div className="px-6 pb-5 border-t border-navy-50 pt-4 flex flex-col gap-4">
                 <p className="whitespace-pre-wrap break-words text-navy-700 text-sm leading-relaxed">{m.message}</p>
                 <div className="flex flex-wrap gap-2">
-                  <a href={`tel:${m.phone.replace(/[^+\d]/g, '')}`} className="h-10 px-5 rounded-full bg-navy-800 text-white text-sm font-semibold inline-flex items-center hover:bg-navy-700">
+                  <a href={`tel:${m.phone.replace(/[^+\d]/g, '')}`} className="h-10 px-5 rounded-lg bg-navy-800 text-white text-base font-bold inline-flex items-center hover:bg-navy-700">
                     {he ? 'התקשרות' : 'Call'}
                   </a>
-                  <a href={`https://wa.me/${waNumber(m.phone)}`} target="_blank" rel="noopener noreferrer" className="h-10 px-5 rounded-full bg-burgundy-500 text-white text-sm font-semibold inline-flex items-center hover:bg-burgundy-600">
+                  <a href={`https://wa.me/${waNumber(m.phone)}`} target="_blank" rel="noopener noreferrer" className="h-10 px-5 rounded-lg bg-burgundy-500 text-white text-base font-bold inline-flex items-center hover:bg-burgundy-600">
                     WhatsApp
                   </a>
-                  <button onClick={() => setRead(m.id, !m.is_read)} className="h-10 px-5 rounded-full border border-navy-200 text-sm text-navy-700 hover:bg-navy-50">
+                  <button onClick={() => setRead(m.id, !m.is_read)} className="h-10 px-5 rounded-lg border border-navy-200 text-base text-navy-700 hover:bg-navy-50 shadow-sm">
                     {m.is_read ? (he ? 'סמן כלא נקרא' : 'Mark unread') : he ? 'סמן כנקרא' : 'Mark read'}
                   </button>
-                  <button onClick={() => remove(m.id)} className="h-10 px-5 rounded-full text-sm text-burgundy-500 hover:bg-burgundy-50 ms-auto">
+                  <button onClick={() => remove(m.id)} className="h-10 px-5 rounded-lg text-base text-burgundy-500 hover:bg-burgundy-50 ms-auto">
                     {he ? 'מחיקה' : 'Delete'}
                   </button>
                 </div>

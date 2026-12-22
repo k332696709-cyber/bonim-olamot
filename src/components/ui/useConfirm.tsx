@@ -53,7 +53,7 @@ export function useConfirm(he: boolean): { confirm: (message: string, opts?: Con
     >
       <div
         dir={he ? 'rtl' : 'ltr'}
-        className="w-full max-w-md rounded-[28px] bg-white p-6"
+        className="w-full max-w-md rounded-2xl bg-white p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <p className="text-navy-800 text-[15px] leading-relaxed whitespace-pre-line">{state.message}</p>
@@ -61,7 +61,7 @@ export function useConfirm(he: boolean): { confirm: (message: string, opts?: Con
           <button
             type="button"
             onClick={() => close(false)}
-            className="h-11 px-6 rounded-full border border-navy-200 text-navy-700 hover:bg-navy-50 text-sm font-semibold"
+            className="h-11 px-6 rounded-lg border border-navy-200 text-navy-700 hover:bg-navy-50 text-base font-bold shadow-sm"
           >
             {state.opts.cancelLabel ?? (he ? 'ביטול' : 'Cancel')}
           </button>

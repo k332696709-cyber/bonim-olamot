@@ -150,7 +150,7 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
 
   if (done) {
     return (
-      <div ref={topRef} dir={he ? 'rtl' : 'ltr'} className="rounded-[32px] bg-white px-6 py-16 text-center">
+      <div ref={topRef} dir={he ? 'rtl' : 'ltr'} className="rounded-3xl bg-white px-6 py-16 text-center">
         <div className="w-16 h-16 mx-auto rounded-full bg-navy-800 text-white flex items-center justify-center text-3xl mb-5">✓</div>
         <h2 className="text-2xl font-bold text-navy-800 mb-2">{t('בקשתך התקבלה!', 'Request received!')}</h2>
         <p className="text-navy-500 max-w-md mx-auto">
@@ -186,14 +186,14 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
           {t('מחוברים עם גוגל: ', 'Signed in with Google: ')}<span dir="ltr" className="font-semibold">{googleEmail}</span>. {t('אין צורך בסיסמה.', 'No password needed.')}
         </p>
       ) : (
-        <div className="rounded-[32px] bg-white p-6 flex flex-col gap-2">
+        <div className="rounded-3xl bg-white p-6 flex flex-col gap-2">
           <GoogleButton label={t('הרשמה מהירה עם גוגל', 'Quick sign-up with Google')} nextPath={typeof window !== 'undefined' ? window.location.pathname : '/he/register/matchmaker'} />
         </div>
       )}
 
-      <p className="self-center rounded-full bg-white px-4 py-1.5 text-xs text-navy-500">{t('שדות המסומנים ב-* הם חובה', 'Fields marked * are required')}</p>
+      <p className="self-center rounded-md bg-white px-4 py-1.5 text-xs text-navy-500">{t('שדות המסומנים ב-* הם חובה', 'Fields marked * are required')}</p>
 
-      <div className="rounded-[32px] bg-white p-6 sm:p-9 flex flex-col gap-6">
+      <div className="rounded-3xl bg-white p-6 sm:p-9 flex flex-col gap-6">
         {/* Gender */}
         <fieldset className="flex flex-col gap-2">
           <legend><Label req>{t('שדכן/שדכנית', 'Matchmaker')}</Label></legend>
@@ -318,7 +318,7 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
           <div className="flex flex-wrap gap-2">
             <button
               type="button" onClick={toggleAll} aria-pressed={allSelected}
-              className={`h-11 px-5 rounded-full border text-sm font-medium transition-colors ${allSelected ? 'bg-navy-800 border-navy-800 text-white' : 'border-navy-200 text-navy-700 hover:border-navy-400 bg-white'}`}
+              className={`h-11 px-5 rounded-lg border text-base font-bold transition-colors ${allSelected ? 'bg-navy-800 border-navy-800 text-white' : 'border-navy-200 text-navy-700 hover:border-navy-400 bg-white'} shadow-sm`}
             >
               {t('הכל', 'All')}
             </button>
@@ -327,7 +327,7 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
               return (
                 <button
                   key={s.value} type="button" onClick={() => toggleSpec(s.value)} aria-pressed={on}
-                  className={`h-11 px-5 rounded-full border text-sm font-medium transition-colors ${on ? 'bg-navy-800 border-navy-800 text-white' : 'border-navy-200 text-navy-700 hover:border-navy-400 bg-white'}`}
+                  className={`h-11 px-5 rounded-lg border text-base font-bold transition-colors ${on ? 'bg-navy-800 border-navy-800 text-white' : 'border-navy-200 text-navy-700 hover:border-navy-400 bg-white'} shadow-sm`}
                 >
                   {he ? s.he : s.en}
                 </button>
@@ -350,7 +350,7 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
       </div>
 
       {/* Sign-in password */}
-      {!googleEmail && <div className="rounded-[32px] bg-white p-6 sm:p-9 flex flex-col gap-4">
+      {!googleEmail && <div className="rounded-3xl bg-white p-6 sm:p-9 flex flex-col gap-4">
         <div>
           <h2 className="text-lg font-bold text-navy-800">{t('סיסמה לכניסה', 'Sign-in password')}</h2>
           <p className="text-sm text-navy-400">{t('תשמש אתכם לכניסה אחרי שהמנהל יאשר את הבקשה', 'You will use it to sign in once the administrator approves your request')}</p>
@@ -402,7 +402,7 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
       <Turnstile onToken={setToken} resetSignal={resetSignal} locale={locale} />
 
       <div className="flex justify-center">
-        <button type="submit" disabled={submitting || (TURNSTILE_ENABLED && !token)} className="h-12 min-w-52 px-9 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-sm font-bold transition-colors">
+        <button type="submit" disabled={submitting || (TURNSTILE_ENABLED && !token)} className="h-12 min-w-52 px-9 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-base font-bold transition-colors">
           {submitting ? t('שולח...', 'Submitting…') : t('שליחת בקשה', 'Submit request')}
         </button>
       </div>

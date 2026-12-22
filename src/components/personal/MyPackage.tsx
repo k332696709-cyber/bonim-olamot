@@ -57,10 +57,10 @@ export function MyPackage({ he }: { he: boolean }) {
   const top = info.current >= 4
 
   return (
-    <div className="rounded-[32px] bg-white p-6 sm:p-8 flex flex-col gap-4">
+    <div className="rounded-3xl bg-white p-6 sm:p-8 flex flex-col gap-4">
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div>
-          <p className="text-xs font-semibold tracking-widest text-burgundy-500">{he ? 'החבילה שלי' : 'MY PACKAGE'}</p>
+          <p className="text-sm font-semibold text-burgundy-500">{he ? 'החבילה שלי' : 'MY PACKAGE'}</p>
           <h2 className="text-xl font-bold text-navy-800 mt-0.5">
             {he ? current.nameHe : current.nameEn}
             <VipBadge level={info.current} he={he} className="ms-2" />
@@ -70,7 +70,7 @@ export function MyPackage({ he }: { he: boolean }) {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="h-11 px-6 rounded-full bg-navy-800 hover:bg-navy-700 text-white text-sm font-semibold"
+            className="h-11 px-6 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-base font-bold"
           >
             {open ? (he ? 'סגירה' : 'Close') : (he ? 'צפייה בחבילות ושדרוג' : 'See packages and upgrade')}
           </button>

@@ -82,7 +82,7 @@ export function ProposalResponseBox({
         {RESPONSES.map((r) => (
           <button
             key={r} type="button" aria-pressed={choice === r} onClick={() => setChoice(r)}
-            className={`h-11 px-5 rounded-full border-2 text-sm font-semibold transition-colors ${TONE[r]} ${choice === r ? 'ring-4 ring-offset-2 ring-burgundy-300' : ''}`}
+            className={`h-11 px-5 rounded-lg border-2 text-base font-bold transition-colors ${TONE[r]} ${choice === r ? 'ring-2 ring-offset-2 ring-burgundy-300' : ''} shadow-sm`}
           >
             {label(r)}
           </button>
@@ -99,7 +99,7 @@ export function ProposalResponseBox({
             />
           )}
           <div className="flex items-center gap-3">
-            <button type="button" disabled={busy} onClick={send} className="h-11 px-6 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-50 text-white text-sm font-bold">
+            <button type="button" disabled={busy} onClick={send} className="h-11 px-6 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-50 text-white text-base font-bold">
               {busy ? (he ? 'שולח...' : 'Sending…') : he ? 'שליחת התגובה' : 'Send my answer'}
             </button>
             {editing && (
@@ -176,7 +176,7 @@ export function ProposalChat({
     <div className="flex flex-col gap-3">
       <button
         type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open}
-        className="self-start h-11 px-6 rounded-full border border-navy-200 text-navy-700 hover:bg-navy-50 text-sm font-semibold inline-flex items-center gap-2"
+        className="self-start h-11 px-6 rounded-lg border border-navy-200 text-navy-700 hover:bg-navy-50 text-base font-bold inline-flex items-center gap-2 shadow-sm"
       >
         {he ? 'שיחה על ההצעה' : 'Conversation about this proposal'}
         {unread > 0 && <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-burgundy-500 text-white text-[11px] font-bold inline-flex items-center justify-center">{unread}</span>}
@@ -205,9 +205,9 @@ export function ProposalChat({
             <input
               value={text} maxLength={2000} onChange={(e) => setText(e.target.value)}
               placeholder={he ? pick(vg, 'כתוב הודעה...', 'כתבי הודעה...') : 'Write a message…'}
-              className="flex-1 h-12 rounded-full border border-navy-100 px-5 text-sm focus:outline-none focus:ring-2 focus:ring-navy-300"
+              className="flex-1 h-12 rounded-lg border border-navy-200 px-5 text-base focus:outline-none focus:ring-2 focus:ring-navy-300 shadow-sm"
             />
-            <button type="submit" disabled={busy || !text.trim()} className="h-12 px-6 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-40 text-white text-sm font-bold">
+            <button type="submit" disabled={busy || !text.trim()} className="h-12 px-6 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-40 text-white text-base font-bold">
               {he ? 'שליחה' : 'Send'}
             </button>
           </form>

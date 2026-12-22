@@ -86,7 +86,7 @@ export function CandidateMessages({ profileId, name }: { profileId: string; name
             className="rounded-2xl border border-navy-100 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-navy-300"
           />
           <div className="flex items-center gap-3">
-            <button type="button" disabled={busy || !text.trim()} onClick={send} className="h-11 px-6 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-40 text-white text-sm font-bold">
+            <button type="button" disabled={busy || !text.trim()} onClick={send} className="h-11 px-6 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-40 text-white text-base font-bold">
               שליחה
             </button>
             {notice && <p className="text-sm text-navy-500" role="status">{notice}</p>}

@@ -140,12 +140,12 @@ export function CandidateArea({ locale }: { locale: string }) {
   // Not signed in as a candidate
   if (state.status === 'signed_out' || state.status === 'not_candidate') {
     return shell(
-      <div className="rounded-[32px] bg-white px-6 py-12 text-center">
+      <div className="rounded-3xl bg-white px-6 py-12 text-center">
         <div className="w-16 h-16 mx-auto rounded-full bg-navy-800 text-white flex items-center justify-center text-2xl mb-5">✓</div>
         {isStaff ? (
           <>
             <h2 className="text-xl font-bold text-navy-800 mb-2">{he ? 'החשבון הזה הוא של שדכן, שדכנית או מנהל' : 'You are signed in as a matchmaker or admin'}</h2>
-            <Link href={`/${locale}/matchmaker`} className="inline-flex mt-4 h-12 items-center px-8 rounded-full bg-burgundy-500 hover:bg-burgundy-600 text-white text-sm font-bold">
+            <Link href={`/${locale}/matchmaker`} className="inline-flex mt-4 h-12 items-center px-8 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white text-base font-bold">
               {he ? 'לאזור השדכנים' : 'Go to the matchmakers’ area'}
             </Link>
           </>
@@ -156,13 +156,13 @@ export function CandidateArea({ locale }: { locale: string }) {
               {he ? 'היכנסו עם המייל והסיסמה שבחרתם בהרשמה.' : 'Sign in with the email and password you chose when registering.'}
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link href={`/${locale}/login`} className="h-12 px-8 rounded-full bg-burgundy-500 hover:bg-burgundy-600 text-white text-sm font-bold inline-flex items-center justify-center">
+              <Link href={`/${locale}/login`} className="h-12 px-8 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white text-base font-bold inline-flex items-center justify-center">
                 {he ? 'כניסה' : 'Sign in'}
               </Link>
-              <Link href={`/${locale}/register/male`} className="h-12 px-8 rounded-full bg-navy-800 hover:bg-navy-700 text-white text-sm font-bold inline-flex items-center justify-center">
+              <Link href={`/${locale}/register/male`} className="h-12 px-8 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-base font-bold inline-flex items-center justify-center">
                 {he ? 'הרשמה למיועדים' : 'Register – men'}
               </Link>
-              <Link href={`/${locale}/register/female`} className="h-12 px-8 rounded-full bg-navy-800 hover:bg-navy-700 text-white text-sm font-bold inline-flex items-center justify-center">
+              <Link href={`/${locale}/register/female`} className="h-12 px-8 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-base font-bold inline-flex items-center justify-center">
                 {he ? 'הרשמה למיועדות' : 'Register – women'}
               </Link>
             </div>
@@ -184,7 +184,7 @@ export function CandidateArea({ locale }: { locale: string }) {
     const pendingMe = (
       <div className="flex flex-col gap-5">
         <MyPackage he={he} />
-        <div className="rounded-[32px] bg-white px-6 py-10 sm:px-10 text-center">
+        <div className="rounded-3xl bg-white px-6 py-10 sm:px-10 text-center">
           <div className="w-16 h-16 mx-auto rounded-full bg-navy-800 text-white flex items-center justify-center text-2xl mb-5">✓</div>
           <h2 className="text-2xl font-bold text-navy-800 mb-2">
             {he ? `שלום ${a.fullName ?? ''}` : `Hello ${a.fullName ?? ''}`}
@@ -215,14 +215,14 @@ export function CandidateArea({ locale }: { locale: string }) {
           </ul>
           <Link
             href={`/${locale}/personal/questionnaire`}
-            className="inline-flex mt-8 h-12 items-center px-9 rounded-full bg-burgundy-500 hover:bg-burgundy-600 text-white text-sm font-bold"
+            className="inline-flex mt-8 h-12 items-center px-9 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white text-base font-bold"
           >
             {started ? (he ? 'המשך לשאלון' : 'Continue the questionnaire') : (he ? 'התחלת השאלון' : 'Start the questionnaire')}
           </Link>
         </div>
         <NotificationSettings he={he} initialSms={a.notifySms === '1'} initialCalls={a.notifyCalls === '1'} initialPhotosPrivate={a.photosPrivate === '1'} />
         <div className="flex justify-center">
-          <button onClick={signOut} className="h-11 px-6 rounded-full border border-navy-200 text-navy-700 hover:bg-navy-50 text-sm font-semibold">
+          <button onClick={signOut} className="h-11 px-6 rounded-lg border border-navy-200 text-navy-700 hover:bg-navy-50 text-base font-bold shadow-sm">
             {he ? 'יציאה' : 'Sign out'}
           </button>
         </div>
@@ -230,12 +230,12 @@ export function CandidateArea({ locale }: { locale: string }) {
       </div>
     )
     const pendingPrompt = (
-      <div className="rounded-[32px] bg-white px-6 py-12 text-center">
+      <div className="rounded-3xl bg-white px-6 py-12 text-center">
         <h2 className="text-xl font-bold text-navy-800 mb-2">{he ? 'צריך להשלים את השאלון' : 'Please complete the questionnaire'}</h2>
         <p className="text-navy-500 mb-6">
           {he ? 'אחרי שתשלימו את שאלון ההיכרות עד 100% יופיעו כאן הצעות.' : 'Once you complete the questionnaire to 100%, suggestions will appear here.'}
         </p>
-        <button type="button" onClick={() => goTab('me')} className="h-12 px-8 rounded-full bg-burgundy-500 hover:bg-burgundy-600 text-white text-sm font-bold">
+        <button type="button" onClick={() => goTab('me')} className="h-12 px-8 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white text-base font-bold">
           {he ? 'להשלמת השאלון' : 'Complete the questionnaire'}
         </button>
       </div>
@@ -261,7 +261,7 @@ export function CandidateArea({ locale }: { locale: string }) {
   if (editing && state.gender) {
     return app(
       <div className="flex flex-col gap-4">
-        <div className="rounded-[32px] bg-white px-6 py-5">
+        <div className="rounded-3xl bg-white px-6 py-5">
           <h2 className="text-xl font-bold text-navy-800">{he ? 'עריכת הפרופיל' : 'Edit your profile'}</h2>
           <p className="text-sm text-navy-500 mt-1">
             {he
@@ -295,7 +295,7 @@ export function CandidateArea({ locale }: { locale: string }) {
         const at = Math.max(0, list.findIndex((x) => x.url === state.photoUrl))
         return <PhotoViewer photos={urls} start={at} onClose={() => setViewHeader(false)} />
       })()}
-      <div className="rounded-[32px] bg-white p-6 sm:p-8">
+      <div className="rounded-3xl bg-white p-6 sm:p-8">
         <div className="flex items-center gap-4 mb-3">
           {state.photoUrl && (
             // Signed URL from private storage, so next/image is not used.
@@ -305,13 +305,13 @@ export function CandidateArea({ locale }: { locale: string }) {
             </button>
           )}
           <div>
-            <p className="text-xs font-semibold tracking-widest text-burgundy-500">{he ? 'הפרופיל שלי' : 'MY PROFILE'}</p>
+            <p className="text-sm font-semibold text-burgundy-500">{he ? 'הפרופיל שלי' : 'MY PROFILE'}</p>
             <h2 className="text-2xl font-bold text-navy-800">{p?.firstName} {p?.lastName}</h2>
           </div>
           <button
             type="button"
             onClick={() => { setSavedMsg(''); setEditing(true); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
-            className="ms-auto h-11 px-6 rounded-full bg-navy-800 hover:bg-navy-700 text-white text-sm font-semibold"
+            className="ms-auto h-11 px-6 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-base font-bold"
           >
             {he ? 'עריכת הפרופיל' : 'Edit profile'}
           </button>
@@ -330,20 +330,20 @@ export function CandidateArea({ locale }: { locale: string }) {
         {p?.traits?.length > 0 && (
           <div className="flex flex-wrap gap-1.5 mt-5">
             {p.traits.map((tr: string) => (
-              <span key={tr} className="rounded-full bg-navy-50 text-navy-600 text-xs px-3 py-1">{label(traitOpts, tr, he)}</span>
+              <span key={tr} className="rounded-md bg-navy-50 text-navy-600 text-xs px-3 py-1">{label(traitOpts, tr, he)}</span>
             ))}
           </div>
         )}
       </div>
 
       {p?.aboutMe && (
-        <div className="rounded-[32px] bg-white p-6 sm:p-8">
+        <div className="rounded-3xl bg-white p-6 sm:p-8">
           <h3 className="font-bold text-navy-800 mb-2">{he ? 'על עצמי' : 'About me'}</h3>
           <p className="whitespace-pre-wrap break-words text-sm text-navy-700 leading-relaxed">{p.aboutMe}</p>
         </div>
       )}
       {p?.aboutPartner && (
-        <div className="rounded-[32px] bg-white p-6 sm:p-8">
+        <div className="rounded-3xl bg-white p-6 sm:p-8">
           <h3 className="font-bold text-navy-800 mb-2">{he ? (state.gender === 'female' ? 'מה אני מחפשת' : 'מה אני מחפש') : 'What I am looking for'}</h3>
           <p className="whitespace-pre-wrap break-words text-sm text-navy-700 leading-relaxed">{p.aboutPartner}</p>
         </div>
@@ -352,10 +352,10 @@ export function CandidateArea({ locale }: { locale: string }) {
       <NotificationSettings he={he} initialSms={a.notifySms === '1'} initialCalls={a.notifyCalls === '1'} initialPhotosPrivate={a.photosPrivate === '1'} />
 
       <div className="flex flex-col sm:flex-row gap-3 justify-center">
-        <Link href={`/${locale}/smart-match`} className="h-12 px-8 rounded-full bg-burgundy-500 hover:bg-burgundy-600 text-white text-sm font-bold inline-flex items-center justify-center">
+        <Link href={`/${locale}/smart-match`} className="h-12 px-8 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white text-base font-bold inline-flex items-center justify-center">
           {he ? 'לעוזר החכם' : 'To the smart assistant'}
         </Link>
-        <button onClick={signOut} className="h-12 px-8 rounded-full border border-navy-200 text-navy-700 hover:bg-white text-sm font-semibold">
+        <button onClick={signOut} className="h-12 px-8 rounded-lg border border-navy-200 text-navy-700 hover:bg-white text-base font-bold shadow-sm">
           {he ? 'יציאה' : 'Sign out'}
         </button>
       </div>

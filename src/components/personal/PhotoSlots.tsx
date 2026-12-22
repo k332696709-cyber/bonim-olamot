@@ -150,7 +150,7 @@ export function PhotoSlots({ photos, he, onChanged }: { photos: CandidatePhoto[]
               </div>
               {photo && (
                 <>
-                  <span className={`text-[10px] font-bold rounded-full px-2 py-1 text-center leading-tight ${STATUS[photo.status].cls}`}>
+                  <span className={`text-[10px] font-bold rounded-md px-2 py-1 text-center leading-tight ${STATUS[photo.status].cls}`}>
                     {he ? STATUS[photo.status].he : STATUS[photo.status].en}
                   </span>
                   <div className="flex flex-col items-center gap-0.5">

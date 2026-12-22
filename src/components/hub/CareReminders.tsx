@@ -70,7 +70,7 @@ export function CareReminders({ locale }: { locale: string }) {
   if (list.length === 0) return null
 
   return (
-    <div className="rounded-[28px] bg-white p-6 flex flex-col gap-3 border-s-4 border-amber-400">
+    <div className="rounded-2xl bg-white p-6 flex flex-col gap-3 border-s-4 border-amber-400">
       <div>
         <h2 className="text-xl font-bold text-navy-800">
           {he ? `פרופילי VIP שמחכים להתייחסות (${list.length})` : `VIP profiles waiting for attention (${list.length})`}
@@ -94,7 +94,7 @@ export function CareReminders({ locale }: { locale: string }) {
               <div className="flex items-center gap-2 flex-wrap">
                 <Link
                   href={`/${locale}/matchmaker/profiles/${d.profileId}`}
-                  className="h-10 px-4 rounded-full border border-navy-200 text-navy-700 hover:bg-navy-50 text-xs font-bold inline-flex items-center"
+                  className="h-10 px-4 rounded-lg border border-navy-200 text-navy-700 hover:bg-navy-50 text-xs font-bold inline-flex items-center shadow-sm"
                 >
                   {he ? 'לפרופיל' : 'Open'}
                 </Link>
@@ -102,7 +102,7 @@ export function CareReminders({ locale }: { locale: string }) {
                   <button
                     type="button"
                     onClick={() => { setOpen(open === d.profileId ? null : d.profileId); setText(defaultText(d.firstName)); setError('') }}
-                    className="h-10 px-4 rounded-full bg-navy-800 hover:bg-navy-700 text-white text-xs font-bold"
+                    className="h-10 px-4 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-xs font-bold"
                   >
                     {he ? 'שלח התעניינות' : 'Send a check-in'}
                   </button>
@@ -111,7 +111,7 @@ export function CareReminders({ locale }: { locale: string }) {
                   type="button"
                   disabled={busy === d.profileId}
                   onClick={() => act(d, 'handled')}
-                  className="h-10 px-4 rounded-full border border-navy-200 text-navy-600 hover:bg-navy-50 text-xs font-bold disabled:opacity-50"
+                  className="h-10 px-4 rounded-lg border border-navy-200 text-navy-600 hover:bg-navy-50 text-xs font-bold disabled:opacity-50 shadow-sm"
                 >
                   {he ? 'סמן כטופל' : 'Mark handled'}
                 </button>
@@ -132,7 +132,7 @@ export function CareReminders({ locale }: { locale: string }) {
                     type="button"
                     disabled={busy === d.profileId || !text.trim()}
                     onClick={() => act(d, 'checkin')}
-                    className="h-10 px-5 rounded-full bg-burgundy-500 hover:bg-burgundy-600 text-white text-xs font-bold disabled:opacity-50"
+                    className="h-10 px-5 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white text-xs font-bold disabled:opacity-50"
                   >
                     {busy === d.profileId ? (he ? 'שולח...' : 'Sending...') : (he ? 'שליחה' : 'Send')}
                   </button>

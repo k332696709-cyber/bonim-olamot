@@ -112,7 +112,7 @@ export default function LoginPage({ params: { locale } }: { params: { locale: st
         subtitle={isHe ? 'מועמדים, שדכנים ומנהל: היכנסו עם המייל והסיסמה שלכם' : 'Candidates, matchmakers and admins: sign in with your email and password'}
       />
       <div className="w-full max-w-md mx-auto px-4 pb-16 pt-10 relative">
-        <div className="bg-white rounded-[28px] px-8 py-10">
+        <div className="bg-white rounded-2xl px-8 py-10">
           {forgot ? (
             <form onSubmit={handleForgot} className="flex flex-col gap-4" dir={isHe ? 'rtl' : 'ltr'}>
               <h2 className="text-lg font-bold text-navy-800">{isHe ? 'שכחתי סיסמה' : 'Forgot password'}</h2>
@@ -130,7 +130,7 @@ export default function LoginPage({ params: { locale } }: { params: { locale: st
                     aria-label={isHe ? 'כתובת דוא"ל' : 'Email address'}
                     className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-navy-300 focus:border-navy-400 transition"
                   />
-                  <button type="submit" disabled={loading || !email.trim()} className="w-full py-3.5 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-sm font-bold transition-all">
+                  <button type="submit" disabled={loading || !email.trim()} className="w-full py-3.5 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-base font-bold transition-all">
                     {loading ? (isHe ? 'שולח...' : 'Sending…') : isHe ? 'שליחת קישור' : 'Send link'}
                   </button>
                 </>

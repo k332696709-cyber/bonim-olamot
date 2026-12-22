@@ -42,8 +42,9 @@ const config: Config = {
         mono:    ['var(--font-mono)', 'var(--font-body)', 'monospace'],
       },
       borderRadius: {
-        xl:    '1.25rem',
-        '2xl': '1.75rem',
+        xl:    '0.75rem',
+        '2xl': '1rem',
+        '3xl': '1.25rem',
       },
       boxShadow: {
         // No shadows: structure comes from flat colour fields and lines.

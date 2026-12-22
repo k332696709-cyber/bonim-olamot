@@ -45,7 +45,7 @@ export function DeleteAccount({ he, locale }: { he: boolean; locale: string }) {
       </div>
       {open && (
         <div className="fixed inset-0 z-[80] bg-black/60 flex items-center justify-center px-4" onClick={() => !busy && setOpen(false)} dir={he ? 'rtl' : 'ltr'}>
-          <div role="dialog" aria-modal="true" className="bg-white rounded-[28px] w-full max-w-md p-6 flex flex-col gap-4" onClick={(e) => e.stopPropagation()}>
+          <div role="dialog" aria-modal="true" className="bg-white rounded-2xl w-full max-w-md p-6 flex flex-col gap-4" onClick={(e) => e.stopPropagation()}>
             <h3 className="text-xl font-bold text-navy-800">{he ? 'למחוק את החשבון?' : 'Delete the account?'}</h3>
             <p className="text-sm text-navy-600">
               {he
@@ -60,11 +60,11 @@ export function DeleteAccount({ he, locale }: { he: boolean; locale: string }) {
             <div className="flex gap-2">
               <button
                 type="button" disabled={!sure || busy} onClick={run}
-                className="flex-1 h-12 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-40 text-white font-bold text-sm"
+                className="flex-1 h-12 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-40 text-white font-bold text-base"
               >
                 {busy ? (he ? 'מוחקים...' : 'Deleting…') : he ? 'מחיקת החשבון' : 'Delete the account'}
               </button>
-              <button type="button" disabled={busy} onClick={() => setOpen(false)} className="h-12 px-6 rounded-full border border-navy-200 text-navy-600 hover:bg-navy-50 text-sm font-medium">
+              <button type="button" disabled={busy} onClick={() => setOpen(false)} className="h-12 px-6 rounded-lg border border-navy-200 text-navy-600 hover:bg-navy-50 text-base font-bold shadow-sm">
                 {he ? 'ביטול' : 'Cancel'}
               </button>
             </div>

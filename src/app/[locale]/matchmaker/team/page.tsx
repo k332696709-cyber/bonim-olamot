@@ -147,7 +147,7 @@ export default function TeamPage({ params: { locale } }: { params: { locale: str
   if (!isAdmin) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-4" dir={he ? 'rtl' : 'ltr'}>
-        <div className="rounded-[32px] bg-white p-10 text-center max-w-md">
+        <div className="rounded-3xl bg-white p-10 text-center max-w-md">
           <h1 className="text-xl font-bold text-navy-800 mb-2">{he ? 'ניהול הצוות למנהל המערכת בלבד' : 'Team management is for the system administrator only'}</h1>
           <Link href={`/${locale}/matchmaker`} className="text-sm text-navy-500 underline">{he ? 'חזרה ללוח הבקרה' : 'Back to dashboard'}</Link>
         </div>
@@ -174,7 +174,7 @@ export default function TeamPage({ params: { locale } }: { params: { locale: str
         {loading && <p className="text-center text-gray-400 py-10">{he ? 'טוען...' : 'Loading…'}</p>}
         {error && <p className="rounded-2xl bg-burgundy-50 border border-burgundy-200 text-burgundy-600 text-sm px-5 py-4" role="alert">{error}</p>}
         {apps.length > 0 && (
-          <section className="rounded-[28px] bg-white ring-2 ring-burgundy-300 p-5 flex flex-col gap-3 mb-3">
+          <section className="rounded-2xl bg-white ring-2 ring-burgundy-300 p-5 flex flex-col gap-3 mb-3">
             <h2 className="font-bold text-navy-800">
               {he ? `בקשות הצטרפות (${apps.length})` : `Join requests (${apps.length})`}
             </h2>
@@ -188,7 +188,7 @@ export default function TeamPage({ params: { locale } }: { params: { locale: str
                 <div className="flex-1 min-w-[200px]">
                   <p className="font-bold text-navy-800">
                     {a.first_name} {a.last_name}
-                    {a.gender && <span className="ms-2 text-[11px] bg-navy-800 text-white px-2 py-0.5 rounded-full align-middle">{a.gender === 'female' ? (he ? 'שדכנית' : 'Female') : he ? 'שדכן' : 'Male'}</span>}
+                    {a.gender && <span className="ms-2 text-[11px] bg-navy-800 text-white px-2 py-0.5 rounded-md align-middle">{a.gender === 'female' ? (he ? 'שדכנית' : 'Female') : he ? 'שדכן' : 'Male'}</span>}
                   </p>
                   <p className="text-xs text-navy-500" dir="ltr" style={{ textAlign: he ? 'right' : 'left' }}>{a.email} · {a.phone}</p>
                   <p className="text-xs text-navy-500 mt-0.5">
@@ -206,10 +206,10 @@ export default function TeamPage({ params: { locale } }: { params: { locale: str
                   {a.biography && <p className="text-sm text-navy-700 mt-2 whitespace-pre-wrap break-words">{a.biography}</p>}
                 </div>
                 <div className="flex gap-2 items-start">
-                  <button onClick={() => review(a, true)} className="h-10 px-5 rounded-full bg-burgundy-500 hover:bg-burgundy-600 text-white text-sm font-semibold">
+                  <button onClick={() => review(a, true)} className="h-10 px-5 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white text-base font-bold">
                     {he ? 'אישור' : 'Approve'}
                   </button>
-                  <button onClick={() => review(a, false)} className="h-10 px-5 rounded-full border border-navy-200 text-navy-700 hover:bg-white text-sm">
+                  <button onClick={() => review(a, false)} className="h-10 px-5 rounded-lg border border-navy-200 text-navy-700 hover:bg-white text-base shadow-sm">
                     {he ? 'דחייה' : 'Reject'}
                   </button>
                 </div>
@@ -220,11 +220,11 @@ export default function TeamPage({ params: { locale } }: { params: { locale: str
         {members.map((m) => {
           const self = m.email === me
           return (
-            <article key={m.id} className="rounded-[24px] bg-white px-6 py-4 flex items-center gap-3 flex-wrap">
+            <article key={m.id} className="rounded-2xl bg-white px-6 py-4 flex items-center gap-3 flex-wrap">
               <div className="flex-1 min-w-0">
                 <p className="font-bold text-navy-800 truncate">
                   {m.first_name} {m.last_name}
-                  {m.is_admin && <span className="ms-2 text-[10px] bg-navy-800 text-white px-2 py-0.5 rounded-full align-middle">{he ? 'מנהל' : 'Admin'}</span>}
+                  {m.is_admin && <span className="ms-2 text-[10px] bg-navy-800 text-white px-2 py-0.5 rounded-md align-middle">{he ? 'מנהל' : 'Admin'}</span>}
                 </p>
                 <p className="text-xs text-navy-400 truncate">{m.email}{m.phone ? ` · ${m.phone}` : ''}</p>
               </div>
@@ -233,12 +233,12 @@ export default function TeamPage({ params: { locale } }: { params: { locale: str
               ) : (
 <>
                   <button onClick={() => setAdmin(m, !m.is_admin)}
-                    className="h-10 px-5 rounded-full border border-navy-200 text-sm text-navy-700 hover:bg-navy-50">
+                    className="h-10 px-5 rounded-lg border border-navy-200 text-base text-navy-700 hover:bg-navy-50 shadow-sm">
                     {m.is_admin ? (he ? 'הסר הרשאת מנהל' : 'Remove admin') : he ? 'הפוך למנהל' : 'Make admin'}
                   </button>
                   {!m.is_admin && (
                     <button onClick={() => removeMember(m)}
-                      className="h-10 px-5 rounded-full text-sm text-burgundy-500 hover:bg-burgundy-50">
+                      className="h-10 px-5 rounded-lg text-base text-burgundy-500 hover:bg-burgundy-50">
                       {he ? 'מחיקה' : 'Remove'}
                     </button>
                   )}

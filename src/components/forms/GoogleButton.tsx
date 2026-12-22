@@ -33,7 +33,7 @@ export function GoogleButton({ label, nextPath, className = '' }: { label: strin
         type="button"
         onClick={go}
         disabled={busy}
-        className="w-full h-12 rounded-full border border-navy-200 bg-white hover:bg-navy-50 disabled:opacity-60 text-navy-800 text-sm font-semibold inline-flex items-center justify-center gap-3 transition-colors"
+        className="w-full h-12 rounded-lg border border-navy-200 bg-white hover:bg-navy-50 disabled:opacity-60 text-navy-800 text-base font-bold inline-flex items-center justify-center gap-3 transition-colors shadow-sm"
       >
         <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
           <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z" />

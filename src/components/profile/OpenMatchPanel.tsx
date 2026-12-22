@@ -118,7 +118,7 @@ export function OpenMatchPanel({ profileId, gender, name }: { profileId: string;
                     <span className="block text-xs text-gray-500">{[m.city, m.community].filter(Boolean).join(' · ')}</span>
                   </span>
                   {m.violations.length > 0 && (
-                    <span className="shrink-0 rounded-full bg-red-600 text-white text-[11px] font-bold px-2.5 py-1">לא מתאים לדרישות ({m.violations.length})</span>
+                    <span className="shrink-0 rounded-md bg-red-600 text-white text-[11px] font-bold px-2.5 py-1">לא מתאים לדרישות ({m.violations.length})</span>
                   )}
                   <span className="shrink-0 text-xl font-light text-burgundy-500 tabular-nums" dir="ltr">{m.score}%</span>
                 </button>
@@ -157,7 +157,7 @@ export function OpenMatchPanel({ profileId, gender, name }: { profileId: string;
                         />
                         <span className="text-sm text-gray-500">{'ש"ח'}</span>
                         <button type="button" disabled={sending || !amount} onClick={send}
-                          className="h-10 px-5 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-40 text-white text-sm font-bold">
+                          className="h-10 px-5 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-40 text-white text-base font-bold">
                           {sending ? 'פותח...' : 'פתיחת שידוך ושליחת הסכום'}
                         </button>
                       </div>

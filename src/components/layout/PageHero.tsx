@@ -45,7 +45,7 @@ export function PageHero({
       <div className={`relative max-w-4xl mx-auto animate-fade-up ${center ? 'text-center' : 'text-start'}`}>
         {back && <div className="mb-4 text-sm text-navy-100">{back}</div>}
         {badge && (
-          <p className={`font-mono text-xs sm:text-sm tracking-widest text-sand/70 mb-5 ${center ? 'text-center' : ''}`}>
+          <p className={`font-bold text-sm sm:text-sm text-sand/70 mb-5 ${center ? 'text-center' : ''}`}>
             {badge}
           </p>
         )}

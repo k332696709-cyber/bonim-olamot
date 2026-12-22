@@ -50,7 +50,7 @@ export function TrafficLight({
 
   return (
     <div className="flex flex-col gap-3">
-      <div className={cn('inline-flex items-center gap-2.5 px-4 py-2 rounded-full border', cfg.bg, cfg.border)}>
+      <div className={cn('inline-flex items-center gap-2.5 px-4 py-2 rounded-md border', cfg.bg, cfg.border)}>
         <span
           className="w-3.5 h-3.5 rounded-full shrink-0"
           style={{ backgroundColor: cfg.color, boxShadow: `0 0 8px ${cfg.color}66` }}

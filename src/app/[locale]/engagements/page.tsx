@@ -16,7 +16,7 @@ export default async function EngagementsPage({ params: { locale } }: { params: 
       />
       <div className="max-w-5xl mx-auto px-4 py-10 pb-20">
         <div className="flex justify-center mb-8">
-          <Link href={`/${locale}/engagements/new`} className="h-12 px-8 rounded-full bg-burgundy-500 hover:bg-burgundy-600 text-white text-sm font-bold inline-flex items-center">
+          <Link href={`/${locale}/engagements/new`} className="h-12 px-8 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white text-base font-bold inline-flex items-center">
             {he ? 'לעדכון מודעת מאורסים' : 'Announce an engagement'}
           </Link>
         </div>

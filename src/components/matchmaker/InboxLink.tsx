@@ -28,7 +28,7 @@ export function InboxLink({ locale }: { locale: string }) {
   return (
     <Link
       href={`/${locale}/matchmaker/inbox`}
-      className="inline-flex items-center gap-2 rounded-full bg-navy-800 hover:bg-navy-700 text-white text-sm font-semibold px-5 h-10 transition-colors"
+      className="inline-flex items-center gap-2 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-base font-bold px-5 h-10 transition-colors"
     >
       {he ? 'תיבת פניות' : 'Inbox'}
       {!!unread && (
@@ -75,7 +75,7 @@ function PhotosLink({ locale, cls }: { locale: string; cls: string }) {
 /** Admin shortcuts: inbox, photos to review, website registrations, date spots, team. */
 export function AdminLinks({ locale }: { locale: string }) {
   const he = locale === 'he'
-  const cls = 'inline-flex items-center gap-2 rounded-full border border-navy-200 text-navy-700 hover:bg-navy-50 text-sm font-semibold px-5 h-10 transition-colors'
+  const cls = 'inline-flex items-center gap-2 rounded-lg border border-navy-200 text-navy-700 hover:bg-navy-50 text-base font-bold px-5 h-10 transition-colors shadow-sm'
   return (
     <div className="flex items-center gap-2 flex-wrap">
       <InboxLink locale={locale} />

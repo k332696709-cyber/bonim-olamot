@@ -99,7 +99,7 @@ export function BotChat({ locale, onClose, fullPage = false }: { locale: string;
         </span>
         <div className="leading-tight flex-1 min-w-0">
           <p className="font-semibold truncate">{map.title}</p>
-          <Link href={map.href} className="inline-block mt-1.5 rounded-full bg-white text-navy-800 text-xs font-bold px-4 py-1.5 hover:bg-navy-50 transition-colors">
+          <Link href={map.href} className="inline-block mt-1.5 rounded-md bg-white text-navy-800 text-xs font-bold px-4 py-1.5 hover:bg-navy-50 transition-colors">
             {map.cta} {he ? '←' : '→'}
           </Link>
         </div>
@@ -109,7 +109,7 @@ export function BotChat({ locale, onClose, fullPage = false }: { locale: string;
 
   return (
     <div className={`relative w-full mx-auto ${fullPage ? 'max-w-3xl' : 'max-w-sm'}`}>
-      <div className="rounded-[32px] bg-sand text-navy-800 overflow-hidden">
+      <div className="rounded-3xl bg-sand text-navy-800 overflow-hidden">
         <div className="bg-navy-700 text-white px-5 py-4 flex items-center gap-3">
           <span className="w-10 h-10 rounded-full bg-burgundy-500 flex items-center justify-center font-bold text-sm">
             {he ? 'בע' : 'BO'}
@@ -172,7 +172,7 @@ export function BotChat({ locale, onClose, fullPage = false }: { locale: string;
               key={c}
               onClick={() => send(c)}
               disabled={busy}
-              className="rounded-full border border-navy-200 bg-white px-3 py-1.5 text-xs text-navy-700 hover:bg-navy-50 disabled:opacity-50 transition-colors"
+              className="rounded-md border border-navy-200 bg-white px-3 py-1.5 text-xs text-navy-700 hover:bg-navy-50 disabled:opacity-50 transition-colors"
             >
               {c}
             </button>
@@ -192,7 +192,7 @@ export function BotChat({ locale, onClose, fullPage = false }: { locale: string;
           <button
             type="submit"
             disabled={busy || !input.trim()}
-            className="h-11 px-5 rounded-full bg-burgundy-500 hover:bg-burgundy-600 text-white font-bold text-sm disabled:opacity-50 transition-colors"
+            className="h-11 px-5 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white font-bold text-base disabled:opacity-50 transition-colors"
           >
             {he ? 'שליחה' : 'Send'}
           </button>

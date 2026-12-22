@@ -117,7 +117,7 @@ export function ProfileLoader({ locale, id }: { locale: string; id: string }) {
             </button>
           ))}
           {isAdmin && fromDb && (
-            <button onClick={remove} className="h-10 px-5 rounded-full border border-burgundy-300 text-burgundy-600 hover:bg-burgundy-50 text-sm font-semibold ms-auto">
+            <button onClick={remove} className="h-10 px-5 rounded-lg border border-burgundy-300 text-burgundy-600 hover:bg-burgundy-50 text-base font-bold ms-auto shadow-sm">
               {he ? 'מחיקת הפרופיל' : 'Delete profile'}
             </button>
           )}

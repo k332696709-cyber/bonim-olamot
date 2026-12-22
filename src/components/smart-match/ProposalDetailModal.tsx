@@ -51,7 +51,7 @@ export function ProposalDetailModal({ id, he, onClose }: { id: string; he: boole
     <div className="fixed inset-0 z-[90] bg-black/60 flex items-end sm:items-center justify-center" onClick={onClose} dir={he ? 'rtl' : 'ltr'}>
       <div
         role="dialog" aria-modal="true"
-        className="bg-white w-full sm:max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-none sm:rounded-[32px]"
+        className="bg-white w-full sm:max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-none sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sticky top-0 bg-white flex items-center justify-between px-6 py-4 border-b border-navy-50">

@@ -61,7 +61,7 @@ export function AISummary({ profile, gender, locale = 'he' }: AISummaryProps) {
           {T.ai.title}
         </h2>
         {source === 'ai' && !loading && (
-          <span className="text-xs text-emerald-600 bg-emerald-50 border border-emerald-200 rounded-full px-2.5 py-0.5 font-medium">
+          <span className="text-xs text-emerald-600 bg-emerald-50 border border-emerald-200 rounded-md px-2.5 py-0.5 font-medium">
             {T.ai.powered}
           </span>
         )}

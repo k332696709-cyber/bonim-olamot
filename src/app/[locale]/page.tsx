@@ -13,7 +13,7 @@ import { fetchPublishedSpots } from '@/lib/dateSpots'
 import { CATEGORY_LABELS } from '@/types/dateSpots'
 
 const pill =
-  'inline-flex items-center justify-center gap-2 font-display rounded-full border-2 transition-colors duration-150'
+  'inline-flex items-center justify-center gap-2 font-display rounded-lg border-2 transition-colors duration-150'
 
 export const dynamic = 'force-dynamic'
 
@@ -35,7 +35,7 @@ export default async function HomePage({ params: { locale } }: { params: { local
       {/* ══ 1. Hero: one flat field in the brand blue ═══════════════════════════ */}
       <section className="relative overflow-hidden hero-dark text-white px-4 pt-16 pb-20 sm:pt-24 sm:pb-28">
         <div className="relative max-w-6xl mx-auto">
-          <p className="font-mono text-xs sm:text-sm tracking-widest text-white/70 border-b border-white/25 pb-3 mb-10 sm:mb-14">
+          <p className="font-bold text-sm sm:text-sm text-white/70 border-b border-white/25 pb-3 mb-10 sm:mb-14">
             {isHe ? 'אתר שידוכים מתקדם לקהילה החרדית' : 'ADVANCED MATCHMAKING FOR THE HAREDI COMMUNITY'}
           </p>
 
@@ -95,7 +95,7 @@ export default async function HomePage({ params: { locale } }: { params: { local
       {/* ══ 2. Candidates: two flat colour fields side by side ═══════════════════ */}
       <section className="bg-sand">
         <div className="max-w-6xl mx-auto px-4 pt-20 sm:pt-28 pb-10">
-          <p className="font-mono text-xs tracking-widest text-burgundy-500 mb-4">
+          <p className="font-bold text-sm text-burgundy-500 mb-4">
             {isHe ? 'הרשמת מועמדים' : 'CANDIDATE REGISTRATION'}
           </p>
           <h2 className="text-5xl sm:text-7xl leading-none text-navy-800">{isHe ? 'מתחילים את המסע.' : 'Start your journey.'}</h2>
@@ -103,7 +103,7 @@ export default async function HomePage({ params: { locale } }: { params: { local
         <Reveal className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 px-3 sm:px-4 max-w-6xl mx-auto pb-4">
           <Link
             href={`/${locale}/register/male`}
-            className="group flex flex-col justify-between gap-12 px-6 sm:px-12 py-12 panel-dark text-white rounded-[2rem] min-h-[22rem]"
+            className="group flex flex-col justify-between gap-12 px-6 sm:px-12 py-12 panel-dark text-white rounded-3xl min-h-[22rem]"
           >
             <div>
               <p className="font-display text-5xl sm:text-6xl leading-none">{T.home.male}</p>
@@ -115,7 +115,7 @@ export default async function HomePage({ params: { locale } }: { params: { local
           </Link>
           <Link
             href={`/${locale}/register/female`}
-            className="group flex flex-col justify-between gap-12 px-6 sm:px-12 py-12 bg-white text-navy-800 rounded-[2rem] min-h-[22rem]"
+            className="group flex flex-col justify-between gap-12 px-6 sm:px-12 py-12 bg-white text-navy-800 rounded-3xl min-h-[22rem]"
           >
             <div>
               <p className="font-display text-5xl sm:text-6xl leading-none text-burgundy-600">{T.home.female}</p>
@@ -133,7 +133,7 @@ export default async function HomePage({ params: { locale } }: { params: { local
 
       {/* ══ 3. Matchmaker Corner (blue field, rounded) ═══════════════════════ */}
       <section className="px-3 sm:px-4 py-6">
-        <Reveal className="max-w-6xl mx-auto panel-dark text-white rounded-[2rem] sm:rounded-[2.5rem] px-6 sm:px-14 py-16 sm:py-24">
+        <Reveal className="max-w-6xl mx-auto panel-dark text-white rounded-3xl sm:rounded-3xl px-6 sm:px-14 py-16 sm:py-24">
           <h2 className="text-5xl sm:text-8xl leading-[0.95] mb-6">
             {isHe ? <>קורנר<br /><span className="text-burgundy-300">השדכנים</span></> : <>Matchmaker<br /><span className="text-burgundy-300">Corner</span></>}
           </h2>
@@ -184,9 +184,9 @@ export default async function HomePage({ params: { locale } }: { params: { local
                   className={`py-6 sm:px-6 flex flex-col gap-3 border-b sm:border-b-0 border-navy-100 ${i > 0 ? 'sm:border-s sm:border-navy-100' : 'sm:ps-0'}`}
                 >
                   <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-wide text-navy-600">
-                    <span className="rounded-full bg-navy-800 text-white px-3 py-1">{isHe ? cat.he : cat.en}</span>
-                    {spot.kosher && <span className="rounded-full bg-burgundy-400 text-white px-3 py-1">{isHe ? '✓ כשר' : '✓ Kosher'}</span>}
-                    {spot.sponsored && <span className="rounded-full border border-navy-800 px-3 py-1">{isHe ? 'שותף' : 'Partner'}</span>}
+                    <span className="rounded-md bg-navy-800 text-white px-3 py-1">{isHe ? cat.he : cat.en}</span>
+                    {spot.kosher && <span className="rounded-md bg-burgundy-400 text-white px-3 py-1">{isHe ? '✓ כשר' : '✓ Kosher'}</span>}
+                    {spot.sponsored && <span className="rounded-md border border-navy-800 px-3 py-1">{isHe ? 'שותף' : 'Partner'}</span>}
                   </div>
                   <div>
                     <h3 className="text-2xl text-navy-800 leading-tight">{spot.name}</h3>

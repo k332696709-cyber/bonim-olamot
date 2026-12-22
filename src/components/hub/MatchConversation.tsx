@@ -75,9 +75,9 @@ function SideConversation({ matchId, profileId, name }: { matchId: string; profi
             value={text} maxLength={2000} onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); send() } }}
             placeholder={`הודעה ל${name || 'מועמד או מועמדת'} על ההצעה`}
-            className="flex-1 h-10 rounded-full border border-navy-100 px-4 text-xs focus:outline-none focus:ring-2 focus:ring-navy-300"
+            className="flex-1 h-10 rounded-lg border border-navy-200 px-4 text-xs focus:outline-none focus:ring-2 focus:ring-navy-300 shadow-sm"
           />
-          <button type="button" disabled={busy || !text.trim()} onClick={send} className="h-10 px-5 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-40 text-white text-xs font-bold">שליחה</button>
+          <button type="button" disabled={busy || !text.trim()} onClick={send} className="h-10 px-5 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-40 text-white text-xs font-bold">שליחה</button>
         </div>
       )}
       {notice && <p className="text-xs text-navy-500" role="status">{notice}</p>}
@@ -106,7 +106,7 @@ export function MatchConversation({
             {([['female', femaleName || 'המיועדת'], ['male', maleName || 'המיועד']] as const).map(([k, label]) => (
               <button
                 key={k} type="button" onClick={() => setSide(k)} aria-pressed={side === k}
-                className={`h-8 px-4 rounded-full text-xs font-semibold border ${side === k ? 'bg-navy-800 text-white border-navy-800' : 'bg-white text-navy-600 border-navy-200 hover:bg-navy-50'}`}
+                className={`h-8 px-4 rounded-md text-xs font-bold border ${side === k ? 'bg-navy-800 text-white border-navy-800' : 'bg-white text-navy-600 border-navy-200 hover:bg-navy-50'}`}
               >
                 {label}
               </button>

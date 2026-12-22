@@ -266,7 +266,7 @@ function ResponseStatus({ match, isHe }: { match: MatchProgress; isHe: boolean }
   )
   return (
     <div className="mt-3 flex items-center gap-2 flex-wrap" dir={isHe ? 'rtl' : 'ltr'}>
-      <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full border ${tone[status]}`}>{STATUS_LABEL[status][isHe ? 'he' : 'en']}</span>
+      <span className={`text-[11px] font-bold px-2.5 py-1 rounded-md border ${tone[status]}`}>{STATUS_LABEL[status][isHe ? 'he' : 'en']}</span>
       <span className="text-[11px] text-gray-500 flex gap-3 flex-wrap">{side('female', match.femaleResponse)}{side('male', match.maleResponse)}</span>
     </div>
   )
@@ -348,11 +348,11 @@ function MatchCard({
         </div>
         <div className="flex items-center gap-2 shrink-0">
           {dropped ? (
-            <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full border border-gray-300 bg-white text-gray-600">
+            <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md border border-gray-300 bg-white text-gray-600">
               <TrashIcon /> {isHe ? 'ההצעה ירדה' : 'Proposal came down'}
             </span>
           ) : (
-            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${STAGE_BADGE[match.stage]}`}>
+            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${STAGE_BADGE[match.stage]}`}>
               {labels[match.stage]}
             </span>
           )}
@@ -539,7 +539,7 @@ export function MatchProgressSection({
       <div className="mb-4">
         {!opening ? (
           <button type="button" onClick={() => setOpening(true)}
-            className="h-10 px-5 rounded-full bg-navy-800 hover:bg-navy-700 text-white text-sm font-semibold">
+            className="h-10 px-5 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-base font-bold">
             {isHe ? 'פתיחת שידוך חדש' : 'Open a new match'}
           </button>
         ) : (
