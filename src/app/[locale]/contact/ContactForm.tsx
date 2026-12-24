@@ -149,7 +149,7 @@ export function ContactForm({ locale }: Props) {
       <button
         type="submit"
         disabled={status === 'sending' || (TURNSTILE_ENABLED && !token)}
-        className="mt-1 w-full sm:w-auto sm:self-end px-8 py-3 rounded-full bg-burgundy-500 text-white
+        className="mt-1 w-full sm:w-auto sm:self-end px-8 py-3 rounded-lg bg-burgundy-500 text-white
           text-sm font-semibold hover:bg-burgundy-600 active:bg-burgundy-700
           disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150"
       >

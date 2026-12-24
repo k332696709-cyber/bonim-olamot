@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import {
-  ADVICE_REDIRECT_EN, ADVICE_REDIRECT_HE, BOT_ACTIONS, BOT_FACTS_EN, BOT_FACTS_HE, isAdviceQuestion, ruleReply, type BotAction,
+  ADVICE_REDIRECT_EN, ADVICE_REDIRECT_HE, BOT_ACTIONS, BOT_FACTS_EN, BOT_FACTS_HE, fixPhoneNumbers, isAdviceQuestion, ruleReply, type BotAction,
 } from '@/lib/bot/botRules'
 import { askModel, llmConfigured } from '@/lib/server/llm'
 
@@ -24,7 +24,7 @@ function systemPrompt(he: boolean) {
 ${he ? 'Reply in Hebrew only.' : 'Reply in English only.'}
 In Hebrew, call yourself "העוזר" and write in phrasing that does not depend on the user's gender (for example "אפשר לשלוח לך את הטופס", "איזה טופס לשלוח?"). Never write forms that mix masculine and feminine with a slash. Once the user says whether they are a man or a woman, use the matching forms.
 Answer ONLY from the FACTS below. If the answer is not in the FACTS, say you don't know and suggest the Contact page. Never invent prices, names, phone numbers, success rates, places or promises of a match. When you mention a package, use its name exactly as written in the FACTS (for example "חבילה 4 · יהלום"), never a different name.
-Write natural, correct Hebrew sentences. Never ask for personal details in the chat (the registration form collects them).
+Write natural, correct Hebrew sentences. Write phone numbers exactly as they appear in the FACTS, with ordinary hyphens. Never ask for personal details in the chat (the registration form collects them).
 Do NOT give tips or advice of any kind: how to behave on a date, what to wear, what to say or ask, conversation topics, relationship advice. Also no religious-law rulings and no medical or legal advice. For tips and advice the user can ask the smart assistant in the personal area: use action "personal" and keep the reply to that single pointer.
 Keep replies to 1-3 short sentences.
 
@@ -111,7 +111,8 @@ export async function POST(req: NextRequest) {
   // Only the question and a few earlier lines go to the model: never a profile, name or phone.
   const text = (llmConfigured() ? await askModel(system, user) : null) ?? (await askAnthropic(system, user))
   const parsed = text ? parseModelReply(text, he) : null
-  if (parsed) return NextResponse.json({ ...parsed, source: 'ai' })
+  if (parsed) return NextResponse.json({ ...parsed, reply: fixPhoneNumbers(parsed.reply), source: 'ai' })
 
-  return NextResponse.json({ ...ruleReply(message, he), source: 'rules' })
+  const prepared = ruleReply(message, he)
+  return NextResponse.json({ ...prepared, reply: fixPhoneNumbers(prepared.reply), source: 'rules' })
 }

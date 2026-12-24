@@ -78,7 +78,7 @@ export default async function DateSpotsPage({ params: { locale } }: { params: { 
         </p>
         <a
           href="mailto:b.w008833@gmail.com?subject=הצעת מקום לדייט"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-navy-800 hover:bg-navy-700
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-navy-800 hover:bg-navy-700
             text-white text-sm font-semibold transition-colors"
         >
           {isHe ? 'שלח הצעה' : 'Suggest a spot'}

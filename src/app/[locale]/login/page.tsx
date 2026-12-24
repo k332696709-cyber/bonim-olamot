@@ -210,7 +210,7 @@ export default function LoginPage({ params: { locale } }: { params: { locale: st
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 rounded-full bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60
+              className="w-full py-3.5 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60
                 text-white text-sm font-bold transition-all duration-150"
             >
               {loading

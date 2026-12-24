@@ -30,7 +30,7 @@ function ContactCard({ icon, title, subtitle, href, label, color }: ContactCardP
         <h3 className="text-base font-bold text-navy-800">{title}</h3>
         <p className="text-sm text-gray-500 mt-1">{subtitle}</p>
       </div>
-      <span className="mt-auto inline-flex items-center gap-1.5 px-6 py-3 rounded-full bg-navy-600 text-white
+      <span className="mt-auto inline-flex items-center gap-1.5 px-6 py-3 rounded-lg bg-navy-600 text-white
         text-sm font-semibold group-hover:bg-navy-700 transition-colors duration-150">
         {label}
       </span>

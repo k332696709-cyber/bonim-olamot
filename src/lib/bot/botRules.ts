@@ -26,6 +26,25 @@ const ADVICE_WORDS = [
   'איך להתכונן', 'איך מתכוננים', 'מה לשאול בדייט', 'שאלות לדייט',
   'tips', 'advice', 'what to wear', 'what to say', 'how to behave', 'conversation topics', 'how to prepare', 'what to ask on a date',
 ]
+/**
+ * Phone numbers inside a right-to-left sentence. The model sometimes writes the hyphens as "non-breaking" or
+ * typographic hyphens, which the browser treats as neutral, so the three parts of the number show in reverse
+ * order ("0008-379-053"). This rewrites every phone number with ordinary hyphens and keeps it in one
+ * left-to-right block.
+ */
+export function fixPhoneNumbers(text: string): string {
+  const LRI = '\u2066'
+  const PDI = '\u2069'
+  const marks = new RegExp('[' + LRI + PDI + ']', 'g')
+  const phone = /0\d{1,2}[ \-\u2010-\u2015\u2212]?\d{3}[ \-\u2010-\u2015\u2212]?\d{4}/g
+  const ours = PHONE_NUMBER.replace(/\D/g, '')
+  return text.replace(marks, '').replace(phone, (m) => {
+    const digits = m.replace(/\D/g, '')
+    const shown = digits === ours ? PHONE_NUMBER : m.replace(/[ \u2010-\u2015\u2212]/g, '-')
+    return LRI + shown + PDI
+  })
+}
+
 /** True when the person is asking for tips or general advice. */
 export function isAdviceQuestion(text: string): boolean {
   // 'טיפול' (treatment) contains 'טיפ' but is not a request for tips.

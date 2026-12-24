@@ -333,7 +333,7 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
               : 'For any questions regarding these terms, privacy, or the matchmakers\' charter, please contact the organization.'}
           </p>
           <Link href={`/${locale}/contact`}
-            className="mt-1 inline-block px-6 py-2.5 bg-white text-navy-800 rounded-full
+            className="mt-1 inline-block px-6 py-2.5 bg-white text-navy-800 rounded-lg
               text-sm font-semibold hover:bg-navy-50 transition-colors self-center">
             {isHe ? 'צור קשר' : 'Contact Us'}
           </Link>

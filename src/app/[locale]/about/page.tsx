@@ -155,12 +155,12 @@ export default function AboutPage({ params: { locale } }: { params: { locale: st
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center mt-2">
             <Link href={`/${locale}/register/female`}
-              className="px-7 py-3.5 bg-white text-navy-800 rounded-full font-semibold text-sm
+              className="px-7 py-3.5 bg-white text-navy-800 rounded-lg font-semibold text-sm
                 hover:bg-navy-50 transition-colors">
               {isHe ? 'הרשמה למיועדת' : 'Register – Female'}
             </Link>
             <Link href={`/${locale}/register/male`}
-              className="px-7 py-3.5 bg-burgundy-500 text-white rounded-full font-semibold text-sm
+              className="px-7 py-3.5 bg-burgundy-500 text-white rounded-lg font-semibold text-sm
                 hover:bg-burgundy-400 transition-colors">
               {isHe ? 'הרשמה למיועד' : 'Register – Male'}
             </Link>

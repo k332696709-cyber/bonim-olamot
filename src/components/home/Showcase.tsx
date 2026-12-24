@@ -286,7 +286,7 @@ function StackCard({ card, index, total, he, locale }: { card: Card; index: numb
           {card.cta && (
             <Link
               href={card.cta.href}
-              className={`inline-flex items-center gap-2 rounded-full h-11 sm:h-12 px-6 sm:px-7 text-base font-display transition-colors ${
+              className={`inline-flex items-center gap-2 rounded-lg h-11 sm:h-12 px-6 sm:px-7 text-base font-display transition-colors ${
                 dark ? 'bg-burgundy-400 hover:bg-burgundy-300 text-white' : 'bg-navy-800 hover:bg-navy-700 text-white'
               }`}
             >
