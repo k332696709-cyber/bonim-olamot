@@ -20,8 +20,8 @@ const LABEL: Record<ProposalResponse, { m: string; f: string; en: string }> = {
   declined: { m: 'לא מעוניין', f: 'לא מעוניינת', en: 'Not interested' },
 }
 const TONE: Record<ProposalResponse, string> = {
-  interested: 'bg-navy-800 text-white hover:bg-navy-700 border-navy-800',
-  more_info: 'bg-white text-navy-800 hover:bg-navy-50 border-navy-300',
+  interested: 'bg-forest-800 text-white hover:bg-forest-700 border-forest-800',
+  more_info: 'bg-white text-forest-800 hover:bg-forest-50 border-forest-300',
   declined: 'bg-white text-burgundy-600 hover:bg-burgundy-50 border-burgundy-300',
 }
 
@@ -64,11 +64,11 @@ export function ProposalResponseBox({
   if (current && !editing) {
     return (
       <div className="rounded-2xl bg-sand px-5 py-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-navy-700">
+        <p className="text-sm text-forest-700">
           {he ? 'התגובה שלך להצעה: ' : 'Your answer to this proposal: '}
-          <span className="font-bold text-navy-800">{label(current)} ✓</span>
+          <span className="font-bold text-forest-800">{label(current)} ✓</span>
         </p>
-        <button type="button" onClick={() => { setEditing(true); setChoice(null) }} className="text-sm font-semibold text-navy-500 underline">
+        <button type="button" onClick={() => { setEditing(true); setChoice(null) }} className="text-sm font-semibold text-forest-500 underline">
           {he ? 'שינוי התגובה' : 'Change my answer'}
         </button>
       </div>
@@ -76,13 +76,13 @@ export function ProposalResponseBox({
   }
 
   return (
-    <div className="rounded-2xl border border-navy-100 px-5 py-4 flex flex-col gap-3">
-      <p className="text-sm font-bold text-navy-800">{he ? 'מה דעתך על ההצעה?' : 'What do you think of this proposal?'}</p>
+    <div className="rounded-2xl border border-forest-100 px-5 py-4 flex flex-col gap-3">
+      <p className="text-sm font-bold text-forest-800">{he ? 'מה דעתך על ההצעה?' : 'What do you think of this proposal?'}</p>
       <div className="flex flex-wrap gap-2">
         {RESPONSES.map((r) => (
           <button
             key={r} type="button" aria-pressed={choice === r} onClick={() => setChoice(r)}
-            className={`h-11 px-5 rounded-lg border-2 text-base font-bold transition-colors ${TONE[r]} ${choice === r ? 'ring-2 ring-offset-2 ring-burgundy-300' : ''} shadow-sm`}
+            className={`h-11 px-5 rounded-lg border-2 text-base font-bold transition-colors ${TONE[r]} ${choice === r ? 'ring-2 ring-offset-2 ring-forest-300' : ''} shadow-sm`}
           >
             {label(r)}
           </button>
@@ -95,21 +95,21 @@ export function ProposalResponseBox({
             <textarea
               value={note} onChange={(e) => setNote(e.target.value)} rows={2} maxLength={2000}
               placeholder={he ? 'הערה לשדכן או לשדכנית (לא חובה)' : 'A note to the matchmaker (optional)'}
-              className="rounded-2xl border border-navy-100 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-navy-300"
+              className="rounded-2xl border border-forest-100 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-forest-300"
             />
           )}
           <div className="flex items-center gap-3">
-            <button type="button" disabled={busy} onClick={send} className="h-11 px-6 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-50 text-white text-base font-bold">
+            <button type="button" disabled={busy} onClick={send} className="h-11 px-6 rounded-lg bg-forest-500 hover:bg-forest-600 disabled:opacity-50 text-white text-base font-bold">
               {busy ? (he ? 'שולח...' : 'Sending…') : he ? 'שליחת התגובה' : 'Send my answer'}
             </button>
             {editing && (
-              <button type="button" onClick={() => { setEditing(false); setChoice(null) }} className="text-sm text-navy-500 underline">{he ? 'ביטול' : 'Cancel'}</button>
+              <button type="button" onClick={() => { setEditing(false); setChoice(null) }} className="text-sm text-forest-500 underline">{he ? 'ביטול' : 'Cancel'}</button>
             )}
           </div>
         </div>
       )}
       {error && <p className="text-sm text-burgundy-600" role="alert">{error}</p>}
-      <p className="text-xs text-navy-400">{he ? 'התגובה שלך מגיעה רק לשדכן או לשדכנית, ולא לצד השני.' : 'Your answer goes to the matchmaker only, not to the other side.'}</p>
+      <p className="text-xs text-forest-400">{he ? 'התגובה שלך מגיעה רק לשדכן או לשדכנית, ולא לצד השני.' : 'Your answer goes to the matchmaker only, not to the other side.'}</p>
     </div>
   )
 }
@@ -166,7 +166,7 @@ export function ProposalChat({
 
   if (!hasMatchmaker) {
     return (
-      <p className="text-sm text-navy-400">
+      <p className="text-sm text-forest-400">
         {he ? 'ברגע ששדכן או שדכנית יטפלו בהצעה, אפשר יהיה לשוחח איתם כאן.' : 'Once a matchmaker takes this proposal, you can talk to them here.'}
       </p>
     )
@@ -176,27 +176,27 @@ export function ProposalChat({
     <div className="flex flex-col gap-3">
       <button
         type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open}
-        className="self-start h-11 px-6 rounded-lg border border-navy-200 text-navy-700 hover:bg-navy-50 text-base font-bold inline-flex items-center gap-2 shadow-sm"
+        className="self-start h-11 px-6 rounded-lg border border-forest-200 text-forest-700 hover:bg-forest-50 text-base font-bold inline-flex items-center gap-2 shadow-sm"
       >
         {he ? 'שיחה על ההצעה' : 'Conversation about this proposal'}
-        {unread > 0 && <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-burgundy-500 text-white text-[11px] font-bold inline-flex items-center justify-center">{unread}</span>}
+        {unread > 0 && <span className="min-w-[20px] h-5 px-1.5 rounded-full bg-forest-500 text-white text-[11px] font-bold inline-flex items-center justify-center">{unread}</span>}
       </button>
 
       {open && (
-        <div className="rounded-2xl border border-navy-100 p-4 flex flex-col gap-3">
-          <p className="text-xs text-navy-400">
+        <div className="rounded-2xl border border-forest-100 p-4 flex flex-col gap-3">
+          <p className="text-xs text-forest-400">
             {he
               ? 'כאן כותבים לשדכן או לשדכנית שהציעו לך את ההצעה הזאת.'
               : 'Write here to the matchmaker who made you this proposal.'}
           </p>
-          {messages === null && !error && <p className="text-sm text-navy-400">{he ? 'טוענים...' : 'Loading…'}</p>}
-          {messages && messages.length === 0 && <p className="text-sm text-navy-400">{he ? 'עדיין לא נכתבו הודעות בשיחה הזאת.' : 'No messages in this conversation yet.'}</p>}
+          {messages === null && !error && <p className="text-sm text-forest-400">{he ? 'טוענים...' : 'Loading…'}</p>}
+          {messages && messages.length === 0 && <p className="text-sm text-forest-400">{he ? 'עדיין לא נכתבו הודעות בשיחה הזאת.' : 'No messages in this conversation yet.'}</p>}
           {messages && messages.length > 0 && (
             <ul className="flex flex-col gap-2 max-h-80 overflow-y-auto">
               {messages.map((m) => (
-                <li key={m.id} className={`max-w-[88%] rounded-2xl px-4 py-2.5 text-sm ${m.mine ? 'self-end bg-burgundy-500 text-white' : 'self-start bg-sand text-navy-800'}`}>
+                <li key={m.id} className={`max-w-[88%] rounded-2xl px-4 py-2.5 text-sm ${m.mine ? 'self-end bg-forest-500 text-white' : 'self-start bg-sand text-forest-800'}`}>
                   <p className="whitespace-pre-wrap break-words">{m.body}</p>
-                  <p className={`text-[10px] mt-1 ${m.mine ? 'text-white/70' : 'text-navy-400'}`}>{when(m.at)}</p>
+                  <p className={`text-[10px] mt-1 ${m.mine ? 'text-white/70' : 'text-forest-400'}`}>{when(m.at)}</p>
                 </li>
               ))}
             </ul>
@@ -205,9 +205,9 @@ export function ProposalChat({
             <input
               value={text} maxLength={2000} onChange={(e) => setText(e.target.value)}
               placeholder={he ? pick(vg, 'כתוב הודעה...', 'כתבי הודעה...') : 'Write a message…'}
-              className="flex-1 h-12 rounded-lg border border-navy-200 px-5 text-base focus:outline-none focus:ring-2 focus:ring-navy-300 shadow-sm"
+              className="flex-1 h-12 rounded-lg border border-forest-200 px-5 text-base focus:outline-none focus:ring-2 focus:ring-forest-300 shadow-sm"
             />
-            <button type="submit" disabled={busy || !text.trim()} className="h-12 px-6 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-40 text-white text-base font-bold">
+            <button type="submit" disabled={busy || !text.trim()} className="h-12 px-6 rounded-lg bg-forest-500 hover:bg-forest-600 disabled:opacity-40 text-white text-base font-bold">
               {he ? 'שליחה' : 'Send'}
             </button>
           </form>

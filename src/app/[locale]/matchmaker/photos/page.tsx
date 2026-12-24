@@ -102,8 +102,8 @@ export default function PhotosPage({ params: { locale } }: { params: { locale: s
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-4" dir={he ? 'rtl' : 'ltr'}>
         <div className="rounded-3xl bg-white p-10 text-center max-w-md">
-          <h1 className="text-xl font-bold text-navy-800 mb-2">{he ? 'אישור תמונות למנהל המערכת בלבד' : 'Photo review is for the system administrator only'}</h1>
-          <Link href={`/${locale}/matchmaker`} className="text-sm text-navy-500 underline">{he ? 'חזרה ללוח הבקרה' : 'Back to dashboard'}</Link>
+          <h1 className="text-xl font-bold text-forest-800 mb-2">{he ? 'אישור תמונות למנהל המערכת בלבד' : 'Photo review is for the system administrator only'}</h1>
+          <Link href={`/${locale}/matchmaker`} className="text-sm text-forest-500 underline">{he ? 'חזרה ללוח הבקרה' : 'Back to dashboard'}</Link>
         </div>
       </div>
     )
@@ -115,9 +115,9 @@ export default function PhotosPage({ params: { locale } }: { params: { locale: s
       <header className="hero-dark text-white pt-6 pb-4">
         <div className="max-w-4xl mx-auto px-6 py-10 flex items-center justify-between gap-4 flex-wrap">
           <div>
-            <Link href={`/${locale}/matchmaker`} className="text-sm text-navy-100 hover:text-white">{he ? '← לוח הבקרה' : '← Dashboard'}</Link>
+            <Link href={`/${locale}/matchmaker`} className="text-sm text-forest-100 hover:text-white">{he ? '← לוח הבקרה' : '← Dashboard'}</Link>
             <h1 className="text-3xl sm:text-4xl font-bold text-white mt-3">{he ? 'תמונות לאישור' : 'Photos to review'}</h1>
-            <p className="text-sm text-navy-100 mt-2">
+            <p className="text-sm text-forest-100 mt-2">
               {he
                 ? 'כל תמונה מאושרת או נדחית בנפרד. תמונה שאושרה מוצגת בפרופיל, ותמונה שנדחתה נשארת לפני המועמד או המועמדת בלבד כדי שיחליפו אותה.'
                 : 'Each photo is approved or rejected on its own. An approved photo appears on the profile; a rejected one stays with the candidate to replace.'}
@@ -146,32 +146,32 @@ export default function PhotosPage({ params: { locale } }: { params: { locale: s
                   <img src={it.url} alt="" className="max-h-72 w-full object-contain" />
                 </button>
               ) : (
-                <span className="text-sm text-navy-400">{he ? 'התמונה לא נטענה' : 'Photo failed to load'}</span>
+                <span className="text-sm text-forest-400">{he ? 'התמונה לא נטענה' : 'Photo failed to load'}</span>
               )}
             </div>
             <div className="p-5 flex flex-col gap-3">
               <div>
-                <p className="font-bold text-navy-800">
+                <p className="font-bold text-forest-800">
                   {it.name || '—'}
-                  <span className="ms-2 text-[10px] bg-navy-800 text-white px-2 py-0.5 rounded-md align-middle">
+                  <span className="ms-2 text-[10px] bg-forest-800 text-white px-2 py-0.5 rounded-md align-middle">
                     {it.gender === 'male' ? (he ? 'מיועד' : 'Man') : he ? 'מיועדת' : 'Woman'}
                   </span>
-                  <span className="ms-2 text-[10px] bg-navy-50 text-navy-600 px-2 py-0.5 rounded-md align-middle">
+                  <span className="ms-2 text-[10px] bg-forest-50 text-forest-600 px-2 py-0.5 rounded-md align-middle">
                     {it.main ? (he ? 'התמונה הראשית' : 'Main photo') : he ? `תמונה ${it.slot + 1}` : `Photo ${it.slot + 1}`}
                   </span>
                 </p>
-                {it.meta && <p className="text-xs text-navy-400">{it.meta}</p>}
+                {it.meta && <p className="text-xs text-forest-400">{it.meta}</p>}
               </div>
               <div className="flex gap-2">
                 <button
                   onClick={() => review(it, true)} disabled={busy === it.id}
-                  className="flex-1 h-12 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-base font-bold"
+                  className="flex-1 h-12 rounded-lg bg-forest-500 hover:bg-forest-600 disabled:opacity-60 text-white text-base font-bold"
                 >
                   {'✓'} {he ? 'אישור' : 'Approve'}
                 </button>
                 <button
                   onClick={() => review(it, false)} disabled={busy === it.id}
-                  className="h-12 px-6 rounded-lg border border-navy-200 text-navy-700 hover:bg-navy-50 disabled:opacity-60 text-base font-bold shadow-sm"
+                  className="h-12 px-6 rounded-lg border border-forest-200 text-forest-700 hover:bg-forest-50 disabled:opacity-60 text-base font-bold shadow-sm"
                 >
                   {'✗'} {he ? 'דחייה' : 'Reject'}
                 </button>

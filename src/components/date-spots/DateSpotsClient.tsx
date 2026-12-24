@@ -80,7 +80,7 @@ export function DateSpotsClient({ spots, locale = 'he' }: DateSpotsClientProps) 
           <button
             type="button"
             onClick={() => setFilters(DEFAULT_FILTERS)}
-            className="text-sm text-navy-600 hover:underline"
+            className="text-sm text-forest-600 hover:underline"
           >
             {isHe ? 'נקה פילטרים' : 'Clear filters'}
           </button>

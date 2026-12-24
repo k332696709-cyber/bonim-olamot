@@ -14,11 +14,11 @@ export default function DonationsPage({ params: { locale } }: { params: { locale
     <div className="min-h-[calc(100vh-4rem)] bg-sand" dir={isHe ? 'rtl' : 'ltr'}>
 
       {/* Hero */}
-      <div className="hero-burgundy text-white text-center px-4 py-16 sm:py-20">
+      <div className="hero-forest text-white text-center px-4 py-16 sm:py-20">
         <h1 className="text-3xl sm:text-4xl font-serif font-bold mb-3">
           {isHe ? 'תרומה לבונים עולמות' : 'Donate to Bonim Olamot'}
         </h1>
-        <p className="text-burgundy-200 text-base sm:text-lg max-w-xl mx-auto">
+        <p className="text-forest-200 text-base sm:text-lg max-w-xl mx-auto">
           {isHe
             ? 'תודה על הרצון לתמוך בפעילות ובליווי.'
             : 'Thank you for wanting to support the activity and the guidance.'}
@@ -31,7 +31,7 @@ export default function DonationsPage({ params: { locale } }: { params: { locale
           {/* Left — causes */}
           <div className="flex flex-col gap-6">
             <div>
-              <h2 className="text-xl font-bold text-navy-700 font-serif mb-1">
+              <h2 className="text-xl font-bold text-forest-700 font-serif mb-1">
                 {isHe ? 'למה מיועדת התרומה' : 'What a donation is for'}
               </h2>
               <p className="text-sm text-gray-500">
@@ -56,20 +56,20 @@ export default function DonationsPage({ params: { locale } }: { params: { locale
                 href={`https://wa.me/${WHATSAPP_NUMBER}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-md bg-burgundy-500 text-white text-sm font-semibold px-6 py-3 hover:bg-burgundy-600 transition-colors"
+                className="inline-flex items-center justify-center rounded-md bg-forest-500 text-white text-sm font-semibold px-6 py-3 hover:bg-forest-600 transition-colors"
               >
                 {isHe ? 'וואטסאפ' : 'WhatsApp'}
               </a>
               <a
                 href={`tel:${PHONE_NUMBER.replace(/[^+\d]/g, '')}`}
-                className="inline-flex items-center justify-center rounded-md border-2 border-navy-800 text-navy-800 text-sm font-semibold px-6 py-3 hover:bg-navy-50 transition-colors"
+                className="inline-flex items-center justify-center rounded-md border-2 border-forest-800 text-forest-800 text-sm font-semibold px-6 py-3 hover:bg-forest-50 transition-colors"
                 dir="ltr"
               >
                 {PHONE_NUMBER}
               </a>
             </div>
             <p className="mt-4 text-xs">
-              <Link href={`/${locale}/contact`} className="text-navy-500 underline underline-offset-2">
+              <Link href={`/${locale}/contact`} className="text-forest-500 underline underline-offset-2">
                 {isHe ? 'לדף צור קשר' : 'Go to the contact page'}
               </Link>
             </p>
@@ -79,7 +79,7 @@ export default function DonationsPage({ params: { locale } }: { params: { locale
 
       {/* Back link */}
       <div className="text-center pb-10">
-        <Link href={`/${locale}`} className="text-sm text-gray-400 hover:text-navy-500 transition-colors">
+        <Link href={`/${locale}`} className="text-sm text-gray-400 hover:text-forest-500 transition-colors">
           {isHe ? '← חזרה לדף הבית' : '← Back to home'}
         </Link>
       </div>

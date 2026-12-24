@@ -45,10 +45,10 @@ export function CheckboxGroup({
               className={cn(
                 'px-4 py-2 rounded-md border text-sm font-medium transition-all duration-150 select-none',
                 isSelected
-                  ? 'bg-navy-500 border-navy-500 text-white'
+                  ? 'bg-forest-500 border-forest-500 text-white'
                   : isDisabled
                   ? 'border-gray-200 text-gray-300 cursor-not-allowed bg-sand'
-                  : 'border-gray-300 text-gray-700 hover:border-navy-400 hover:text-navy-600 bg-white',
+                  : 'border-gray-300 text-gray-700 hover:border-forest-400 hover:text-forest-600 bg-white',
               )}
             >
               {locale === 'he' ? opt.he : opt.en}

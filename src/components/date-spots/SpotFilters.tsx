@@ -56,7 +56,7 @@ export function SpotFilters({ filters, onChange, totalShown, totalAll, available
           onChange={(e) => set({ search: e.target.value })}
           placeholder={isHe ? 'חיפוש לפי עיר, שם מקום, כתובת או סוג...' : 'Search by city, place name, address or type...'}
           className="w-full ps-10 pe-4 py-3 rounded-xl border border-gray-200 text-sm bg-white
-            focus:outline-none focus:ring-2 focus:ring-navy-300 focus:border-navy-400 transition"
+            focus:outline-none focus:ring-2 focus:ring-forest-300 focus:border-forest-400 transition"
           dir={isHe ? 'rtl' : 'ltr'}
         />
         {filters.search && (
@@ -80,8 +80,8 @@ export function SpotFilters({ filters, onChange, totalShown, totalAll, available
             className={cn(
               'flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold border transition-all duration-150',
               filters.category === value
-                ? 'bg-navy-600 text-white border-navy-600'
-                : 'bg-white text-gray-600 border-gray-200 hover:border-navy-300 hover:text-navy-600',
+                ? 'bg-forest-600 text-white border-forest-600'
+                : 'bg-white text-gray-600 border-gray-200 hover:border-forest-300 hover:text-forest-600',
             )}
           >
             <span>{label}</span>
@@ -103,8 +103,8 @@ export function SpotFilters({ filters, onChange, totalShown, totalAll, available
               className={cn(
                 'px-3 py-1.5 rounded-lg text-xs font-medium border transition-all duration-150',
                 filters.region === value
-                  ? 'bg-burgundy-600 text-white border-burgundy-600'
-                  : 'bg-white text-gray-600 border-gray-200 hover:border-burgundy-300 hover:text-burgundy-600',
+                  ? 'bg-forest-600 text-white border-forest-600'
+                  : 'bg-white text-gray-600 border-gray-200 hover:border-forest-300 hover:text-forest-600',
               )}
             >
               {label}
@@ -125,17 +125,17 @@ export function SpotFilters({ filters, onChange, totalShown, totalAll, available
         <div className="flex items-center gap-2 flex-wrap">
           <span className="text-xs text-gray-500">{isHe ? 'סינון פעיל:' : 'Active filters:'}</span>
           {filters.search && (
-            <span className="text-xs bg-navy-50 text-navy-700 border border-navy-200 rounded-md px-2.5 py-0.5">
+            <span className="text-xs bg-forest-50 text-forest-700 border border-forest-200 rounded-md px-2.5 py-0.5">
               &ldquo;{filters.search}&rdquo;
             </span>
           )}
           {activeCategory && (
-            <span className="text-xs bg-navy-50 text-navy-700 border border-navy-200 rounded-md px-2.5 py-0.5">
+            <span className="text-xs bg-forest-50 text-forest-700 border border-forest-200 rounded-md px-2.5 py-0.5">
               {isHe ? activeCategory.he : activeCategory.en}
             </span>
           )}
           {activeRegion && (
-            <span className="text-xs bg-burgundy-50 text-burgundy-700 border border-burgundy-200 rounded-md px-2.5 py-0.5">
+            <span className="text-xs bg-forest-50 text-forest-700 border border-forest-200 rounded-md px-2.5 py-0.5">
               {isHe ? activeRegion.he : activeRegion.en}
             </span>
           )}

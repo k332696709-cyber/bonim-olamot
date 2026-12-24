@@ -116,9 +116,9 @@ export default function LoginPage({ params: { locale } }: { params: { locale: st
         <div className="bg-white rounded-2xl px-8 py-10">
           {forgot ? (
             <form onSubmit={handleForgot} className="flex flex-col gap-4" dir={isHe ? 'rtl' : 'ltr'}>
-              <h2 className="text-lg font-bold text-navy-800">{isHe ? 'שכחתי סיסמה' : 'Forgot password'}</h2>
+              <h2 className="text-lg font-bold text-forest-800">{isHe ? 'שכחתי סיסמה' : 'Forgot password'}</h2>
               {resetSent ? (
-                <p className="text-sm text-navy-600 leading-relaxed" role="status">
+                <p className="text-sm text-forest-600 leading-relaxed" role="status">
                   {isHe
                     ? 'אם קיים חשבון עם המייל הזה, נשלח אליו קישור לבחירת סיסמה חדשה. כדאי לבדוק גם בתיקיית הספאם.'
                     : 'If an account exists for this email, a link to choose a new password was sent. Check your spam folder too.'}
@@ -129,21 +129,21 @@ export default function LoginPage({ params: { locale } }: { params: { locale: st
                   <input
                     type="email" value={email} onChange={(e) => setEmail(e.target.value)} dir="ltr" autoComplete="email" required
                     aria-label={isHe ? 'כתובת דוא"ל' : 'Email address'}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-navy-300 focus:border-navy-400 transition"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-forest-300 focus:border-forest-400 transition"
                   />
-                  <button type="submit" disabled={loading || !email.trim()} className="w-full py-3.5 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-base font-bold transition-all">
+                  <button type="submit" disabled={loading || !email.trim()} className="w-full py-3.5 rounded-lg bg-forest-500 hover:bg-forest-600 disabled:opacity-60 text-white text-base font-bold transition-all">
                     {loading ? (isHe ? 'שולח...' : 'Sending…') : isHe ? 'שליחת קישור' : 'Send link'}
                   </button>
                 </>
               )}
-              <button type="button" onClick={() => { setForgot(false); setResetSent(false) }} className="text-sm text-navy-500 underline self-center">
+              <button type="button" onClick={() => { setForgot(false); setResetSent(false) }} className="text-sm text-forest-500 underline self-center">
                 {isHe ? 'חזרה לכניסה' : 'Back to sign in'}
               </button>
             </form>
           ) : (
           <div className="flex flex-col gap-4" dir={isHe ? 'rtl' : 'ltr'}>
           {needsRegistration && (
-            <div className="rounded-2xl bg-navy-50 border border-navy-100 px-4 py-3 text-sm text-navy-700 leading-relaxed" role="status">
+            <div className="rounded-2xl bg-forest-50 border border-forest-100 px-4 py-3 text-sm text-forest-700 leading-relaxed" role="status">
               {isHe ? 'לחשבון הזה עדיין אין הרשמה. אפשר להירשם עכשיו: ' : 'This account has no registration yet. You can register now: '}
               <Link href={`/${locale}/register/male`} className="underline font-semibold">{isHe ? 'מיועדים' : 'men'}</Link>
               {' · '}
@@ -166,8 +166,8 @@ export default function LoginPage({ params: { locale } }: { params: { locale: st
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@example.com"
                 className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm text-gray-700
-                  placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-navy-300
-                  focus:border-navy-400 transition"
+                  placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-forest-300
+                  focus:border-forest-400 transition"
                 dir="ltr"
                 autoComplete="email"
                 required
@@ -186,8 +186,8 @@ export default function LoginPage({ params: { locale } }: { params: { locale: st
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
                   className="w-full ps-4 pe-20 py-2.5 rounded-xl border border-gray-200 text-sm text-gray-700
-                    placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-navy-300
-                    focus:border-navy-400 transition"
+                    placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-forest-300
+                    focus:border-forest-400 transition"
                   dir="ltr"
                   autoComplete="current-password"
                   required
@@ -196,7 +196,7 @@ export default function LoginPage({ params: { locale } }: { params: { locale: st
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-pressed={showPassword}
-                  className="absolute inset-y-0 end-0 px-4 text-xs font-semibold text-navy-600 hover:text-navy-800"
+                  className="absolute inset-y-0 end-0 px-4 text-xs font-semibold text-forest-600 hover:text-forest-800"
                 >
                   {showPassword ? (isHe ? 'הסתרה' : 'Hide') : (isHe ? 'הצגה' : 'Show')}
                 </button>
@@ -210,18 +210,18 @@ export default function LoginPage({ params: { locale } }: { params: { locale: st
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60
+              className="w-full py-3.5 rounded-lg bg-forest-500 hover:bg-forest-600 disabled:opacity-60
                 text-white text-sm font-bold transition-all duration-150"
             >
               {loading
                 ? (isHe ? 'מתחבר...' : 'Signing in...')
                 : (isHe ? 'כניסה' : 'Sign In')}
             </button>
-            <button type="button" onClick={() => { setForgot(true); setError('') }} className="text-sm text-navy-500 underline self-center">
+            <button type="button" onClick={() => { setForgot(true); setError('') }} className="text-sm text-forest-500 underline self-center">
               {isHe ? 'שכחתי סיסמה' : 'Forgot password?'}
             </button>
           </form>
-          <div className="border-t border-navy-100 pt-4 text-center text-sm text-navy-700">
+          <div className="border-t border-forest-100 pt-4 text-center text-sm text-forest-700">
             <p className="mb-1">{isHe ? 'עדיין אין לכם חשבון? ההרשמה חינם.' : 'No account yet? Registration is free.'}</p>
             <p>
               <Link href={`/${locale}/register/male`} className="underline font-semibold">{isHe ? 'הרשמה למיועד' : 'Register: men'}</Link>
@@ -239,7 +239,7 @@ export default function LoginPage({ params: { locale } }: { params: { locale: st
         <div className="mt-6 text-center">
           <Link
             href={`/${locale}`}
-            className="text-xs text-gray-400 hover:text-navy-500 transition-colors"
+            className="text-xs text-gray-400 hover:text-forest-500 transition-colors"
           >
             {isHe ? '← חזרה לדף הבית' : '← Back to home'}
           </Link>

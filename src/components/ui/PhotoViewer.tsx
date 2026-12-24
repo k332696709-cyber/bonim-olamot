@@ -55,7 +55,7 @@ export function PhotoViewer({
       />
       <button
         type="button" onClick={(e) => { e.stopPropagation(); onClose() }} aria-label="סגירה"
-        className="absolute top-4 end-4 w-11 h-11 rounded-full bg-white/90 text-navy-800 text-2xl leading-none font-bold flex items-center justify-center"
+        className="absolute top-4 end-4 w-11 h-11 rounded-full bg-white/90 text-forest-800 text-2xl leading-none font-bold flex items-center justify-center"
       >
         ×
       </button>
@@ -63,13 +63,13 @@ export function PhotoViewer({
         <>
           <button
             type="button" onClick={(e) => { e.stopPropagation(); go(-1) }} aria-label="התמונה הקודמת"
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/90 text-navy-800 text-3xl leading-none flex items-center justify-center"
+            className="absolute left-3 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/90 text-forest-800 text-3xl leading-none flex items-center justify-center"
           >
             ‹
           </button>
           <button
             type="button" onClick={(e) => { e.stopPropagation(); go(1) }} aria-label="התמונה הבאה"
-            className="absolute right-3 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/90 text-navy-800 text-3xl leading-none flex items-center justify-center"
+            className="absolute right-3 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/90 text-forest-800 text-3xl leading-none flex items-center justify-center"
           >
             ›
           </button>

@@ -49,18 +49,18 @@ export function PhotoUpload({ value, onChange, max = 5, locale = 'he' }: PhotoUp
         className={cn(
           'border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-all duration-150',
           dragging
-            ? 'border-navy-400 bg-navy-50'
-            : 'border-gray-300 hover:border-navy-300 hover:bg-sand',
+            ? 'border-forest-400 bg-forest-50'
+            : 'border-gray-300 hover:border-forest-300 hover:bg-sand',
           value.length >= max && 'opacity-50 cursor-not-allowed pointer-events-none',
         )}
       >
         <div className="flex flex-col items-center gap-2 text-gray-500">
-          <svg className="w-10 h-10 text-navy-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className="w-10 h-10 text-forest-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
               d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
           <div>
-            <p className="font-medium text-sm text-navy-600">{T.photo.upload}</p>
+            <p className="font-medium text-sm text-forest-600">{T.photo.upload}</p>
             <p className="text-xs text-gray-400 mt-0.5">{instruction}</p>
           </div>
           <span className="text-xs text-gray-400">
@@ -93,7 +93,7 @@ export function PhotoUpload({ value, onChange, max = 5, locale = 'he' }: PhotoUp
                 </svg>
               </button>
               {i === 0 && (
-                <span className="absolute bottom-1 start-1 bg-navy-500 text-white text-xs px-1.5 py-0.5 rounded">
+                <span className="absolute bottom-1 start-1 bg-forest-500 text-white text-xs px-1.5 py-0.5 rounded">
                   {T.photo.main}
                 </span>
               )}

@@ -27,11 +27,11 @@ function ContactCard({ icon, title, subtitle, href, label, color }: ContactCardP
         {icon}
       </div>
       <div>
-        <h3 className="text-base font-bold text-navy-800">{title}</h3>
+        <h3 className="text-base font-bold text-forest-800">{title}</h3>
         <p className="text-sm text-gray-500 mt-1">{subtitle}</p>
       </div>
-      <span className="mt-auto inline-flex items-center gap-1.5 px-6 py-3 rounded-lg bg-navy-600 text-white
-        text-sm font-semibold group-hover:bg-navy-700 transition-colors duration-150">
+      <span className="mt-auto inline-flex items-center gap-1.5 px-6 py-3 rounded-lg bg-forest-600 text-white
+        text-sm font-semibold group-hover:bg-forest-700 transition-colors duration-150">
         {label}
       </span>
     </a>
@@ -67,7 +67,7 @@ export default function ContactPage({ params: { locale } }: { params: { locale: 
       subtitle: PHONE_NUMBER,
       href:     `tel:${PHONE_NUMBER.replace(/[^+\d]/g, '')}`,
       label:    isHe ? 'התקשרו אלינו' : 'Call Us',
-      color:    'bg-navy-600',
+      color:    'bg-forest-600',
     },
     {
       icon: (
@@ -79,7 +79,7 @@ export default function ContactPage({ params: { locale } }: { params: { locale: 
       subtitle: EMAIL_ADDRESS,
       href:     `mailto:${EMAIL_ADDRESS}`,
       label:    isHe ? 'שלחו לנו אימייל' : 'Send us an Email',
-      color:    'bg-burgundy-500',
+      color:    'bg-forest-500',
     },
   ]
 
@@ -102,7 +102,7 @@ export default function ContactPage({ params: { locale } }: { params: { locale: 
 
         {/* ── Contact Cards ──────────────────────────────────────── */}
         <section>
-          <h2 className="text-2xl font-serif font-bold text-navy-800 mb-7 text-center">
+          <h2 className="text-2xl font-serif font-bold text-forest-800 mb-7 text-center">
             {isHe ? 'בחרו את דרך יצירת הקשר המועדפת' : 'Choose Your Preferred Contact Method'}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
@@ -114,7 +114,7 @@ export default function ContactPage({ params: { locale } }: { params: { locale: 
 
         {/* ── Contact Form ───────────────────────────────────────── */}
         <section>
-          <h2 className="text-2xl font-serif font-bold text-navy-800 mb-2">
+          <h2 className="text-2xl font-serif font-bold text-forest-800 mb-2">
             {isHe ? 'השאירו פרטים' : 'Leave a Message'}
           </h2>
           <p className="text-gray-500 text-sm mb-6">
@@ -132,7 +132,7 @@ export default function ContactPage({ params: { locale } }: { params: { locale: 
       {/* ── Back link ─────────────────────────────────────────────── */}
       <div className="text-center pb-12">
         <Link href={`/${locale}`}
-          className="text-sm text-gray-400 hover:text-navy-500 transition-colors">
+          className="text-sm text-gray-400 hover:text-forest-500 transition-colors">
           {isHe ? '← חזרה לדף הבית' : '← Back to home'}
         </Link>
       </div>

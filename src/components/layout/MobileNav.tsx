@@ -38,7 +38,7 @@ export function MobileNav({ locale }: MobileNavProps) {
     <>
       {/* Dark backdrop — covers entire screen */}
       <div
-        className="fixed inset-0 bg-navy-900/70 backdrop-blur-sm"
+        className="fixed inset-0 bg-forest-900/70 backdrop-blur-sm"
         style={{ zIndex: 9998 }}
         onClick={close}
         aria-hidden="true"
@@ -53,14 +53,14 @@ export function MobileNav({ locale }: MobileNavProps) {
         style={{ zIndex: 9999 }}
         className={`
           fixed top-3 bottom-3 w-[84vw] max-w-[340px]
-          bg-navy-800 text-[#f1f1f1] flex flex-col rounded-3xl overflow-hidden
+          bg-forest-800 text-[#f1f1f1] flex flex-col rounded-3xl overflow-hidden
           ${isHe ? 'right-3'
                   : 'left-3 '}
         `}
       >
         {/* Header bar */}
         <div className="flex items-center justify-between px-6 pt-6 pb-2 shrink-0">
-          <span className="text-sm font-semibold text-burgundy-300">
+          <span className="text-sm font-semibold text-ember-400">
             {isHe ? 'תפריט' : 'MENU'}
           </span>
           <button
@@ -87,7 +87,7 @@ export function MobileNav({ locale }: MobileNavProps) {
             >
               <span>{label}</span>
               <svg
-                className="w-4 h-4 text-burgundy-300 shrink-0"
+                className="w-4 h-4 text-ember-400 shrink-0"
                 fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}
               >
                 <path strokeLinecap="round" strokeLinejoin="round"
@@ -98,7 +98,7 @@ export function MobileNav({ locale }: MobileNavProps) {
           <SmartNavLink
             locale={locale}
             onClick={close}
-            className="flex items-center justify-between px-5 py-4 rounded-md text-[20px] font-medium text-white bg-burgundy-500"
+            className="flex items-center justify-between px-5 py-4 rounded-md text-[20px] font-medium text-white bg-forest-500"
           />
         </nav>
 
@@ -108,8 +108,8 @@ export function MobileNav({ locale }: MobileNavProps) {
             locale={locale}
             onClick={close}
             fallbackLabel={isHe ? 'כניסה' : 'Sign in'}
-            className="flex h-14 items-center justify-center rounded-full bg-burgundy-400 text-white
-              text-lg font-bold glow-burgundy"
+            className="flex h-14 items-center justify-center rounded-full bg-ember-400 text-forest-900
+              text-lg font-bold glow-ember"
           />
         </div>
       </div>
@@ -123,7 +123,7 @@ export function MobileNav({ locale }: MobileNavProps) {
         onClick={() => setIsOpen(true)}
         aria-label={isHe ? 'פתח תפריט' : 'Open menu'}
         className="md:hidden w-11 h-11 flex flex-col justify-center items-center gap-[5px]
-          rounded-full bg-navy-800 hover:bg-navy-700 transition-colors"
+          rounded-full bg-forest-800 hover:bg-forest-700 transition-colors"
       >
         <span className="block w-[18px] h-[2px] bg-white rounded-full" />
         <span className="block w-[18px] h-[2px] bg-white rounded-full" />

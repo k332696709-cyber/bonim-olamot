@@ -30,7 +30,7 @@ const STAGE_TRACK_COLOR: Record<MatchStage, string> = {
   checking: 'bg-gray-400',
   proposal_sent: 'bg-blue-400',
   meeting_1: 'bg-orange-400',
-  meeting_2: 'bg-navy-500',
+  meeting_2: 'bg-forest-500',
   more_meetings: 'bg-purple-500',
   closing: 'bg-green-500',
 }
@@ -39,7 +39,7 @@ const STAGE_BADGE: Record<MatchStage, string> = {
   checking:      'bg-sand  border-gray-200  text-gray-600',
   proposal_sent: 'bg-blue-50  border-blue-200  text-blue-700',
   meeting_1:     'bg-orange-50 border-orange-200 text-orange-700',
-  meeting_2:     'bg-navy-50  border-navy-200  text-navy-700',
+  meeting_2:     'bg-forest-50  border-forest-200  text-forest-700',
   more_meetings: 'bg-purple-50 border-purple-200 text-purple-700',
   closing:       'bg-green-50 border-green-200 text-green-700',
 }
@@ -64,7 +64,7 @@ function ProgressBar({ stage, locale }: { stage: MatchStage; locale: string }) {
             />
             <span
               className={`text-[9px] font-medium leading-tight text-center ${
-                isCurrent ? 'text-navy-600 font-bold' : filled ? 'text-gray-500' : 'text-gray-300'
+                isCurrent ? 'text-forest-600 font-bold' : filled ? 'text-gray-500' : 'text-gray-300'
               }`}
             >
               {labels[s]}
@@ -128,13 +128,13 @@ function FeeEditor({
           onChange={(e) => setValue(e.target.value)}
           placeholder={isHe ? 'סכום בש"ח' : 'Amount, NIS'}
           aria-label={isHe ? 'סכום דמי שידוך' : 'Matchmaking fee amount'}
-          className="h-9 w-32 rounded-lg border border-gray-200 bg-sand px-3 text-sm focus:outline-none focus:ring-2 focus:ring-navy-400"
+          className="h-9 w-32 rounded-lg border border-gray-200 bg-sand px-3 text-sm focus:outline-none focus:ring-2 focus:ring-forest-400"
         />
         <button
           type="button"
           onClick={submit}
           disabled={busy}
-          className="h-9 px-4 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-xs font-bold"
+          className="h-9 px-4 rounded-lg bg-forest-500 hover:bg-forest-600 disabled:opacity-60 text-white text-xs font-bold"
         >
           {busy ? (isHe ? 'שולח...' : 'Sending…') : label}
         </button>
@@ -216,18 +216,18 @@ function Collaboration({
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <p className="text-gray-500">
             {isHe ? 'שותף או שותפה לשידוך: ' : 'Working with: '}
-            <span className="font-bold text-navy-700">{isCo ? (match.matchmakerName || (isHe ? 'השדכן או השדכנית המטפלים בשידוך' : 'the matchmaker')) : match.coName}</span>
+            <span className="font-bold text-forest-700">{isCo ? (match.matchmakerName || (isHe ? 'השדכן או השדכנית המטפלים בשידוך' : 'the matchmaker')) : match.coName}</span>
           </p>
           {(isOwner || isAdmin || isCo) && (
             <button type="button" disabled={busy} onClick={() => save(null)}
-              className="font-medium text-navy-600 hover:text-navy-800 border border-navy-200 rounded-lg px-3 py-1 hover:bg-navy-50 disabled:opacity-60">
+              className="font-medium text-forest-600 hover:text-forest-800 border border-forest-200 rounded-lg px-3 py-1 hover:bg-forest-50 disabled:opacity-60">
               {isCo ? (isHe ? 'יציאה מהשידוך' : 'Leave this match') : (isHe ? 'הסרת השותף או השותפה' : 'Remove')}
             </button>
           )}
         </div>
       ) : canAdd ? (
         !open ? (
-          <button type="button" onClick={openPicker} className="font-medium text-navy-600 hover:text-navy-800 underline">
+          <button type="button" onClick={openPicker} className="font-medium text-forest-600 hover:text-forest-800 underline">
             {isHe ? 'הוספת שותף או שותפה לשידוך' : 'Add another matchmaker'}
           </button>
         ) : (
@@ -238,7 +238,7 @@ function Collaboration({
               {choices.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
             <button type="button" disabled={!pick || busy} onClick={() => save(pick)}
-              className="h-9 px-4 rounded-lg bg-navy-800 hover:bg-navy-700 disabled:opacity-60 text-white font-bold">
+              className="h-9 px-4 rounded-lg bg-forest-800 hover:bg-forest-700 disabled:opacity-60 text-white font-bold">
               {isHe ? 'הוספה' : 'Add'}
             </button>
             <button type="button" onClick={() => setOpen(false)} className="text-gray-500 underline">{isHe ? 'ביטול' : 'Cancel'}</button>
@@ -261,7 +261,7 @@ function ResponseStatus({ match, isHe }: { match: MatchProgress; isHe: boolean }
   const side = (g: 'female' | 'male', r: MatchProgress['femaleResponse']) => (
     <span>
       {isHe ? (g === 'female' ? 'מיועדת' : 'מיועד') : (g === 'female' ? 'Woman' : 'Man')}:{' '}
-      <span className={r ? 'font-semibold text-navy-700' : ''}>{r ? SIDE_RESPONSE_LABEL[g][r] : (isHe ? 'עוד לא ענו' : 'no answer yet')}</span>
+      <span className={r ? 'font-semibold text-forest-700' : ''}>{r ? SIDE_RESPONSE_LABEL[g][r] : (isHe ? 'עוד לא ענו' : 'no answer yet')}</span>
     </span>
   )
   return (
@@ -336,7 +336,7 @@ function MatchCard({
     <div className="rounded-xl border p-4 transition-shadow bg-white border-gray-200">
       <div className="flex items-start justify-between gap-2 mb-3" dir={isHe ? 'rtl' : 'ltr'}>
         <div>
-          <div className="flex items-center gap-1.5 text-sm font-semibold text-navy-700 flex-wrap">
+          <div className="flex items-center gap-1.5 text-sm font-semibold text-forest-700 flex-wrap">
             <span>{match.femaleName}</span>
             <span className="text-gray-300">×</span>
             <span>{match.maleName}</span>
@@ -382,7 +382,7 @@ function MatchCard({
             <div>
               <p className="text-xs text-gray-500">
                 {isHe ? 'דמי שידוך שנשלחו: ' : 'Fee sent: '}
-                <span className="font-bold text-navy-700 tabular-nums">{match.feeAmount.toLocaleString(isHe ? 'he-IL' : 'en-GB')} {isHe ? 'ש"ח' : 'NIS'}</span>
+                <span className="font-bold text-forest-700 tabular-nums">{match.feeAmount.toLocaleString(isHe ? 'he-IL' : 'en-GB')} {isHe ? 'ש"ח' : 'NIS'}</span>
               </p>
               <p className="text-[11px] text-gray-400 mt-0.5">
                 {isHe ? 'אישור קריאה: ' : 'Confirmed: '}
@@ -395,7 +395,7 @@ function MatchCard({
               <p className="text-[11px] text-green-700 font-semibold">{isHe ? 'הסכום ננעל: שני הצדדים אישרו' : 'Locked: both sides approved'}</p>
             ) : canSetFee && (
               <button type="button" onClick={() => setEditingFee(true)}
-                className="text-xs font-medium text-navy-600 hover:text-navy-800 border border-navy-200 rounded-lg px-3 py-1 hover:bg-navy-50">
+                className="text-xs font-medium text-forest-600 hover:text-forest-800 border border-forest-200 rounded-lg px-3 py-1 hover:bg-forest-50">
                 {isHe ? 'עדכון סכום' : 'Change amount'}
               </button>
             )}
@@ -420,14 +420,14 @@ function MatchCard({
 
       {match.stage === 'closing' && match.feeAmount && (
         <div className="mt-3 border-t border-gray-100 pt-3 flex items-center justify-between gap-2 flex-wrap" dir={isHe ? 'rtl' : 'ltr'}>
-          <p className={`text-xs font-semibold ${match.feePaidAt ? 'text-green-700' : 'text-burgundy-600'}`}>
+          <p className={`text-xs font-semibold ${match.feePaidAt ? 'text-green-700' : 'text-forest-600'}`}>
             {match.feePaidAt
               ? (isHe ? '✓ דמי השידוך התקבלו' : '✓ Fee received')
               : (isHe ? 'דמי השידוך עדיין לא אושרו כנתקבלו. עד אז המועמדים לא יכולים למחוק את החשבון.' : 'The fee is not confirmed yet. Until then the candidates cannot delete their accounts.')}
           </p>
           {canConfirmPaid && (
             <button type="button" disabled={paidBusy} onClick={() => confirmPaid(!match.feePaidAt)}
-              className="text-xs font-medium text-navy-600 hover:text-navy-800 border border-navy-200 rounded-lg px-3 py-1 hover:bg-navy-50 disabled:opacity-50">
+              className="text-xs font-medium text-forest-600 hover:text-forest-800 border border-forest-200 rounded-lg px-3 py-1 hover:bg-forest-50 disabled:opacity-50">
               {match.feePaidAt ? (isHe ? 'ביטול האישור' : 'Undo') : (isHe ? 'אישרתי שקיבלתי את הכסף' : 'I confirm the money was received')}
             </button>
           )}
@@ -448,8 +448,8 @@ function MatchCard({
         <button
           type="button"
           onClick={() => onAdvance(match.id, nextStage)}
-          className="mt-3 text-xs font-medium text-navy-600 hover:text-navy-800 border border-navy-200
-            rounded-lg px-3 py-1 hover:bg-navy-50 transition-colors"
+          className="mt-3 text-xs font-medium text-forest-600 hover:text-forest-800 border border-forest-200
+            rounded-lg px-3 py-1 hover:bg-forest-50 transition-colors"
           dir={isHe ? 'rtl' : 'ltr'}
         >
           {isHe ? `← קדם ל: ${labels[nextStage]}` : `→ Advance to: ${labels[nextStage]}`}
@@ -501,7 +501,7 @@ export function MatchProgressSection({
   return (
     <div id="matches" className="bg-white rounded-2xl border border-gray-200 p-5 scroll-mt-20" dir={isHe ? 'rtl' : 'ltr'}>
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-sm font-bold text-navy-600 flex items-center gap-2">
+        <h2 className="text-sm font-bold text-forest-600 flex items-center gap-2">
           <span>{isHe ? 'מעקב התקדמות שידוכים' : 'Match Progress Tracker'}</span>
         </h2>
         <span className="text-xs text-gray-400">
@@ -512,12 +512,12 @@ export function MatchProgressSection({
       <div className="mb-4">
         {!opening ? (
           <button type="button" onClick={() => setOpening(true)}
-            className="h-10 px-5 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-base font-bold">
+            className="h-10 px-5 rounded-lg bg-forest-800 hover:bg-forest-700 text-white text-base font-bold">
             {isHe ? 'פתיחת שידוך חדש' : 'Open a new match'}
           </button>
         ) : (
           <div className="rounded-2xl bg-sand p-4 flex flex-col gap-3">
-            <p className="text-sm font-bold text-navy-700">{isHe ? 'שידוך חדש ושליחת דמי השידוך' : 'New match and fee'}</p>
+            <p className="text-sm font-bold text-forest-700">{isHe ? 'שידוך חדש ושליחת דמי השידוך' : 'New match and fee'}</p>
             <p className="text-xs text-gray-500">
               {isHe
                 ? 'בחרו מיועדת ומיועד והזינו את הסכום שאתם לוקחים. הסכום נשלח לשניהם במייל ובאזור האישי, והם מאשרים שקראו. הסכום משולם רק לאחר סגירת האירוסין.'
@@ -569,7 +569,7 @@ export function MatchProgressSection({
           >
             <span className={`w-2 h-2 rounded-full shrink-0 ${STAGE_TRACK_COLOR[s]}`} />
             <span className="text-gray-600 font-medium">{labels[s]}</span>
-            <span className="font-bold text-navy-700">{stageCounts[s]}</span>
+            <span className="font-bold text-forest-700">{stageCounts[s]}</span>
           </div>
         ))}
       </div>

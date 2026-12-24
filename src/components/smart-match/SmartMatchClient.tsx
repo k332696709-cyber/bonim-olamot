@@ -35,13 +35,13 @@ export function SmartMatchClient({ locale }: { locale: string }) {
     return (
       <div className="max-w-xl mx-auto px-4 pb-24">
         <div className="rounded-3xl bg-white px-6 py-12 sm:px-10 text-center">
-          <div className="w-16 h-16 mx-auto rounded-full bg-navy-800 text-white flex items-center justify-center text-2xl mb-5">✦</div>
-          <h2 className="text-2xl font-bold text-navy-800 mb-2">
+          <div className="w-16 h-16 mx-auto rounded-full bg-forest-800 text-white flex items-center justify-center text-2xl mb-5">✦</div>
+          <h2 className="text-2xl font-bold text-forest-800 mb-2">
             {pending
               ? (he ? 'צריך להשלים את השאלון' : 'Please complete the questionnaire')
               : (he ? 'העוזר החכם נפתח אחרי השלמת השאלון' : 'The Smart Assistant opens once you complete the questionnaire')}
           </h2>
-          <p className="text-navy-500 mb-8">
+          <p className="text-forest-500 mb-8">
             {pending
               ? (he ? 'אחרי שתשלימו את שאלון ההיכרות עד 100%, תוכלו לראות הצעות התאמה מדורגות ולדייק אותן עם העוזר.' : 'Once you complete the questionnaire to 100% you can see ranked match suggestions and refine them with the assistant.')
               : (he ? 'נרשמים או נכנסים, ממלאים את שאלון ההיכרות עד 100%, ואז רואים הצעות התאמה מדורגות ומדייקים אותן עם העוזר.' : 'Register or sign in, complete the questionnaire to 100%, and then you can see ranked match suggestions and refine them with the assistant.')}
@@ -49,21 +49,21 @@ export function SmartMatchClient({ locale }: { locale: string }) {
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             {pending ? (
               <Link href={`/${locale}/personal/questionnaire`}
-                className="h-12 px-8 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white font-bold text-base inline-flex items-center justify-center transition-colors">
+                className="h-12 px-8 rounded-lg bg-forest-500 hover:bg-forest-600 text-white font-bold text-base inline-flex items-center justify-center transition-colors">
                 {he ? 'לשאלון' : 'To the questionnaire'}
               </Link>
             ) : (
               <>
                 <Link href={`/${locale}/login`}
-                  className="h-12 px-8 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white font-bold text-base inline-flex items-center justify-center transition-colors">
+                  className="h-12 px-8 rounded-lg bg-forest-500 hover:bg-forest-600 text-white font-bold text-base inline-flex items-center justify-center transition-colors">
                   {he ? 'כניסה' : 'Sign in'}
                 </Link>
                 <Link href={`/${locale}/register/male`}
-                  className="h-12 px-8 rounded-lg bg-navy-800 hover:bg-navy-700 text-white font-bold text-base inline-flex items-center justify-center transition-colors">
+                  className="h-12 px-8 rounded-lg bg-forest-800 hover:bg-forest-700 text-white font-bold text-base inline-flex items-center justify-center transition-colors">
                   {he ? 'הרשמה למיועדים' : 'Register – men'}
                 </Link>
                 <Link href={`/${locale}/register/female`}
-                  className="h-12 px-8 rounded-lg bg-navy-800 hover:bg-navy-700 text-white font-bold text-base inline-flex items-center justify-center transition-colors">
+                  className="h-12 px-8 rounded-lg bg-forest-800 hover:bg-forest-700 text-white font-bold text-base inline-flex items-center justify-center transition-colors">
                   {he ? 'הרשמה למיועדות' : 'Register – women'}
                 </Link>
               </>
@@ -163,7 +163,7 @@ function SmartMatchView({ locale, me, gender }: { locale: string; me: AnyProfile
 
   return (
     <div className="max-w-6xl mx-auto px-4 pb-24">
-      <p className="mb-6 text-sm text-navy-500 text-center">
+      <p className="mb-6 text-sm text-forest-500 text-center">
         {isMale(me)
           ? (he ? `שלום ${me.firstName}, אלו הצעות של מיועדות` : `Hi ${me.firstName}, here are suggestions of women`)
           : (he ? `שלום ${me.firstName}, אלו הצעות של מיועדים` : `Hi ${me.firstName}, here are suggestions of men`)}
@@ -172,12 +172,12 @@ function SmartMatchView({ locale, me, gender }: { locale: string; me: AnyProfile
       {datesId && <DateIdeasModal id={datesId} he={he} onClose={() => setDatesId(null)} />}
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
         {/* ── Assistant ───────────────────────────────────────────── */}
-        <aside className="lg:col-span-2 lg:sticky lg:top-24 rounded-3xl bg-navy-800 text-sand overflow-hidden flex flex-col">
+        <aside className="lg:col-span-2 lg:sticky lg:top-24 rounded-3xl bg-forest-800 text-sand overflow-hidden flex flex-col">
           <div className="px-6 py-5 flex items-center gap-3 border-b border-white/10">
-            <span className="w-11 h-11 rounded-full bg-burgundy-500 flex items-center justify-center text-lg">✦</span>
+            <span className="w-11 h-11 rounded-full bg-ember-400 text-forest-900 flex items-center justify-center text-lg">✦</span>
             <div className="leading-tight">
               <p className="font-bold">{he ? 'העוזר החכם' : 'Smart assistant'}</p>
-              <p className="text-xs text-navy-200">
+              <p className="text-xs text-forest-200">
                 {he ? 'מדייק את ההצעות לפי מה שחשוב לך' : 'Fine-tunes suggestions to what matters to you'}
               </p>
             </div>
@@ -190,14 +190,14 @@ function SmartMatchView({ locale, me, gender }: { locale: string; me: AnyProfile
                 key={i}
                 className={`max-w-[88%] rounded-2xl px-4 py-2.5 ${
                   t.role === 'user'
-                    ? 'self-end rounded-se-sm bg-burgundy-500 text-white'
+                    ? 'self-end rounded-se-sm bg-ember-400 text-forest-900'
                     : 'self-start rounded-ss-sm bg-white/10'
                 }`}
               >
                 <p className="whitespace-pre-wrap">{t.text}</p>
                 {t.sources && t.sources.length > 0 && (
                   <ul className="mt-2 flex flex-col gap-1 text-xs">
-                    <li className="text-navy-200">{he ? 'מקורות ולקריאה נוספת:' : 'Sources and further reading:'}</li>
+                    <li className="text-forest-200">{he ? 'מקורות ולקריאה נוספת:' : 'Sources and further reading:'}</li>
                     {t.sources.map((src) => (
                       <li key={src.url + src.title}>
                         <a href={src.url} target="_blank" rel="noopener noreferrer" className="underline text-white/90 hover:text-white break-words">{src.title}</a>
@@ -207,7 +207,7 @@ function SmartMatchView({ locale, me, gender }: { locale: string; me: AnyProfile
                 )}
               </div>
             ))}
-            {busy && <div className="self-start text-xs text-navy-200 px-2">{he ? 'חושב...' : 'Thinking…'}</div>}
+            {busy && <div className="self-start text-xs text-forest-200 px-2">{he ? 'חושב...' : 'Thinking…'}</div>}
             <div ref={endRef} />
           </div>
 
@@ -249,12 +249,12 @@ function SmartMatchView({ locale, me, gender }: { locale: string; me: AnyProfile
               maxLength={500}
               placeholder={he ? (gender === 'female' ? 'כתבי מה לדייק...' : 'כתוב מה לדייק...') : 'Say what to refine…'}
               className="flex-1 h-12 rounded-full bg-white/10 border border-white/15 px-5 text-sm text-white
-                placeholder:text-navy-300 focus:outline-none focus:ring-2 focus:ring-burgundy-300"
+                placeholder:text-forest-300 focus:outline-none focus:ring-2 focus:ring-ember-400"
             />
             <button
               type="submit"
               disabled={busy || !input.trim()}
-              className="h-12 px-6 rounded-lg bg-burgundy-400 hover:bg-burgundy-300 text-white font-bold text-base disabled:opacity-50"
+              className="h-12 px-6 rounded-lg bg-ember-400 hover:bg-ember-300 text-forest-900 font-bold text-base disabled:opacity-50"
             >
               {he ? 'שליחה' : 'Send'}
             </button>
@@ -264,25 +264,25 @@ function SmartMatchView({ locale, me, gender }: { locale: string; me: AnyProfile
         {/* ── Summary: the suggestions themselves are in the personal area ── */}
         <section className="lg:col-span-3 flex flex-col gap-5">
           <div className="rounded-2xl bg-white p-8 flex flex-col gap-4">
-            <h2 className="text-2xl text-navy-800 font-bold">{he ? 'דיוק ההצעות' : 'Refine your suggestions'}</h2>
-            <p className="text-navy-600">
+            <h2 className="text-2xl text-forest-800 font-bold">{he ? 'דיוק ההצעות' : 'Refine your suggestions'}</h2>
+            <p className="text-forest-600">
               {he
                 ? 'כאן מדייקים. ההצעות עצמן נמצאות באזור האישי שלך, ושם תראו אותן אחרי הדיוק.'
                 : 'Refine here. The suggestions themselves are in your personal area, where you will see them after refining.'}
             </p>
-            {all === null && !loadError && <p className="text-sm text-navy-400">{he ? 'בודקים...' : 'Checking…'}</p>}
-            {loadError && <p className="text-sm text-navy-500">{he ? 'לא הצלחנו לטעון הצעות. נסו לרענן.' : 'We could not load suggestions. Please refresh.'}</p>}
+            {all === null && !loadError && <p className="text-sm text-forest-400">{he ? 'בודקים...' : 'Checking…'}</p>}
+            {loadError && <p className="text-sm text-forest-500">{he ? 'לא הצלחנו לטעון הצעות. נסו לרענן.' : 'We could not load suggestions. Please refresh.'}</p>}
             {all !== null && (
-              <p className="text-lg text-navy-800">
+              <p className="text-lg text-forest-800">
                 {he
                   ? `${shown.length} ${shown.length === 1 ? 'הצעה מתאימה' : 'הצעות מתאימות'}${filterText ? ' לסינון שלך' : ''}`
                   : `${shown.length} matching suggestion${shown.length === 1 ? '' : 's'}${filterText ? ' for your filter' : ''}`}
               </p>
             )}
             {list.some((p) => p.state === 'mutual') && (
-              <div className="rounded-2xl bg-navy-50 px-5 py-4 flex flex-col gap-3">
-                <p className="font-bold text-navy-800">{he ? 'מקומות לדייט' : 'Date places'}</p>
-                <p className="text-sm text-navy-600">
+              <div className="rounded-2xl bg-forest-50 px-5 py-4 flex flex-col gap-3">
+                <p className="font-bold text-forest-800">{he ? 'מקומות לדייט' : 'Date places'}</p>
+                <p className="text-sm text-forest-600">
                   {he
                     ? 'יש לך עניין הדדי. אפשר לראות מקומות קרובים לכל אחד מכם, ומקומות באמצע אם אתם גרים רחוק.'
                     : 'You have mutual interest. See places near each of you, and in the middle if you live far apart.'}
@@ -291,7 +291,7 @@ function SmartMatchView({ locale, me, gender }: { locale: string; me: AnyProfile
                   {list.filter((p) => p.state === 'mutual').map((p) => (
                     <button
                       key={p.id} type="button" onClick={() => setDatesId(p.id)}
-                      className="h-11 px-5 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-base font-bold"
+                      className="h-11 px-5 rounded-lg bg-forest-800 hover:bg-forest-700 text-white text-base font-bold"
                     >
                       {he ? `מקומות לדייט עם ${p.name || p.initial}` : `Date places with ${p.name || p.initial}`}
                     </button>
@@ -301,7 +301,7 @@ function SmartMatchView({ locale, me, gender }: { locale: string; me: AnyProfile
             )}
             <Link
               href={`/${locale}/personal#proposals`}
-              className="self-start h-12 px-8 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white font-bold text-base inline-flex items-center"
+              className="self-start h-12 px-8 rounded-lg bg-forest-500 hover:bg-forest-600 text-white font-bold text-base inline-flex items-center"
             >
               {he ? 'לצפייה בהצעות באזור האישי' : 'See the suggestions in my personal area'}
             </Link>

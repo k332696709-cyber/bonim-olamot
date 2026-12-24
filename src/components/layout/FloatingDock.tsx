@@ -28,14 +28,14 @@ export function FloatingDock({ locale }: { locale: string }) {
         href={`/${locale}/assistant`}
         aria-label={assistantLabel}
         title={assistantLabel}
-        className="pointer-events-auto group relative w-12 h-12 rounded-full text-white bg-burgundy-500 hover:bg-burgundy-600
+        className="pointer-events-auto group relative w-12 h-12 rounded-full text-forest-900 bg-ember-400 hover:bg-ember-300
           flex items-center justify-center transition-transform duration-200
-          hover:scale-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-navy-300"
+          hover:scale-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-ember-200"
       >
         {/* speech bubble with a sparkle = "smart" chat */}
         <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
           <path d="M12 3C6.9 3 2.8 6.6 2.8 11c0 2.3 1.1 4.4 2.9 5.8-.1 1.2-.6 2.4-1.5 3.4-.2.3 0 .8.4.8 1.9 0 3.5-.7 4.7-1.6.9.2 1.7.3 2.7.3 5.1 0 9.2-3.6 9.2-8S17.1 3 12 3z" />
-          <path className="text-burgundy-500 group-hover:text-burgundy-600" fill="currentColor" d="M12 6.8l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z" />
+          <path className="text-forest-500 group-hover:text-forest-600" fill="currentColor" d="M12 6.8l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z" />
         </svg>
       </Link>
     </div>

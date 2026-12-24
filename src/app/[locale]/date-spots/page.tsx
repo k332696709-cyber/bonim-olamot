@@ -30,17 +30,17 @@ export default async function DateSpotsPage({ params: { locale } }: { params: { 
           : 'Ideas for places for a first date: hotel lobbies, parks and quiet spots, by city and type'}
         chips={topCities}
       >
-        <div className="flex items-center justify-center gap-8 text-sm text-navy-200">
+        <div className="flex items-center justify-center gap-8 text-sm text-forest-200">
           <div className="flex flex-col items-center">
             <span className="text-2xl font-bold text-white">{spots.length}</span>
             <span>{isHe ? 'מקומות' : 'Spots'}</span>
           </div>
-          <div className="w-px h-8 bg-navy-600" />
+          <div className="w-px h-8 bg-forest-600" />
           <div className="flex flex-col items-center">
             <span className="text-2xl font-bold text-white">{regionCount}</span>
             <span>{isHe ? 'אזורים' : 'Regions'}</span>
           </div>
-          <div className="w-px h-8 bg-navy-600" />
+          <div className="w-px h-8 bg-forest-600" />
           <div className="flex flex-col items-center">
             <span className="text-2xl font-bold text-white">{categoryCount}</span>
             <span>{isHe ? 'קטגוריות' : 'Categories'}</span>
@@ -49,7 +49,7 @@ export default async function DateSpotsPage({ params: { locale } }: { params: { 
       </PageHero>
 
       {/* ── Tips strip ── */}
-      <div className="bg-burgundy-600 text-white px-4 py-3">
+      <div className="bg-forest-600 text-white px-4 py-3">
         <div className="max-w-4xl mx-auto flex items-center gap-3 flex-wrap justify-center text-sm">
           <span className="font-bold">{isHe ? 'טיפ:' : 'Tip:'}</span>
           <span>
@@ -61,7 +61,7 @@ export default async function DateSpotsPage({ params: { locale } }: { params: { 
       </div>
 
       {/* ── The list is a sample for now: say so ── */}
-      <div className="bg-white border-b border-navy-100 px-4 py-3 text-center text-sm text-navy-700">
+      <div className="bg-white border-b border-forest-100 px-4 py-3 text-center text-sm text-forest-700">
         <strong className="font-bold">{isHe ? 'רשימה לדוגמה. ' : 'Sample list. '}</strong>
         {isHe ? DATE_SPOTS_NOTICE_HE : DATE_SPOTS_NOTICE_EN}
       </div>
@@ -78,13 +78,13 @@ export default async function DateSpotsPage({ params: { locale } }: { params: { 
         </p>
         <a
           href="mailto:b.w008833@gmail.com?subject=הצעת מקום לדייט"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-navy-800 hover:bg-navy-700
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-forest-800 hover:bg-forest-700
             text-white text-sm font-semibold transition-colors"
         >
           {isHe ? 'שלח הצעה' : 'Suggest a spot'}
         </a>
         <div className="mt-6">
-          <Link href={`/${locale}`} className="text-xs text-gray-400 hover:text-navy-500 transition-colors">
+          <Link href={`/${locale}`} className="text-xs text-gray-400 hover:text-forest-500 transition-colors">
             {isHe ? '← חזרה לדף הבית' : '← Back to home'}
           </Link>
         </div>

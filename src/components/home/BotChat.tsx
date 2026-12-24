@@ -96,12 +96,12 @@ export function BotChat({ locale, onClose, fullPage = false }: { locale: string;
     }[a]
     return (
       <div className="flex items-center gap-3">
-        <span className="w-11 h-11 rounded-xl bg-burgundy-500 flex items-center justify-center text-[10px] font-bold shrink-0">
+        <span className="w-11 h-11 rounded-xl bg-forest-500 flex items-center justify-center text-[10px] font-bold shrink-0">
           {a.startsWith('form_') ? 'FORM' : ''}
         </span>
         <div className="leading-tight flex-1 min-w-0">
           <p className="font-semibold truncate">{map.title}</p>
-          <Link href={map.href} className="inline-block mt-1.5 rounded-md bg-white text-navy-800 text-xs font-bold px-4 py-1.5 hover:bg-navy-50 transition-colors">
+          <Link href={map.href} className="inline-block mt-1.5 rounded-md bg-white text-forest-800 text-xs font-bold px-4 py-1.5 hover:bg-forest-50 transition-colors">
             {map.cta} {he ? '←' : '→'}
           </Link>
         </div>
@@ -111,14 +111,14 @@ export function BotChat({ locale, onClose, fullPage = false }: { locale: string;
 
   return (
     <div className={`relative w-full mx-auto ${fullPage ? 'max-w-3xl' : 'max-w-sm'}`}>
-      <div className="rounded-3xl bg-sand text-navy-800 overflow-hidden">
-        <div className="bg-navy-700 text-white px-5 py-4 flex items-center gap-3">
-          <span className="w-10 h-10 rounded-full bg-burgundy-500 flex items-center justify-center font-bold text-sm">
+      <div className="rounded-3xl bg-sand text-forest-800 overflow-hidden">
+        <div className="bg-forest-700 text-white px-5 py-4 flex items-center gap-3">
+          <span className="w-10 h-10 rounded-full bg-forest-500 flex items-center justify-center font-bold text-sm">
             {he ? 'בע' : 'BO'}
           </span>
           <div className="leading-tight flex-1">
             <p className="font-bold text-sm">{he ? 'העוזר של בונים עולמות' : 'Bonim Olamot assistant'}</p>
-            <p className="text-xs text-navy-200 flex items-center gap-1.5">
+            <p className="text-xs text-forest-200 flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
               {typing ? (he ? 'מקליד...' : 'typing…') : he ? 'מחובר' : 'online now'}
             </p>
@@ -146,11 +146,11 @@ export function BotChat({ locale, onClose, fullPage = false }: { locale: string;
         >
           {msgs.map((m, i) =>
             m.action ? (
-              <div key={i} className="self-start max-w-[92%] rounded-2xl rounded-ss-sm bg-navy-800 text-white px-3 py-3">
+              <div key={i} className="self-start max-w-[92%] rounded-2xl rounded-ss-sm bg-forest-800 text-white px-3 py-3">
                 {card(m.action)}
               </div>
             ) : m.role === 'user' ? (
-              <div key={i} className="self-end max-w-[85%] rounded-2xl rounded-se-sm bg-burgundy-500 text-white px-4 py-2.5 break-words">
+              <div key={i} className="self-end max-w-[85%] rounded-2xl rounded-se-sm bg-forest-500 text-white px-4 py-2.5 break-words">
                 {m.text}
               </div>
             ) : (
@@ -162,7 +162,7 @@ export function BotChat({ locale, onClose, fullPage = false }: { locale: string;
           {typing && (
             <div className="self-start rounded-2xl rounded-ss-sm bg-white px-4 py-3 flex gap-1" aria-label={he ? 'מקליד' : 'typing'}>
               {[0, 150, 300].map((d) => (
-                <span key={d} className="w-1.5 h-1.5 rounded-full bg-navy-300 animate-bounce" style={{ animationDelay: `${d}ms` }} />
+                <span key={d} className="w-1.5 h-1.5 rounded-full bg-forest-300 animate-bounce" style={{ animationDelay: `${d}ms` }} />
               ))}
             </div>
           )}
@@ -174,7 +174,7 @@ export function BotChat({ locale, onClose, fullPage = false }: { locale: string;
               key={c}
               onClick={() => send(c)}
               disabled={busy}
-              className="rounded-md border border-navy-200 bg-white px-3 py-1.5 text-xs text-navy-700 hover:bg-navy-50 disabled:opacity-50 transition-colors"
+              className="rounded-md border border-forest-200 bg-white px-3 py-1.5 text-xs text-forest-700 hover:bg-forest-50 disabled:opacity-50 transition-colors"
             >
               {c}
             </button>
@@ -188,18 +188,18 @@ export function BotChat({ locale, onClose, fullPage = false }: { locale: string;
             maxLength={LIMIT}
             placeholder={he ? 'כתבו הודעה...' : 'Type a message…'}
             aria-label={he ? 'הודעה לעוזר' : 'Message to the assistant'}
-            className="flex-1 min-w-0 h-11 rounded-full bg-white border border-navy-100 px-4 text-sm text-navy-800
-              placeholder:text-navy-300 focus:outline-none focus:ring-2 focus:ring-navy-400"
+            className="flex-1 min-w-0 h-11 rounded-full bg-white border border-forest-100 px-4 text-sm text-forest-800
+              placeholder:text-forest-300 focus:outline-none focus:ring-2 focus:ring-forest-400"
           />
           <button
             type="submit"
             disabled={busy || !input.trim()}
-            className="h-11 px-5 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white font-bold text-base disabled:opacity-50 transition-colors"
+            className="h-11 px-5 rounded-lg bg-forest-500 hover:bg-forest-600 text-white font-bold text-base disabled:opacity-50 transition-colors"
           >
             {he ? 'שליחה' : 'Send'}
           </button>
         </form>
-        <p className="px-4 pb-3 text-[11px] text-navy-400">{he ? 'העוזר מבוסס בינה מלאכותית, וייתכנו טעויות.' : 'The assistant is AI-based and may make mistakes.'}</p>
+        <p className="px-4 pb-3 text-[11px] text-forest-400">{he ? 'העוזר מבוסס בינה מלאכותית, וייתכנו טעויות.' : 'The assistant is AI-based and may make mistakes.'}</p>
       </div>
     </div>
   )

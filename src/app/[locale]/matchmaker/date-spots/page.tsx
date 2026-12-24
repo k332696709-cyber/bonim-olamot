@@ -192,15 +192,15 @@ export default function DateSpotsAdminPage({ params: { locale } }: { params: { l
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-4" dir={he ? 'rtl' : 'ltr'}>
         <div className="rounded-3xl bg-white p-10 text-center max-w-md">
-          <h1 className="text-xl font-bold text-navy-800 mb-2">{he ? 'ניהול מקומות לדייט למנהל המערכת בלבד' : 'Date spots are for the system administrator only'}</h1>
-          <Link href={`/${locale}/matchmaker`} className="text-sm text-navy-500 underline">{he ? 'חזרה ללוח הבקרה' : 'Back to dashboard'}</Link>
+          <h1 className="text-xl font-bold text-forest-800 mb-2">{he ? 'ניהול מקומות לדייט למנהל המערכת בלבד' : 'Date spots are for the system administrator only'}</h1>
+          <Link href={`/${locale}/matchmaker`} className="text-sm text-forest-500 underline">{he ? 'חזרה ללוח הבקרה' : 'Back to dashboard'}</Link>
         </div>
       </div>
     )
   }
 
-  const input = 'w-full rounded-2xl border border-navy-100 bg-white px-4 py-3 text-[15px] text-navy-800 focus:outline-none focus:ring-2 focus:ring-navy-400'
-  const label = 'text-sm font-semibold text-navy-800'
+  const input = 'w-full rounded-2xl border border-forest-100 bg-white px-4 py-3 text-[15px] text-forest-800 focus:outline-none focus:ring-2 focus:ring-forest-400'
+  const label = 'text-sm font-semibold text-forest-800'
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setDraft((d) => ({ ...d, [k]: v }))
   const filters: [Filter, string][] = [
     ['all', he ? 'הכל' : 'All'],
@@ -214,15 +214,15 @@ export default function DateSpotsAdminPage({ params: { locale } }: { params: { l
       {dialog}
       <header className="hero-dark text-white pt-6 pb-4">
         <div className="max-w-5xl mx-auto px-6 py-10">
-          <Link href={`/${locale}/matchmaker`} className="text-sm text-navy-100 hover:text-white">{he ? '← לוח הבקרה' : '← Dashboard'}</Link>
+          <Link href={`/${locale}/matchmaker`} className="text-sm text-forest-100 hover:text-white">{he ? '← לוח הבקרה' : '← Dashboard'}</Link>
           <h1 className="text-3xl sm:text-4xl font-bold text-white mt-3">{he ? 'ניהול מקומות לדייט' : 'Manage date spots'}</h1>
-          <p className="text-sm text-navy-100 mt-2">
+          <p className="text-sm text-forest-100 mt-2">
             {he
               ? 'הוספה, עריכה, הסתרה ומחיקה של מקומות. מקום שסומן "שותף" מופיע ראשון עם תג, ואפשר להגדיר עד איזה תאריך.'
               : 'Add, edit, hide and delete spots. A spot marked "Partner" shows first with a badge, optionally until a date.'}
           </p>
           <div className="flex flex-wrap gap-3 mt-6">
-            <button onClick={startNew} className="h-11 px-6 rounded-lg bg-burgundy-400 hover:bg-burgundy-300 text-white text-base font-bold">
+            <button onClick={startNew} className="h-11 px-6 rounded-lg bg-forest-500 hover:bg-forest-600 text-white text-base font-bold">
               + {he ? 'הוספת מקום' : 'Add a spot'}
             </button>
             <Link href={`/${locale}/date-spots`} className="h-11 px-6 rounded-lg border border-white/30 text-white hover:bg-white/10 text-base font-bold inline-flex items-center shadow-sm">
@@ -238,7 +238,7 @@ export default function DateSpotsAdminPage({ params: { locale } }: { params: { l
 
         {editing && (
           <form onSubmit={save} className="rounded-2xl bg-white p-6 sm:p-8 flex flex-col gap-5">
-            <h2 className="text-xl font-bold text-navy-800">{editing === 'new' ? (he ? 'מקום חדש' : 'New spot') : he ? 'עריכת מקום' : 'Edit spot'}</h2>
+            <h2 className="text-xl font-bold text-forest-800">{editing === 'new' ? (he ? 'מקום חדש' : 'New spot') : he ? 'עריכת מקום' : 'Edit spot'}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div className="flex flex-col gap-1.5"><label className={label}>{he ? 'שם המקום *' : 'Name *'}</label>
                 <input className={input} value={draft.name} maxLength={120} onChange={(e) => set('name', e.target.value)} /></div>
@@ -280,7 +280,7 @@ export default function DateSpotsAdminPage({ params: { locale } }: { params: { l
                 <div className="flex items-center gap-2">
                   <input className={input} dir="ltr" inputMode="numeric" placeholder={he ? 'מ-' : 'from'} value={draft.price_min} maxLength={4}
                     onChange={(e) => set('price_min', e.target.value.replace(/[^0-9]/g, ''))} />
-                  <span className="text-navy-400">–</span>
+                  <span className="text-forest-400">–</span>
                   <input className={input} dir="ltr" inputMode="numeric" placeholder={he ? 'עד' : 'to'} value={draft.price_max} maxLength={4}
                     onChange={(e) => set('price_max', e.target.value.replace(/[^0-9]/g, ''))} />
                 </div></div>
@@ -290,10 +290,10 @@ export default function DateSpotsAdminPage({ params: { locale } }: { params: { l
               <label className={label}>{he ? 'מתאים ל' : 'Suits'}</label>
               <div className="flex flex-wrap gap-4">
                 {DATE_STAGES.map((d) => (
-                  <label key={d} className="flex items-center gap-2 text-sm text-navy-800 cursor-pointer">
+                  <label key={d} className="flex items-center gap-2 text-sm text-forest-800 cursor-pointer">
                     <input
                       type="checkbox"
-                      className="w-5 h-5 accent-burgundy-500"
+                      className="w-5 h-5 accent-forest-500"
                       checked={draft.suitable_dates.includes(d)}
                       onChange={(e) => set('suitable_dates', e.target.checked ? [...draft.suitable_dates, d] : draft.suitable_dates.filter((x) => x !== d))}
                     />
@@ -304,12 +304,12 @@ export default function DateSpotsAdminPage({ params: { locale } }: { params: { l
             </div>
 
             <div className="rounded-2xl bg-[#f6f6f6] p-5 flex flex-col gap-4">
-              <label className="flex items-center gap-3 text-sm font-semibold text-navy-800 cursor-pointer">
-                <input type="checkbox" className="w-5 h-5 accent-burgundy-500" checked={draft.is_published} onChange={(e) => set('is_published', e.target.checked)} />
+              <label className="flex items-center gap-3 text-sm font-semibold text-forest-800 cursor-pointer">
+                <input type="checkbox" className="w-5 h-5 accent-forest-500" checked={draft.is_published} onChange={(e) => set('is_published', e.target.checked)} />
                 {he ? 'מוצג באתר' : 'Visible on the site'}
               </label>
-              <label className="flex items-center gap-3 text-sm font-semibold text-navy-800 cursor-pointer">
-                <input type="checkbox" className="w-5 h-5 accent-burgundy-500" checked={draft.is_sponsored} onChange={(e) => set('is_sponsored', e.target.checked)} />
+              <label className="flex items-center gap-3 text-sm font-semibold text-forest-800 cursor-pointer">
+                <input type="checkbox" className="w-5 h-5 accent-forest-500" checked={draft.is_sponsored} onChange={(e) => set('is_sponsored', e.target.checked)} />
                 {he ? 'שותף (בתשלום): מופיע ראשון עם תג "שותף"' : 'Partner (paid): shown first with a "Partner" badge'}
               </label>
               {draft.is_sponsored && (
@@ -325,10 +325,10 @@ export default function DateSpotsAdminPage({ params: { locale } }: { params: { l
             </div>
 
             <div className="flex gap-3">
-              <button type="submit" disabled={saving} className="h-12 px-8 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-base font-bold">
+              <button type="submit" disabled={saving} className="h-12 px-8 rounded-lg bg-forest-500 hover:bg-forest-600 disabled:opacity-60 text-white text-base font-bold">
                 {saving ? (he ? 'שומר...' : 'Saving…') : he ? 'שמירה' : 'Save'}
               </button>
-              <button type="button" onClick={() => setEditing(null)} className="h-12 px-6 rounded-lg border border-navy-200 text-navy-700 hover:bg-navy-50 text-base font-bold shadow-sm">
+              <button type="button" onClick={() => setEditing(null)} className="h-12 px-6 rounded-lg border border-forest-200 text-forest-700 hover:bg-forest-50 text-base font-bold shadow-sm">
                 {he ? 'ביטול' : 'Cancel'}
               </button>
             </div>
@@ -338,17 +338,17 @@ export default function DateSpotsAdminPage({ params: { locale } }: { params: { l
         <div className="flex flex-wrap items-center gap-3">
           <input
             value={query} onChange={(e) => setQuery(e.target.value)} placeholder={he ? 'חיפוש לפי שם, עיר או תיאור' : 'Search by name, city or description'}
-            className="flex-1 min-w-[220px] h-11 rounded-full border border-navy-100 bg-white px-5 text-sm focus:outline-none focus:ring-2 focus:ring-navy-400"
+            className="flex-1 min-w-[220px] h-11 rounded-full border border-forest-100 bg-white px-5 text-sm focus:outline-none focus:ring-2 focus:ring-forest-400"
           />
           <div className="flex gap-2 flex-wrap">
             {filters.map(([k, t]) => (
               <button key={k} onClick={() => setFilter(k)}
-                className={`h-10 px-5 rounded-lg text-base font-bold transition-colors ${filter === k ? 'bg-navy-800 text-white' : 'bg-white text-navy-700 hover:bg-navy-50'}`}>
+                className={`h-10 px-5 rounded-lg text-base font-bold transition-colors ${filter === k ? 'bg-forest-800 text-white' : 'bg-white text-forest-700 hover:bg-forest-50'}`}>
                 {t}
               </button>
             ))}
           </div>
-          <span className="text-sm text-navy-400">{he ? `${shown.length} מקומות` : `${shown.length} spots`}</span>
+          <span className="text-sm text-forest-400">{he ? `${shown.length} מקומות` : `${shown.length} spots`}</span>
         </div>
 
         {loading && <p className="text-center text-gray-400 py-10">{he ? 'טוען...' : 'Loading…'}</p>}
@@ -363,18 +363,18 @@ export default function DateSpotsAdminPage({ params: { locale } }: { params: { l
               <article key={r.id} className={`rounded-2xl bg-white p-5 flex flex-col sm:flex-row sm:items-center gap-4 ${r.is_published ? '' : 'opacity-70'}`}>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="font-bold text-navy-800">{r.name}</h3>
-                    {isActivePartner(r) && <span className="text-[10px] font-bold bg-burgundy-500 text-white rounded-md px-2.5 py-0.5">{he ? 'שותף' : 'Partner'}{r.sponsor_until ? ` · ${r.sponsor_until}` : ''}</span>}
-                    {!r.is_published && <span className="text-[10px] font-bold bg-navy-100 text-navy-600 rounded-md px-2.5 py-0.5">{he ? 'מוסתר' : 'Hidden'}</span>}
+                    <h3 className="font-bold text-forest-800">{r.name}</h3>
+                    {isActivePartner(r) && <span className="text-[10px] font-bold bg-forest-500 text-white rounded-md px-2.5 py-0.5">{he ? 'שותף' : 'Partner'}{r.sponsor_until ? ` · ${r.sponsor_until}` : ''}</span>}
+                    {!r.is_published && <span className="text-[10px] font-bold bg-forest-100 text-forest-600 rounded-md px-2.5 py-0.5">{he ? 'מוסתר' : 'Hidden'}</span>}
                     {r.is_sponsored && !isActivePartner(r) && <span className="text-[10px] font-bold bg-orange-100 text-orange-700 rounded-md px-2.5 py-0.5">{he ? 'השותפות פגה' : 'Partnership expired'}</span>}
                   </div>
-                  <p className="text-xs text-navy-400 mt-1">{r.city} · {he ? REGION_LABELS[r.region]?.he ?? r.region : REGION_LABELS[r.region]?.en ?? r.region} · {he ? cat.he : cat.en}</p>
-                  {r.admin_notes && <p className="text-xs text-navy-500 mt-1.5 bg-[#f6f6f6] rounded-xl px-3 py-1.5">{r.admin_notes}</p>}
+                  <p className="text-xs text-forest-400 mt-1">{r.city} · {he ? REGION_LABELS[r.region]?.he ?? r.region : REGION_LABELS[r.region]?.en ?? r.region} · {he ? cat.he : cat.en}</p>
+                  {r.admin_notes && <p className="text-xs text-forest-500 mt-1.5 bg-[#f6f6f6] rounded-xl px-3 py-1.5">{r.admin_notes}</p>}
                 </div>
                 <div className="flex gap-2 flex-wrap">
-                  <button onClick={() => startEdit(r)} className="h-9 px-4 rounded-lg border border-navy-200 text-xs font-bold text-navy-700 hover:bg-navy-50 shadow-sm">{he ? 'עריכה' : 'Edit'}</button>
+                  <button onClick={() => startEdit(r)} className="h-9 px-4 rounded-lg border border-forest-200 text-xs font-bold text-forest-700 hover:bg-forest-50 shadow-sm">{he ? 'עריכה' : 'Edit'}</button>
                   <button disabled={busyId === r.id} onClick={() => patchRow(r, { is_published: !r.is_published }, r.is_published ? (he ? 'המקום הוסתר.' : 'Spot hidden.') : he ? 'המקום מוצג באתר.' : 'Spot is visible.')}
-                    className="h-9 px-4 rounded-lg border border-navy-200 text-xs font-bold text-navy-700 hover:bg-navy-50 disabled:opacity-60 shadow-sm">
+                    className="h-9 px-4 rounded-lg border border-forest-200 text-xs font-bold text-forest-700 hover:bg-forest-50 disabled:opacity-60 shadow-sm">
                     {r.is_published ? (he ? 'הסתרה' : 'Hide') : he ? 'פרסום' : 'Publish'}
                   </button>
                   <button disabled={busyId === r.id} onClick={() => remove(r)} className="h-9 px-4 rounded-lg border border-burgundy-200 text-xs font-bold text-burgundy-600 hover:bg-burgundy-50 disabled:opacity-60 shadow-sm">{he ? 'מחיקה' : 'Delete'}</button>

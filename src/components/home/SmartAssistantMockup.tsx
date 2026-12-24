@@ -36,11 +36,11 @@ export function SmartAssistantMockup({ locale }: { locale: string }) {
   return (
     <div ref={ref} className="relative max-w-xl mx-auto w-full" aria-hidden="true">
       <div className="relative rounded-3xl bg-white overflow-hidden">
-        <div className="flex items-center gap-3 px-6 py-4 bg-navy-900 text-white">
-          <span className="w-10 h-10 rounded-full bg-burgundy-400 flex items-center justify-center text-lg">✦</span>
+        <div className="flex items-center gap-3 px-6 py-4 bg-forest-900 text-white">
+          <span className="w-10 h-10 rounded-full bg-ember-400 text-forest-900 flex items-center justify-center text-lg">✦</span>
           <div className="flex-1">
             <p className="font-bold leading-tight">{he ? 'העוזר החכם' : 'Smart assistant'}</p>
-            <p className="text-xs text-navy-200 flex items-center gap-1.5">
+            <p className="text-xs text-forest-200 flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
               {he ? 'מחובר' : 'Online'}
             </p>
@@ -56,7 +56,7 @@ export function SmartAssistantMockup({ locale }: { locale: string }) {
           {step === 2 && (
             <div className="self-end flex gap-1.5 rounded-2xl bg-white px-4 py-3">
               {[0, 1, 2].map((i) => (
-                <span key={i} className="w-2 h-2 rounded-full bg-navy-300 animate-bounce" style={{ animationDelay: `${i * 150}ms` }} />
+                <span key={i} className="w-2 h-2 rounded-full bg-forest-300 animate-bounce" style={{ animationDelay: `${i * 150}ms` }} />
               ))}
             </div>
           )}
@@ -76,8 +76,8 @@ export function SmartAssistantMockup({ locale }: { locale: string }) {
                   transform: step >= 4 ? 'translateY(0)' : 'translateY(14px)',
                 }}
               >
-                <span className="w-11 h-11 rounded-full bg-navy-800 text-white font-bold flex items-center justify-center">{m.n}</span>
-                <span className="flex-1 text-sm text-navy-700">{m.text}</span>
+                <span className="w-11 h-11 rounded-full bg-forest-800 text-white font-bold flex items-center justify-center">{m.n}</span>
+                <span className="flex-1 text-sm text-forest-700">{m.text}</span>
               </div>
             ))}
           </div>
@@ -91,7 +91,7 @@ function Bubble({ show, mine, children }: { show: boolean; mine?: boolean; child
   return (
     <div
       className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed transition-all duration-500 ${
-        mine ? 'self-end bg-navy-800 text-white' : 'self-start bg-white text-navy-800'
+        mine ? 'self-end bg-forest-800 text-white' : 'self-start bg-white text-forest-800'
       }`}
       style={{ opacity: show ? 1 : 0, transform: show ? 'translateY(0)' : 'translateY(10px)', display: show ? 'block' : 'none' }}
     >

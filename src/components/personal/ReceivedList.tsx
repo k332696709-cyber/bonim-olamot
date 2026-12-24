@@ -42,10 +42,10 @@ async function authed(path: string, init: RequestInit = {}) {
 
 function MatchmakerInfo({ m, title }: { m: MatchmakerCard; title: string }) {
   return (
-    <div className="rounded-2xl bg-navy-50 px-5 py-4 flex flex-col gap-1.5">
-      <p className="text-xs font-semibold text-navy-400">{title}</p>
-      <p className="font-bold text-navy-800">{m.name}</p>
-      <div className="flex flex-wrap gap-x-4 gap-y-0.5 text-sm text-navy-600">
+    <div className="rounded-2xl bg-forest-50 px-5 py-4 flex flex-col gap-1.5">
+      <p className="text-xs font-semibold text-forest-400">{title}</p>
+      <p className="font-bold text-forest-800">{m.name}</p>
+      <div className="flex flex-wrap gap-x-4 gap-y-0.5 text-sm text-forest-600">
         {m.yearsExperience !== null && <span>{m.yearsExperience} שנות ניסיון</span>}
         {m.matchesClosed !== null && m.matchesClosed > 0 && <span>{m.matchesClosed} שידוכים שנסגרו</span>}
         {m.city && <span>{m.city}</span>}
@@ -53,10 +53,10 @@ function MatchmakerInfo({ m, title }: { m: MatchmakerCard; title: string }) {
       </div>
       {m.specialties.length > 0 && (
         <div className="flex flex-wrap gap-1.5 pt-1">
-          {m.specialties.map((s) => <span key={s} className="rounded-md bg-white text-navy-600 text-xs px-3 py-1">{s}</span>)}
+          {m.specialties.map((s) => <span key={s} className="rounded-md bg-white text-forest-600 text-xs px-3 py-1">{s}</span>)}
         </div>
       )}
-      {m.biography && <p className="text-sm text-navy-600 pt-1 whitespace-pre-wrap">{m.biography}</p>}
+      {m.biography && <p className="text-sm text-forest-600 pt-1 whitespace-pre-wrap">{m.biography}</p>}
     </div>
   )
 }
@@ -118,8 +118,8 @@ export function ReceivedList({ locale, onUnreadChange }: { locale: string; onUnr
       {openId && <ProposalDetailModal id={openId} he={he} onClose={() => setOpenId(null)} />}
       {datesId && <DateIdeasModal id={datesId} he={he} onClose={() => setDatesId(null)} />}
 
-      <div className="rounded-3xl bg-navy-800 text-white px-6 py-6 sm:px-8">
-        <p className="text-sm font-semibold text-burgundy-300 mb-1">{he ? 'ההצעות שקיבלתי' : 'PROPOSALS I RECEIVED'}</p>
+      <div className="rounded-3xl bg-forest-800 text-white px-6 py-6 sm:px-8">
+        <p className="text-sm font-semibold text-ember-400 mb-1">{he ? 'ההצעות שקיבלתי' : 'PROPOSALS I RECEIVED'}</p>
         <h2 className="text-2xl font-bold">
           {list === null && !error
             ? (he ? 'טוענים...' : 'Loading…')
@@ -127,14 +127,14 @@ export function ReceivedList({ locale, onUnreadChange }: { locale: string; onUnr
               ? (he ? 'עדיין לא קיבלת הצעות משדכן' : 'No proposals from a matchmaker yet')
               : he ? `${list.length} ${list.length === 1 ? 'הצעה' : 'הצעות'} משדכן או משדכנית` : `${list.length} from a matchmaker`}
         </h2>
-        <p className="text-sm text-navy-100 mt-1">
+        <p className="text-sm text-forest-100 mt-1">
           {he ? 'כאן מופיעות הצעות ששדכן או שדכנית פתחו עבורך, עם פרטי השדכן או השדכנית המטפלים ועדכוני דמי שידוך.' : 'Proposals a matchmaker opened for you, with the matchmaker’s details and fee updates.'}
         </p>
       </div>
 
-      {error && <div className="rounded-2xl bg-white p-8 text-center text-navy-500">{he ? 'לא הצלחנו לטעון. נסו לרענן.' : 'Could not load. Please refresh.'}</div>}
+      {error && <div className="rounded-2xl bg-white p-8 text-center text-forest-500">{he ? 'לא הצלחנו לטעון. נסו לרענן.' : 'Could not load. Please refresh.'}</div>}
       {list && list.length === 0 && (
-        <div className="rounded-2xl bg-white p-8 text-center text-navy-500">
+        <div className="rounded-2xl bg-white p-8 text-center text-forest-500">
           {he ? 'כשתעניין אותך הצעה בהתאמות, שדכן או שדכנית יכולים לפתוח אותה והיא תופיע כאן.' : 'When you are interested in a match, a matchmaker can open it and it will appear here.'}
         </div>
       )}
@@ -143,29 +143,29 @@ export function ReceivedList({ locale, onUnreadChange }: { locale: string; onUnr
         <article key={r.matchId} className="rounded-2xl bg-white p-6 flex flex-col gap-4">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-lg font-bold text-navy-800">
+              <p className="text-lg font-bold text-forest-800">
                 {r.other.name} · {he ? `${r.other.gender === 'female' ? 'בת' : 'בן'} ${r.other.age ?? ''}` : `Age ${r.other.age ?? ''}`}
                 <VipBadge level={r.other.package} he={he} className="ms-2" />
               </p>
-              <p className="text-sm text-navy-500">{r.other.city} · {r.other.community}</p>
-              <p className="text-sm text-navy-500">{r.other.occupation}</p>
+              <p className="text-sm text-forest-500">{r.other.city} · {r.other.community}</p>
+              <p className="text-sm text-forest-500">{r.other.occupation}</p>
             </div>
-            <span className="rounded-md bg-burgundy-500 text-white text-xs font-bold px-3 py-1.5 shrink-0">{STAGE_HE[r.stage] ?? r.stage}</span>
+            <span className="rounded-md bg-forest-500 text-white text-xs font-bold px-3 py-1.5 shrink-0">{STAGE_HE[r.stage] ?? r.stage}</span>
           </div>
 
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => setOpenId(r.other.id)} className="h-11 px-6 rounded-lg border border-navy-200 text-navy-700 hover:bg-navy-50 text-base font-bold shadow-sm">
+            <button type="button" onClick={() => setOpenId(r.other.id)} className="h-11 px-6 rounded-lg border border-forest-200 text-forest-700 hover:bg-forest-50 text-base font-bold shadow-sm">
               {he ? 'לכרטיס המלא ולתמונות' : 'Full card and photos'}
             </button>
             {r.mutual && (
-              <button type="button" onClick={() => setDatesId(r.other.id)} className="h-11 px-6 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-base font-bold">
+              <button type="button" onClick={() => setDatesId(r.other.id)} className="h-11 px-6 rounded-lg bg-forest-800 hover:bg-forest-700 text-white text-base font-bold">
                 {he ? 'מקומות לדייט' : 'Date places'}
               </button>
             )}
           </div>
 
           {!r.matchmaker && (
-            <p className="rounded-2xl bg-sand text-navy-600 text-sm px-4 py-3">
+            <p className="rounded-2xl bg-sand text-forest-600 text-sm px-4 py-3">
               {he ? 'יש עניין הדדי! שדכן או שדכנית יצטרפו בקרוב לטפל בהצעה, והפרטים שלהם יופיעו כאן.' : 'Mutual interest! A matchmaker will join soon, and their details will appear here.'}
             </p>
           )}
@@ -173,13 +173,13 @@ export function ReceivedList({ locale, onUnreadChange }: { locale: string; onUnr
           {r.coMatchmaker && <MatchmakerInfo m={r.coMatchmaker} title={he ? 'שותף או שותפה שעובדים איתם' : 'Working together with'} />}
 
           {r.fee && (
-            <div className="rounded-2xl border border-burgundy-200 bg-burgundy-50/40 px-5 py-4 flex flex-col gap-2">
-              <p className="text-xs font-semibold text-burgundy-600">{he ? 'דמי שידוך להצעה הזאת' : 'Matchmaking fee for this proposal'}</p>
-              <p className="text-2xl font-bold text-navy-800" dir="ltr">{Number(r.fee.amount).toLocaleString('he-IL')} {'ש"ח'}</p>
-              <p className="text-sm text-navy-700">
+            <div className="rounded-2xl border border-forest-200 bg-forest-50/40 px-5 py-4 flex flex-col gap-2">
+              <p className="text-xs font-semibold text-forest-600">{he ? 'דמי שידוך להצעה הזאת' : 'Matchmaking fee for this proposal'}</p>
+              <p className="text-2xl font-bold text-forest-800" dir="ltr">{Number(r.fee.amount).toLocaleString('he-IL')} {'ש"ח'}</p>
+              <p className="text-sm text-forest-700">
                 {he ? 'השדכן או השדכנית מצא עבורך שידוך שנראה מתאים, נשלח אליך סכום שצריך לאשר על מנת להתקדם עד לסגירת הווארט בעז"ה.' : 'The matchmaker found a match that looks suitable. An amount is sent for you to confirm, in order to move forward until the engagement, God willing.'}
               </p>
-              <p className="text-xs text-navy-500">
+              <p className="text-xs text-forest-500">
                 {he ? 'הסכום הוא רק לאישור בתחילת הדרך, התשלום - עד שבוע לאחר סגירת ווארט/אירוסין.' : 'The amount is only for confirmation at the start. Payment is due within a week after the engagement.'}
               </p>
               {r.fee.acknowledged ? (
@@ -187,7 +187,7 @@ export function ReceivedList({ locale, onUnreadChange }: { locale: string; onUnr
               ) : (
                 <button
                   type="button" disabled={busy === r.matchId} onClick={() => acknowledge(r.matchId)}
-                  className="self-start h-11 px-6 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-base font-bold"
+                  className="self-start h-11 px-6 rounded-lg bg-forest-500 hover:bg-forest-600 disabled:opacity-60 text-white text-base font-bold"
                 >
                   {he ? pick(vg, 'מאשר את הסכום', 'מאשרת את הסכום') : 'I confirm the amount'}
                 </button>

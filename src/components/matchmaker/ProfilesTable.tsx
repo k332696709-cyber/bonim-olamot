@@ -239,11 +239,11 @@ export function ProfilesTable({ profiles, gender, locale = 'he', activeIds }: Pr
     <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white">
       <table className="w-full border-collapse text-sm" dir={locale === 'he' ? 'rtl' : 'ltr'}>
         <thead>
-          <tr className="bg-navy-700">
+          <tr className="bg-forest-700">
             {cols.map((col) => (
               <th
                 key={col}
-                className="px-4 py-3.5 text-start text-xs font-bold text-navy-100 uppercase tracking-wide whitespace-nowrap first:rounded-ts-2xl last:rounded-te-2xl"
+                className="px-4 py-3.5 text-start text-xs font-bold text-forest-100 uppercase tracking-wide whitespace-nowrap first:rounded-ts-2xl last:rounded-te-2xl"
               >
                 {col}
               </th>
@@ -279,12 +279,12 @@ export function ProfilesTable({ profiles, gender, locale = 'he', activeIds }: Pr
                   tabIndex={0}
                   role="link"
                   className={cn(
-                    'border-b border-gray-100 transition-colors duration-100 cursor-pointer focus:outline-none focus-visible:bg-navy-50',
+                    'border-b border-gray-100 transition-colors duration-100 cursor-pointer focus:outline-none focus-visible:bg-forest-50',
                     lockedByOther
                       ? 'bg-red-50/30 hover:bg-red-50/50'
                       : isEven
-                        ? 'bg-white hover:bg-navy-50/30'
-                        : 'bg-sand/50 hover:bg-navy-50/30',
+                        ? 'bg-white hover:bg-forest-50/30'
+                        : 'bg-sand/50 hover:bg-forest-50/30',
                   )}
                 >
                   {/* Name */}
@@ -292,7 +292,7 @@ export function ProfilesTable({ profiles, gender, locale = 'he', activeIds }: Pr
                     <Link
                       href={`/${locale}/matchmaker/profiles/${profile.id}`}
                       onClick={(e) => e.stopPropagation()}
-                      className="text-[15px] font-bold text-navy-700 hover:text-navy-500 transition-colors"
+                      className="text-[15px] font-bold text-forest-700 hover:text-forest-500 transition-colors"
                     >
                       {profile.firstName}
                       <span className="text-gray-400 font-normal ms-1 text-xs">
@@ -335,7 +335,7 @@ export function ProfilesTable({ profiles, gender, locale = 'he', activeIds }: Pr
                   <td className="px-4 py-3.5 whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
                     {activeIds?.has(profile.id) ? (
                       /* In a match: nobody can start work or lock */
-                      <span className="inline-flex items-center rounded-md bg-burgundy-50 text-burgundy-600 text-xs font-semibold px-3 py-1">
+                      <span className="inline-flex items-center rounded-md bg-forest-50 text-forest-600 text-xs font-semibold px-3 py-1">
                         {gender === 'female' ? 'באמצע שידוך' : 'באמצע שידוך'}
                       </span>
                     ) : lockedByOther ? (
@@ -383,8 +383,8 @@ export function ProfilesTable({ profiles, gender, locale = 'he', activeIds }: Pr
                         href={`/${locale}/matchmaker/profiles/${profile.id}`}
                         className={cn(
                           'inline-flex items-center gap-1 text-xs font-semibold',
-                          'px-3 py-2 rounded-lg bg-navy-700 text-white',
-                          'hover:bg-navy-600 transition-colors whitespace-nowrap',
+                          'px-3 py-2 rounded-lg bg-forest-700 text-white',
+                          'hover:bg-forest-600 transition-colors whitespace-nowrap',
                         )}
                       >
                         <IconEye />
@@ -400,7 +400,7 @@ export function ProfilesTable({ profiles, gender, locale = 'he', activeIds }: Pr
                         onClick={() => handleExport(profile.id)}
                         className={cn(
                           'text-xs gap-1 whitespace-nowrap',
-                          'border-burgundy-200 text-burgundy-600 hover:bg-burgundy-50',
+                          'border-forest-200 text-forest-600 hover:bg-forest-50',
                         )}
                       >
                         {!rs.exporting && <IconPdf />}
@@ -415,8 +415,8 @@ export function ProfilesTable({ profiles, gender, locale = 'he', activeIds }: Pr
                           'inline-flex items-center gap-1 text-xs font-medium',
                           'px-2.5 py-1.5 rounded-lg border transition-all whitespace-nowrap',
                           rs.notesOpen
-                            ? 'bg-navy-600 text-white border-navy-600'
-                            : 'text-navy-500 border-navy-200 hover:bg-navy-50',
+                            ? 'bg-forest-600 text-white border-forest-600'
+                            : 'text-forest-500 border-forest-200 hover:bg-forest-50',
                         )}
                       >
                         <IconNotes />
@@ -424,7 +424,7 @@ export function ProfilesTable({ profiles, gender, locale = 'he', activeIds }: Pr
                         {rs.notes.length > 0 && (
                           <span className={cn(
                             'w-4 h-4 rounded-full text-[10px] flex items-center justify-center font-bold',
-                            rs.notesOpen ? 'bg-white/20 text-white' : 'bg-navy-100 text-navy-600',
+                            rs.notesOpen ? 'bg-white/20 text-white' : 'bg-forest-100 text-forest-600',
                           )}>
                             {rs.notes.length}
                           </span>
@@ -439,7 +439,7 @@ export function ProfilesTable({ profiles, gender, locale = 'he', activeIds }: Pr
 
                 {/* ── Expandable notes row ── */}
                 {rs.notesOpen && (
-                  <tr className="bg-navy-50/40 border-b border-navy-100">
+                  <tr className="bg-forest-50/40 border-b border-forest-100">
                     <td colSpan={8} className="px-6 py-5">
                       <div className="max-w-2xl">
                         {lockedByOther && (
@@ -454,10 +454,10 @@ export function ProfilesTable({ profiles, gender, locale = 'he', activeIds }: Pr
                           </div>
                         )}
                         <div className="flex items-center gap-2 mb-3">
-                          <div className="w-1 h-5 bg-navy-400 rounded-full" />
-                          <h4 className="text-sm font-bold text-navy-700">
+                          <div className="w-1 h-5 bg-forest-400 rounded-full" />
+                          <h4 className="text-sm font-bold text-forest-700">
                             {d.internalNotes}
-                            <span className="text-navy-400 font-normal ms-2">
+                            <span className="text-forest-400 font-normal ms-2">
                               – {profile.firstName} {profile.lastName.charAt(0)}.
                             </span>
                           </h4>

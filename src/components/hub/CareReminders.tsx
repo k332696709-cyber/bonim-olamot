@@ -72,10 +72,10 @@ export function CareReminders({ locale }: { locale: string }) {
   return (
     <div className="rounded-2xl bg-white p-6 flex flex-col gap-3 border-s-4 border-amber-400">
       <div>
-        <h2 className="text-xl font-bold text-navy-800">
+        <h2 className="text-xl font-bold text-forest-800">
           {he ? `פרופילי VIP שמחכים להתייחסות (${list.length})` : `VIP profiles waiting for attention (${list.length})`}
         </h2>
-        <p className="text-sm text-navy-500 mt-1">
+        <p className="text-sm text-forest-500 mt-1">
           {he
             ? 'מועמדים בחבילה בתשלום מקבלים ליווי: לפחות פעם בשבועיים צריך להתעניין בהם או להציע להם הצעה.'
             : 'People on a paid package get guidance: at least every two weeks someone should check in or offer a proposal.'}
@@ -84,17 +84,17 @@ export function CareReminders({ locale }: { locale: string }) {
 
       <ul className="flex flex-col gap-2">
         {list.map((d) => (
-          <li key={d.profileId} className="rounded-2xl border border-navy-100 px-4 py-3 text-sm flex flex-col gap-3">
+          <li key={d.profileId} className="rounded-2xl border border-forest-100 px-4 py-3 text-sm flex flex-col gap-3">
             <div className="flex items-center justify-between gap-3 flex-wrap">
-              <span className="font-semibold text-navy-800">
+              <span className="font-semibold text-forest-800">
                 {d.name || (he ? 'מועמד או מועמדת' : 'Candidate')}
                 <VipBadge level={d.package} he={he} className="ms-2" />
-                <span className="font-normal text-navy-400"> · {he ? `${d.daysSince} ימים בלי התייחסות` : `${d.daysSince} days without contact`}</span>
+                <span className="font-normal text-forest-400"> · {he ? `${d.daysSince} ימים בלי התייחסות` : `${d.daysSince} days without contact`}</span>
               </span>
               <div className="flex items-center gap-2 flex-wrap">
                 <Link
                   href={`/${locale}/matchmaker/profiles/${d.profileId}`}
-                  className="h-10 px-4 rounded-lg border border-navy-200 text-navy-700 hover:bg-navy-50 text-xs font-bold inline-flex items-center shadow-sm"
+                  className="h-10 px-4 rounded-lg border border-forest-200 text-forest-700 hover:bg-forest-50 text-xs font-bold inline-flex items-center shadow-sm"
                 >
                   {he ? 'לפרופיל' : 'Open'}
                 </Link>
@@ -102,7 +102,7 @@ export function CareReminders({ locale }: { locale: string }) {
                   <button
                     type="button"
                     onClick={() => { setOpen(open === d.profileId ? null : d.profileId); setText(defaultText(d.firstName)); setError('') }}
-                    className="h-10 px-4 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-xs font-bold"
+                    className="h-10 px-4 rounded-lg bg-forest-800 hover:bg-forest-700 text-white text-xs font-bold"
                   >
                     {he ? 'שלח התעניינות' : 'Send a check-in'}
                   </button>
@@ -111,7 +111,7 @@ export function CareReminders({ locale }: { locale: string }) {
                   type="button"
                   disabled={busy === d.profileId}
                   onClick={() => act(d, 'handled')}
-                  className="h-10 px-4 rounded-lg border border-navy-200 text-navy-600 hover:bg-navy-50 text-xs font-bold disabled:opacity-50 shadow-sm"
+                  className="h-10 px-4 rounded-lg border border-forest-200 text-forest-600 hover:bg-forest-50 text-xs font-bold disabled:opacity-50 shadow-sm"
                 >
                   {he ? 'סמן כטופל' : 'Mark handled'}
                 </button>
@@ -125,14 +125,14 @@ export function CareReminders({ locale }: { locale: string }) {
                   onChange={(e) => setText(e.target.value)}
                   rows={3}
                   maxLength={2000}
-                  className="w-full rounded-2xl border border-navy-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-navy-300"
+                  className="w-full rounded-2xl border border-forest-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-forest-300"
                 />
                 <div className="flex items-center gap-3">
                   <button
                     type="button"
                     disabled={busy === d.profileId || !text.trim()}
                     onClick={() => act(d, 'checkin')}
-                    className="h-10 px-5 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white text-xs font-bold disabled:opacity-50"
+                    className="h-10 px-5 rounded-lg bg-forest-500 hover:bg-forest-600 text-white text-xs font-bold disabled:opacity-50"
                   >
                     {busy === d.profileId ? (he ? 'שולח...' : 'Sending...') : (he ? 'שליחה' : 'Send')}
                   </button>

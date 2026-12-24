@@ -67,10 +67,10 @@ export function PackageRequests({ locale, isAdmin }: { locale: string; isAdmin: 
   if (!isAdmin || list.length === 0) return null
 
   return (
-    <div className="rounded-2xl bg-white p-6 flex flex-col gap-3 border-s-4 border-burgundy-500">
+    <div className="rounded-2xl bg-white p-6 flex flex-col gap-3 border-s-4 border-forest-500">
       <div>
-        <h2 className="text-xl font-bold text-navy-800">{he ? `בקשות לחבילה (${list.length})` : `Package requests (${list.length})`}</h2>
-        <p className="text-sm text-navy-500 mt-1">
+        <h2 className="text-xl font-bold text-forest-800">{he ? `בקשות לחבילה (${list.length})` : `Package requests (${list.length})`}</h2>
+        <p className="text-sm text-forest-500 mt-1">
           {he
             ? 'מועמדים שבחרו חבילה בתשלום. מאשרים אחרי שהתשלום הוסדר איתם (אין עדיין תשלום באתר), והחבילה והתווית VIP נכנסות לתוקף.'
             : 'Candidates who picked a paid package. Approve once the payment is arranged with them (there is no online payment yet).'}
@@ -78,10 +78,10 @@ export function PackageRequests({ locale, isAdmin }: { locale: string; isAdmin: 
       </div>
       <ul className="flex flex-col gap-2">
         {list.map((r) => (
-          <li key={r.userId} className="rounded-2xl border border-navy-100 px-4 py-3 text-sm flex items-center justify-between gap-3 flex-wrap">
-            <span className="font-semibold text-navy-800">
+          <li key={r.userId} className="rounded-2xl border border-forest-100 px-4 py-3 text-sm flex items-center justify-between gap-3 flex-wrap">
+            <span className="font-semibold text-forest-800">
               {r.name || (he ? 'מועמד או מועמדת' : 'Candidate')}
-              <span className="font-normal text-navy-400"> · {he ? 'ביקש/ה' : 'asked for'} </span>
+              <span className="font-normal text-forest-400"> · {he ? 'ביקש/ה' : 'asked for'} </span>
               <span className="font-bold">{PACKAGES.find((p) => p.level === r.level)?.nameHe}</span>
               <VipBadge level={r.level} he={he} className="ms-2" />
               {!r.profileId && <span className="font-normal text-amber-700"> · {he ? 'עוד לא השלימ/ה את השאלון' : 'questionnaire not finished'}</span>}
@@ -90,7 +90,7 @@ export function PackageRequests({ locale, isAdmin }: { locale: string; isAdmin: 
               {r.profileId && (
                 <Link
                   href={`/${locale}/matchmaker/profiles/${r.profileId}`}
-                  className="h-10 px-4 rounded-lg border border-navy-200 text-navy-700 hover:bg-navy-50 text-xs font-bold inline-flex items-center shadow-sm"
+                  className="h-10 px-4 rounded-lg border border-forest-200 text-forest-700 hover:bg-forest-50 text-xs font-bold inline-flex items-center shadow-sm"
                 >
                   {he ? 'לפרופיל' : 'Open'}
                 </Link>
@@ -99,7 +99,7 @@ export function PackageRequests({ locale, isAdmin }: { locale: string; isAdmin: 
                 type="button"
                 disabled={busy === r.userId || !r.profileId}
                 onClick={() => act(r, 'approve')}
-                className="h-10 px-4 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white text-xs font-bold disabled:opacity-40"
+                className="h-10 px-4 rounded-lg bg-forest-500 hover:bg-forest-600 text-white text-xs font-bold disabled:opacity-40"
               >
                 {he ? 'אישור החבילה' : 'Approve'}
               </button>
@@ -107,7 +107,7 @@ export function PackageRequests({ locale, isAdmin }: { locale: string; isAdmin: 
                 type="button"
                 disabled={busy === r.userId}
                 onClick={() => act(r, 'dismiss')}
-                className="h-10 px-4 rounded-lg border border-navy-200 text-navy-600 hover:bg-navy-50 text-xs font-bold disabled:opacity-50 shadow-sm"
+                className="h-10 px-4 rounded-lg border border-forest-200 text-forest-600 hover:bg-forest-50 text-xs font-bold disabled:opacity-50 shadow-sm"
               >
                 {he ? 'ביטול הבקשה' : 'Dismiss'}
               </button>

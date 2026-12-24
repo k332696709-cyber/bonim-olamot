@@ -85,18 +85,18 @@ export function ChoiceDropdown({
         aria-expanded={open}
         aria-haspopup="listbox"
         className={`w-full rounded-2xl border bg-white px-4 py-3 text-[15px] flex items-center justify-between gap-3 text-start transition-colors
-          ${hasError ? 'border-burgundy-400' : 'border-navy-100 hover:border-navy-300'} ${chosen.length === 0 ? 'text-navy-300' : 'text-navy-800'}`}
+          ${hasError ? 'border-burgundy-400' : 'border-forest-100 hover:border-forest-300'} ${chosen.length === 0 ? 'text-forest-300' : 'text-forest-800'}`}
       >
         <span className="truncate">{label}</span>
-        <svg className={`w-4 h-4 shrink-0 text-navy-400 transition-transform ${open ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
+        <svg className={`w-4 h-4 shrink-0 text-forest-400 transition-transform ${open ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
         </svg>
       </button>
 
       {open && (
-        <div className="rounded-2xl border border-navy-100 bg-white overflow-hidden">
+        <div className="rounded-2xl border border-forest-100 bg-white overflow-hidden">
           {(search || custom) && (
-            <div className="p-2 border-b border-navy-50">
+            <div className="p-2 border-b border-forest-50">
               <input
                 type="text"
                 value={q}
@@ -104,7 +104,7 @@ export function ChoiceDropdown({
                 onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); if (custom && q.trim() && !exact) addOwn() } }}
                 maxLength={60}
                 placeholder={custom ? 'חיפוש, או הקלידו והוסיפו משלכם' : 'חיפוש'}
-                className="w-full rounded-xl border border-navy-100 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy-400"
+                className="w-full rounded-xl border border-forest-100 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-forest-400"
                 aria-label="חיפוש"
                 autoFocus
               />
@@ -113,7 +113,7 @@ export function ChoiceDropdown({
           <ul role="listbox" aria-multiselectable={multi} className="max-h-64 overflow-y-auto py-1">
             {custom && q.trim() && !exact && (
               <li>
-                <button type="button" onClick={addOwn} className="w-full text-start px-4 py-2.5 text-sm font-semibold text-burgundy-600 hover:bg-navy-50">
+                <button type="button" onClick={addOwn} className="w-full text-start px-4 py-2.5 text-sm font-semibold text-forest-600 hover:bg-forest-50">
                   {`הוספת "${q.trim()}"`}
                 </button>
               </li>
@@ -127,9 +127,9 @@ export function ChoiceDropdown({
                     role="option"
                     aria-selected={on}
                     onClick={() => toggle(o)}
-                    className={`w-full text-start px-4 py-2.5 text-sm flex items-center gap-3 hover:bg-navy-50 ${on ? 'bg-navy-50 text-navy-800 font-semibold' : 'text-navy-700'}`}
+                    className={`w-full text-start px-4 py-2.5 text-sm flex items-center gap-3 hover:bg-forest-50 ${on ? 'bg-forest-50 text-forest-800 font-semibold' : 'text-forest-700'}`}
                   >
-                    <span className={`w-5 h-5 shrink-0 border flex items-center justify-center text-[11px] text-white ${multi ? 'rounded-md' : 'rounded-full'} ${on ? 'bg-burgundy-500 border-burgundy-500' : 'border-navy-200 bg-white'}`}>
+                    <span className={`w-5 h-5 shrink-0 border flex items-center justify-center text-[11px] text-white ${multi ? 'rounded-md' : 'rounded-full'} ${on ? 'bg-forest-500 border-forest-500' : 'border-forest-200 bg-white'}`}>
                       {on ? '✓' : ''}
                     </span>
                     {o}
@@ -137,12 +137,12 @@ export function ChoiceDropdown({
                 </li>
               )
             })}
-            {shown.length === 0 && !(custom && q.trim()) && <li className="px-4 py-3 text-sm text-navy-400">לא נמצא</li>}
+            {shown.length === 0 && !(custom && q.trim()) && <li className="px-4 py-3 text-sm text-forest-400">לא נמצא</li>}
           </ul>
           {multi && (
-            <div className="p-2 border-t border-navy-50 flex justify-between items-center">
-              <span className="text-xs text-navy-400">{chosen.length > 0 ? `${chosen.length} נבחרו` : 'אפשר לבחור כמה'}</span>
-              <button type="button" onClick={() => setOpen(false)} className="h-9 px-5 rounded-lg bg-navy-800 text-white text-base font-bold">סגירה</button>
+            <div className="p-2 border-t border-forest-50 flex justify-between items-center">
+              <span className="text-xs text-forest-400">{chosen.length > 0 ? `${chosen.length} נבחרו` : 'אפשר לבחור כמה'}</span>
+              <button type="button" onClick={() => setOpen(false)} className="h-9 px-5 rounded-lg bg-forest-800 text-white text-base font-bold">סגירה</button>
             </div>
           )}
         </div>
@@ -151,9 +151,9 @@ export function ChoiceDropdown({
       {multi && chosen.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
           {chosen.map((item) => (
-            <span key={item} className="inline-flex items-center gap-1.5 rounded-md bg-navy-50 text-navy-700 text-xs ps-3 pe-1.5 py-1">
+            <span key={item} className="inline-flex items-center gap-1.5 rounded-md bg-forest-50 text-forest-700 text-xs ps-3 pe-1.5 py-1">
               {item}
-              <button type="button" onClick={() => remove(item)} aria-label={`הסרת ${item}`} className="w-5 h-5 rounded-full bg-white text-navy-500 hover:text-burgundy-600 text-xs leading-none">×</button>
+              <button type="button" onClick={() => remove(item)} aria-label={`הסרת ${item}`} className="w-5 h-5 rounded-full bg-white text-forest-500 hover:text-burgundy-600 text-xs leading-none">×</button>
             </span>
           ))}
         </div>
@@ -167,7 +167,7 @@ export function ChoiceDropdown({
           maxLength={120}
           placeholder="פרטו (לא חובה)"
           aria-label="פירוט עבור אחר"
-          className="w-full rounded-2xl border border-navy-100 bg-white px-4 py-3 text-[15px] focus:outline-none focus:ring-2 focus:ring-navy-400"
+          className="w-full rounded-2xl border border-forest-100 bg-white px-4 py-3 text-[15px] focus:outline-none focus:ring-2 focus:ring-forest-400"
         />
       )}
     </div>

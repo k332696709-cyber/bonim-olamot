@@ -5,21 +5,37 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        navy: {
-          DEFAULT: '#003366',
-          50:  '#e6edf5',
-          100: '#ccdaeb',
-          200: '#99b5d7',
-          300: '#6691c3',
-          400: '#336caf',
-          500: '#003366',
-          600: '#002952',
-          700: '#001f3d',
-          800: '#001529',
-          900: '#000a14',
+        // forest = the brand green (chosen as "number 3, ירוק יער" from the colour samples, Dec 2026).
+        // It replaced the old navy blue one-to-one: same shade numbers, 800 = the dark field, 500 = main.
+        forest: {
+          DEFAULT: '#1c5429',
+          50:  '#eff6f0',
+          100: '#cddfd1',
+          200: '#a5caae',
+          300: '#3bb056',
+          400: '#308844',
+          500: '#1c5429',
+          600: '#184924',
+          700: '#164321',
+          800: '#143d1e',
+          900: '#0d2111',
+        },
+        // ember = the amber accent, used ONLY on dark green fields (accent words, main buttons there).
+        // Text on an ember button is always dark (forest-900), never white. On light surfaces use forest.
+        ember: {
+          DEFAULT: '#f59e0b',
+          100: '#fef3c7',
+          200: '#fde68a',
+          300: '#fbbf24',
+          400: '#f59e0b',
+          500: '#d97706',
+          600: '#b45309',
+          700: '#92400e',
         },
         // sand = the page grey the site always had (not cream)
         sand: '#f1f1f1',
+        // burgundy is now ONLY the danger / error / decline red (form errors, delete, "declined").
+        // Brand uses of it were moved to forest (light surfaces) and ember (dark fields).
         burgundy: {
           DEFAULT: '#800020',
           50:  '#fdecec',

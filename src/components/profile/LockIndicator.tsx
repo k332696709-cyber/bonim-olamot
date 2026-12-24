@@ -106,8 +106,8 @@ export function LockIndicator({
           type="button"
           onClick={onLock}
           className={cn(
-            'flex items-center gap-2 px-4 py-2 rounded-lg border border-navy-300',
-            'text-navy-600 text-sm font-medium hover:bg-navy-50 transition-colors duration-150',
+            'flex items-center gap-2 px-4 py-2 rounded-lg border border-forest-300',
+            'text-forest-600 text-sm font-medium hover:bg-forest-50 transition-colors duration-150',
           )}
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

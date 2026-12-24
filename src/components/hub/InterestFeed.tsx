@@ -100,9 +100,9 @@ export function InterestFeed({
   }
 
   const person = (p: Brief) => (
-    <Link href={`/${locale}/matchmaker/profiles/${p.id}`} className="font-semibold text-navy-800 hover:underline">
+    <Link href={`/${locale}/matchmaker/profiles/${p.id}`} className="font-semibold text-forest-800 hover:underline">
       {p.name || '—'}
-      <span className="font-normal text-navy-400">{p.age ? ` · ${p.age}` : ''}{p.city ? ` · ${p.city}` : ''}</span>
+      <span className="font-normal text-forest-400">{p.age ? ` · ${p.age}` : ''}{p.city ? ` · ${p.city}` : ''}</span>
     </Link>
   )
 
@@ -111,36 +111,36 @@ export function InterestFeed({
   return (
     <div className="rounded-2xl bg-white p-6 flex flex-col gap-4">
       <div>
-        <h2 className="text-xl font-bold text-navy-800">{he ? 'התעניינויות של מועמדים' : 'Candidate interest'}</h2>
-        <p className="text-sm text-navy-400">
+        <h2 className="text-xl font-bold text-forest-800">{he ? 'התעניינויות של מועמדים' : 'Candidate interest'}</h2>
+        <p className="text-sm text-forest-400">
           {he
             ? 'מי לחץ "מעוניין" או "מעוניינת" במי בעוזר החכם. עניין הדדי מסומן, ואפשר לפתוח שידוך ולקדם אותו.'
             : 'Who pressed "interested" in whom in the smart assistant. Mutual interest is marked; open a match to move it forward.'}
-          {mutualCount > 0 && <span className="font-semibold text-burgundy-600">{he ? ` ${mutualCount} הדדיים.` : ` ${mutualCount} mutual.`}</span>}
+          {mutualCount > 0 && <span className="font-semibold text-forest-600">{he ? ` ${mutualCount} הדדיים.` : ` ${mutualCount} mutual.`}</span>}
         </p>
       </div>
       {error && <p className="text-sm text-burgundy-600" role="alert">{error}</p>}
-      {list === null && !error && <p className="text-sm text-navy-400">{he ? 'טוען...' : 'Loading…'}</p>}
-      {list && list.length === 0 && <p className="text-sm text-navy-500">{he ? 'עדיין אין התעניינויות.' : 'No interest yet.'}</p>}
+      {list === null && !error && <p className="text-sm text-forest-400">{he ? 'טוען...' : 'Loading…'}</p>}
+      {list && list.length === 0 && <p className="text-sm text-forest-500">{he ? 'עדיין אין התעניינויות.' : 'No interest yet.'}</p>}
       {list && list.length > 0 && (
         <ul className="flex flex-col gap-2 max-h-[420px] overflow-y-auto">
           {list.map((i) => {
             const key = `${i.femaleId}|${i.maleId}`
             return (
-              <li key={`${key}-${i.at}`} className="rounded-2xl border border-navy-100 px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-3">
+              <li key={`${key}-${i.at}`} className="rounded-2xl border border-forest-100 px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-3">
                 <div className="flex-1 min-w-0 text-sm flex flex-wrap items-center gap-x-2 gap-y-1">
                   {person(i.from)}
-                  <span className="text-navy-400">{i.mutual ? '↔' : he ? 'מעוניין ב' : '→'}</span>
+                  <span className="text-forest-400">{i.mutual ? '↔' : he ? 'מעוניין ב' : '→'}</span>
                   {person(i.to)}
-                  {i.mutual && <span className="rounded-md bg-burgundy-500 text-white text-[11px] font-bold px-2.5 py-0.5">{he ? 'הדדי' : 'Mutual'}</span>}
+                  {i.mutual && <span className="rounded-md bg-forest-500 text-white text-[11px] font-bold px-2.5 py-0.5">{he ? 'הדדי' : 'Mutual'}</span>}
                   {i.dropped && !i.matchId && <span className="rounded-md border border-gray-300 text-gray-600 text-[11px] font-bold px-2.5 py-0.5">{he ? 'ההצעה ביניהם ירדה בעבר' : 'Came down before'}</span>}
                 </div>
                 <div className="flex items-center gap-3 shrink-0">
-                  <span className="text-xs text-navy-400">{new Date(i.at).toLocaleDateString(he ? 'he-IL' : 'en-GB')}</span>
+                  <span className="text-xs text-forest-400">{new Date(i.at).toLocaleDateString(he ? 'he-IL' : 'en-GB')}</span>
                   {i.matchId && !i.match?.matchmakerId ? (
                     <button
                       type="button" disabled={busy === i.matchId} onClick={() => claim(i)}
-                      className="h-10 px-5 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-xs font-bold"
+                      className="h-10 px-5 rounded-lg bg-forest-500 hover:bg-forest-600 disabled:opacity-60 text-white text-xs font-bold"
                     >
                       {he ? 'לקחת את השידוך' : 'Take this match'}
                     </button>
@@ -153,7 +153,7 @@ export function InterestFeed({
                   ) : (
                     <button
                       type="button" disabled={busy === key} onClick={() => open(i)}
-                      className="h-10 px-5 rounded-lg bg-navy-800 hover:bg-navy-700 disabled:opacity-60 text-white text-xs font-bold"
+                      className="h-10 px-5 rounded-lg bg-forest-800 hover:bg-forest-700 disabled:opacity-60 text-white text-xs font-bold"
                     >
                       {he ? 'פתיחת שידוך' : 'Open match'}
                     </button>

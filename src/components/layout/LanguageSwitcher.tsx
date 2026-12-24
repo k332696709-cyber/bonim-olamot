@@ -46,7 +46,7 @@ export function LanguageSwitcher({ locale }: LanguageSwitcherProps) {
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="listbox" aria-expanded={open}
         aria-label="שפה / Language"
-        className="w-10 h-10 rounded-full border border-navy-200 text-navy-600 hover:bg-navy-50 flex items-center justify-center"
+        className="w-10 h-10 rounded-full border border-forest-200 text-forest-600 hover:bg-forest-50 flex items-center justify-center"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <circle cx="12" cy="12" r="9" />
@@ -55,15 +55,15 @@ export function LanguageSwitcher({ locale }: LanguageSwitcherProps) {
         </svg>
       </button>
       {open && (
-        <ul role="listbox" className="absolute end-0 mt-2 min-w-[9rem] rounded-2xl bg-white border border-navy-100 py-1.5 z-50">
+        <ul role="listbox" className="absolute end-0 mt-2 min-w-[9rem] rounded-2xl bg-white border border-forest-100 py-1.5 z-50">
           {LANGUAGES.map((l) => (
             <li key={l.code} role="option" aria-selected={l.code === locale}>
               <Link
                 href={pathFor(l.code)}
                 onClick={() => setOpen(false)}
                 className={cn(
-                  'flex items-center justify-between gap-3 px-4 py-2.5 text-sm hover:bg-navy-50',
-                  l.code === locale ? 'font-bold text-navy-800' : 'text-navy-600',
+                  'flex items-center justify-between gap-3 px-4 py-2.5 text-sm hover:bg-forest-50',
+                  l.code === locale ? 'font-bold text-forest-800' : 'text-forest-600',
                 )}
               >
                 {l.name}

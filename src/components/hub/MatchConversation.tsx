@@ -57,12 +57,12 @@ function SideConversation({ matchId, profileId, name }: { matchId: string; profi
       {messages && messages.length > 0 && (
         <ul className="flex flex-col gap-1.5 max-h-56 overflow-y-auto">
           {messages.map((m) => (
-            <li key={m.id} className={`max-w-[90%] rounded-2xl px-3 py-2 text-xs ${m.fromCandidate ? 'self-start bg-sand text-navy-800' : 'self-end bg-navy-800 text-white'}`}>
-              <p className={`text-[10px] mb-0.5 ${m.fromCandidate ? 'text-navy-400' : 'text-white/70'}`}>
+            <li key={m.id} className={`max-w-[90%] rounded-2xl px-3 py-2 text-xs ${m.fromCandidate ? 'self-start bg-sand text-forest-800' : 'self-end bg-forest-800 text-white'}`}>
+              <p className={`text-[10px] mb-0.5 ${m.fromCandidate ? 'text-forest-400' : 'text-white/70'}`}>
                 {m.fromCandidate ? name || 'המועמד או המועמדת' : m.mine ? 'אני' : m.matchmaker || 'שדכן או שדכנית'}
               </p>
               <p className="whitespace-pre-wrap break-words">{m.body}</p>
-              <p className={`text-[10px] mt-0.5 ${m.fromCandidate ? 'text-navy-400' : 'text-white/70'}`}>{new Date(m.at).toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' })}</p>
+              <p className={`text-[10px] mt-0.5 ${m.fromCandidate ? 'text-forest-400' : 'text-white/70'}`}>{new Date(m.at).toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' })}</p>
             </li>
           ))}
         </ul>
@@ -75,12 +75,12 @@ function SideConversation({ matchId, profileId, name }: { matchId: string; profi
             value={text} maxLength={2000} onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); send() } }}
             placeholder={`הודעה ל${name || 'מועמד או מועמדת'} על ההצעה`}
-            className="flex-1 h-10 rounded-lg border border-navy-200 px-4 text-xs focus:outline-none focus:ring-2 focus:ring-navy-300 shadow-sm"
+            className="flex-1 h-10 rounded-lg border border-forest-200 px-4 text-xs focus:outline-none focus:ring-2 focus:ring-forest-300 shadow-sm"
           />
-          <button type="button" disabled={busy || !text.trim()} onClick={send} className="h-10 px-5 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-40 text-white text-xs font-bold">שליחה</button>
+          <button type="button" disabled={busy || !text.trim()} onClick={send} className="h-10 px-5 rounded-lg bg-forest-500 hover:bg-forest-600 disabled:opacity-40 text-white text-xs font-bold">שליחה</button>
         </div>
       )}
-      {notice && <p className="text-xs text-navy-500" role="status">{notice}</p>}
+      {notice && <p className="text-xs text-forest-500" role="status">{notice}</p>}
     </div>
   )
 }
@@ -97,7 +97,7 @@ export function MatchConversation({
 
   return (
     <div className="mt-3 border-t border-gray-100 pt-3" dir="rtl">
-      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="text-xs font-semibold text-navy-600 hover:text-navy-800 underline">
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="text-xs font-semibold text-forest-600 hover:text-forest-800 underline">
         {open ? 'סגירת השיחה על ההצעה' : 'שיחה על ההצעה עם המיועד והמיועדת'}
       </button>
       {open && (
@@ -106,7 +106,7 @@ export function MatchConversation({
             {([['female', femaleName || 'המיועדת'], ['male', maleName || 'המיועד']] as const).map(([k, label]) => (
               <button
                 key={k} type="button" onClick={() => setSide(k)} aria-pressed={side === k}
-                className={`h-8 px-4 rounded-md text-xs font-bold border ${side === k ? 'bg-navy-800 text-white border-navy-800' : 'bg-white text-navy-600 border-navy-200 hover:bg-navy-50'}`}
+                className={`h-8 px-4 rounded-md text-xs font-bold border ${side === k ? 'bg-forest-800 text-white border-forest-800' : 'bg-white text-forest-600 border-forest-200 hover:bg-forest-50'}`}
               >
                 {label}
               </button>

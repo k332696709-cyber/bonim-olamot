@@ -39,7 +39,7 @@ export default async function HomePage({ params: { locale } }: { params: { local
 
           <h1 className="leading-[0.95] text-[3.4rem] sm:text-8xl lg:text-[9.5rem]">
             <span className="block">{isHe ? 'הגיע הזמן לבנות' : 'Time to build'}</span>
-            <span className="block text-burgundy-300">{isHe ? 'עולמות.' : 'worlds.'}</span>
+            <span className="block text-ember-400">{isHe ? 'עולמות.' : 'worlds.'}</span>
           </h1>
 
           <p className="mt-8 max-w-lg text-lg sm:text-xl leading-snug text-white/90">
@@ -53,13 +53,13 @@ export default async function HomePage({ params: { locale } }: { params: { local
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <Link
               href={`/${locale}/register/male`}
-              className={`${pill} h-14 px-9 text-lg bg-burgundy-400 text-white border-burgundy-400 hover:bg-burgundy-300 hover:border-burgundy-300`}
+              className={`${pill} h-14 px-9 text-lg bg-ember-400 text-forest-900 border-ember-400 hover:bg-ember-300 hover:border-ember-300`}
             >
               {T.home.male} <span aria-hidden>{arrow}</span>
             </Link>
             <Link
               href={`/${locale}/register/female`}
-              className={`${pill} h-14 px-9 text-lg bg-white text-navy-700 border-white hover:bg-navy-50`}
+              className={`${pill} h-14 px-9 text-lg bg-white text-forest-700 border-white hover:bg-forest-50`}
             >
               {T.home.female} <span aria-hidden>{arrow}</span>
             </Link>
@@ -75,7 +75,7 @@ export default async function HomePage({ params: { locale } }: { params: { local
 
           {/* one round sticker per page: the only circle on the site */}
           <div
-            className="hidden sm:flex absolute bottom-2 end-4 lg:end-10 w-36 h-36 rounded-full bg-burgundy-400 text-white items-center justify-center text-center text-xl leading-tight -rotate-12 font-display"
+            className="hidden sm:flex absolute bottom-2 end-4 lg:end-10 w-36 h-36 rounded-full bg-ember-400 text-forest-900 items-center justify-center text-center text-xl leading-tight -rotate-12 font-display"
             aria-hidden="true"
           >
             {isHe ? <>הרשמה<br />חינם</> : <>Free<br />sign-up</>}
@@ -95,10 +95,10 @@ export default async function HomePage({ params: { locale } }: { params: { local
       {/* ══ 2. Candidates: two flat colour fields side by side ═══════════════════ */}
       <section className="bg-sand">
         <div className="max-w-6xl mx-auto px-4 pt-20 sm:pt-28 pb-10">
-          <p className="font-bold text-sm text-burgundy-500 mb-4">
+          <p className="font-bold text-sm text-forest-500 mb-4">
             {isHe ? 'הרשמת מועמדים' : 'CANDIDATE REGISTRATION'}
           </p>
-          <h2 className="text-5xl sm:text-7xl leading-none text-navy-800">{isHe ? 'מתחילים את המסע.' : 'Start your journey.'}</h2>
+          <h2 className="text-5xl sm:text-7xl leading-none text-forest-800">{isHe ? 'מתחילים את המסע.' : 'Start your journey.'}</h2>
         </div>
         <Reveal className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 px-3 sm:px-4 max-w-6xl mx-auto pb-4">
           <Link
@@ -109,19 +109,19 @@ export default async function HomePage({ params: { locale } }: { params: { local
               <p className="font-display text-5xl sm:text-6xl leading-none">{T.home.male}</p>
               <p className="mt-4 max-w-sm text-white/80 text-lg leading-snug">{T.home.maleDesc}</p>
             </div>
-            <span className={`${pill} self-start h-12 px-7 text-base bg-white text-navy-700 border-white group-hover:bg-transparent group-hover:text-white`}>
+            <span className={`${pill} self-start h-12 px-7 text-base bg-white text-forest-700 border-white group-hover:bg-transparent group-hover:text-white`}>
               {T.home.maleCta} <span aria-hidden>{arrow}</span>
             </span>
           </Link>
           <Link
             href={`/${locale}/register/female`}
-            className="group flex flex-col justify-between gap-12 px-6 sm:px-12 py-12 bg-white text-navy-800 rounded-3xl min-h-[22rem]"
+            className="group flex flex-col justify-between gap-12 px-6 sm:px-12 py-12 bg-white text-forest-800 rounded-3xl min-h-[22rem]"
           >
             <div>
-              <p className="font-display text-5xl sm:text-6xl leading-none text-burgundy-600">{T.home.female}</p>
-              <p className="mt-4 max-w-sm text-navy-500 text-lg leading-snug">{T.home.femaleDesc}</p>
+              <p className="font-display text-5xl sm:text-6xl leading-none text-forest-600">{T.home.female}</p>
+              <p className="mt-4 max-w-sm text-forest-500 text-lg leading-snug">{T.home.femaleDesc}</p>
             </div>
-            <span className={`${pill} self-start h-12 px-7 text-base bg-burgundy-500 text-white border-burgundy-500 group-hover:bg-burgundy-600 group-hover:border-burgundy-600`}>
+            <span className={`${pill} self-start h-12 px-7 text-base bg-forest-500 text-white border-forest-500 group-hover:bg-forest-600 group-hover:border-forest-600`}>
               {T.home.femaleCta} <span aria-hidden>{arrow}</span>
             </span>
           </Link>
@@ -135,7 +135,7 @@ export default async function HomePage({ params: { locale } }: { params: { local
       <section className="px-3 sm:px-4 py-6">
         <Reveal className="max-w-6xl mx-auto panel-dark text-white rounded-3xl sm:rounded-3xl px-6 sm:px-14 py-16 sm:py-24">
           <h2 className="text-5xl sm:text-8xl leading-[0.95] mb-6">
-            {isHe ? <>קורנר<br /><span className="text-burgundy-300">השדכנים</span></> : <>Matchmaker<br /><span className="text-burgundy-300">Corner</span></>}
+            {isHe ? <>קורנר<br /><span className="text-ember-400">השדכנים</span></> : <>Matchmaker<br /><span className="text-ember-400">Corner</span></>}
           </h2>
           <p className="text-white/80 text-lg sm:text-xl mb-10 max-w-xl leading-snug">
             {isHe
@@ -146,7 +146,7 @@ export default async function HomePage({ params: { locale } }: { params: { local
           <div className="flex flex-wrap items-center gap-4">
             <Link
               href={`/${locale}/register/matchmaker`}
-              className={`${pill} h-14 px-9 text-lg bg-burgundy-400 text-white border-burgundy-400 hover:bg-burgundy-300 hover:border-burgundy-300`}
+              className={`${pill} h-14 px-9 text-lg bg-ember-400 text-forest-900 border-ember-400 hover:bg-ember-300 hover:border-ember-300`}
             >
               {isHe ? 'הרשמת שדכנים' : 'Matchmaker Registration'} <span aria-hidden>{arrow}</span>
             </Link>
@@ -167,33 +167,33 @@ export default async function HomePage({ params: { locale } }: { params: { local
       <section className="bg-sand px-4 py-20 sm:py-28">
         <div className="max-w-6xl mx-auto">
           <div className="mb-10">
-            <h2 className="text-5xl sm:text-7xl leading-none text-navy-800 mb-4">{isHe ? 'מקומות לדייט' : 'Dating Spots'}</h2>
-            <p className="text-navy-600 text-lg max-w-lg">
+            <h2 className="text-5xl sm:text-7xl leading-none text-forest-800 mb-4">{isHe ? 'מקומות לדייט' : 'Dating Spots'}</h2>
+            <p className="text-forest-600 text-lg max-w-lg">
               {isHe
                 ? 'מקומות מומלצים לפגישות שידוכים ברחבי הארץ'
                 : 'Recommended venues for first dates across the country'}
             </p>
           </div>
 
-          <Reveal className="grid grid-cols-1 sm:grid-cols-3 border-t border-navy-200 mb-10">
+          <Reveal className="grid grid-cols-1 sm:grid-cols-3 border-t border-forest-200 mb-10">
             {previewSpots.map((spot, i) => {
               const cat = CATEGORY_LABELS[spot.category]
               return (
                 <div
                   key={spot.id}
-                  className={`py-6 sm:px-6 flex flex-col gap-3 border-b sm:border-b-0 border-navy-100 ${i > 0 ? 'sm:border-s sm:border-navy-100' : 'sm:ps-0'}`}
+                  className={`py-6 sm:px-6 flex flex-col gap-3 border-b sm:border-b-0 border-forest-100 ${i > 0 ? 'sm:border-s sm:border-forest-100' : 'sm:ps-0'}`}
                 >
-                  <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-wide text-navy-600">
-                    <span className="rounded-md bg-navy-800 text-white px-3 py-1">{isHe ? cat.he : cat.en}</span>
-                    {spot.kosher && <span className="rounded-md bg-burgundy-400 text-white px-3 py-1">{isHe ? '✓ כשר' : '✓ Kosher'}</span>}
-                    {spot.sponsored && <span className="rounded-md border border-navy-800 px-3 py-1">{isHe ? 'שותף' : 'Partner'}</span>}
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-wide text-forest-600">
+                    <span className="rounded-md bg-forest-800 text-white px-3 py-1">{isHe ? cat.he : cat.en}</span>
+                    {spot.kosher && <span className="rounded-md bg-ember-600 text-white px-3 py-1">{isHe ? '✓ כשר' : '✓ Kosher'}</span>}
+                    {spot.sponsored && <span className="rounded-md border border-forest-800 px-3 py-1">{isHe ? 'שותף' : 'Partner'}</span>}
                   </div>
                   <div>
-                    <h3 className="text-2xl text-navy-800 leading-tight">{spot.name}</h3>
-                    <p className="text-sm text-navy-500 mt-0.5">{spot.city}</p>
+                    <h3 className="text-2xl text-forest-800 leading-tight">{spot.name}</h3>
+                    <p className="text-sm text-forest-500 mt-0.5">{spot.city}</p>
                   </div>
-                  <p className="text-navy-700 leading-snug line-clamp-3 flex-1">{spot.vibe}</p>
-                  {spot.priceRange && <span className="font-mono text-xs text-navy-500">{spot.priceRange}</span>}
+                  <p className="text-forest-700 leading-snug line-clamp-3 flex-1">{spot.vibe}</p>
+                  {spot.priceRange && <span className="font-mono text-xs text-forest-500">{spot.priceRange}</span>}
                 </div>
               )
             })}
@@ -201,7 +201,7 @@ export default async function HomePage({ params: { locale } }: { params: { local
 
           <Link
             href={`/${locale}/date-spots`}
-            className={`${pill} h-14 px-9 text-lg bg-navy-800 text-white border-navy-800 hover:bg-navy-700 hover:border-navy-700`}
+            className={`${pill} h-14 px-9 text-lg bg-forest-800 text-white border-forest-800 hover:bg-forest-700 hover:border-forest-700`}
           >
             {isHe ? 'לכל המקומות' : 'View All Spots'} <span aria-hidden>{arrow}</span>
           </Link>

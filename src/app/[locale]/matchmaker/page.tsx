@@ -34,7 +34,7 @@ interface StatCardProps {
 
 function StatCard({ value, label, color }: StatCardProps) {
   const colorMap = {
-    navy:   { bg: 'bg-navy-50',   border: 'border-navy-200',   text: 'text-navy-700',   val: 'text-navy-600' },
+    navy:   { bg: 'bg-forest-50',   border: 'border-forest-200',   text: 'text-forest-700',   val: 'text-forest-600' },
     green:  { bg: 'bg-green-50',  border: 'border-green-200',  text: 'text-green-700',  val: 'text-green-600' },
     red:    { bg: 'bg-red-50',    border: 'border-red-200',    text: 'text-red-700',    val: 'text-red-600' },
     orange: { bg: 'bg-orange-50', border: 'border-orange-200', text: 'text-orange-700', val: 'text-orange-600' },
@@ -66,13 +66,13 @@ function LegendItem({ color, label }: { color: string; label: string }) {
 function UserBadge({ session, locale, onLogout }: { session: MatchmakerSession; locale: string; onLogout: () => void }) {
   const isHe = locale === 'he'
   return (
-    <div className="flex items-center gap-2.5 bg-navy-50 border border-navy-200 rounded-xl px-3.5 py-2">
-      <svg className="w-4 h-4 text-navy-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <div className="flex items-center gap-2.5 bg-forest-50 border border-forest-200 rounded-xl px-3.5 py-2">
+      <svg className="w-4 h-4 text-forest-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
           d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
       </svg>
-      <span className="text-xs text-navy-400 shrink-0">{isHe ? 'מחובר כ:' : 'Signed in as:'}</span>
-      <span className="text-xs font-semibold text-navy-700">{session.name}</span>
+      <span className="text-xs text-forest-400 shrink-0">{isHe ? 'מחובר כ:' : 'Signed in as:'}</span>
+      <span className="text-xs font-semibold text-forest-700">{session.name}</span>
       {session.role === 'admin' && (
         <span className="text-[10px] bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded-md font-bold uppercase tracking-wide shrink-0">
           {isHe ? 'מנהל' : 'Admin'}
@@ -95,7 +95,7 @@ function SectionHeader({ title, subtitle }: { title: string; subtitle?: string }
   return (
     <div className="flex items-center gap-2 mb-1">
       <div>
-        <h2 className="text-sm font-bold text-navy-600">{title}</h2>
+        <h2 className="text-sm font-bold text-forest-600">{title}</h2>
         {subtitle && <p className="text-xs text-gray-400">{subtitle}</p>}
       </div>
     </div>
@@ -419,26 +419,26 @@ export default function MatchmakerPage({ params }: { params: { locale: string } 
         <div className="hero-dark text-white pt-6 pb-20">
           <div className="max-w-7xl mx-auto px-6 py-10">
             <div className="flex items-center gap-2 mb-3 text-sm">
-              <Link href={`/${locale}`} className="text-navy-100 hover:text-white transition-colors">
+              <Link href={`/${locale}`} className="text-forest-100 hover:text-white transition-colors">
                 {d.breadcrumb}
               </Link>
-              <span className="text-navy-300">/</span>
-              <span className="text-navy-200">{isHe ? 'מרכז תקשורת וביצועים' : 'Communication & Performance Hub'}</span>
+              <span className="text-forest-300">/</span>
+              <span className="text-forest-200">{isHe ? 'מרכז תקשורת וביצועים' : 'Communication & Performance Hub'}</span>
             </div>
             <h1 className="text-3xl sm:text-5xl font-bold leading-tight">
               {isHe ? 'מרכז תקשורת וביצועים' : 'Communication & Performance Hub'}
             </h1>
-            <p className="text-navy-100 text-base sm:text-lg mt-3">{d.subtitle}</p>
+            <p className="text-forest-100 text-base sm:text-lg mt-3">{d.subtitle}</p>
           </div>
         </div>
         <div className="max-w-7xl mx-auto px-6 -mt-10 relative">
           <div className="rounded-2xl bg-white px-6 py-5 flex items-center justify-between gap-4 flex-wrap">
             <div className="flex items-center gap-4 flex-wrap">
               {isAdmin && <AdminLinks locale={locale} />}
-              <Link href={`/${locale}/matchmaker/colleagues`} className="inline-flex items-center rounded-lg border border-navy-200 text-navy-700 hover:bg-navy-50 text-base font-bold px-5 h-10 transition-colors shadow-sm">
+              <Link href={`/${locale}/matchmaker/colleagues`} className="inline-flex items-center rounded-lg border border-forest-200 text-forest-700 hover:bg-forest-50 text-base font-bold px-5 h-10 transition-colors shadow-sm">
                 {isHe ? 'צוות השדכנים' : 'The matchmakers'}
               </Link>
-              <Link href={`/${locale}/matchmaker/pool`} className="inline-flex items-center rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-base font-bold px-5 h-10 transition-colors">
+              <Link href={`/${locale}/matchmaker/pool`} className="inline-flex items-center rounded-lg bg-forest-800 hover:bg-forest-700 text-white text-base font-bold px-5 h-10 transition-colors">
                 {isHe ? 'המאגר האישי שלי' : 'My private pool'}
               </Link>
               {session && <UserBadge session={session} locale={locale} onLogout={handleLogout} />}
@@ -553,14 +553,14 @@ export default function MatchmakerPage({ params }: { params: { locale: string } 
                 className={`
                   px-5 py-2.5 rounded-xl text-sm font-semibold border transition-all duration-150
                   ${tab === which
-                    ? 'bg-navy-600 text-white border-navy-600'
-                    : 'bg-white text-navy-500 border-navy-200 hover:bg-navy-50'
+                    ? 'bg-forest-600 text-white border-forest-600'
+                    : 'bg-white text-forest-500 border-forest-200 hover:bg-forest-50'
                   }
                 `}
               >
                 {tabLabel(which)}
                 <span className={`ms-2 text-xs px-1.5 py-0.5 rounded-full font-bold ${
-                  tab === which ? 'bg-white/20 text-white' : 'bg-navy-100 text-navy-600'
+                  tab === which ? 'bg-white/20 text-white' : 'bg-forest-100 text-forest-600'
                 }`}>
                   {tabCount(which)}
                 </span>
@@ -585,7 +585,7 @@ export default function MatchmakerPage({ params }: { params: { locale: string } 
 
         {/* ── Status guide ── */}
         <section className="bg-white rounded-2xl border border-gray-200 px-6 py-5">
-          <h2 className="text-sm font-bold text-navy-600 mb-4">{d.statusGuide}</h2>
+          <h2 className="text-sm font-bold text-forest-600 mb-4">{d.statusGuide}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               { color: '#22c55e', bg: 'bg-green-50',  border: 'border-green-200',  text: 'text-green-700',  title: d.statusGuideItems.greenTitle,     desc: d.statusGuideItems.greenDesc },

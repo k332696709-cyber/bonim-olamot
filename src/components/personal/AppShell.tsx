@@ -58,9 +58,9 @@ export function AppShell({
 
   return (
     <div className="fixed inset-0 z-[60] flex flex-col bg-sand" dir={he ? 'rtl' : 'ltr'}>
-      <header className="shrink-0 bg-white border-b border-navy-50 px-4 h-14 flex items-center justify-between gap-3">
-        <h1 className="text-lg font-bold text-navy-800 truncate">{he ? title.he : title.en}</h1>
-        <Link href={`/${locale}`} className="text-sm font-semibold text-navy-500 hover:text-navy-800 shrink-0">
+      <header className="shrink-0 bg-white border-b border-forest-50 px-4 h-14 flex items-center justify-between gap-3">
+        <h1 className="text-lg font-bold text-forest-800 truncate">{he ? title.he : title.en}</h1>
+        <Link href={`/${locale}`} className="text-sm font-semibold text-forest-500 hover:text-forest-800 shrink-0">
           {he ? 'לאתר' : 'Site'}
         </Link>
       </header>
@@ -69,7 +69,7 @@ export function AppShell({
         <div className="max-w-2xl mx-auto px-4 py-5 pb-8">{children}</div>
       </div>
 
-      <nav className="shrink-0 bg-white border-t border-navy-100 pb-[env(safe-area-inset-bottom)]" aria-label={he ? 'ניווט' : 'Navigation'}>
+      <nav className="shrink-0 bg-white border-t border-forest-100 pb-[env(safe-area-inset-bottom)]" aria-label={he ? 'ניווט' : 'Navigation'}>
         <ul className="max-w-2xl mx-auto grid grid-cols-4">
           {tabs.map((t) => {
             const on = t.id === tab
@@ -77,21 +77,21 @@ export function AppShell({
               <li key={t.id}>
                 <button
                   type="button" onClick={() => onTab(t.id)} aria-current={on ? 'page' : undefined}
-                  className={`w-full flex flex-col items-center gap-1 py-2.5 text-[11px] sm:text-xs font-semibold transition-colors ${on ? 'text-burgundy-500' : 'text-navy-400 hover:text-navy-700'}`}
+                  className={`w-full flex flex-col items-center gap-1 py-2.5 text-[11px] sm:text-xs font-semibold transition-colors ${on ? 'text-forest-500' : 'text-forest-400 hover:text-forest-700'}`}
                 >
                   <span className="relative">
                     {ICONS[t.id]}
                     {t.id === 'received' && receivedUnread > 0 && (
-                      <span className="absolute -top-1 -end-2 min-w-[18px] h-[18px] px-1 rounded-full bg-burgundy-500 text-white text-[10px] font-bold flex items-center justify-center" aria-label={he ? 'הודעות חדשות בהצעות' : 'New messages in proposals'}>{receivedUnread}</span>
+                      <span className="absolute -top-1 -end-2 min-w-[18px] h-[18px] px-1 rounded-full bg-forest-500 text-white text-[10px] font-bold flex items-center justify-center" aria-label={he ? 'הודעות חדשות בהצעות' : 'New messages in proposals'}>{receivedUnread}</span>
                     )}
                     {t.id === 'received' && receivedUnread === 0 && receivedNew && (
                       <span className="absolute -top-0.5 -end-1.5 flex h-3 w-3" aria-label={he ? 'יש הצעה חדשה' : 'New proposal'}>
-                        <span className="absolute inline-flex h-full w-full rounded-full bg-burgundy-400 opacity-75 animate-ping" />
-                        <span className="relative inline-flex h-3 w-3 rounded-full bg-burgundy-500" />
+                        <span className="absolute inline-flex h-full w-full rounded-full bg-ember-400 opacity-75 animate-ping" />
+                        <span className="relative inline-flex h-3 w-3 rounded-full bg-forest-500" />
                       </span>
                     )}
                     {t.id === 'messages' && unread > 0 && (
-                      <span className="absolute -top-1 -end-2 min-w-[18px] h-[18px] px-1 rounded-full bg-burgundy-500 text-white text-[10px] font-bold flex items-center justify-center">{unread}</span>
+                      <span className="absolute -top-1 -end-2 min-w-[18px] h-[18px] px-1 rounded-full bg-forest-500 text-white text-[10px] font-bold flex items-center justify-center">{unread}</span>
                     )}
                   </span>
                   <span>{he ? t.he : t.en}</span>

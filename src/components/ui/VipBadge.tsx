@@ -17,7 +17,7 @@ export function VipBadge({ level, he = true, className }: { level: unknown; he?:
         'inline-flex items-center gap-1 rounded-md px-2.5 py-0.5 text-[11px] font-bold leading-5 whitespace-nowrap align-middle',
         plus
           ? 'bg-gradient-to-l from-amber-300 to-yellow-200 text-amber-900 ring-1 ring-amber-400'
-          : 'bg-burgundy-50 text-burgundy-600 ring-1 ring-burgundy-200',
+          : 'bg-forest-50 text-forest-600 ring-1 ring-forest-200',
         className,
       )}
     >

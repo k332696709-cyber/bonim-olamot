@@ -152,9 +152,9 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
   if (done) {
     return (
       <div ref={topRef} dir={he ? 'rtl' : 'ltr'} className="rounded-3xl bg-white px-6 py-16 text-center">
-        <div className="w-16 h-16 mx-auto rounded-full bg-navy-800 text-white flex items-center justify-center text-3xl mb-5">✓</div>
-        <h2 className="text-2xl font-bold text-navy-800 mb-2">{t('הבקשה התקבלה', 'Request received')}</h2>
-        <p className="text-navy-500 max-w-md mx-auto">
+        <div className="w-16 h-16 mx-auto rounded-full bg-forest-800 text-white flex items-center justify-center text-3xl mb-5">✓</div>
+        <h2 className="text-2xl font-bold text-forest-800 mb-2">{t('הבקשה התקבלה', 'Request received')}</h2>
+        <p className="text-forest-500 max-w-md mx-auto">
           {googleEmail
             ? t('הבקשה ממתינה לאישור מנהל המערכת. אחרי האישור תוכלו להיכנס עם גוגל, באותו חשבון.', 'Your request is waiting for the administrator’s approval. Once approved you can sign in with Google, using the same account.')
             : t(
@@ -167,13 +167,13 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
   }
 
   const input =
-    'w-full rounded-2xl border bg-white px-4 py-3 text-[15px] text-navy-800 placeholder:text-navy-300 ' +
-    'focus:outline-none focus:ring-2 focus:ring-navy-400 focus:border-navy-400 transition-colors'
-  const border = (k: string) => (errors[k] ? 'border-burgundy-400' : 'border-navy-100 hover:border-navy-300')
+    'w-full rounded-2xl border bg-white px-4 py-3 text-[15px] text-forest-800 placeholder:text-forest-300 ' +
+    'focus:outline-none focus:ring-2 focus:ring-forest-400 focus:border-forest-400 transition-colors'
+  const border = (k: string) => (errors[k] ? 'border-burgundy-400' : 'border-forest-100 hover:border-forest-300')
   const Label = ({ children, req }: { children: React.ReactNode; req?: boolean }) => (
-    <label className="text-[15px] font-semibold text-navy-800">
+    <label className="text-[15px] font-semibold text-forest-800">
       {children}
-      {req && <span className="text-burgundy-500 ms-1" aria-hidden>*</span>}
+      {req && <span className="text-forest-500 ms-1" aria-hidden>*</span>}
     </label>
   )
   const Err = ({ k }: { k: string }) => (errors[k] ? <p className="text-sm text-burgundy-500" role="alert">{errors[k]}</p> : null)
@@ -183,7 +183,7 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
       <div ref={topRef} className="scroll-mt-28" />
 
       {googleEmail ? (
-        <p className="rounded-2xl bg-white px-5 py-4 text-sm text-navy-600">
+        <p className="rounded-2xl bg-white px-5 py-4 text-sm text-forest-600">
           {t('מחוברים עם גוגל: ', 'Signed in with Google: ')}<span dir="ltr" className="font-semibold">{googleEmail}</span>. {t('אין צורך בסיסמה.', 'No password needed.')}
         </p>
       ) : (
@@ -192,7 +192,7 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
         </div>
       )}
 
-      <p className="self-center rounded-md bg-white px-4 py-1.5 text-xs text-navy-500">{t('שדות המסומנים ב-* הם חובה', 'Fields marked * are required')}</p>
+      <p className="self-center rounded-md bg-white px-4 py-1.5 text-xs text-forest-500">{t('שדות המסומנים ב-* הם חובה', 'Fields marked * are required')}</p>
 
       <div className="rounded-3xl bg-white p-6 sm:p-9 flex flex-col gap-6">
         {/* Gender */}
@@ -203,17 +203,17 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
               <label
                 key={val}
                 className={`flex items-center gap-3 rounded-2xl border px-4 py-3.5 cursor-pointer transition-colors ${
-                  gender === val ? 'border-navy-800 bg-navy-50' : errors.gender ? 'border-burgundy-400' : 'border-navy-100 hover:border-navy-300'
+                  gender === val ? 'border-forest-800 bg-forest-50' : errors.gender ? 'border-burgundy-400' : 'border-forest-100 hover:border-forest-300'
                 }`}
               >
                 <input
                   type="radio" name="gender" value={val} checked={gender === val} className="sr-only"
                   onChange={() => { setGender(val); setErrors((e) => ({ ...e, gender: '' })) }}
                 />
-                <span className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${gender === val ? 'border-navy-800' : 'border-navy-300'}`}>
-                  {gender === val && <span className="w-2.5 h-2.5 rounded-full bg-navy-800" />}
+                <span className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${gender === val ? 'border-forest-800' : 'border-forest-300'}`}>
+                  {gender === val && <span className="w-2.5 h-2.5 rounded-full bg-forest-800" />}
                 </span>
-                <span className="font-medium text-navy-800">{label}</span>
+                <span className="font-medium text-forest-800">{label}</span>
               </label>
             ))}
           </div>
@@ -266,21 +266,21 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
             onClick={() => fileRef.current?.click()}
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => { e.preventDefault(); pickPhoto(e.dataTransfer.files?.[0] ?? null) }}
-            className={`rounded-2xl border-2 border-dashed ${errors.photo ? 'border-burgundy-400' : 'border-navy-200 hover:border-navy-400'} bg-[#f7f8fa] px-4 py-7 text-center transition-colors`}
+            className={`rounded-2xl border-2 border-dashed ${errors.photo ? 'border-burgundy-400' : 'border-forest-200 hover:border-forest-400'} bg-[#f7f8fa] px-4 py-7 text-center transition-colors`}
           >
             {photo ? (
-              <span className="block text-navy-800 font-medium">✓ {photo.name}</span>
+              <span className="block text-forest-800 font-medium">✓ {photo.name}</span>
             ) : (
-              <span className="block text-navy-600 font-medium">{t('לחצו כאן לבחירת תמונה, או גררו אותה לכאן', 'Click to choose a photo or drag it here')}</span>
+              <span className="block text-forest-600 font-medium">{t('לחצו כאן לבחירת תמונה, או גררו אותה לכאן', 'Click to choose a photo or drag it here')}</span>
             )}
-            <span className="block text-sm text-navy-400 mt-1">{t('לא חובה · עד 10 מגה-בייט', 'Optional · up to 10 MB')}</span>
+            <span className="block text-sm text-forest-400 mt-1">{t('לא חובה · עד 10 מגה-בייט', 'Optional · up to 10 MB')}</span>
           </button>
           {photo && (
-            <button type="button" onClick={() => { setPhoto(null); if (fileRef.current) fileRef.current.value = '' }} className="self-start text-sm text-navy-500 underline">
+            <button type="button" onClick={() => { setPhoto(null); if (fileRef.current) fileRef.current.value = '' }} className="self-start text-sm text-forest-500 underline">
               {t('הסרת התמונה', 'Remove photo')}
             </button>
           )}
-          <p className="text-sm text-navy-500">
+          <p className="text-sm text-forest-500">
             {t('התמונה מוצגת גם למשתמשים, כלומר גם למיועדים וגם למיועדות.', 'The photo is shown to users, both men and women candidates.')}
           </p>
           <Err k="photo" />
@@ -321,11 +321,11 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
         {/* Specialties */}
         <fieldset className="flex flex-col gap-2">
           <legend><Label req>{t('תחומי התמחות', 'Specialties')}</Label></legend>
-          <p className="text-sm text-navy-400">{t('אפשר לבחור יותר מאחד', 'You can choose more than one')}</p>
+          <p className="text-sm text-forest-400">{t('אפשר לבחור יותר מאחד', 'You can choose more than one')}</p>
           <div className="flex flex-wrap gap-2">
             <button
               type="button" onClick={toggleAll} aria-pressed={allSelected}
-              className={`h-11 px-5 rounded-lg border text-base font-bold transition-colors ${allSelected ? 'bg-navy-800 border-navy-800 text-white' : 'border-navy-200 text-navy-700 hover:border-navy-400 bg-white'} shadow-sm`}
+              className={`h-11 px-5 rounded-lg border text-base font-bold transition-colors ${allSelected ? 'bg-forest-800 border-forest-800 text-white' : 'border-forest-200 text-forest-700 hover:border-forest-400 bg-white'} shadow-sm`}
             >
               {t('הכל', 'All')}
             </button>
@@ -334,7 +334,7 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
               return (
                 <button
                   key={s.value} type="button" onClick={() => toggleSpec(s.value)} aria-pressed={on}
-                  className={`h-11 px-5 rounded-lg border text-base font-bold transition-colors ${on ? 'bg-navy-800 border-navy-800 text-white' : 'border-navy-200 text-navy-700 hover:border-navy-400 bg-white'} shadow-sm`}
+                  className={`h-11 px-5 rounded-lg border text-base font-bold transition-colors ${on ? 'bg-forest-800 border-forest-800 text-white' : 'border-forest-200 text-forest-700 hover:border-forest-400 bg-white'} shadow-sm`}
                 >
                   {he ? s.he : s.en}
                 </button>
@@ -359,8 +359,8 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
       {/* Sign-in password */}
       {!googleEmail && <div className="rounded-3xl bg-white p-6 sm:p-9 flex flex-col gap-4">
         <div>
-          <h2 className="text-lg font-bold text-navy-800">{t('סיסמה לכניסה', 'Sign-in password')}</h2>
-          <p className="text-sm text-navy-400">{t('תשמש אתכם לכניסה אחרי שהמנהל יאשר את הבקשה', 'You will use it to sign in once the administrator approves your request')}</p>
+          <h2 className="text-lg font-bold text-forest-800">{t('סיסמה לכניסה', 'Sign-in password')}</h2>
+          <p className="text-sm text-forest-400">{t('תשמש אתכם לכניסה אחרי שהמנהל יאשר את הבקשה', 'You will use it to sign in once the administrator approves your request')}</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div className="flex flex-col gap-1.5">
@@ -379,16 +379,16 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
       <div className="rounded-2xl bg-white px-5 py-4">
         <label className="flex items-start gap-3 cursor-pointer">
           <input
-            type="checkbox" checked={consent} className="mt-1 w-5 h-5 accent-burgundy-500 shrink-0"
+            type="checkbox" checked={consent} className="mt-1 w-5 h-5 accent-forest-500 shrink-0"
             onChange={(e) => { setConsent(e.target.checked); if (e.target.checked) setErrors((er) => ({ ...er, consent: '' })) }}
           />
-          <span className="text-sm text-navy-700 leading-relaxed">
+          <span className="text-sm text-forest-700 leading-relaxed">
             {he ? (
-              <>קראתי ואני {gender === 'female' ? 'מסכימה' : gender === 'male' ? 'מסכים' : 'מסכים/ה'} ל<Link href="/he/privacy" target="_blank" className="underline text-navy-800">מדיניות הפרטיות</Link> ול<Link href="/he/terms" target="_blank" className="underline text-navy-800">תקנון</Link>, ו{gender === 'female' ? 'מאשרת' : gender === 'male' ? 'מאשר' : 'מאשר/ת'} שהפרטים שמסרתי (כולל התמונה, אם העליתי) ישמשו לבדיקת הבקשה, ולהצגת הפרופיל שלי למשתמשי האתר אם הבקשה תאושר. </>
+              <>קראתי ואני {gender === 'female' ? 'מסכימה' : gender === 'male' ? 'מסכים' : 'מסכים/ה'} ל<Link href="/he/privacy" target="_blank" className="underline text-forest-800">מדיניות הפרטיות</Link> ול<Link href="/he/terms" target="_blank" className="underline text-forest-800">תקנון</Link>, ו{gender === 'female' ? 'מאשרת' : gender === 'male' ? 'מאשר' : 'מאשר/ת'} שהפרטים שמסרתי (כולל התמונה, אם העליתי) ישמשו לבדיקת הבקשה, ולהצגת הפרופיל שלי למשתמשי האתר אם הבקשה תאושר. </>
             ) : (
-              <>I have read and accept the <Link href="/en/privacy" target="_blank" className="underline text-navy-800">Privacy Policy</Link> and <Link href="/en/terms" target="_blank" className="underline text-navy-800">Terms</Link>, and agree that the details I provided (including the photo, if uploaded) are used to review my request and shown to site users if I am approved. </>
+              <>I have read and accept the <Link href="/en/privacy" target="_blank" className="underline text-forest-800">Privacy Policy</Link> and <Link href="/en/terms" target="_blank" className="underline text-forest-800">Terms</Link>, and agree that the details I provided (including the photo, if uploaded) are used to review my request and shown to site users if I am approved. </>
             )}
-            <span className="text-burgundy-500">*</span>
+            <span className="text-forest-500">*</span>
           </span>
         </label>
         {errors.consent && <p className="text-sm text-burgundy-500 mt-2" role="alert">{errors.consent}</p>}
@@ -409,7 +409,7 @@ export function MatchmakerRegistrationForm({ locale = 'he' }: { locale?: string 
       <Turnstile onToken={setToken} resetSignal={resetSignal} locale={locale} />
 
       <div className="flex justify-center">
-        <button type="submit" disabled={submitting || (TURNSTILE_ENABLED && !token)} className="h-12 min-w-52 px-9 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-base font-bold transition-colors">
+        <button type="submit" disabled={submitting || (TURNSTILE_ENABLED && !token)} className="h-12 min-w-52 px-9 rounded-lg bg-forest-500 hover:bg-forest-600 disabled:opacity-60 text-white text-base font-bold transition-colors">
           {submitting ? t('שולח...', 'Submitting…') : t('שליחת בקשה', 'Submit request')}
         </button>
       </div>

@@ -25,23 +25,23 @@ export function QuestionnaireClient({ locale }: { locale: string }) {
     <div className="min-h-[calc(100vh-4rem)] bg-sand" dir="rtl">
       <div className="hero-dark text-white text-center px-4 py-14 sm:py-20 mb-10">
         <h1 className="text-3xl sm:text-4xl font-bold">שאלון היכרות</h1>
-        <p className="text-navy-100 mt-3 max-w-xl mx-auto">אנחנו רוצים להכיר אתכם מעבר לרזומה. אפשר למלא בשלבים, והכול נשמר.</p>
+        <p className="text-forest-100 mt-3 max-w-xl mx-auto">אנחנו רוצים להכיר אתכם מעבר לרזומה. אפשר למלא בשלבים, והכול נשמר.</p>
       </div>
       <div className="max-w-2xl mx-auto px-4 pb-24">{children}</div>
     </div>
   )
 
-  if (!state) return shell(<p className="text-center text-navy-400 py-10">טוען...</p>)
+  if (!state) return shell(<p className="text-center text-forest-400 py-10">טוען...</p>)
 
   if (!state.gender) {
     return shell(
       <div className="rounded-3xl bg-white px-6 py-12 text-center">
-        <h2 className="text-xl font-bold text-navy-800 mb-2">השאלון נפתח אחרי הרשמה</h2>
-        <p className="text-navy-500 mb-6">היכנסו עם החשבון שנרשמתם איתו, או הירשמו.</p>
+        <h2 className="text-xl font-bold text-forest-800 mb-2">השאלון נפתח אחרי הרשמה</h2>
+        <p className="text-forest-500 mb-6">היכנסו עם החשבון שנרשמתם איתו, או הירשמו.</p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <Link href={`/${locale}/login`} className="h-12 px-8 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white text-base font-bold inline-flex items-center justify-center">כניסה</Link>
-          <Link href={`/${locale}/register/male`} className="h-12 px-8 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-base font-bold inline-flex items-center justify-center">הרשמה למיועדים</Link>
-          <Link href={`/${locale}/register/female`} className="h-12 px-8 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-base font-bold inline-flex items-center justify-center">הרשמה למיועדות</Link>
+          <Link href={`/${locale}/login`} className="h-12 px-8 rounded-lg bg-forest-500 hover:bg-forest-600 text-white text-base font-bold inline-flex items-center justify-center">כניסה</Link>
+          <Link href={`/${locale}/register/male`} className="h-12 px-8 rounded-lg bg-forest-800 hover:bg-forest-700 text-white text-base font-bold inline-flex items-center justify-center">הרשמה למיועדים</Link>
+          <Link href={`/${locale}/register/female`} className="h-12 px-8 rounded-lg bg-forest-800 hover:bg-forest-700 text-white text-base font-bold inline-flex items-center justify-center">הרשמה למיועדות</Link>
         </div>
       </div>,
     )

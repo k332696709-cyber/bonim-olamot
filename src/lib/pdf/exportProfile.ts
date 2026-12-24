@@ -177,8 +177,8 @@ const UI: Record<LangKey, Record<string, string>> = {
 
 // ─── Design Tokens ─────────────────────────────────────────────────────────────
 
-const NAVY     = '#003366'
-const BURGUNDY = '#800020'
+const NAVY     = '#1c5429'
+const BURGUNDY = '#b45309'
 const GOLD     = '#C9A84C'
 const GRAY     = '#6B7280'
 const LIGHT_BG = '#F8F9FB'

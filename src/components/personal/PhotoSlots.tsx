@@ -94,10 +94,10 @@ export function PhotoSlots({ photos, he, onChanged }: { photos: CandidatePhoto[]
     <div className="mb-5">
       {viewAt !== null && viewAt >= 0 && <PhotoViewer photos={shown.map((x) => x.url as string)} start={viewAt} onClose={() => setViewAt(null)} />}
       <div className="flex items-baseline justify-between mb-2">
-        <h3 className="text-sm font-bold text-navy-800">{he ? 'התמונות שלי' : 'My photos'}</h3>
-        <span className="text-xs text-navy-400">{he ? `${photos.length} מתוך 5` : `${photos.length} of 5`}</span>
+        <h3 className="text-sm font-bold text-forest-800">{he ? 'התמונות שלי' : 'My photos'}</h3>
+        <span className="text-xs text-forest-400">{he ? `${photos.length} מתוך 5` : `${photos.length} of 5`}</span>
       </div>
-      <p className="text-xs text-navy-400 mb-3">
+      <p className="text-xs text-forest-400 mb-3">
         {he
           ? `כל תמונה נבדקת בנפרד. עד שתאושר, ${pick(vg, 'רק אתה רואה אותה', 'רק את רואה אותה')}. אפשר לבחור איזו תמונה תהיה הראשית.`
           : 'Each photo is reviewed separately. Until approved, only you can see it. You choose which photo is the main one.'}
@@ -113,7 +113,7 @@ export function PhotoSlots({ photos, he, onChanged }: { photos: CandidatePhoto[]
                 type="file" accept="image/*" className="sr-only" tabIndex={-1}
                 onChange={(e) => upload(slot, e.target.files?.[0] ?? null)}
               />
-              <div className="relative aspect-square rounded-2xl overflow-hidden bg-sand ring-1 ring-navy-100">
+              <div className="relative aspect-square rounded-2xl overflow-hidden bg-sand ring-1 ring-forest-100">
                 {photo ? (
                   <>
                     {/* Signed URL from private storage, so next/image is not used. */}
@@ -124,13 +124,13 @@ export function PhotoSlots({ photos, he, onChanged }: { photos: CandidatePhoto[]
                       </button>
                     )}
                     {photo.main && (
-                      <span className="absolute bottom-1 start-1 text-[10px] font-bold bg-navy-800 text-white rounded-full px-2 py-0.5">{he ? 'ראשית' : 'Main'}</span>
+                      <span className="absolute bottom-1 start-1 text-[10px] font-bold bg-forest-800 text-white rounded-full px-2 py-0.5">{he ? 'ראשית' : 'Main'}</span>
                     )}
                     <button
                       type="button" onClick={() => remove(slot)} disabled={loading || photos.length <= 1}
                       aria-label={he ? 'הסרת תמונה' : 'Remove photo'}
                       title={photos.length <= 1 ? (he ? 'חובה להשאיר לפחות תמונה אחת' : 'At least one photo must stay') : undefined}
-                      className="absolute top-1 end-1 w-6 h-6 rounded-full bg-white/90 text-navy-800 text-sm font-bold shadow flex items-center justify-center disabled:opacity-40"
+                      className="absolute top-1 end-1 w-6 h-6 rounded-full bg-white/90 text-forest-800 text-sm font-bold shadow flex items-center justify-center disabled:opacity-40"
                     >
                       {'×'}
                     </button>
@@ -138,14 +138,14 @@ export function PhotoSlots({ photos, he, onChanged }: { photos: CandidatePhoto[]
                 ) : (
                   <button
                     type="button" onClick={() => inputs.current[slot]?.click()} disabled={loading}
-                    className="w-full h-full flex flex-col items-center justify-center gap-1 border-2 border-dashed border-navy-200 hover:border-navy-400 text-navy-400 hover:text-navy-600 rounded-2xl transition-colors"
+                    className="w-full h-full flex flex-col items-center justify-center gap-1 border-2 border-dashed border-forest-200 hover:border-forest-400 text-forest-400 hover:text-forest-600 rounded-2xl transition-colors"
                   >
                     <span className="text-2xl leading-none">+</span>
                     <span className="text-[11px]">{loading ? (he ? 'מעלה...' : 'Uploading…') : he ? 'הוספה' : 'Add'}</span>
                   </button>
                 )}
                 {loading && photo && (
-                  <div className="absolute inset-0 bg-white/70 flex items-center justify-center text-xs text-navy-600">{he ? 'מעדכן...' : 'Updating…'}</div>
+                  <div className="absolute inset-0 bg-white/70 flex items-center justify-center text-xs text-forest-600">{he ? 'מעדכן...' : 'Updating…'}</div>
                 )}
               </div>
               {photo && (
@@ -155,11 +155,11 @@ export function PhotoSlots({ photos, he, onChanged }: { photos: CandidatePhoto[]
                   </span>
                   <div className="flex flex-col items-center gap-0.5">
                     {!photo.main && (
-                      <button type="button" onClick={() => makeMain(slot)} disabled={loading} className="text-[11px] text-burgundy-600 font-semibold underline">
+                      <button type="button" onClick={() => makeMain(slot)} disabled={loading} className="text-[11px] text-forest-600 font-semibold underline">
                         {he ? 'הגדרה כראשית' : 'Make main'}
                       </button>
                     )}
-                    <button type="button" onClick={() => inputs.current[slot]?.click()} disabled={loading} className="text-[11px] text-navy-500 underline">
+                    <button type="button" onClick={() => inputs.current[slot]?.click()} disabled={loading} className="text-[11px] text-forest-500 underline">
                       {he ? 'החלפה' : 'Replace'}
                     </button>
                   </div>
@@ -169,7 +169,7 @@ export function PhotoSlots({ photos, he, onChanged }: { photos: CandidatePhoto[]
           )
         })}
       </div>
-      {msg && <p className="text-xs text-navy-600 mt-3" role="status">{msg}</p>}
+      {msg && <p className="text-xs text-forest-600 mt-3" role="status">{msg}</p>}
     </div>
   )
 }

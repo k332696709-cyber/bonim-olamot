@@ -60,8 +60,8 @@ export function MyPackage({ he }: { he: boolean }) {
     <div className="rounded-3xl bg-white p-6 sm:p-8 flex flex-col gap-4">
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div>
-          <p className="text-sm font-semibold text-burgundy-500">{he ? 'החבילה שלי' : 'MY PACKAGE'}</p>
-          <h2 className="text-xl font-bold text-navy-800 mt-0.5">
+          <p className="text-sm font-semibold text-forest-500">{he ? 'החבילה שלי' : 'MY PACKAGE'}</p>
+          <h2 className="text-xl font-bold text-forest-800 mt-0.5">
             {he ? current.nameHe : current.nameEn}
             <VipBadge level={info.current} he={he} className="ms-2" />
           </h2>
@@ -70,7 +70,7 @@ export function MyPackage({ he }: { he: boolean }) {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="h-11 px-6 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-base font-bold"
+            className="h-11 px-6 rounded-lg bg-forest-800 hover:bg-forest-700 text-white text-base font-bold"
           >
             {open ? (he ? 'סגירה' : 'Close') : (he ? 'צפייה בחבילות ושדרוג' : 'See packages and upgrade')}
           </button>
@@ -93,7 +93,7 @@ export function MyPackage({ he }: { he: boolean }) {
               type="button"
               disabled={busy}
               onClick={() => ask(1)}
-              className="self-center text-sm font-semibold text-burgundy-500 hover:text-burgundy-600 disabled:opacity-50"
+              className="self-center text-sm font-semibold text-forest-500 hover:text-forest-600 disabled:opacity-50"
             >
               {he ? 'ביטול הבקשה לחבילה' : 'Cancel the request'}
             </button>

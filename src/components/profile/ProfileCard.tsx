@@ -92,14 +92,14 @@ export function ProfileCard({ profile, locale = 'he', inActiveMatch = false }: P
 
       {/* Header Card */}
       <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden">
-        <div className="bg-navy-800 px-6 py-5">
+        <div className="bg-forest-800 px-6 py-5">
           <div className="flex items-start justify-between gap-4">
             <div>
               <h1 className="text-white text-xl font-serif font-bold">
                 {profile.firstName} {profile.lastName}
                 <VipBadge level={profile.package} he={locale === 'he'} className="ms-3" />
               </h1>
-              <p className="text-navy-200 text-sm mt-1">
+              <p className="text-forest-200 text-sm mt-1">
                 {T.profile.age}: {profile.age}
                 {' · '}
                 {profile.city}
@@ -139,7 +139,7 @@ export function ProfileCard({ profile, locale = 'he', inActiveMatch = false }: P
             label={T.profile.phone}
             value={
               profile.phone
-                ? <a href={`tel:${profile.phone.replace(/[^+d]/g, '')}`} dir="ltr" className="text-navy-700 underline">{profile.phone}</a>
+                ? <a href={`tel:${profile.phone.replace(/[^+d]/g, '')}`} dir="ltr" className="text-forest-700 underline">{profile.phone}</a>
                 : <span className="text-gray-400">—</span>
             }
           />
@@ -148,7 +148,7 @@ export function ProfileCard({ profile, locale = 'he', inActiveMatch = false }: P
 
       {/* Profile Details */}
       <div className="bg-white rounded-2xl border border-gray-100 px-6 py-5">
-        <h2 className="font-semibold text-navy-500 mb-4 text-base">{T.profile.profileDetails}</h2>
+        <h2 className="font-semibold text-forest-500 mb-4 text-base">{T.profile.profileDetails}</h2>
         <FieldRow
           label={T.profile.style}
           value={getLabel(FEMALE_STYLE_OPTIONS, profile.style, locale)}
@@ -160,7 +160,7 @@ export function ProfileCard({ profile, locale = 'he', inActiveMatch = false }: P
               {profile.traits.map((trait) => (
                 <span
                   key={trait}
-                  className="bg-navy-50 text-navy-600 text-xs px-2.5 py-1 rounded-md border border-navy-100 font-medium"
+                  className="bg-forest-50 text-forest-600 text-xs px-2.5 py-1 rounded-md border border-forest-100 font-medium"
                 >
                   {getLabel(TRAIT_OPTIONS_FEMALE, trait, locale)}
                 </span>
@@ -197,10 +197,10 @@ export function ProfileCard({ profile, locale = 'he', inActiveMatch = false }: P
 
       {/* Lock + Export */}
       <div className="bg-white rounded-2xl border border-gray-100 px-6 py-5">
-        <h2 className="font-semibold text-navy-500 mb-4 text-base">{T.profile.recordManagement}</h2>
+        <h2 className="font-semibold text-forest-500 mb-4 text-base">{T.profile.recordManagement}</h2>
         <div className="flex flex-wrap items-start gap-4 justify-between">
           {inActiveMatch ? (
-            <p className="rounded-xl bg-burgundy-50 border border-burgundy-200 text-burgundy-600 text-sm font-semibold px-4 py-3">
+            <p className="rounded-xl bg-forest-50 border border-forest-200 text-forest-600 text-sm font-semibold px-4 py-3">
               המיועדת באמצע שידוך
             </p>
           ) : (
@@ -223,7 +223,7 @@ export function ProfileCard({ profile, locale = 'he', inActiveMatch = false }: P
 
       {/* Internal Notes */}
       <div className="bg-white rounded-2xl border border-gray-100 px-6 py-5">
-        <h2 className="font-semibold text-navy-500 mb-4 text-base">{T.profile.internalNotes}</h2>
+        <h2 className="font-semibold text-forest-500 mb-4 text-base">{T.profile.internalNotes}</h2>
         <NotesThread notes={notes} locale={locale} onAddNote={handleAddNote} />
       </div>
 

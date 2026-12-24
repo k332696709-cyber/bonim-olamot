@@ -113,7 +113,7 @@ export function NotificationBell({ locale }: NotificationBellProps) {
     <div dir={dir} className="flex flex-col h-full">
 
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 bg-navy-700 text-white shrink-0">
+      <div className="flex items-center justify-between px-4 py-3 bg-forest-700 text-white shrink-0">
         <div className="flex items-center gap-2">
           <span className="font-semibold text-sm">{lang.title}</span>
           {hasUnread && (
@@ -147,13 +147,13 @@ export function NotificationBell({ locale }: NotificationBellProps) {
                 href={n.href}
                 onClick={close}
                 className={`flex items-start gap-3 px-4 py-4 text-sm transition-colors
-                  active:bg-navy-100
+                  active:bg-forest-100
                   ${n.read
                     ? 'bg-white text-gray-400 hover:bg-sand'
-                    : 'bg-navy-50/40 text-gray-700 hover:bg-navy-50'
+                    : 'bg-forest-50/40 text-gray-700 hover:bg-forest-50'
                   }`}
               >
-                <span className={`mt-1.5 shrink-0 w-2 h-2 rounded-full ${n.read ? 'bg-gray-300' : 'bg-navy-500'}`} />
+                <span className={`mt-1.5 shrink-0 w-2 h-2 rounded-full ${n.read ? 'bg-gray-300' : 'bg-forest-500'}`} />
                 <span className={`flex-1 leading-snug ${n.read ? '' : 'font-medium'}`}>{n.text}</span>
                 {/* Chevron */}
                 <span className="shrink-0 self-center text-gray-300 text-xs">
@@ -171,8 +171,8 @@ export function NotificationBell({ locale }: NotificationBellProps) {
           {hasUnread ? (
             <button
               onClick={markAllRead}
-              className="w-full py-2 rounded-lg text-sm font-medium text-navy-700
-                bg-navy-50 hover:bg-navy-100 active:bg-navy-200
+              className="w-full py-2 rounded-lg text-sm font-medium text-forest-700
+                bg-forest-50 hover:bg-forest-100 active:bg-forest-200
                 transition-colors touch-manipulation"
             >
               {lang.markRead}
@@ -192,7 +192,7 @@ export function NotificationBell({ locale }: NotificationBellProps) {
       aria-label={lang.title}
       aria-expanded={isOpen}
       className="relative w-10 h-10 flex items-center justify-center rounded-lg
-        text-gray-600 hover:text-navy-600 hover:bg-navy-50 transition-colors duration-150"
+        text-gray-600 hover:text-forest-600 hover:bg-forest-50 transition-colors duration-150"
     >
       <BellIcon />
       {hasUnread && (

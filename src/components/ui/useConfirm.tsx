@@ -46,7 +46,7 @@ export function useConfirm(he: boolean): { confirm: (message: string, opts?: Con
 
   const dialog = state ? (
     <div
-      className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-navy-900/60 backdrop-blur-sm"
+      className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-forest-900/60 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       onClick={() => close(false)}
@@ -56,12 +56,12 @@ export function useConfirm(he: boolean): { confirm: (message: string, opts?: Con
         className="w-full max-w-md rounded-2xl bg-white p-6"
         onClick={(e) => e.stopPropagation()}
       >
-        <p className="text-navy-800 text-[15px] leading-relaxed whitespace-pre-line">{state.message}</p>
+        <p className="text-forest-800 text-[15px] leading-relaxed whitespace-pre-line">{state.message}</p>
         <div className="flex gap-3 justify-end mt-6">
           <button
             type="button"
             onClick={() => close(false)}
-            className="h-11 px-6 rounded-lg border border-navy-200 text-navy-700 hover:bg-navy-50 text-base font-bold shadow-sm"
+            className="h-11 px-6 rounded-lg border border-forest-200 text-forest-700 hover:bg-forest-50 text-base font-bold shadow-sm"
           >
             {state.opts.cancelLabel ?? (he ? 'ביטול' : 'Cancel')}
           </button>
@@ -70,7 +70,7 @@ export function useConfirm(he: boolean): { confirm: (message: string, opts?: Con
             autoFocus
             onClick={() => close(true)}
             className={`h-11 px-6 rounded-full text-white text-sm font-bold ${
-              state.opts.danger ? 'bg-burgundy-500 hover:bg-burgundy-600' : 'bg-navy-800 hover:bg-navy-700'
+              state.opts.danger ? 'bg-burgundy-500 hover:bg-burgundy-600' : 'bg-forest-800 hover:bg-forest-700'
             }`}
           >
             {state.opts.confirmLabel ?? (he ? 'אישור' : 'Confirm')}

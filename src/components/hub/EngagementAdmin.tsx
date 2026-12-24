@@ -58,7 +58,7 @@ export function EngagementAdmin() {
 
   const field = (r: Row, k: keyof Row, placeholder: string) => (
     <input
-      className="h-10 rounded-xl border border-navy-100 px-3 text-sm w-full"
+      className="h-10 rounded-xl border border-forest-100 px-3 text-sm w-full"
       placeholder={placeholder}
       value={String((edits[r.id]?.[k] ?? r[k] ?? ''))}
       onChange={(e) => setEdits((s) => ({ ...s, [r.id]: { ...s[r.id], [k]: e.target.value } }))}
@@ -70,31 +70,31 @@ export function EngagementAdmin() {
   return (
     <div className="rounded-2xl bg-white p-6 flex flex-col gap-4">
       <div>
-        <h2 className="text-xl font-bold text-navy-800">מודעות מאורסים</h2>
-        <p className="text-sm text-navy-400">
+        <h2 className="text-xl font-bold text-forest-800">מודעות מאורסים</h2>
+        <p className="text-sm text-forest-400">
           {'מודעה מופיעה באתר רק אחרי שלושה שלבים: השולח אישר שבני הזוג מסכימים, איש צוות בדק עם בני הזוג וסימן "נבדק", ומנהל האתר פרסם. כששידוך מגיע ל"סגירת ווארט" נוצרת מודעה, וגם אותה צריך לבדוק עם בני הזוג.'}
-          {pending > 0 && <span className="font-semibold text-burgundy-600"> {pending} ממתינות.</span>}
+          {pending > 0 && <span className="font-semibold text-forest-600"> {pending} ממתינות.</span>}
         </p>
       </div>
       {error && <p className="text-sm text-burgundy-600" role="alert">{error}</p>}
-      {rows === null && !error && <p className="text-sm text-navy-400">טוען...</p>}
-      {rows && rows.length === 0 && <p className="text-sm text-navy-500">אין מודעות עדיין.</p>}
+      {rows === null && !error && <p className="text-sm text-forest-400">טוען...</p>}
+      {rows && rows.length === 0 && <p className="text-sm text-forest-500">אין מודעות עדיין.</p>}
       <ul className="flex flex-col gap-3 max-h-[560px] overflow-y-auto">
         {(rows ?? []).map((r) => (
-          <li key={r.id} className="rounded-2xl border border-navy-100 p-4 flex flex-col gap-3">
+          <li key={r.id} className="rounded-2xl border border-forest-100 p-4 flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-semibold text-navy-800">{r.groom_name} ו{r.bride_name}</p>
-              <span className={`rounded-md text-xs font-bold px-3 py-1 ${r.status === 'pending' ? 'bg-orange-500 text-white' : r.status === 'published' ? 'bg-green-600 text-white' : 'bg-navy-100 text-navy-600'}`}>
+              <p className="font-semibold text-forest-800">{r.groom_name} ו{r.bride_name}</p>
+              <span className={`rounded-md text-xs font-bold px-3 py-1 ${r.status === 'pending' ? 'bg-orange-500 text-white' : r.status === 'published' ? 'bg-green-600 text-white' : 'bg-forest-100 text-forest-600'}`}>
                 {STATUS_HE[r.status]}{r.source === 'demo' ? ' · דמו' : r.source === 'match' ? ' · משידוך' : ''}
               </span>
             </div>
-            <p className="text-xs text-navy-400">{hebrewDate(r.engaged_on)}</p>
-            <div className="rounded-xl bg-sand px-3 py-2 text-sm text-navy-700 flex flex-col gap-1">
+            <p className="text-xs text-forest-400">{hebrewDate(r.engaged_on)}</p>
+            <div className="rounded-xl bg-sand px-3 py-2 text-sm text-forest-700 flex flex-col gap-1">
               {r.submitter
                 ? <p>נשלחה על ידי <strong>{r.submitter.name}</strong> ({r.submitter.relation}), ליצירת קשר: <span dir="ltr">{r.submitter.contact}</span></p>
                 : <p>{r.source === 'match' ? 'נוצרה אוטומטית משידוך שנסגר: אין שולח, וצריך לבדוק עם בני הזוג.' : 'אין פרטי שולח.'}</p>}
               <p>{r.consent_confirmed_at ? '✓ השולח אישר שבני הזוג מסכימים לפרסום.' : 'אין אישור כתוב של השולח על הסכמת בני הזוג.'}</p>
-              <p className={r.verified_at ? 'font-semibold text-green-700' : 'font-semibold text-burgundy-600'}>
+              <p className={r.verified_at ? 'font-semibold text-green-700' : 'font-semibold text-forest-600'}>
                 {r.verified_at ? '✓ נבדק מול בני הזוג' : 'עדיין לא נבדק מול בני הזוג'}
               </p>
             </div>
@@ -111,23 +111,23 @@ export function EngagementAdmin() {
             <div className="flex flex-wrap gap-2">
               {edits[r.id] && (
                 <button type="button" disabled={busy === r.id} onClick={() => act(r.id, { fields: edits[r.id] }).then(() => setEdits((s) => { const n = { ...s }; delete n[r.id]; return n }))}
-                  className="h-10 px-5 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-xs font-bold disabled:opacity-60">שמירת שינויים</button>
+                  className="h-10 px-5 rounded-lg bg-forest-800 hover:bg-forest-700 text-white text-xs font-bold disabled:opacity-60">שמירת שינויים</button>
               )}
               {r.status !== 'published' && !r.verified_at && (
                 <button type="button" disabled={busy === r.id}
                   onClick={() => { if (window.confirm('לסמן שבדקתם עם בני הזוג, והם מסכימים לפרסום המודעה?')) act(r.id, { verified: true }) }}
-                  className="h-10 px-5 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-xs font-bold disabled:opacity-60">סימון: נבדק מול בני הזוג</button>
+                  className="h-10 px-5 rounded-lg bg-forest-800 hover:bg-forest-700 text-white text-xs font-bold disabled:opacity-60">סימון: נבדק מול בני הזוג</button>
               )}
               {r.status !== 'published' && r.verified_at && isAdmin && (
                 <button type="button" disabled={busy === r.id} onClick={() => act(r.id, { status: 'published' })}
-                  className="h-10 px-5 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white text-xs font-bold disabled:opacity-60">פרסום באתר</button>
+                  className="h-10 px-5 rounded-lg bg-forest-500 hover:bg-forest-600 text-white text-xs font-bold disabled:opacity-60">פרסום באתר</button>
               )}
               {r.status !== 'published' && r.verified_at && !isAdmin && (
-                <span className="self-center text-xs font-semibold text-navy-500">ממתינה לאישור מנהל האתר</span>
+                <span className="self-center text-xs font-semibold text-forest-500">ממתינה לאישור מנהל האתר</span>
               )}
               {r.status === 'published' && (
                 <button type="button" disabled={busy === r.id} onClick={() => act(r.id, { status: 'hidden' })}
-                  className="h-10 px-5 rounded-lg border border-navy-200 text-navy-700 text-xs font-bold disabled:opacity-60 shadow-sm">הסתרה</button>
+                  className="h-10 px-5 rounded-lg border border-forest-200 text-forest-700 text-xs font-bold disabled:opacity-60 shadow-sm">הסתרה</button>
               )}
               <button type="button" disabled={busy === r.id} onClick={() => { if (window.confirm('למחוק את המודעה?')) act(r.id, { delete: true }) }}
                 className="h-10 px-5 rounded-lg border border-burgundy-300 text-burgundy-600 text-xs font-bold disabled:opacity-60 shadow-sm">מחיקה</button>

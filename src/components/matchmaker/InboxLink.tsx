@@ -28,11 +28,11 @@ export function InboxLink({ locale }: { locale: string }) {
   return (
     <Link
       href={`/${locale}/matchmaker/inbox`}
-      className="inline-flex items-center gap-2 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-base font-bold px-5 h-10 transition-colors"
+      className="inline-flex items-center gap-2 rounded-lg bg-forest-800 hover:bg-forest-700 text-white text-base font-bold px-5 h-10 transition-colors"
     >
       {he ? 'תיבת פניות' : 'Inbox'}
       {!!unread && (
-        <span className="min-w-5 h-5 px-1.5 rounded-full bg-burgundy-400 text-[11px] font-bold flex items-center justify-center">
+        <span className="min-w-5 h-5 px-1.5 rounded-full bg-ember-400 text-forest-900 text-[11px] font-bold flex items-center justify-center">
           {unread}
         </span>
       )}
@@ -64,7 +64,7 @@ function PhotosLink({ locale, cls }: { locale: string; cls: string }) {
     <Link href={`/${locale}/matchmaker/photos`} className={cls}>
       {he ? 'תמונות לאישור' : 'Photos'}
       {!!waiting && (
-        <span className="min-w-5 h-5 px-1.5 rounded-full bg-burgundy-500 text-white text-[11px] font-bold flex items-center justify-center">
+        <span className="min-w-5 h-5 px-1.5 rounded-full bg-forest-500 text-white text-[11px] font-bold flex items-center justify-center">
           {waiting}
         </span>
       )}
@@ -75,7 +75,7 @@ function PhotosLink({ locale, cls }: { locale: string; cls: string }) {
 /** Admin shortcuts: inbox, photos to review, website registrations, date spots, team. */
 export function AdminLinks({ locale }: { locale: string }) {
   const he = locale === 'he'
-  const cls = 'inline-flex items-center gap-2 rounded-lg border border-navy-200 text-navy-700 hover:bg-navy-50 text-base font-bold px-5 h-10 transition-colors shadow-sm'
+  const cls = 'inline-flex items-center gap-2 rounded-lg border border-forest-200 text-forest-700 hover:bg-forest-50 text-base font-bold px-5 h-10 transition-colors shadow-sm'
   return (
     <div className="flex items-center gap-2 flex-wrap">
       <InboxLink locale={locale} />

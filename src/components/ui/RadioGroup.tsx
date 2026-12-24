@@ -32,8 +32,8 @@ export function RadioGroup({
                 'flex items-center gap-3 px-4 py-3 rounded-lg border cursor-pointer',
                 'transition-all duration-150 select-none',
                 isSelected
-                  ? 'border-navy-400 bg-navy-50 text-navy-700'
-                  : 'border-gray-200 bg-white hover:border-navy-200 hover:bg-sand',
+                  ? 'border-forest-400 bg-forest-50 text-forest-700'
+                  : 'border-gray-200 bg-white hover:border-forest-200 hover:bg-sand',
               )}
             >
               <input
@@ -42,7 +42,7 @@ export function RadioGroup({
                 value={opt.value}
                 checked={isSelected}
                 onChange={() => onChange(opt.value)}
-                className="accent-navy-500 w-4 h-4 shrink-0"
+                className="accent-forest-500 w-4 h-4 shrink-0"
               />
               <span className="text-sm font-medium">
                 {locale === 'he' ? opt.he : opt.en}

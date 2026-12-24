@@ -153,25 +153,25 @@ export default function PrivacyPage({ params: { locale } }: { params: { locale: 
     <div className="min-h-[calc(100vh-4rem)] bg-sand" dir={he ? 'rtl' : 'ltr'}>
       <div className="hero-dark text-white text-center px-4 py-16 sm:py-24">
         <h1 className="text-3xl sm:text-4xl font-bold mb-4 leading-tight">{he ? 'מדיניות פרטיות' : 'Privacy Policy'}</h1>
-        <p className="text-navy-100 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        <p className="text-forest-100 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
           {he
             ? 'איזה מידע אנחנו אוספים, למה, מי רואה אותו, ואיך אפשר לבקש לעיין בו או למחוק אותו.'
             : 'What we collect, why, who sees it, and how you can ask to see or delete it.'}
         </p>
-        <p className="text-navy-300 text-xs mt-4">{he ? 'עדכון אחרון: דצמבר 2026' : 'Last updated: December 2026'}</p>
+        <p className="text-forest-300 text-xs mt-4">{he ? 'עדכון אחרון: דצמבר 2026' : 'Last updated: December 2026'}</p>
       </div>
 
       <div className="max-w-3xl mx-auto px-4 py-14 flex flex-col gap-6">
         {sections.map((s) => (
           <section key={s.title} className="rounded-2xl bg-white p-6 sm:p-8">
-            <h2 className="text-xl font-bold text-navy-800 mb-3">{s.title}</h2>
-            <div className="flex flex-col gap-3 text-[15px] leading-relaxed text-navy-700">
+            <h2 className="text-xl font-bold text-forest-800 mb-3">{s.title}</h2>
+            <div className="flex flex-col gap-3 text-[15px] leading-relaxed text-forest-700">
               {s.body.map((p) => <p key={p}>{p}</p>)}
               {s.table && <VisibilityTable he={he} />}
             </div>
           </section>
         ))}
-        <p className="text-center text-sm text-navy-500">
+        <p className="text-center text-sm text-forest-500">
           <Link href={`/${locale}/terms`} className="underline">{he ? 'תקנון ותנאי שימוש' : 'Terms of Service'}</Link>
           {' · '}
           <Link href={`/${locale}/contact`} className="underline">{he ? 'צור קשר' : 'Contact'}</Link>

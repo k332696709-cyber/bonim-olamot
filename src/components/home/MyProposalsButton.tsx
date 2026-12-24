@@ -42,7 +42,7 @@ export function MyProposalsButton({ locale }: { locale: string }) {
       <div className="mb-8 flex justify-center lg:justify-start">
         <Link
           href={`/${locale}/personal/questionnaire`}
-          className="inline-flex items-center gap-3 rounded-lg bg-burgundy-400 hover:bg-burgundy-300 text-white font-bold h-14 px-8 text-lg"
+          className="inline-flex items-center gap-3 rounded-lg bg-ember-400 hover:bg-ember-300 text-forest-900 font-bold h-14 px-8 text-lg"
         >
           {he ? `להשלמת השאלון (${pct}%)` : `Finish the questionnaire (${pct}%)`}
         </Link>
@@ -54,11 +54,11 @@ export function MyProposalsButton({ locale }: { locale: string }) {
     <div className="mb-8 flex justify-center lg:justify-start">
       <Link
         href={`/${locale}/personal#proposals`}
-        className="inline-flex items-center gap-3 rounded-lg bg-burgundy-400 hover:bg-burgundy-300 text-white font-bold h-14 px-8 text-lg"
+        className="inline-flex items-center gap-3 rounded-lg bg-ember-400 hover:bg-ember-300 text-forest-900 font-bold h-14 px-8 text-lg"
       >
         {he ? 'ההצעות שלי' : 'My suggestions'}
         {waiting !== null && waiting > 0 && (
-          <span className="min-w-7 h-7 px-2 rounded-md bg-white text-burgundy-600 text-sm font-bold inline-flex items-center justify-center tabular-nums">
+          <span className="min-w-7 h-7 px-2 rounded-md bg-white text-forest-600 text-sm font-bold inline-flex items-center justify-center tabular-nums">
             {waiting}
           </span>
         )}

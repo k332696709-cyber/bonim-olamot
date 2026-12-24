@@ -56,7 +56,7 @@ export function AISummary({ profile, gender, locale = 'he' }: AISummaryProps) {
   return (
     <div className="bg-white rounded-2xl border border-gray-100 px-6 py-5">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="font-semibold text-navy-500 text-base flex items-center gap-2">
+        <h2 className="font-semibold text-forest-500 text-base flex items-center gap-2">
           <span className="text-lg">✦</span>
           {T.ai.title}
         </h2>
@@ -85,7 +85,7 @@ export function AISummary({ profile, gender, locale = 'he' }: AISummaryProps) {
         <ul className="space-y-2.5">
           {bullets.map((bullet, i) => (
             <li key={i} className="flex items-start gap-3">
-              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-navy-400 shrink-0" />
+              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-forest-400 shrink-0" />
               <span className="text-sm text-gray-700 leading-relaxed">{bullet}</span>
             </li>
           ))}
@@ -96,13 +96,13 @@ export function AISummary({ profile, gender, locale = 'he' }: AISummaryProps) {
         <div className="mt-4 pt-4 border-t border-gray-100 space-y-6">
           {profile.aboutMe && (
             <div>
-              <p className="text-sm font-bold text-navy-800 mb-2">{T.ai.aboutMe}</p>
+              <p className="text-sm font-bold text-forest-800 mb-2">{T.ai.aboutMe}</p>
               <ResumeText text={profile.aboutMe} />
             </div>
           )}
           {profile.aboutPartner && (
             <div>
-              <p className="text-sm font-bold text-navy-800 mb-2">{T.ai.lookingFor}</p>
+              <p className="text-sm font-bold text-forest-800 mb-2">{T.ai.lookingFor}</p>
               <ResumeText text={profile.aboutPartner} />
             </div>
           )}

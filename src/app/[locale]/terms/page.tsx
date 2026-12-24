@@ -173,8 +173,8 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
       ]
 
   const SectionTitle = ({ children }: { children: React.ReactNode }) => (
-    <h2 className="text-xl sm:text-2xl font-serif font-bold text-navy-800 mb-6 pb-3
-      border-b-2 border-navy-100">
+    <h2 className="text-xl sm:text-2xl font-serif font-bold text-forest-800 mb-6 pb-3
+      border-b-2 border-forest-100">
       {children}
     </h2>
   )
@@ -208,7 +208,7 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
             <ul className="flex flex-col gap-4">
               {generalTerms.map((t, i) => (
                 <li key={i} className="flex gap-3 text-sm text-gray-600 leading-relaxed">
-                  <span className="shrink-0 w-6 h-6 rounded-full bg-navy-50 text-navy-700
+                  <span className="shrink-0 w-6 h-6 rounded-full bg-forest-50 text-forest-700
                     flex items-center justify-center text-xs font-bold mt-0.5">
                     {i + 1}
                   </span>
@@ -228,13 +228,13 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
             <ul className="flex flex-col gap-4">
               {privacyPoints.map((t, i) => (
                 <li key={i} className="flex gap-3 text-sm text-gray-600 leading-relaxed">
-                  <span className="text-navy-500 font-bold shrink-0 mt-0.5">✓</span>
+                  <span className="text-forest-500 font-bold shrink-0 mt-0.5">✓</span>
                   <span>{t}</span>
                 </li>
               ))}
             </ul>
             <div className="mt-6"><VisibilityTable he={isHe} /></div>
-            <Link href={`/${locale}/privacy`} className="inline-block mt-5 text-sm underline text-navy-700">
+            <Link href={`/${locale}/privacy`} className="inline-block mt-5 text-sm underline text-forest-700">
               {isHe ? 'למדיניות הפרטיות המלאה' : 'Read the full privacy policy'}
             </Link>
           </div>
@@ -249,7 +249,7 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
             <ul className="flex flex-col gap-4">
               {packageTerms.map((t, i) => (
                 <li key={i} className="flex gap-3 text-sm text-gray-600 leading-relaxed">
-                  <span className="text-navy-500 font-bold shrink-0 mt-0.5">✓</span>
+                  <span className="text-forest-500 font-bold shrink-0 mt-0.5">✓</span>
                   <span>{t}</span>
                 </li>
               ))}
@@ -266,7 +266,7 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
             <ul className="flex flex-col gap-4">
               {feeTerms.map((t, i) => (
                 <li key={i} className="flex gap-3 text-sm text-gray-600 leading-relaxed">
-                  <span className="text-navy-500 font-bold shrink-0 mt-0.5">✓</span>
+                  <span className="text-forest-500 font-bold shrink-0 mt-0.5">✓</span>
                   <span>{t}</span>
                 </li>
               ))}
@@ -281,8 +281,8 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
           </SectionTitle>
 
           {/* Intro callout */}
-          <div className="bg-navy-50 border border-navy-200 rounded-2xl p-5 mb-6 flex gap-4 items-start">
-            <p className="text-sm text-navy-700 leading-relaxed">
+          <div className="bg-forest-50 border border-forest-200 rounded-2xl p-5 mb-6 flex gap-4 items-start">
+            <p className="text-sm text-forest-700 leading-relaxed">
               {isHe
                 ? 'אמנה זו חלה על כל שדכן ושדכנית הפועלים בשם ארגון בונים עולמות. היא מפורסמת לידיעת הציבור כהתחייבות גלויה לסטנדרטים המקצועיים והמוסריים שלנו.'
                 : 'This charter applies to every matchmaker acting on behalf of Bonim Olamot. It is published for public awareness as a transparent commitment to our professional and ethical standards.'}
@@ -294,7 +294,7 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
               <div key={p.title}
                 className="bg-white rounded-2xl border border-gray-100 p-5 flex flex-col gap-3">
                 <div className="flex items-center gap-3">
-                  <h3 className="text-sm font-bold text-navy-700">{p.title}</h3>
+                  <h3 className="text-sm font-bold text-forest-700">{p.title}</h3>
                 </div>
                 <p className="text-sm text-gray-500 leading-relaxed">{p.body}</p>
               </div>
@@ -323,18 +323,18 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
         </section>
 
         {/* ── Contact ───────────────────────────────────────────── */}
-        <div className="bg-navy-700 text-white rounded-2xl p-6 sm:p-8 text-center flex flex-col gap-3">
+        <div className="bg-forest-700 text-white rounded-2xl p-6 sm:p-8 text-center flex flex-col gap-3">
           <h2 className="font-serif font-bold text-lg">
             {isHe ? 'שאלות?' : 'Questions?'}
           </h2>
-          <p className="text-navy-200 text-sm leading-relaxed">
+          <p className="text-forest-200 text-sm leading-relaxed">
             {isHe
               ? 'לכל שאלה בנוגע לתקנון, לפרטיות או לאמנת השדכניות, ניתן ליצור קשר עם הארגון.'
               : 'For any questions regarding these terms, privacy, or the matchmakers\' charter, please contact the organization.'}
           </p>
           <Link href={`/${locale}/contact`}
-            className="mt-1 inline-block px-6 py-2.5 bg-white text-navy-800 rounded-lg
-              text-sm font-semibold hover:bg-navy-50 transition-colors self-center">
+            className="mt-1 inline-block px-6 py-2.5 bg-white text-forest-800 rounded-lg
+              text-sm font-semibold hover:bg-forest-50 transition-colors self-center">
             {isHe ? 'צור קשר' : 'Contact Us'}
           </Link>
         </div>
@@ -344,7 +344,7 @@ export default function TermsPage({ params: { locale } }: { params: { locale: st
       {/* Back link */}
       <div className="text-center pb-12">
         <Link href={`/${locale}`}
-          className="text-sm text-gray-400 hover:text-navy-500 transition-colors">
+          className="text-sm text-gray-400 hover:text-forest-500 transition-colors">
           {isHe ? '← חזרה לדף הבית' : '← Back to home'}
         </Link>
       </div>

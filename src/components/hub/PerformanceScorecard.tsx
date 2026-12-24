@@ -35,7 +35,7 @@ function ActivityBars({ level, locale }: { level: ActivityLevel; locale: string 
   )
 }
 
-function Row({ label, value, sub, valueClass = 'text-navy-700' }: {
+function Row({ label, value, sub, valueClass = 'text-forest-700' }: {
   label: string
   value: string | number
   sub?: string
@@ -84,11 +84,11 @@ export function PerformanceScorecard({ entry, locale }: PerformanceScorecardProp
     <div className="bg-white rounded-2xl border border-gray-200 p-5" dir={isHe ? 'rtl' : 'ltr'}>
       {/* Header */}
       <div className="flex items-center gap-3 mb-4">
-        <div className="w-10 h-10 rounded-full bg-navy-600 flex items-center justify-center text-white font-bold text-base shrink-0">
+        <div className="w-10 h-10 rounded-full bg-forest-600 flex items-center justify-center text-white font-bold text-base shrink-0">
           {entry.name.charAt(0)}
         </div>
         <div>
-          <p className="text-sm font-bold text-navy-700">{entry.name}</p>
+          <p className="text-sm font-bold text-forest-700">{entry.name}</p>
           <p className="text-[11px] text-gray-400">{isHe ? 'כרטיס ביצועים אישי' : 'Personal Performance Card'}</p>
         </div>
       </div>

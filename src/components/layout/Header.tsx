@@ -26,7 +26,7 @@ export function Header({ locale }: HeaderProps) {
 
   return (
     // A calm bar across the page with a thin line under it (no floating pill, no shadow).
-    <header className="sticky top-0 z-30 bg-sand/95 backdrop-blur-sm border-b border-navy-100">
+    <header className="sticky top-0 z-30 bg-sand/95 backdrop-blur-sm border-b border-forest-100">
       <div className="max-w-6xl mx-auto h-16 px-4 sm:px-6 flex items-center justify-between gap-1.5 sm:gap-3">
 
         {/* Logo */}
@@ -41,7 +41,7 @@ export function Header({ locale }: HeaderProps) {
               key={link.href}
               href={link.href}
               className={cn(
-                'px-3 lg:px-4 py-2 rounded-md text-sm font-medium text-navy-800 whitespace-nowrap',
+                'px-3 lg:px-4 py-2 rounded-md text-sm font-medium text-forest-800 whitespace-nowrap',
                 'hover:bg-white transition-colors duration-150',
               )}
             >
@@ -50,7 +50,7 @@ export function Header({ locale }: HeaderProps) {
           ))}
           <SmartNavLink
             locale={locale}
-            className={cn('px-3 lg:px-4 py-2 rounded-md text-sm font-medium whitespace-nowrap text-white bg-burgundy-500 hover:bg-burgundy-600 transition-colors duration-150')}
+            className={cn('px-3 lg:px-4 py-2 rounded-md text-sm font-medium whitespace-nowrap text-white bg-forest-500 hover:bg-forest-600 transition-colors duration-150')}
           />
         </nav>
 
@@ -63,8 +63,8 @@ export function Header({ locale }: HeaderProps) {
           <AuthButton
             locale={locale}
             fallbackLabel={isHe ? 'כניסה' : 'Sign in'}
-            className="hidden md:flex h-11 items-center whitespace-nowrap px-5 lg:px-6 rounded-full bg-burgundy-500 text-white
-              text-sm font-bold hover:bg-burgundy-600 transition-colors duration-150"
+            className="hidden md:flex h-11 items-center whitespace-nowrap px-5 lg:px-6 rounded-full bg-forest-500 text-white
+              text-sm font-bold hover:bg-forest-600 transition-colors duration-150"
           />
 
           {/* Hamburger — mobile only */}

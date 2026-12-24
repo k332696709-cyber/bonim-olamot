@@ -119,7 +119,7 @@ export default function AccessibilityPage({ params: { locale } }: { params: { lo
 
       <div className="max-w-3xl mx-auto px-4 py-14 flex flex-col gap-10">
         <section aria-labelledby="a11y-options">
-          <h2 id="a11y-options" className="text-xl sm:text-2xl font-bold text-navy-800 mb-6 pb-3 border-b-2 border-navy-100">
+          <h2 id="a11y-options" className="text-xl sm:text-2xl font-bold text-forest-800 mb-6 pb-3 border-b-2 border-forest-100">
             {isHe ? 'התאמות נגישות לשימוש מיידי' : 'Accessibility options you can use now'}
           </h2>
           <div className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-8">
@@ -129,7 +129,7 @@ export default function AccessibilityPage({ params: { locale } }: { params: { lo
 
         {sections.map((s) => (
           <section key={s.title}>
-            <h2 className="text-xl sm:text-2xl font-bold text-navy-800 mb-6 pb-3 border-b-2 border-navy-100">{s.title}</h2>
+            <h2 className="text-xl sm:text-2xl font-bold text-forest-800 mb-6 pb-3 border-b-2 border-forest-100">{s.title}</h2>
             <div className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-8 flex flex-col gap-3 text-sm text-gray-600 leading-relaxed">
               {s.body.map((t) => (
                 <p key={t}>{t}</p>

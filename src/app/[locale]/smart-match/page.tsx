@@ -13,7 +13,7 @@ export default function SmartMatchPage({ params: { locale } }: { params: { local
         title={
           <>
             <span className="block text-3xl sm:text-5xl font-light">{isHe ? 'ההצעות מגיעות אליך,' : 'Suggestions come to you,'}</span>
-            <span className="block text-4xl sm:text-6xl font-bold text-burgundy-300">{isHe ? 'חכם ובנחת.' : 'smart and calm.'}</span>
+            <span className="block text-4xl sm:text-6xl font-bold text-ember-400">{isHe ? 'חכם ובנחת.' : 'smart and calm.'}</span>
           </>
         }
         subtitle={isHe

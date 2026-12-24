@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 /**
- * Page header used by inner pages: one flat navy field with a large display title (design-language skill).
+ * Page header used by inner pages: one flat forest-green field with a large display title (design-language skill).
  * Optional small label above, subtitle and actions below.
  */
 export function PageHero({
@@ -43,7 +43,7 @@ export function PageHero({
         </span>
       ))}
       <div className={`relative max-w-4xl mx-auto animate-fade-up ${center ? 'text-center' : 'text-start'}`}>
-        {back && <div className="mb-4 text-sm text-navy-100">{back}</div>}
+        {back && <div className="mb-4 text-sm text-forest-100">{back}</div>}
         {badge && (
           <p className={`font-bold text-sm sm:text-sm text-sand/70 mb-5 ${center ? 'text-center' : ''}`}>
             {badge}

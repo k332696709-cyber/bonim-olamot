@@ -29,7 +29,7 @@ export function WordBand({ words }: { words: string[] }) {
 
   if (still) {
     return (
-      <div ref={ref} className="bg-burgundy-500 text-white py-6 sm:py-8 select-none overflow-hidden" aria-hidden="true">
+      <div ref={ref} className="bg-forest-500 text-white py-6 sm:py-8 select-none overflow-hidden" aria-hidden="true">
         <div className={`max-w-5xl mx-auto px-4 flex flex-wrap items-center justify-center gap-x-10 gap-y-2 text-3xl sm:text-5xl ${band}`}>
           {words.map((w) => <span key={w}>{w}</span>)}
         </div>
@@ -40,7 +40,7 @@ export function WordBand({ words }: { words: string[] }) {
   const previous = (active - 1 + words.length) % words.length
 
   return (
-    <div ref={ref} className="bg-burgundy-500 text-white py-5 sm:py-8 select-none overflow-hidden" aria-hidden="true">
+    <div ref={ref} className="bg-forest-500 text-white py-5 sm:py-8 select-none overflow-hidden" aria-hidden="true">
       <div className={`relative max-w-5xl mx-auto px-4 h-[1.35em] overflow-hidden text-center text-5xl max-[340px]:text-4xl sm:text-7xl leading-[1.35] ${band}`}>
         {words.map((w, i) => {
           const state = i === active ? 'on' : i === previous ? 'out' : 'wait'

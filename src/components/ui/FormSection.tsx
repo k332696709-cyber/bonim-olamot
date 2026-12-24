@@ -13,10 +13,10 @@ export function FormSection({ title, subtitle, children, className }: FormSectio
   return (
     <div className={cn('bg-white rounded-2xl overflow-hidden', className)}>
       {/* Section Header */}
-      <div className="bg-navy-800 px-6 py-4">
+      <div className="bg-forest-800 px-6 py-4">
         <h2 className="text-white font-bold text-lg">{title}</h2>
         {subtitle && (
-          <p className="text-navy-200 text-xs mt-0.5">{subtitle}</p>
+          <p className="text-forest-200 text-xs mt-0.5">{subtitle}</p>
         )}
       </div>
       {/* Section Body */}

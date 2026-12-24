@@ -28,10 +28,10 @@ export function Footer({ locale }: FooterProps) {
   ]
 
   const linkClass =
-    'text-sand/75 text-sm hover:text-sand underline-offset-4 decoration-burgundy-300 decoration-2 hover:underline transition-colors duration-150'
+    'text-sand/75 text-sm hover:text-sand underline-offset-4 decoration-ember-400 decoration-2 hover:underline transition-colors duration-150'
 
   return (
-    <footer className="bg-navy-800 text-white">
+    <footer className="bg-forest-800 text-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-6">
 
         {/* ── Main grid ─────────────────────────────────────────── */}

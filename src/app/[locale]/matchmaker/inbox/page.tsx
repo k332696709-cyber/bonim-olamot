@@ -79,8 +79,8 @@ export default function InboxPage({ params: { locale } }: { params: { locale: st
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-4" dir={he ? 'rtl' : 'ltr'}>
         <div className="rounded-3xl bg-white p-10 text-center max-w-md">
-          <h1 className="text-xl font-bold text-navy-800 mb-2">{he ? 'לתיבת הפניות יש גישה למנהל המערכת בלבד' : 'The inbox is for the system administrator only'}</h1>
-          <Link href={`/${locale}/matchmaker`} className="text-sm text-navy-500 underline">
+          <h1 className="text-xl font-bold text-forest-800 mb-2">{he ? 'לתיבת הפניות יש גישה למנהל המערכת בלבד' : 'The inbox is for the system administrator only'}</h1>
+          <Link href={`/${locale}/matchmaker`} className="text-sm text-forest-500 underline">
             {he ? 'חזרה ללוח הבקרה' : 'Back to dashboard'}
           </Link>
         </div>
@@ -103,11 +103,11 @@ export default function InboxPage({ params: { locale } }: { params: { locale: st
       <header className="hero-dark text-white pt-6 pb-4">
         <div className="max-w-4xl mx-auto px-6 py-10 flex items-center justify-between gap-4 flex-wrap">
           <div>
-            <Link href={`/${locale}/matchmaker`} className="text-sm text-navy-100 hover:text-white">
+            <Link href={`/${locale}/matchmaker`} className="text-sm text-forest-100 hover:text-white">
               {he ? '← לוח הבקרה' : '← Dashboard'}
             </Link>
             <h1 className="text-3xl sm:text-4xl font-bold text-white mt-3">{he ? 'תיבת פניות מהאתר' : 'Website inbox'}</h1>
-            <p className="text-sm text-navy-100 mt-2">
+            <p className="text-sm text-forest-100 mt-2">
               {he ? `${unreadCount} לא נקראו מתוך ${msgs.length}` : `${unreadCount} unread of ${msgs.length}`}
             </p>
           </div>
@@ -117,7 +117,7 @@ export default function InboxPage({ params: { locale } }: { params: { locale: st
                 key={f}
                 onClick={() => setFilter(f)}
                 className={`h-10 px-5 rounded-full text-sm font-medium transition-colors ${
-                  filter === f ? 'bg-white text-navy-800' : 'bg-white/10 text-white hover:bg-white/20'
+                  filter === f ? 'bg-white text-forest-800' : 'bg-white/10 text-white hover:bg-white/20'
                 }`}
               >
                 {f === 'all' ? (he ? 'הכל' : 'All') : he ? 'לא נקראו' : 'Unread'}
@@ -140,27 +140,27 @@ export default function InboxPage({ params: { locale } }: { params: { locale: st
         )}
 
         {shown.map((m) => (
-          <article key={m.id} className={`rounded-2xl bg-white overflow-hidden ${m.is_read ? '' : 'ring-2 ring-burgundy-300'}`}>
+          <article key={m.id} className={`rounded-2xl bg-white overflow-hidden ${m.is_read ? '' : 'ring-2 ring-forest-300'}`}>
             <button onClick={() => toggleOpen(m)} className="w-full text-start px-6 py-4 flex items-center gap-3">
-              {!m.is_read && <span className="w-2.5 h-2.5 rounded-full bg-burgundy-400 shrink-0" aria-label={he ? 'לא נקרא' : 'Unread'} />}
+              {!m.is_read && <span className="w-2.5 h-2.5 rounded-full bg-forest-400 shrink-0" aria-label={he ? 'לא נקרא' : 'Unread'} />}
               <div className="flex-1 min-w-0">
-                <p className={`truncate ${m.is_read ? 'text-navy-600' : 'font-bold text-navy-800'}`}>{m.subject}</p>
-                <p className="text-xs text-navy-400 truncate">{m.name} · {m.phone}</p>
+                <p className={`truncate ${m.is_read ? 'text-forest-600' : 'font-bold text-forest-800'}`}>{m.subject}</p>
+                <p className="text-xs text-forest-400 truncate">{m.name} · {m.phone}</p>
               </div>
-              <span className="text-xs text-navy-400 shrink-0">{fmt(m.created_at)}</span>
+              <span className="text-xs text-forest-400 shrink-0">{fmt(m.created_at)}</span>
             </button>
 
             {open === m.id && (
-              <div className="px-6 pb-5 border-t border-navy-50 pt-4 flex flex-col gap-4">
-                <p className="whitespace-pre-wrap break-words text-navy-700 text-sm leading-relaxed">{m.message}</p>
+              <div className="px-6 pb-5 border-t border-forest-50 pt-4 flex flex-col gap-4">
+                <p className="whitespace-pre-wrap break-words text-forest-700 text-sm leading-relaxed">{m.message}</p>
                 <div className="flex flex-wrap gap-2">
-                  <a href={`tel:${m.phone.replace(/[^+\d]/g, '')}`} className="h-10 px-5 rounded-lg bg-navy-800 text-white text-base font-bold inline-flex items-center hover:bg-navy-700">
+                  <a href={`tel:${m.phone.replace(/[^+\d]/g, '')}`} className="h-10 px-5 rounded-lg bg-forest-800 text-white text-base font-bold inline-flex items-center hover:bg-forest-700">
                     {he ? 'התקשרות' : 'Call'}
                   </a>
-                  <a href={`https://wa.me/${waNumber(m.phone)}`} target="_blank" rel="noopener noreferrer" className="h-10 px-5 rounded-lg bg-burgundy-500 text-white text-base font-bold inline-flex items-center hover:bg-burgundy-600">
+                  <a href={`https://wa.me/${waNumber(m.phone)}`} target="_blank" rel="noopener noreferrer" className="h-10 px-5 rounded-lg bg-forest-500 text-white text-base font-bold inline-flex items-center hover:bg-forest-600">
                     WhatsApp
                   </a>
-                  <button onClick={() => setRead(m.id, !m.is_read)} className="h-10 px-5 rounded-lg border border-navy-200 text-base text-navy-700 hover:bg-navy-50 shadow-sm">
+                  <button onClick={() => setRead(m.id, !m.is_read)} className="h-10 px-5 rounded-lg border border-forest-200 text-base text-forest-700 hover:bg-forest-50 shadow-sm">
                     {m.is_read ? (he ? 'סמן כלא נקרא' : 'Mark unread') : he ? 'סמן כנקרא' : 'Mark read'}
                   </button>
                   <button onClick={() => remove(m.id)} className="h-10 px-5 rounded-lg text-base text-burgundy-500 hover:bg-burgundy-50 ms-auto">

@@ -46,7 +46,7 @@ export function PackageSetter({ profileId, current, locale = 'he' }: { profileId
 
   return (
     <div className="bg-white rounded-2xl border border-gray-100 px-6 py-5">
-      <h2 className="font-semibold text-navy-500 mb-3 text-base">
+      <h2 className="font-semibold text-forest-500 mb-3 text-base">
         {he ? 'חבילה (מנהל בלבד)' : 'Package (administrator only)'}
         <VipBadge level={saved} he={he} className="ms-3" />
       </h2>
@@ -54,7 +54,7 @@ export function PackageSetter({ profileId, current, locale = 'he' }: { profileId
         <select
           value={level}
           onChange={(e) => setLevel(Number(e.target.value))}
-          className="h-11 rounded-xl border border-navy-200 px-3 text-sm text-navy-800 bg-white"
+          className="h-11 rounded-xl border border-forest-200 px-3 text-sm text-forest-800 bg-white"
         >
           {PACKAGES.map((p) => (
             <option key={p.level} value={p.level}>{he ? p.nameHe : p.nameEn}</option>
@@ -64,7 +64,7 @@ export function PackageSetter({ profileId, current, locale = 'he' }: { profileId
           type="button"
           disabled={busy || level === saved}
           onClick={save}
-          className="h-11 px-5 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-base font-bold disabled:opacity-40"
+          className="h-11 px-5 rounded-lg bg-forest-800 hover:bg-forest-700 text-white text-base font-bold disabled:opacity-40"
         >
           {busy ? (he ? 'שומר...' : 'Saving...') : (he ? 'שמירה' : 'Save')}
         </button>

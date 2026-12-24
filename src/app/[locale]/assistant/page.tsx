@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 export default function AssistantPage({ params: { locale } }: { params: { locale: string } }) {
   const he = locale === 'he'
   return (
-    <div className="relative min-h-[calc(100dvh-4rem)] bg-navy-800 text-sand px-4 py-6 sm:py-10" dir={he ? 'rtl' : 'ltr'}>
+    <div className="relative min-h-[calc(100dvh-4rem)] bg-forest-800 text-sand px-4 py-6 sm:py-10" dir={he ? 'rtl' : 'ltr'}>
       <div className="relative max-w-3xl mx-auto flex flex-col gap-4">
-        <Link href={`/${locale}`} className="self-start text-sm text-navy-100 hover:text-white underline-offset-4 hover:underline">
+        <Link href={`/${locale}`} className="self-start text-sm text-forest-100 hover:text-white underline-offset-4 hover:underline">
           {he ? '→ חזרה לדף הבית' : '← Back to the home page'}
         </Link>
         <h1 className="sr-only">{he ? 'העוזר החכם של בונים עולמות' : 'Bonim Olamot smart assistant'}</h1>

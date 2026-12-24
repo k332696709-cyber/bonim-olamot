@@ -39,20 +39,20 @@ export function DeleteAccount({ he, locale }: { he: boolean; locale: string }) {
   return (
     <>
       <div className="flex justify-center">
-        <button type="button" onClick={() => { setSure(false); setError(''); setOpen(true) }} className="text-sm text-navy-400 hover:text-burgundy-600 underline">
+        <button type="button" onClick={() => { setSure(false); setError(''); setOpen(true) }} className="text-sm text-forest-400 hover:text-burgundy-600 underline">
           {he ? 'מחיקת החשבון שלי' : 'Delete my account'}
         </button>
       </div>
       {open && (
         <div className="fixed inset-0 z-[80] bg-black/60 flex items-center justify-center px-4" onClick={() => !busy && setOpen(false)} dir={he ? 'rtl' : 'ltr'}>
           <div role="dialog" aria-modal="true" className="bg-white rounded-2xl w-full max-w-md p-6 flex flex-col gap-4" onClick={(e) => e.stopPropagation()}>
-            <h3 className="text-xl font-bold text-navy-800">{he ? 'למחוק את החשבון?' : 'Delete the account?'}</h3>
-            <p className="text-sm text-navy-600">
+            <h3 className="text-xl font-bold text-forest-800">{he ? 'למחוק את החשבון?' : 'Delete the account?'}</h3>
+            <p className="text-sm text-forest-600">
               {he
                 ? 'יימחקו הפרופיל, תשובות השאלון, התמונות והאזור האישי, וגם הצעות והתעניינויות שקשורות אליך. אי אפשר לשחזר. אפשר להירשם שוב בכל עת.'
                 : 'Your profile, questionnaire answers, photos and personal area are deleted, along with suggestions and interest involving you. This cannot be undone. You can register again at any time.'}
             </p>
-            <label className="flex items-start gap-3 text-sm text-navy-700">
+            <label className="flex items-start gap-3 text-sm text-forest-700">
               <input type="checkbox" checked={sure} onChange={(e) => setSure(e.target.checked)} className="mt-1 h-4 w-4" />
               {he ? pick(vg, 'אני מבין שהמחיקה סופית', 'אני מבינה שהמחיקה סופית') : 'I understand the deletion is final'}
             </label>
@@ -64,7 +64,7 @@ export function DeleteAccount({ he, locale }: { he: boolean; locale: string }) {
               >
                 {busy ? (he ? 'מוחקים...' : 'Deleting…') : he ? 'מחיקת החשבון' : 'Delete the account'}
               </button>
-              <button type="button" disabled={busy} onClick={() => setOpen(false)} className="h-12 px-6 rounded-lg border border-navy-200 text-navy-600 hover:bg-navy-50 text-base font-bold shadow-sm">
+              <button type="button" disabled={busy} onClick={() => setOpen(false)} className="h-12 px-6 rounded-lg border border-forest-200 text-forest-600 hover:bg-forest-50 text-base font-bold shadow-sm">
                 {he ? 'ביטול' : 'Cancel'}
               </button>
             </div>

@@ -55,9 +55,9 @@ export function RegistrationWithPackages({ form, endpoint }: { form: Registratio
     return (
       <div dir="rtl" className="flex flex-col gap-6">
         <div className="flex flex-col gap-3">
-          <p className="font-bold text-sm text-burgundy-500">שלב 1 מתוך 2</p>
-          <h2 className="text-5xl sm:text-6xl leading-none text-navy-800">בוחרים חבילה</h2>
-          <p className="text-navy-700 text-lg max-w-2xl leading-snug">
+          <p className="font-bold text-sm text-forest-500">שלב 1 מתוך 2</p>
+          <h2 className="text-5xl sm:text-6xl leading-none text-forest-800">בוחרים חבילה</h2>
+          <p className="text-forest-700 text-lg max-w-2xl leading-snug">
             כל חבילה כוללת את כל מה שיש בחבילה שלפניה, ומוסיפה עוד. {FREE_START_HE} אפשר גם לבחור חבילה עם ליווי אישי.
           </p>
           <p className="rounded-2xl bg-amber-50 text-amber-800 ring-1 ring-amber-200 text-sm font-semibold px-4 py-3 max-w-2xl">
@@ -72,12 +72,12 @@ export function RegistrationWithPackages({ form, endpoint }: { form: Registratio
             type="button"
             disabled={pick === null}
             onClick={() => pick !== null && confirm(pick)}
-            className="h-14 px-10 rounded-lg border-2 border-burgundy-500 bg-burgundy-500 hover:bg-transparent hover:text-burgundy-500 text-white text-lg font-display transition-colors disabled:opacity-50"
+            className="h-14 px-10 rounded-lg border-2 border-forest-500 bg-forest-500 hover:bg-transparent hover:text-forest-500 text-white text-lg font-display transition-colors disabled:opacity-50"
           >
             {pick === null ? 'בחרו חבילה כדי להמשיך' : 'המשך להרשמה'}
           </button>
           {pick !== null && (
-            <p className="text-xs text-navy-400">
+            <p className="text-xs text-forest-400">
               החבילה שנבחרה: {PACKAGES.find((p) => p.level === pick)?.nameHe}
             </p>
           )}
@@ -90,11 +90,11 @@ export function RegistrationWithPackages({ form, endpoint }: { form: Registratio
   return (
     <div className="flex flex-col gap-4">
       <div dir="rtl" className="rounded-2xl bg-white px-5 py-3 flex items-center justify-between gap-3 text-sm">
-        <span className="text-navy-700">
-          <span className="text-navy-400">החבילה שבחרתם: </span>
+        <span className="text-forest-700">
+          <span className="text-forest-400">החבילה שבחרתם: </span>
           <span className="font-bold">{info.nameHe}</span>
         </span>
-        <button type="button" onClick={change} className="text-burgundy-500 hover:text-burgundy-600 font-semibold shrink-0">
+        <button type="button" onClick={change} className="text-forest-500 hover:text-forest-600 font-semibold shrink-0">
           שינוי
         </button>
       </div>

@@ -148,8 +148,8 @@ export default function TeamPage({ params: { locale } }: { params: { locale: str
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-4" dir={he ? 'rtl' : 'ltr'}>
         <div className="rounded-3xl bg-white p-10 text-center max-w-md">
-          <h1 className="text-xl font-bold text-navy-800 mb-2">{he ? 'ניהול הצוות למנהל המערכת בלבד' : 'Team management is for the system administrator only'}</h1>
-          <Link href={`/${locale}/matchmaker`} className="text-sm text-navy-500 underline">{he ? 'חזרה ללוח הבקרה' : 'Back to dashboard'}</Link>
+          <h1 className="text-xl font-bold text-forest-800 mb-2">{he ? 'ניהול הצוות למנהל המערכת בלבד' : 'Team management is for the system administrator only'}</h1>
+          <Link href={`/${locale}/matchmaker`} className="text-sm text-forest-500 underline">{he ? 'חזרה ללוח הבקרה' : 'Back to dashboard'}</Link>
         </div>
       </div>
     )
@@ -160,9 +160,9 @@ export default function TeamPage({ params: { locale } }: { params: { locale: str
       {dialog}
       <header className="hero-dark text-white pt-6 pb-4">
         <div className="max-w-4xl mx-auto px-6 py-10">
-          <Link href={`/${locale}/matchmaker`} className="text-sm text-navy-100 hover:text-white">{he ? '← לוח הבקרה' : '← Dashboard'}</Link>
+          <Link href={`/${locale}/matchmaker`} className="text-sm text-forest-100 hover:text-white">{he ? '← לוח הבקרה' : '← Dashboard'}</Link>
           <h1 className="text-3xl sm:text-4xl font-bold text-white mt-3">{he ? 'צוות השדכנים' : 'Matchmaker team'}</h1>
-          <p className="text-sm text-navy-100 mt-2">
+          <p className="text-sm text-forest-100 mt-2">
             {he
               ? 'שדכנים חדשים נרשמים באתר, והבקשה מגיעה לכאן. לוחצים אישור והם נכנסים למערכת.'
               : 'New matchmakers register on the site and their request shows up here. Approve it and they can sign in.'}
@@ -174,8 +174,8 @@ export default function TeamPage({ params: { locale } }: { params: { locale: str
         {loading && <p className="text-center text-gray-400 py-10">{he ? 'טוען...' : 'Loading…'}</p>}
         {error && <p className="rounded-2xl bg-burgundy-50 border border-burgundy-200 text-burgundy-600 text-sm px-5 py-4" role="alert">{error}</p>}
         {apps.length > 0 && (
-          <section className="rounded-2xl bg-white ring-2 ring-burgundy-300 p-5 flex flex-col gap-3 mb-3">
-            <h2 className="font-bold text-navy-800">
+          <section className="rounded-2xl bg-white ring-2 ring-forest-300 p-5 flex flex-col gap-3 mb-3">
+            <h2 className="font-bold text-forest-800">
               {he ? `בקשות הצטרפות (${apps.length})` : `Join requests (${apps.length})`}
             </h2>
             {apps.map((a) => (
@@ -186,12 +186,12 @@ export default function TeamPage({ params: { locale } }: { params: { locale: str
                   <img src={photos[a.id]} alt="" className="w-20 h-20 rounded-2xl object-cover shrink-0 bg-white" />
                 )}
                 <div className="flex-1 min-w-[200px]">
-                  <p className="font-bold text-navy-800">
+                  <p className="font-bold text-forest-800">
                     {a.first_name} {a.last_name}
-                    {a.gender && <span className="ms-2 text-[11px] bg-navy-800 text-white px-2 py-0.5 rounded-md align-middle">{a.gender === 'female' ? (he ? 'שדכנית' : 'Female') : he ? 'שדכן' : 'Male'}</span>}
+                    {a.gender && <span className="ms-2 text-[11px] bg-forest-800 text-white px-2 py-0.5 rounded-md align-middle">{a.gender === 'female' ? (he ? 'שדכנית' : 'Female') : he ? 'שדכן' : 'Male'}</span>}
                   </p>
-                  <p className="text-xs text-navy-500" dir="ltr" style={{ textAlign: he ? 'right' : 'left' }}>{a.email} · {a.phone}</p>
-                  <p className="text-xs text-navy-500 mt-0.5">
+                  <p className="text-xs text-forest-500" dir="ltr" style={{ textAlign: he ? 'right' : 'left' }}>{a.email} · {a.phone}</p>
+                  <p className="text-xs text-forest-500 mt-0.5">
                     {[
                       a.city,
                       a.birth_date && (he ? `תאריך לידה: ${new Date(a.birth_date).toLocaleDateString('he-IL')}` : `Born ${new Date(a.birth_date).toLocaleDateString('en-GB')}`),
@@ -200,16 +200,16 @@ export default function TeamPage({ params: { locale } }: { params: { locale: str
                     ].filter(Boolean).join(' · ')}
                   </p>
                   {a.specialties?.length > 0 && (
-                    <p className="text-xs text-navy-600 mt-1">{a.specialties.map((s) => specialtyLabel(s, he)).join(', ')}</p>
+                    <p className="text-xs text-forest-600 mt-1">{a.specialties.map((s) => specialtyLabel(s, he)).join(', ')}</p>
                   )}
-                  {a.languages && <p className="text-xs text-navy-500">{he ? 'שפות: ' : 'Languages: '}{a.languages}</p>}
-                  {a.biography && <p className="text-sm text-navy-700 mt-2 whitespace-pre-wrap break-words">{a.biography}</p>}
+                  {a.languages && <p className="text-xs text-forest-500">{he ? 'שפות: ' : 'Languages: '}{a.languages}</p>}
+                  {a.biography && <p className="text-sm text-forest-700 mt-2 whitespace-pre-wrap break-words">{a.biography}</p>}
                 </div>
                 <div className="flex gap-2 items-start">
-                  <button onClick={() => review(a, true)} className="h-10 px-5 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white text-base font-bold">
+                  <button onClick={() => review(a, true)} className="h-10 px-5 rounded-lg bg-forest-500 hover:bg-forest-600 text-white text-base font-bold">
                     {he ? 'אישור' : 'Approve'}
                   </button>
-                  <button onClick={() => review(a, false)} className="h-10 px-5 rounded-lg border border-navy-200 text-navy-700 hover:bg-white text-base shadow-sm">
+                  <button onClick={() => review(a, false)} className="h-10 px-5 rounded-lg border border-forest-200 text-forest-700 hover:bg-white text-base shadow-sm">
                     {he ? 'דחייה' : 'Reject'}
                   </button>
                 </div>
@@ -222,18 +222,18 @@ export default function TeamPage({ params: { locale } }: { params: { locale: str
           return (
             <article key={m.id} className="rounded-2xl bg-white px-6 py-4 flex items-center gap-3 flex-wrap">
               <div className="flex-1 min-w-0">
-                <p className="font-bold text-navy-800 truncate">
+                <p className="font-bold text-forest-800 truncate">
                   {m.first_name} {m.last_name}
-                  {m.is_admin && <span className="ms-2 text-[10px] bg-navy-800 text-white px-2 py-0.5 rounded-md align-middle">{he ? 'מנהל' : 'Admin'}</span>}
+                  {m.is_admin && <span className="ms-2 text-[10px] bg-forest-800 text-white px-2 py-0.5 rounded-md align-middle">{he ? 'מנהל' : 'Admin'}</span>}
                 </p>
-                <p className="text-xs text-navy-400 truncate">{m.email}{m.phone ? ` · ${m.phone}` : ''}</p>
+                <p className="text-xs text-forest-400 truncate">{m.email}{m.phone ? ` · ${m.phone}` : ''}</p>
               </div>
               {self ? (
-                <span className="text-xs text-navy-400">{he ? 'זה אתה' : 'You'}</span>
+                <span className="text-xs text-forest-400">{he ? 'זה אתה' : 'You'}</span>
               ) : (
 <>
                   <button onClick={() => setAdmin(m, !m.is_admin)}
-                    className="h-10 px-5 rounded-lg border border-navy-200 text-base text-navy-700 hover:bg-navy-50 shadow-sm">
+                    className="h-10 px-5 rounded-lg border border-forest-200 text-base text-forest-700 hover:bg-forest-50 shadow-sm">
                     {m.is_admin ? (he ? 'הסר הרשאת מנהל' : 'Remove admin') : he ? 'הפוך למנהל' : 'Make admin'}
                   </button>
                   {!m.is_admin && (

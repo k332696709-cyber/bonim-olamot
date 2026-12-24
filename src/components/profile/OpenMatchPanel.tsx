@@ -94,7 +94,7 @@ export function OpenMatchPanel({ profileId, gender, name }: { profileId: string;
   return (
     <div className="bg-white rounded-2xl border border-gray-100 px-6 py-5 flex flex-col gap-4">
       <div>
-        <h2 className="font-semibold text-navy-500 text-base">מנוע התאמה ופתיחת שידוך</h2>
+        <h2 className="font-semibold text-forest-500 text-base">מנוע התאמה ופתיחת שידוך</h2>
         <p className="text-xs text-gray-400">מי הכי מתאים ל{name || status}, לפי אחוזי התאמה. אפשר לפתוח שידוך ישירות מכאן.</p>
       </div>
 
@@ -102,7 +102,7 @@ export function OpenMatchPanel({ profileId, gender, name }: { profileId: string;
       {error && <p className="rounded-2xl bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3" role="alert">{error}</p>}
 
       {busy && !done && (
-        <p className="rounded-2xl bg-burgundy-50 border border-burgundy-200 text-burgundy-600 text-sm font-semibold px-4 py-3">
+        <p className="rounded-2xl bg-forest-50 border border-forest-200 text-forest-600 text-sm font-semibold px-4 py-3">
           {status} באמצע שידוך, ולכן אי אפשר לפתוח שידוך נוסף.
         </p>
       )}
@@ -115,16 +115,16 @@ export function OpenMatchPanel({ profileId, gender, name }: { profileId: string;
           {matches.map((m) => {
             const on = pick === m.id
             return (
-              <li key={m.id} className={`rounded-2xl border ${on ? 'border-navy-400 bg-[#f6f6f6]' : 'border-gray-200'}`}>
+              <li key={m.id} className={`rounded-2xl border ${on ? 'border-forest-400 bg-[#f6f6f6]' : 'border-gray-200'}`}>
                 <button type="button" onClick={() => { setPick(on ? null : m.id); setError(''); setAmount('') }} className="w-full flex items-center gap-3 px-4 py-3 text-start">
                   <span className="flex-1 min-w-0">
-                    <span className="block font-semibold text-navy-800">{m.name} {m.age ? `· ${m.age}` : ''}</span>
+                    <span className="block font-semibold text-forest-800">{m.name} {m.age ? `· ${m.age}` : ''}</span>
                     <span className="block text-xs text-gray-500">{[m.city, m.community].filter(Boolean).join(' · ')}</span>
                   </span>
                   {m.violations.length > 0 && (
                     <span className="shrink-0 rounded-md bg-red-600 text-white text-[11px] font-bold px-2.5 py-1">לא מתאים לדרישות ({m.violations.length})</span>
                   )}
-                  <span className="shrink-0 text-xl font-light text-burgundy-500 tabular-nums" dir="ltr">{m.score}%</span>
+                  <span className="shrink-0 text-xl font-light text-forest-500 tabular-nums" dir="ltr">{m.score}%</span>
                 </button>
 
                 {on && (
@@ -151,7 +151,7 @@ export function OpenMatchPanel({ profileId, gender, name }: { profileId: string;
                     )}
 
                     <div className="rounded-xl bg-sand px-4 py-3 flex flex-col gap-2">
-                      <p className="text-sm font-bold text-navy-700">פתיחת שידוך ושליחת הסכום</p>
+                      <p className="text-sm font-bold text-forest-700">פתיחת שידוך ושליחת הסכום</p>
                       <p className="text-xs text-gray-500">הסכום הוא החלטתך לכל צד. הוא נשלח לשני הצדדים במייל ובאזור האישי, ונועל אחרי שהם מאשרים אותו. התשלום עד שבוע אחרי הווארט או האירוסין.</p>
                       <div className="flex items-center gap-2 flex-wrap">
                         <input
@@ -161,7 +161,7 @@ export function OpenMatchPanel({ profileId, gender, name }: { profileId: string;
                         />
                         <span className="text-sm text-gray-500">{'ש"ח'}</span>
                         <button type="button" disabled={sending || !amount} onClick={send}
-                          className="h-10 px-5 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-40 text-white text-base font-bold">
+                          className="h-10 px-5 rounded-lg bg-forest-500 hover:bg-forest-600 disabled:opacity-40 text-white text-base font-bold">
                           {sending ? 'פותח...' : 'פתיחת שידוך ושליחת הסכום'}
                         </button>
                       </div>

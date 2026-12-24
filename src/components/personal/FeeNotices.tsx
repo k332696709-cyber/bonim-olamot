@@ -59,24 +59,24 @@ export function FeeNotices({ he }: { he: boolean }) {
 
   return (
     <div className="rounded-3xl bg-white p-6 sm:p-8">
-      <p className="text-sm font-semibold text-burgundy-500 mb-1">{he ? 'דמי שידוך' : 'MATCHMAKING FEE'}</p>
-      <h2 className="text-xl font-bold text-navy-800 mb-1">{he ? 'עדכון מהשדכן או מהשדכנית' : 'An update from your matchmaker'}</h2>
-      <p className="text-sm text-navy-500 mb-4">
+      <p className="text-sm font-semibold text-forest-500 mb-1">{he ? 'דמי שידוך' : 'MATCHMAKING FEE'}</p>
+      <h2 className="text-xl font-bold text-forest-800 mb-1">{he ? 'עדכון מהשדכן או מהשדכנית' : 'An update from your matchmaker'}</h2>
+      <p className="text-sm text-forest-500 mb-4">
         {he
           ? 'השדכן או השדכנית מצא עבורך שידוך שנראה מתאים, נשלח אליך סכום שצריך לאשר על מנת להתקדם עד לסגירת הווארט בעז"ה.'
           : 'The matchmaker found a match that looks suitable. An amount is sent for you to confirm, in order to move forward until the engagement, God willing.'}
       </p>
-      <p className="text-xs text-navy-500 -mt-3 mb-4">
+      <p className="text-xs text-forest-500 -mt-3 mb-4">
         {he ? 'הסכום הוא רק לאישור בתחילת הדרך, התשלום - עד שבוע לאחר סגירת ווארט/אירוסין.' : 'The amount is only for confirmation at the start. Payment is due within a week after the engagement.'}
       </p>
       <div className="flex flex-col gap-3">
         {fees.map((f) => (
           <div key={f.id} className="rounded-2xl bg-sand px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-3">
             <div className="flex-1">
-              <p className="text-2xl font-bold text-navy-800 tabular-nums" dir="ltr">
+              <p className="text-2xl font-bold text-forest-800 tabular-nums" dir="ltr">
                 {f.amount.toLocaleString(he ? 'he-IL' : 'en-GB')} {he ? 'ש"ח' : 'NIS'}
               </p>
-              <p className="text-xs text-navy-500 mt-0.5">
+              <p className="text-xs text-forest-500 mt-0.5">
                 {f.matchmaker && (he ? `מאת ${f.matchmaker} · ` : `From ${f.matchmaker} · `)}
                 {new Date(f.sentAt).toLocaleDateString(he ? 'he-IL' : 'en-GB')}
               </p>
@@ -90,7 +90,7 @@ export function FeeNotices({ he }: { he: boolean }) {
                 type="button"
                 onClick={() => acknowledge(f.id)}
                 disabled={busy === f.id}
-                className="h-11 px-6 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-base font-bold"
+                className="h-11 px-6 rounded-lg bg-forest-500 hover:bg-forest-600 disabled:opacity-60 text-white text-base font-bold"
               >
                 {busy === f.id ? (he ? 'שומר...' : 'Saving…') : (he ? pick(vg, 'מאשר את הסכום', 'מאשרת את הסכום') : 'I confirm the amount')}
               </button>

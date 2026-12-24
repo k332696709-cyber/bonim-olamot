@@ -334,12 +334,12 @@ export function TallyRegistrationForm({
   if (done) {
     return (
       <div ref={topRef} dir="rtl" className="rounded-3xl bg-white px-6 py-16 text-center">
-        <div className="w-16 h-16 mx-auto rounded-full bg-navy-800 text-white flex items-center justify-center text-3xl mb-5">✓</div>
-        <h2 className="text-2xl font-bold text-navy-800 mb-2">תודה, החשבון נפתח!</h2>
-        <p className="text-navy-500 max-w-md mx-auto">
+        <div className="w-16 h-16 mx-auto rounded-full bg-forest-800 text-white flex items-center justify-center text-3xl mb-5">✓</div>
+        <h2 className="text-2xl font-bold text-forest-800 mb-2">תודה, החשבון נפתח!</h2>
+        <p className="text-forest-500 max-w-md mx-auto">
           הצעד הבא הוא שאלון היכרות קצר, כדי שנכיר אתכם מעבר לרזומה. הפרופיל שלכם יוצג לשדכנים רק אחרי שתמלאו אותו עד 100%. אפשר למלא בשלבים, והכול נשמר.
         </p>
-        <Link href={signedIn ? '/he/personal/questionnaire' : '/he/login'} className="inline-flex mt-6 h-12 items-center px-8 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white text-base font-bold">
+        <Link href={signedIn ? '/he/personal/questionnaire' : '/he/login'} className="inline-flex mt-6 h-12 items-center px-8 rounded-lg bg-forest-500 hover:bg-forest-600 text-white text-base font-bold">
           {signedIn ? 'להמשך לשאלון' : 'כניסה'}
         </Link>
       </div>
@@ -347,8 +347,8 @@ export function TallyRegistrationForm({
   }
 
   const inputBase =
-    'w-full rounded-2xl border bg-white px-4 py-3 text-[15px] text-navy-800 placeholder:text-navy-300 ' +
-    'focus:outline-none focus:ring-2 focus:ring-navy-400 focus:border-navy-400 transition-colors'
+    'w-full rounded-2xl border bg-white px-4 py-3 text-[15px] text-forest-800 placeholder:text-forest-300 ' +
+    'focus:outline-none focus:ring-2 focus:ring-forest-400 focus:border-forest-400 transition-colors'
 
   /** Chip selection: one choice, or several when the field is multi. "Other" opens a free-text box. */
   const toggleChoice = (f: TallyField, option: string) => {
@@ -382,25 +382,25 @@ export function TallyRegistrationForm({
 
   const renderField = (f: TallyField) => {
     const err = errors[f.id]
-    const border = err ? 'border-burgundy-400' : 'border-navy-100 hover:border-navy-300'
+    const border = err ? 'border-burgundy-400' : 'border-forest-100 hover:border-forest-300'
     const id = `f-${f.id}`
     if (f.group && f.group > shownGroups) return null
     return (
       <div key={f.id} className="flex flex-col gap-6">
         {f.sectionBefore && (
-          <h2 className="text-xl font-bold text-navy-800 border-b border-navy-50 pb-3 pt-2">{f.sectionBefore}</h2>
+          <h2 className="text-xl font-bold text-forest-800 border-b border-forest-50 pb-3 pt-2">{f.sectionBefore}</h2>
         )}
         {f.type === 'toggle' && (
-          <div className="flex items-start justify-between gap-4 rounded-2xl border border-navy-100 p-4">
+          <div className="flex items-start justify-between gap-4 rounded-2xl border border-forest-100 p-4">
             <div className="flex flex-col gap-1">
-              <span id={`${id}-label`} className="text-[15px] font-semibold text-navy-800">{f.label}</span>
-              {f.hint && <p className="text-sm text-navy-400">{f.hint}</p>}
+              <span id={`${id}-label`} className="text-[15px] font-semibold text-forest-800">{f.label}</span>
+              {f.hint && <p className="text-sm text-forest-400">{f.hint}</p>}
             </div>
             <button
               type="button" role="switch" id={id}
               aria-checked={values[f.id] === '1'} aria-labelledby={`${id}-label`}
               onClick={() => setVal(f.id, values[f.id] === '1' ? '0' : '1')}
-              className={`relative mt-1 h-7 w-12 shrink-0 rounded-full transition-colors ${values[f.id] === '1' ? 'bg-navy-800' : 'bg-navy-200'}`}
+              className={`relative mt-1 h-7 w-12 shrink-0 rounded-full transition-colors ${values[f.id] === '1' ? 'bg-forest-800' : 'bg-forest-200'}`}
             >
               <span className={`absolute top-1 h-5 w-5 rounded-full bg-white transition-all ${values[f.id] === '1' ? 'start-1' : 'end-1'}`} />
             </button>
@@ -408,11 +408,11 @@ export function TallyRegistrationForm({
         )}
         {f.type !== 'toggle' && (
         <div className="flex flex-col gap-1.5">
-          <label id={`${id}-label`} htmlFor={f.type === 'select' ? undefined : id} className="text-[15px] font-semibold text-navy-800">
+          <label id={`${id}-label`} htmlFor={f.type === 'select' ? undefined : id} className="text-[15px] font-semibold text-forest-800">
             {f.label}
-            {f.required && <span className="text-burgundy-500 ms-1" aria-hidden>*</span>}
+            {f.required && <span className="text-forest-500 ms-1" aria-hidden>*</span>}
           </label>
-          {f.hint && <p className="text-sm text-navy-400 -mt-0.5">{f.hint}</p>}
+          {f.hint && <p className="text-sm text-forest-400 -mt-0.5">{f.hint}</p>}
 
           {f.type === 'textarea' && (
             <textarea
@@ -444,9 +444,9 @@ export function TallyRegistrationForm({
             const full = !!f.max && chosen.length >= f.max
             return (
               <div className="flex flex-col gap-3" role={f.multi ? 'group' : 'radiogroup'} aria-labelledby={`${id}-label`} id={id}>
-                {f.multi && !f.custom && <p className="text-sm text-navy-400 -mt-0.5">אפשר לבחור יותר מאפשרות אחת</p>}
+                {f.multi && !f.custom && <p className="text-sm text-forest-400 -mt-0.5">אפשר לבחור יותר מאפשרות אחת</p>}
                 {f.max && (
-                  <p className={`text-xs font-semibold ${full ? 'text-burgundy-500' : 'text-navy-400'}`} aria-live="polite">
+                  <p className={`text-xs font-semibold ${full ? 'text-forest-500' : 'text-forest-400'}`} aria-live="polite">
                     {chosen.length} מתוך {f.max}{full ? ' · אפשר להסיר כדי לבחור אחר' : ''}
                   </p>
                 )}
@@ -461,11 +461,11 @@ export function TallyRegistrationForm({
                           role={f.multi ? 'checkbox' : 'radio'}
                           aria-checked={on}
                           onClick={() => toggleChoice(f, o)}
-                          className="flex items-center gap-3 rounded-2xl px-2 py-2.5 text-start text-[16px] text-navy-800 hover:bg-navy-50 transition-colors"
+                          className="flex items-center gap-3 rounded-2xl px-2 py-2.5 text-start text-[16px] text-forest-800 hover:bg-forest-50 transition-colors"
                         >
                           <span
                             className={`w-7 h-7 shrink-0 rounded-full border-2 flex items-center justify-center text-sm font-bold text-white transition-colors ${
-                              on ? 'bg-burgundy-500 border-burgundy-500' : err ? 'bg-white border-burgundy-400' : 'bg-white border-navy-200'
+                              on ? 'bg-forest-500 border-forest-500' : err ? 'bg-white border-burgundy-400' : 'bg-white border-forest-200'
                             }`}
                             aria-hidden
                           >
@@ -491,9 +491,9 @@ export function TallyRegistrationForm({
                         onClick={() => { if (!blocked) toggleChoice(f, o) }}
                         className={`rounded-full border px-4 py-2.5 text-[15px] transition-colors ${
                           on
-                            ? 'bg-navy-800 border-navy-800 text-white font-semibold'
-                            : blocked ? 'bg-white border-navy-50 text-navy-300 cursor-not-allowed'
-                            : err ? 'bg-white border-burgundy-400 text-navy-700 hover:border-navy-400' : 'bg-white border-navy-100 text-navy-700 hover:border-navy-300'
+                            ? 'bg-forest-800 border-forest-800 text-white font-semibold'
+                            : blocked ? 'bg-white border-forest-50 text-forest-300 cursor-not-allowed'
+                            : err ? 'bg-white border-burgundy-400 text-forest-700 hover:border-forest-400' : 'bg-white border-forest-100 text-forest-700 hover:border-forest-300'
                         }`}
                       >
                         {on && f.multi && <span className="me-1.5" aria-hidden>{'\u2713'}</span>}
@@ -507,7 +507,7 @@ export function TallyRegistrationForm({
                       type="button"
                       onClick={() => removeChoice(f, o)}
                       aria-label={`הסרת ${o}`}
-                      className="rounded-md border px-4 py-2.5 text-[15px] bg-burgundy-500 border-burgundy-500 text-white font-semibold"
+                      className="rounded-md border px-4 py-2.5 text-[15px] bg-forest-500 border-forest-500 text-white font-semibold"
                     >
                       {o} <span className="ms-1.5" aria-hidden>{'\u00d7'}</span>
                     </button>
@@ -531,7 +531,7 @@ export function TallyRegistrationForm({
                       type="button"
                       onClick={() => addCustom(f)}
                       disabled={full || !(customDraft[f.id] ?? '').trim()}
-                      className="shrink-0 rounded-2xl bg-navy-800 hover:bg-navy-700 disabled:opacity-40 text-white px-5 text-sm font-semibold"
+                      className="shrink-0 rounded-2xl bg-forest-800 hover:bg-forest-700 disabled:opacity-40 text-white px-5 text-sm font-semibold"
                     >
                       הוספה
                     </button>
@@ -561,7 +561,7 @@ export function TallyRegistrationForm({
               value={values[f.id] ?? ''} onChange={(e) => setVal(f.id, e.target.value)}
               maxLength={f.type === 'text' ? 200 : 100}
               readOnly={(editing || !!googleEmail) && f.id === 'email'}
-              className={`${inputBase} ${border} ${f.type === 'tel' || f.type === 'email' ? 'text-end' : ''} ${(editing || !!googleEmail) && f.id === 'email' ? 'bg-sand text-navy-400' : ''}`}
+              className={`${inputBase} ${border} ${f.type === 'tel' || f.type === 'email' ? 'text-end' : ''} ${(editing || !!googleEmail) && f.id === 'email' ? 'bg-sand text-forest-400' : ''}`}
               aria-invalid={!!err} aria-required={f.required}
               autoComplete={f.type === 'email' ? 'email' : f.type === 'tel' ? 'tel' : 'off'}
             />
@@ -582,14 +582,14 @@ export function TallyRegistrationForm({
             const sel = `${inputBase} ${border}`
             return (
               <div className="grid grid-cols-2 gap-3">
-                <label className="flex flex-col gap-1 text-sm text-navy-500">
+                <label className="flex flex-col gap-1 text-sm text-forest-500">
                   מגיל
                   <select value={from} onChange={(e) => set(e.target.value, to)} className={sel} aria-invalid={!!err}>
                     <option value="">בחירה</option>
                     {ages.map((a) => <option key={a} value={a}>{a}</option>)}
                   </select>
                 </label>
-                <label className="flex flex-col gap-1 text-sm text-navy-500">
+                <label className="flex flex-col gap-1 text-sm text-forest-500">
                   עד גיל
                   <select value={to} onChange={(e) => set(from, e.target.value)} className={sel} aria-invalid={!!err}>
                     <option value="">בחירה</option>
@@ -613,7 +613,7 @@ export function TallyRegistrationForm({
                   onChange={(x) => setVal(f.id, x)}
                 />
                 {parsed && (
-                  <p className="text-sm text-navy-600">
+                  <p className="text-sm text-forest-600">
                     <span className="font-semibold">תאריך עברי:</span> {hebrewDate(v)}
                     {' · '}
                     <span className="font-semibold">גיל:</span> {ageFromBirthDate(v)}
@@ -648,13 +648,13 @@ export function TallyRegistrationForm({
                   onClick={() => fileRef.current?.click()}
                   onDragOver={(e) => e.preventDefault()}
                   onDrop={(e) => { e.preventDefault(); addPhotos(e.dataTransfer.files) }}
-                  className={`rounded-2xl border-2 border-dashed ${err ? 'border-burgundy-400' : 'border-navy-200 hover:border-navy-400'}
+                  className={`rounded-2xl border-2 border-dashed ${err ? 'border-burgundy-400' : 'border-forest-200 hover:border-forest-400'}
                     bg-[#f7f8fa] px-4 py-8 text-center transition-colors`}
                 >
-                  <span className="block text-navy-600 font-medium">
+                  <span className="block text-forest-600 font-medium">
                     {photos.length === 0 ? 'לחץ כדי לבחור תמונות או גרור לכאן' : 'הוספת תמונה נוספת'}
                   </span>
-                  <span className="block text-sm text-navy-400 mt-1">
+                  <span className="block text-sm text-forest-400 mt-1">
                     {photos.length} מתוך {MAX_PHOTOS} · התמונות מוקטנות אוטומטית
                   </span>
                 </button>
@@ -662,15 +662,15 @@ export function TallyRegistrationForm({
               {photos.length > 0 && (
                 <ul className="grid grid-cols-3 sm:grid-cols-5 gap-3 mt-1">
                   {photos.map((f, i) => (
-                    <li key={`${f.name}-${i}`} className="relative aspect-square rounded-2xl overflow-hidden bg-sand ring-1 ring-navy-100">
+                    <li key={`${f.name}-${i}`} className="relative aspect-square rounded-2xl overflow-hidden bg-sand ring-1 ring-forest-100">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={previews[i]} alt="" className="w-full h-full object-cover" />
                       {i === 0 && (
-                        <span className="absolute bottom-1 start-1 text-[10px] font-bold bg-navy-800 text-white rounded-full px-2 py-0.5">ראשית</span>
+                        <span className="absolute bottom-1 start-1 text-[10px] font-bold bg-forest-800 text-white rounded-full px-2 py-0.5">ראשית</span>
                       )}
                       <button
                         type="button" onClick={() => removePhoto(i)} aria-label="הסרת תמונה"
-                        className="absolute top-1 end-1 w-6 h-6 rounded-full bg-white/90 text-navy-800 text-sm font-bold shadow flex items-center justify-center"
+                        className="absolute top-1 end-1 w-6 h-6 rounded-full bg-white/90 text-forest-800 text-sm font-bold shadow flex items-center justify-center"
                       >
                         ×
                       </button>
@@ -688,7 +688,7 @@ export function TallyRegistrationForm({
           <button
             type="button"
             onClick={() => setShownGroups((n) => Math.min(10, n + 1))}
-            className="self-start h-11 px-5 rounded-lg border border-navy-200 text-navy-700 hover:bg-navy-50 text-base font-bold shadow-sm"
+            className="self-start h-11 px-5 rounded-lg border border-forest-200 text-forest-700 hover:bg-forest-50 text-base font-bold shadow-sm"
           >
             + הוספת איש קשר נוסף
           </button>
@@ -705,13 +705,13 @@ export function TallyRegistrationForm({
       <div ref={topRef} className="scroll-mt-28" />
 
       {restored && (
-        <p className="self-center rounded-md bg-white px-4 py-2 text-sm text-navy-700 text-center" role="status">
+        <p className="self-center rounded-md bg-white px-4 py-2 text-sm text-forest-700 text-center" role="status">
           שחזרנו את מה שמילאתם קודם. אפשר להמשיך מאותה נקודה.{' '}
-          <button type="button" onClick={startOver} className="underline font-semibold text-navy-800">התחלה מחדש</button>
+          <button type="button" onClick={startOver} className="underline font-semibold text-forest-800">התחלה מחדש</button>
         </p>
       )}
       {account && googleEmail && (
-        <p className="self-center rounded-md bg-white px-4 py-2 text-sm text-navy-700">
+        <p className="self-center rounded-md bg-white px-4 py-2 text-sm text-forest-700">
           מחוברים עם גוגל: <span dir="ltr" className="font-semibold">{googleEmail}</span>. אין צורך בסיסמה.
         </p>
       )}
@@ -721,14 +721,14 @@ export function TallyRegistrationForm({
         </div>
       )}
 
-      <p className="self-center rounded-md bg-white px-4 py-1.5 text-xs text-navy-500">שדות המסומנים ב-* הם חובה</p>
+      <p className="self-center rounded-md bg-white px-4 py-1.5 text-xs text-forest-500">שדות המסומנים ב-* הם חובה</p>
 
       {pages.length > 1 && (
       <div aria-label={`עמוד ${page + 1} מתוך ${pages.length}`}>
         <div className="h-2 rounded-full bg-white overflow-hidden">
-          <div className="h-full rounded-full bg-burgundy-500 transition-all duration-500" style={{ width: `${progress}%` }} />
+          <div className="h-full rounded-full bg-forest-500 transition-all duration-500" style={{ width: `${progress}%` }} />
         </div>
-        <p className="text-xs text-navy-400 mt-1.5 text-center">
+        <p className="text-xs text-forest-400 mt-1.5 text-center">
           {overall ? `השאלון מולא ב-${overall.percent}% · שלב ${page + 1} מתוך ${pages.length}` : `עמוד ${page + 1} מתוך ${pages.length}`}
         </p>
       </div>
@@ -743,8 +743,8 @@ export function TallyRegistrationForm({
       <div className="rounded-3xl bg-white p-6 sm:p-9 flex flex-col gap-6">
         {!isCreate && pages[page].title && (
           <div className="flex flex-col gap-1">
-            <h2 className="text-2xl font-bold text-navy-800">{pages[page].title}</h2>
-            {pages[page].intro && <p className="text-sm text-navy-400">{pages[page].intro}</p>}
+            <h2 className="text-2xl font-bold text-forest-800">{pages[page].title}</h2>
+            {pages[page].intro && <p className="text-sm text-forest-400">{pages[page].intro}</p>}
           </div>
         )}
         {pages[page].fields.filter((f) => isVisible(f) && !f.ownBox).map(renderField)}
@@ -753,34 +753,34 @@ export function TallyRegistrationForm({
       {last && account && !googleEmail && (
         <div className="rounded-3xl bg-white p-6 sm:p-9 flex flex-col gap-4">
           <div>
-            <h2 className="text-xl font-bold text-navy-800">סיסמה לכניסה</h2>
-            <p className="text-sm text-navy-400">
+            <h2 className="text-xl font-bold text-forest-800">סיסמה לכניסה</h2>
+            <p className="text-sm text-forest-400">
               הכניסה היא עם המייל שמילאת בטופס והסיסמה שתבחר כאן. בעזרתם תראה את סטטוס ההרשמה, ואחרי האישור את הפרופיל שלך.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="f-password" className="text-[15px] font-semibold text-navy-800">סיסמה<span className="text-burgundy-500 ms-1" aria-hidden>*</span></label>
-              <p className="text-sm text-navy-400 -mt-0.5">לפחות 10 תווים. אפשר אותיות באנגלית, מספרים וסימנים.</p>
+              <label htmlFor="f-password" className="text-[15px] font-semibold text-forest-800">סיסמה<span className="text-forest-500 ms-1" aria-hidden>*</span></label>
+              <p className="text-sm text-forest-400 -mt-0.5">לפחות 10 תווים. אפשר אותיות באנגלית, מספרים וסימנים.</p>
               <input
                 id="f-password" type={showPw ? 'text' : 'password'} dir="ltr" autoComplete="new-password" maxLength={72} value={password}
                 onChange={(e) => { setPassword(e.target.value); if (errors.password) setErrors((er) => ({ ...er, password: '' })) }}
-                className={`w-full rounded-2xl border bg-white px-4 py-3 text-[15px] text-navy-800 focus:outline-none focus:ring-2 focus:ring-navy-400 ${errors.password ? 'border-burgundy-400' : 'border-navy-100 hover:border-navy-300'}`}
+                className={`w-full rounded-2xl border bg-white px-4 py-3 text-[15px] text-forest-800 focus:outline-none focus:ring-2 focus:ring-forest-400 ${errors.password ? 'border-burgundy-400' : 'border-forest-100 hover:border-forest-300'}`}
               />
               {errors.password && <p className="text-sm text-burgundy-500" role="alert">{errors.password}</p>}
             </div>
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="f-confirm" className="text-[15px] font-semibold text-navy-800">אימות סיסמה<span className="text-burgundy-500 ms-1" aria-hidden>*</span></label>
+              <label htmlFor="f-confirm" className="text-[15px] font-semibold text-forest-800">אימות סיסמה<span className="text-forest-500 ms-1" aria-hidden>*</span></label>
               <input
                 id="f-confirm" type={showPw ? 'text' : 'password'} dir="ltr" autoComplete="new-password" maxLength={72} value={confirmPassword}
                 onChange={(e) => { setConfirmPassword(e.target.value); if (errors.confirmPassword) setErrors((er) => ({ ...er, confirmPassword: '' })) }}
-                className={`w-full rounded-2xl border bg-white px-4 py-3 text-[15px] text-navy-800 focus:outline-none focus:ring-2 focus:ring-navy-400 ${errors.confirmPassword ? 'border-burgundy-400' : 'border-navy-100 hover:border-navy-300'}`}
+                className={`w-full rounded-2xl border bg-white px-4 py-3 text-[15px] text-forest-800 focus:outline-none focus:ring-2 focus:ring-forest-400 ${errors.confirmPassword ? 'border-burgundy-400' : 'border-forest-100 hover:border-forest-300'}`}
               />
               {errors.confirmPassword && <p className="text-sm text-burgundy-500" role="alert">{errors.confirmPassword}</p>}
             </div>
           </div>
-          <label className="flex items-center gap-2 text-sm text-navy-600 cursor-pointer">
-            <input type="checkbox" checked={showPw} onChange={(e) => setShowPw(e.target.checked)} className="w-4 h-4 accent-burgundy-500" />
+          <label className="flex items-center gap-2 text-sm text-forest-600 cursor-pointer">
+            <input type="checkbox" checked={showPw} onChange={(e) => setShowPw(e.target.checked)} className="w-4 h-4 accent-forest-500" />
             הצגת הסיסמה
           </label>
         </div>
@@ -790,12 +790,12 @@ export function TallyRegistrationForm({
         <div className="rounded-2xl bg-white px-5 py-4">
           <label className="flex items-start gap-3 cursor-pointer">
             <input
-              type="checkbox" checked={consent} className="mt-1 w-5 h-5 accent-burgundy-500 shrink-0"
+              type="checkbox" checked={consent} className="mt-1 w-5 h-5 accent-forest-500 shrink-0"
               onChange={(e) => { setConsent(e.target.checked); if (e.target.checked) setErrors((er) => ({ ...er, consent: '' })) }}
             />
-            <span className="text-sm text-navy-700 leading-relaxed">
-              קראתי ואני {form.gender === 'female' ? 'מסכימה' : 'מסכים'} ל<Link href="/he/privacy" target="_blank" className="underline text-navy-800">מדיניות הפרטיות</Link> ול<Link href="/he/terms" target="_blank" className="underline text-navy-800">תקנון</Link>,
-              ו{form.gender === 'female' ? 'מאשרת' : 'מאשר'} מסירת המידע שמילאתי, כולל מידע רגיש (מצב רפואי/נפשי ומצב ההורים) ותמונה, לצורך שידוך בלבד. אישרתי שיש לי הסכמה של האנשים שפרטיהם מסרתי לבירורים. אני {form.gender === 'female' ? 'מסכימה' : 'מסכים'} לקבל עדכונים על הצעות במייל, ובמסרון או בשיחה אם הפעלתי זאת. <span className="text-burgundy-500">*</span>
+            <span className="text-sm text-forest-700 leading-relaxed">
+              קראתי ואני {form.gender === 'female' ? 'מסכימה' : 'מסכים'} ל<Link href="/he/privacy" target="_blank" className="underline text-forest-800">מדיניות הפרטיות</Link> ול<Link href="/he/terms" target="_blank" className="underline text-forest-800">תקנון</Link>,
+              ו{form.gender === 'female' ? 'מאשרת' : 'מאשר'} מסירת המידע שמילאתי, כולל מידע רגיש (מצב רפואי/נפשי ומצב ההורים) ותמונה, לצורך שידוך בלבד. אישרתי שיש לי הסכמה של האנשים שפרטיהם מסרתי לבירורים. אני {form.gender === 'female' ? 'מסכימה' : 'מסכים'} לקבל עדכונים על הצעות במייל, ובמסרון או בשיחה אם הפעלתי זאת. <span className="text-forest-500">*</span>
             </span>
           </label>
           {errors.consent && <p className="text-sm text-burgundy-500 mt-2" role="alert">{errors.consent}</p>}
@@ -816,17 +816,17 @@ export function TallyRegistrationForm({
       <div className="flex items-center justify-between gap-3">
         {page > 0 ? (
           <button type="button" onClick={goBack}
-            className="h-12 px-7 rounded-lg border border-navy-200 text-navy-700 hover:bg-white text-base font-bold transition-colors shadow-sm">
+            className="h-12 px-7 rounded-lg border border-forest-200 text-forest-700 hover:bg-white text-base font-bold transition-colors shadow-sm">
             הקודם
           </button>
         ) : editing && onCancel ? (
           <button type="button" onClick={onCancel}
-            className="h-12 px-7 rounded-lg border border-navy-200 text-navy-700 hover:bg-white text-base font-bold transition-colors shadow-sm">
+            className="h-12 px-7 rounded-lg border border-forest-200 text-forest-700 hover:bg-white text-base font-bold transition-colors shadow-sm">
             ביטול
           </button>
         ) : <span />}
         <button type="submit" disabled={submitting || saving}
-          className="h-12 min-w-40 px-9 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-base font-bold transition-colors">
+          className="h-12 min-w-40 px-9 rounded-lg bg-forest-500 hover:bg-forest-600 disabled:opacity-60 text-white text-base font-bold transition-colors">
           {saving ? 'שומר...' : last ? (submitting ? (editing || questionnaire ? 'שומר...' : 'שולח...') : questionnaire ? 'סיום ושמירה' : editing ? 'שמירת השינויים' : isPool ? 'שמירה במאגר' : 'פתיחת חשבון') : 'הבא'}
         </button>
       </div>

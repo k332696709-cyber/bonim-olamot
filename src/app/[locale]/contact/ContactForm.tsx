@@ -29,7 +29,7 @@ export function ContactForm({ locale }: Props) {
 
   const inputClass =
     'w-full rounded-xl border border-gray-200 bg-sand px-4 py-3 text-sm text-gray-800 ' +
-    'placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-navy-400 focus:border-transparent ' +
+    'placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-forest-400 focus:border-transparent ' +
     'transition-all duration-150'
 
   async function handleSubmit(e: React.FormEvent) {
@@ -143,14 +143,14 @@ export function ContactForm({ locale }: Props) {
         {isHe
           ? 'הפרטים שתשאירו משמשים רק כדי לחזור אליכם, ואינם מוצגים לאף אחד באתר. פרטים נוספים במדיניות הפרטיות.'
           : 'The details you leave are used only to get back to you and are not shown to anyone on the site. More in the privacy policy.'}{' '}
-        <Link href={`/${locale}/privacy`} className="underline text-navy-700">{isHe ? 'מדיניות הפרטיות' : 'Privacy policy'}</Link>
+        <Link href={`/${locale}/privacy`} className="underline text-forest-700">{isHe ? 'מדיניות הפרטיות' : 'Privacy policy'}</Link>
       </p>
 
       <button
         type="submit"
         disabled={status === 'sending' || (TURNSTILE_ENABLED && !token)}
-        className="mt-1 w-full sm:w-auto sm:self-end px-8 py-3 rounded-lg bg-burgundy-500 text-white
-          text-sm font-semibold hover:bg-burgundy-600 active:bg-burgundy-700
+        className="mt-1 w-full sm:w-auto sm:self-end px-8 py-3 rounded-lg bg-forest-500 text-white
+          text-sm font-semibold hover:bg-forest-600 active:bg-forest-700
           disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150"
       >
         {status === 'sending'

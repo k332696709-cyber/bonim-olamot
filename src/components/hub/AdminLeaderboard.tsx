@@ -20,7 +20,7 @@ export function AdminLeaderboard({ entries, locale }: AdminLeaderboardProps) {
   return (
     <div className="bg-white rounded-2xl border border-gray-200 p-5" dir={isHe ? 'rtl' : 'ltr'}>
       <div className="flex items-center gap-2 mb-4 flex-wrap">
-        <h2 className="text-sm font-bold text-navy-600">
+        <h2 className="text-sm font-bold text-forest-600">
           {isHe ? 'לוח מובילים – שדכנים' : 'Matchmaker Leaderboard'}
         </h2>
         <span className="ms-auto text-[10px] bg-purple-50 text-purple-600 border border-purple-100
@@ -52,12 +52,12 @@ export function AdminLeaderboard({ entries, locale }: AdminLeaderboardProps) {
                 </td>
                 <td className="py-3 pe-3">
                   <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-full bg-navy-100 border border-navy-200 flex items-center
-                      justify-center text-xs font-bold text-navy-600 shrink-0">
+                    <div className="w-7 h-7 rounded-full bg-forest-100 border border-forest-200 flex items-center
+                      justify-center text-xs font-bold text-forest-600 shrink-0">
                       {entry.name.charAt(0)}
                     </div>
                     <div>
-                      <p className="font-semibold text-navy-700">{entry.name}</p>
+                      <p className="font-semibold text-forest-700">{entry.name}</p>
                       <p className="text-[10px] text-gray-400">
                         {isHe ? `ניקוד: ${score(entry)}` : `Score: ${score(entry)}`}
                       </p>
@@ -77,7 +77,7 @@ export function AdminLeaderboard({ entries, locale }: AdminLeaderboardProps) {
                     {entry.successfulMatchesCount}
                   </span>
                 </td>
-                <td className="py-3 text-center font-semibold text-navy-600">{entry.activeProposalsCount}</td>
+                <td className="py-3 text-center font-semibold text-forest-600">{entry.activeProposalsCount}</td>
               </tr>
             ))}
           </tbody>

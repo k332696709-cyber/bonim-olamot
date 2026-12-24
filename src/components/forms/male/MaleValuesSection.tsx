@@ -32,12 +32,12 @@ export function MaleValuesSection({ locale }: { locale: string }) {
       </FormSection>
 
       <FormSection title={T.sections.doesntSuit}>
-        <label className="block mb-1.5 font-semibold text-navy-500 text-sm">{T.sections.doesntSuitLabel}</label>
+        <label className="block mb-1.5 font-semibold text-forest-500 text-sm">{T.sections.doesntSuitLabel}</label>
         <Textarea id="doesntSuit" placeholder={T.placeholders.doesntSuitMale} rows={3} {...register('doesntSuit')} />
       </FormSection>
 
       <FormSection title={T.sections.flexibility}>
-        <label className="block mb-1.5 font-semibold text-navy-500 text-sm">{T.sections.flexibilityQuestion} <span className="text-burgundy-500">*</span></label>
+        <label className="block mb-1.5 font-semibold text-forest-500 text-sm">{T.sections.flexibilityQuestion} <span className="text-forest-500">*</span></label>
         <Controller name="flexibility" control={control} render={({ field }) => (
           <RadioGroup name="flexibility" options={FLEXIBILITY_OPTIONS} value={field.value} onChange={field.onChange} error={errors.flexibility?.message} locale={locale} />
         )} />
@@ -62,12 +62,12 @@ export function MaleValuesSection({ locale }: { locale: string }) {
       </FormSection>
 
       <FormSection title={T.sections.aboutYouMale}>
-        <label className="block mb-1.5 font-semibold text-navy-500 text-sm">{T.sections.aboutYouLabelMale}</label>
+        <label className="block mb-1.5 font-semibold text-forest-500 text-sm">{T.sections.aboutYouLabelMale}</label>
         <Textarea id="aboutMe" placeholder={T.placeholders.aboutMeMale} rows={4} {...register('aboutMe')} />
       </FormSection>
 
       <FormSection title={T.sections.aboutPartnerMale}>
-        <label className="block mb-1.5 font-semibold text-navy-500 text-sm">{T.sections.aboutPartnerLabelMale}</label>
+        <label className="block mb-1.5 font-semibold text-forest-500 text-sm">{T.sections.aboutPartnerLabelMale}</label>
         <Textarea id="aboutPartner" placeholder={T.placeholders.aboutPartner} rows={4} {...register('aboutPartner')} />
       </FormSection>
 

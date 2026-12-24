@@ -121,7 +121,7 @@ export function CompatibilityPanel({
 
   return (
     <div className="bg-white rounded-2xl border border-gray-100 px-6 py-5">
-      <h2 className="font-semibold text-navy-500 text-base mb-4 flex items-center gap-2">
+      <h2 className="font-semibold text-forest-500 text-base mb-4 flex items-center gap-2">
         {T.compatibility.title}
       </h2>
 
@@ -132,7 +132,7 @@ export function CompatibilityPanel({
         <select
           value={selectedId}
           onChange={(e) => setSelectedId(e.target.value)}
-          className="w-full rounded-lg border border-gray-200 bg-sand px-3 py-2 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-navy-300 focus:border-navy-300"
+          className="w-full rounded-lg border border-gray-200 bg-sand px-3 py-2 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-forest-300 focus:border-forest-300"
           dir={locale === 'he' ? 'rtl' : 'ltr'}
         >
           <option value="">{T.compatibility.selectOption}</option>

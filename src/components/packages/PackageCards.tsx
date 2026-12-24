@@ -7,12 +7,12 @@ import {
   SERVICE_LIMITS_EN, SERVICE_LIMITS_HE, SERVICE_PROMISE_EN, SERVICE_PROMISE_HE, PACKAGE_PERIOD_MONTHS, type PackageLevel,
 } from '@/constants/packages'
 
-// One soft colour field per package: white, deep navy, burgundy, and a light gold for the Diamond package.
+// One soft colour field per package: white, deep forest green, amber-brown, and a light gold for the Diamond package.
 const TONES = [
-  { row: 'bg-white text-navy-800',                              sel: 'bg-navy-800 text-white border-navy-800', num: 'text-navy-200' },
-  { row: 'panel-dark text-white',                               sel: 'bg-white text-navy-800 border-white',    num: 'text-burgundy-300' },
-  { row: 'bg-burgundy-500 text-white',                          sel: 'bg-white text-burgundy-500 border-white', num: 'text-burgundy-100' },
-  { row: 'bg-amber-50 text-navy-800 border-2 border-amber-300', sel: 'bg-navy-800 text-white border-navy-800', num: 'text-amber-400' },
+  { row: 'bg-white text-forest-800',                              sel: 'bg-forest-800 text-white border-forest-800', num: 'text-forest-200' },
+  { row: 'panel-dark text-white',                               sel: 'bg-white text-forest-800 border-white',    num: 'text-ember-400' },
+  { row: 'bg-ember-700 text-white',                            sel: 'bg-white text-ember-700 border-white',  num: 'text-ember-200' },
+  { row: 'bg-amber-50 text-forest-800 border-2 border-amber-300', sel: 'bg-forest-800 text-white border-forest-800', num: 'text-amber-400' },
 ]
 
 /**
@@ -52,7 +52,7 @@ export function PackageCards({
             className={cn(
               'rounded-3xl px-5 sm:px-8 py-7 grid gap-x-8 gap-y-4 md:grid-cols-[5rem_1fr_15rem] items-start',
               tone.row,
-              (isSelected || isRequested) && 'ring-4 ring-offset-4 ring-offset-sand ring-burgundy-400',
+              (isSelected || isRequested) && 'ring-4 ring-offset-4 ring-offset-sand ring-ember-400',
               included && 'opacity-70',
             )}
           >
@@ -117,7 +117,7 @@ export function PackageCards({
         )
       })}
 
-      <aside className="rounded-3xl bg-white text-navy-800 px-5 sm:px-8 py-6 text-sm leading-relaxed">
+      <aside className="rounded-3xl bg-white text-forest-800 px-5 sm:px-8 py-6 text-sm leading-relaxed">
         <p className="font-display text-lg">{he ? `איך זה עובד, בכל החבילות (${PACKAGE_PERIOD_MONTHS} חודשים)` : `How it works, in every package (${PACKAGE_PERIOD_MONTHS} months)`}</p>
         <ul className="mt-2 list-disc ps-5">
           {(he ? SERVICE_LIMITS_HE : SERVICE_LIMITS_EN).map((t) => <li key={t}>{t}</li>)}

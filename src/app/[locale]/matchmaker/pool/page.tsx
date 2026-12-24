@@ -99,7 +99,7 @@ export default function PoolPage({ params: { locale } }: { params: { locale: str
     <div className="min-h-screen bg-sand" dir={he ? 'rtl' : 'ltr'}>
       <div className="hero-dark text-white px-4 py-14 text-center">
         <h1 className="text-3xl sm:text-4xl font-bold mb-3">המאגר האישי שלי</h1>
-        <p className="text-navy-100 max-w-2xl mx-auto">
+        <p className="text-forest-100 max-w-2xl mx-auto">
           מקום פרטי לאחסון מיועדים ומיועדות שלך. הם לא מופיעים באתר ולא בעוזר החכם, ואף שדכן אחר ואפילו המנהל לא רואים אותם. כשיש התאמה באתר, אפשר לפתוח אותם לאתר ולהתחיל שידוך.
         </p>
       </div>
@@ -107,20 +107,20 @@ export default function PoolPage({ params: { locale } }: { params: { locale: str
       <div className="max-w-3xl mx-auto px-4 py-10 flex flex-col gap-5">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div className="flex gap-3">
-            <button type="button" onClick={() => { setAdding('male'); setNotice('') }} className={`${btn} bg-navy-800 hover:bg-navy-700 text-white`}>הוספת מיועד</button>
-            <button type="button" onClick={() => { setAdding('female'); setNotice('') }} className={`${btn} bg-burgundy-500 hover:bg-burgundy-600 text-white`}>הוספת מיועדת</button>
+            <button type="button" onClick={() => { setAdding('male'); setNotice('') }} className={`${btn} bg-forest-800 hover:bg-forest-700 text-white`}>הוספת מיועד</button>
+            <button type="button" onClick={() => { setAdding('female'); setNotice('') }} className={`${btn} bg-forest-500 hover:bg-forest-600 text-white`}>הוספת מיועדת</button>
           </div>
-          <Link href={`/${locale}/matchmaker`} className="text-sm text-navy-600 underline">← חזרה ללוח</Link>
+          <Link href={`/${locale}/matchmaker`} className="text-sm text-forest-600 underline">← חזרה ללוח</Link>
         </div>
 
-        {notice && <p className="rounded-2xl bg-white text-navy-700 text-sm px-5 py-4" role="status">{notice}</p>}
+        {notice && <p className="rounded-2xl bg-white text-forest-700 text-sm px-5 py-4" role="status">{notice}</p>}
         {error && <p className="rounded-2xl bg-burgundy-50 border border-burgundy-200 text-burgundy-600 text-sm px-5 py-4" role="alert">{error}</p>}
 
         {adding && (
           <div className="flex flex-col gap-3">
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-bold text-navy-800">{adding === 'male' ? 'מיועד חדש במאגר' : 'מיועדת חדשה במאגר'}</h2>
-              <button type="button" onClick={() => setAdding(null)} className="text-sm text-navy-500 underline">ביטול</button>
+              <h2 className="text-xl font-bold text-forest-800">{adding === 'male' ? 'מיועד חדש במאגר' : 'מיועדת חדשה במאגר'}</h2>
+              <button type="button" onClick={() => setAdding(null)} className="text-sm text-forest-500 underline">ביטול</button>
             </div>
             <TallyRegistrationForm
               key={adding}
@@ -133,9 +133,9 @@ export default function PoolPage({ params: { locale } }: { params: { locale: str
           </div>
         )}
 
-        {!adding && entries === null && !error && <p className="text-center text-navy-400 py-10">טוען...</p>}
+        {!adding && entries === null && !error && <p className="text-center text-forest-400 py-10">טוען...</p>}
         {!adding && entries && entries.length === 0 && (
-          <p className="rounded-2xl bg-white p-8 text-center text-navy-500">המאגר ריק. אפשר להוסיף מיועד או מיועדת בכפתורים למעלה.</p>
+          <p className="rounded-2xl bg-white p-8 text-center text-forest-500">המאגר ריק. אפשר להוסיף מיועד או מיועדת בכפתורים למעלה.</p>
         )}
 
         {!adding && entries?.map((e) => {
@@ -145,41 +145,41 @@ export default function PoolPage({ params: { locale } }: { params: { locale: str
               <div className="flex items-start gap-4">
                 {e.photoUrl
                   ? <img src={e.photoUrl} alt="" className="w-16 h-16 rounded-2xl object-cover shrink-0" />
-                  : <span className="w-16 h-16 shrink-0 rounded-2xl bg-navy-800 text-white flex items-center justify-center text-2xl font-light">{(e.name || '?').charAt(0)}</span>}
+                  : <span className="w-16 h-16 shrink-0 rounded-2xl bg-forest-800 text-white flex items-center justify-center text-2xl font-light">{(e.name || '?').charAt(0)}</span>}
                 <div className="flex-1 min-w-0">
-                  <p className="text-lg font-bold text-navy-800">{e.name || 'ללא שם'}{e.age ? ` · ${e.gender === 'female' ? 'בת' : 'בן'} ${e.age}` : ''}</p>
-                  <p className="text-sm text-navy-500">{[e.city, e.community].filter(Boolean).join(' · ')}</p>
-                  <p className="text-xs text-navy-400 mt-0.5">הוכנס על ידי: {e.enteredBy || '-'}</p>
+                  <p className="text-lg font-bold text-forest-800">{e.name || 'ללא שם'}{e.age ? ` · ${e.gender === 'female' ? 'בת' : 'בן'} ${e.age}` : ''}</p>
+                  <p className="text-sm text-forest-500">{[e.city, e.community].filter(Boolean).join(' · ')}</p>
+                  <p className="text-xs text-forest-400 mt-0.5">הוכנס על ידי: {e.enteredBy || '-'}</p>
                 </div>
-                {e.inMatch && <span className="rounded-md bg-burgundy-50 text-burgundy-600 text-xs font-semibold px-3 py-1 shrink-0">באמצע שידוך</span>}
+                {e.inMatch && <span className="rounded-md bg-forest-50 text-forest-600 text-xs font-semibold px-3 py-1 shrink-0">באמצע שידוך</span>}
               </div>
-              {e.notes && <p className="text-sm text-navy-600 whitespace-pre-wrap rounded-2xl bg-sand px-4 py-3">{e.notes}</p>}
+              {e.notes && <p className="text-sm text-forest-600 whitespace-pre-wrap rounded-2xl bg-sand px-4 py-3">{e.notes}</p>}
 
               {!e.inMatch && (
                 <div className="flex flex-wrap gap-3">
-                  <button type="button" onClick={() => showSuggestions(e.id)} className={`${btn} bg-navy-800 hover:bg-navy-700 text-white`}>
+                  <button type="button" onClick={() => showSuggestions(e.id)} className={`${btn} bg-forest-800 hover:bg-forest-700 text-white`}>
                     {openId === e.id ? 'סגירת ההצעות' : 'הצעות מהאתר'}
                   </button>
-                  <button type="button" onClick={() => remove(e)} className={`${btn} border border-navy-200 text-navy-600 hover:bg-navy-50`}>מחיקה</button>
+                  <button type="button" onClick={() => remove(e)} className={`${btn} border border-forest-200 text-forest-600 hover:bg-forest-50`}>מחיקה</button>
                 </div>
               )}
 
               {openId === e.id && (
                 <div className="flex flex-col gap-2">
-                  {list === 'loading' && <p className="text-sm text-navy-400">מחפשים התאמות...</p>}
-                  {Array.isArray(list) && list.length === 0 && <p className="text-sm text-navy-500">לא נמצאו כרגע פרופילים פנויים שמתאימים באתר.</p>}
+                  {list === 'loading' && <p className="text-sm text-forest-400">מחפשים התאמות...</p>}
+                  {Array.isArray(list) && list.length === 0 && <p className="text-sm text-forest-500">לא נמצאו כרגע פרופילים פנויים שמתאימים באתר.</p>}
                   {Array.isArray(list) && list.map((s) => (
-                    <div key={s.id} className="rounded-2xl border border-navy-100 px-4 py-3 flex flex-col gap-2">
+                    <div key={s.id} className="rounded-2xl border border-forest-100 px-4 py-3 flex flex-col gap-2">
                       <div className="flex items-center gap-3">
                         <div className="flex-1 min-w-0">
-                          <p className="font-semibold text-navy-800">{s.name} · {s.age}</p>
-                          <p className="text-xs text-navy-500">{[s.city, s.community].filter(Boolean).join(' · ')}</p>
+                          <p className="font-semibold text-forest-800">{s.name} · {s.age}</p>
+                          <p className="text-xs text-forest-500">{[s.city, s.community].filter(Boolean).join(' · ')}</p>
                         </div>
-                        <span className="text-xl font-light text-burgundy-500 tabular-nums" dir="ltr">{s.score}%</span>
+                        <span className="text-xl font-light text-forest-500 tabular-nums" dir="ltr">{s.score}%</span>
                       </div>
-                      {s.highlights.length > 0 && <p className="text-xs text-navy-600">{s.highlights.slice(0, 3).join(' · ')}</p>}
-                      {s.conflicts.length > 0 && <p className="text-xs text-navy-400">שווה לברר: {s.conflicts.slice(0, 2).join(' · ')}</p>}
-                      <button type="button" onClick={() => openMatch(e.id, s.id, s.name)} className={`${btn} self-start bg-burgundy-500 hover:bg-burgundy-600 text-white h-10`}>
+                      {s.highlights.length > 0 && <p className="text-xs text-forest-600">{s.highlights.slice(0, 3).join(' · ')}</p>}
+                      {s.conflicts.length > 0 && <p className="text-xs text-forest-400">שווה לברר: {s.conflicts.slice(0, 2).join(' · ')}</p>}
+                      <button type="button" onClick={() => openMatch(e.id, s.id, s.name)} className={`${btn} self-start bg-forest-500 hover:bg-forest-600 text-white h-10`}>
                         פתיחה לאתר ושידוך
                       </button>
                     </div>

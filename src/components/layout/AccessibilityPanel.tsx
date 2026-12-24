@@ -112,14 +112,14 @@ export function AccessibilityPanel({
   ]
 
   const btn =
-    'rounded-xl border px-3 py-2.5 text-sm font-medium text-start transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-400'
-  const on = 'bg-navy-700 border-navy-700 text-white'
-  const off = 'bg-white border-navy-100 text-navy-800 hover:bg-navy-50'
+    'rounded-xl border px-3 py-2.5 text-sm font-medium text-start transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-400'
+  const on = 'bg-forest-700 border-forest-700 text-white'
+  const off = 'bg-white border-forest-100 text-forest-800 hover:bg-forest-50'
 
   return (
-    <div className={inline ? 'text-navy-800' : 'rounded-2xl bg-sand text-navy-800 overflow-hidden'} dir={he ? 'rtl' : 'ltr'}>
+    <div className={inline ? 'text-forest-800' : 'rounded-2xl bg-sand text-forest-800 overflow-hidden'} dir={he ? 'rtl' : 'ltr'}>
       {!inline && (
-      <div className="bg-navy-700 text-white px-5 py-4 flex items-center gap-3">
+      <div className="bg-forest-700 text-white px-5 py-4 flex items-center gap-3">
         <h2 className="flex-1 font-bold text-base">{he ? 'התאמות נגישות' : 'Accessibility options'}</h2>
         <button
           type="button"
@@ -136,7 +136,7 @@ export function AccessibilityPanel({
 
       <div className={inline ? 'flex flex-col gap-4 max-w-md' : 'p-4 flex flex-col gap-4'}>
         <div>
-          <p className="text-xs font-semibold text-navy-500 mb-2">{he ? 'גודל טקסט' : 'Text size'}</p>
+          <p className="text-xs font-semibold text-forest-500 mb-2">{he ? 'גודל טקסט' : 'Text size'}</p>
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -161,7 +161,7 @@ export function AccessibilityPanel({
         </div>
 
         <div>
-          <p className="text-xs font-semibold text-navy-500 mb-2">{he ? 'ניגודיות' : 'Contrast'}</p>
+          <p className="text-xs font-semibold text-forest-500 mb-2">{he ? 'ניגודיות' : 'Contrast'}</p>
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
@@ -200,12 +200,12 @@ export function AccessibilityPanel({
           <button
             type="button"
             onClick={() => set(A11Y_DEFAULTS)}
-            className="text-sm font-semibold text-burgundy-600 underline underline-offset-2"
+            className="text-sm font-semibold text-forest-600 underline underline-offset-2"
           >
             {he ? 'איפוס כל ההתאמות' : 'Reset all'}
           </button>
           {!inline && (
-            <Link href={`/${locale}/accessibility`} onClick={onClose} className="text-sm font-semibold text-navy-700 underline underline-offset-2">
+            <Link href={`/${locale}/accessibility`} onClick={onClose} className="text-sm font-semibold text-forest-700 underline underline-offset-2">
               {he ? 'הצהרת נגישות' : 'Accessibility statement'}
             </Link>
           )}

@@ -34,7 +34,7 @@ export function EngagementForm({ locale }: { locale: string }) {
   const [error, setError] = useState('')
 
   const set = (k: keyof typeof v) => (e: React.ChangeEvent<HTMLInputElement>) => setV((s) => ({ ...s, [k]: e.target.value }))
-  const input = 'w-full h-12 rounded-2xl border border-navy-100 bg-white px-4 text-sm focus:outline-none focus:ring-2 focus:ring-navy-300'
+  const input = 'w-full h-12 rounded-2xl border border-forest-100 bg-white px-4 text-sm focus:outline-none focus:ring-2 focus:ring-forest-300'
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -63,8 +63,8 @@ export function EngagementForm({ locale }: { locale: string }) {
   if (status === 'sent') {
     return (
       <div className="rounded-2xl bg-white p-10 text-center">
-        <p className="text-2xl font-bold text-navy-800 mb-2">{he ? 'מזל טוב! הבקשה התקבלה' : 'Mazal tov! We got your request'}</p>
-        <p className="text-navy-500">{he ? 'לפני הפרסום נבדוק עם בני הזוג, והמודעה תופיע בדף הבית רק אחרי אישור מנהל האתר.' : 'Before publishing we check with the couple, and the announcement appears on the home page only after the site administrator approves it.'}</p>
+        <p className="text-2xl font-bold text-forest-800 mb-2">{he ? 'מזל טוב! הבקשה התקבלה' : 'Mazal tov! We got your request'}</p>
+        <p className="text-forest-500">{he ? 'לפני הפרסום נבדוק עם בני הזוג, והמודעה תופיע בדף הבית רק אחרי אישור מנהל האתר.' : 'Before publishing we check with the couple, and the announcement appears on the home page only after the site administrator approves it.'}</p>
       </div>
     )
   }
@@ -72,7 +72,7 @@ export function EngagementForm({ locale }: { locale: string }) {
   const side = (title: string, k: { name: keyof typeof v; father: keyof typeof v; community: keyof typeof v; city: keyof typeof v }) => (
     <fieldset className="rounded-2xl bg-white p-6 flex flex-col gap-3">
       <legend className="sr-only">{title}</legend>
-      <h2 className="text-lg font-bold text-navy-800">{title}</h2>
+      <h2 className="text-lg font-bold text-forest-800">{title}</h2>
       <input className={input} placeholder={he ? 'שם מלא *' : 'Full name *'} value={v[k.name]} onChange={set(k.name)} maxLength={80} />
       <input className={input} placeholder={he ? 'שם האב (בהר״ר ...)' : 'Father’s name'} value={v[k.father]} onChange={set(k.father)} maxLength={80} />
       <input className={input} placeholder={he ? 'חסידות או קהילה' : 'Community'} value={v[k.community]} onChange={set(k.community)} maxLength={80} />
@@ -86,20 +86,20 @@ export function EngagementForm({ locale }: { locale: string }) {
       {side(he ? 'הכלה' : 'The bride', { name: 'brideName', father: 'brideFather', community: 'brideCommunity', city: 'brideCity' })}
 
       <div className="rounded-2xl bg-white p-6 flex flex-col gap-2">
-        <label htmlFor="eng-date" className="text-sm font-semibold text-navy-800">{he ? 'תאריך האירוסין' : 'Engagement date'}</label>
+        <label htmlFor="eng-date" className="text-sm font-semibold text-forest-800">{he ? 'תאריך האירוסין' : 'Engagement date'}</label>
         <DatePicker
           id="eng-date" value={v.date}
           years={[new Date().getFullYear(), new Date().getFullYear() - 1]}
           max={today()}
           onChange={(x) => setV((s) => ({ ...s, date: x }))}
         />
-        <p className="text-sm text-navy-400">{hebrewDate(v.date)}</p>
+        <p className="text-sm text-forest-400">{hebrewDate(v.date)}</p>
       </div>
 
       <fieldset className="rounded-2xl bg-white p-6 flex flex-col gap-3">
         <legend className="sr-only">{he ? 'פרטי השולח' : 'Sender details'}</legend>
-        <h2 className="text-lg font-bold text-navy-800">{he ? 'פרטי השולח' : 'Who is sending this'}</h2>
-        <p className="text-sm text-navy-500">{he ? 'הפרטים האלה לא יתפרסמו. הם נועדו רק כדי שנוכל לבדוק את המודעה.' : 'These details are not published. They are only so we can check the announcement.'}</p>
+        <h2 className="text-lg font-bold text-forest-800">{he ? 'פרטי השולח' : 'Who is sending this'}</h2>
+        <p className="text-sm text-forest-500">{he ? 'הפרטים האלה לא יתפרסמו. הם נועדו רק כדי שנוכל לבדוק את המודעה.' : 'These details are not published. They are only so we can check the announcement.'}</p>
         <input className={input} placeholder={he ? 'השם שלך *' : 'Your name *'} value={v.submitterName} onChange={set('submitterName')} maxLength={80} autoComplete="name" />
         <input className={input} placeholder={he ? 'טלפון או מייל *' : 'Phone or email *'} value={v.submitterContact} onChange={set('submitterContact')} maxLength={80} autoComplete="tel" />
         <select
@@ -109,8 +109,8 @@ export function EngagementForm({ locale }: { locale: string }) {
           <option value="">{he ? 'הקשר שלך לזוג *' : 'Your connection to the couple *'}</option>
           {RELATIONS.map(([h, e]) => <option key={h} value={he ? h : e}>{he ? h : e}</option>)}
         </select>
-        <label className="flex items-start gap-3 text-sm text-navy-800 cursor-pointer mt-1">
-          <input type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-burgundy-500" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+        <label className="flex items-start gap-3 text-sm text-forest-800 cursor-pointer mt-1">
+          <input type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-forest-500" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
           <span>{he ? 'אני מאשר או מאשרת שהחתן והכלה הסכימו לפרסום המודעה, ושהפרטים נכונים. *' : 'I confirm that the groom and the bride agreed to this announcement and that the details are correct. *'}</span>
         </label>
       </fieldset>
@@ -122,11 +122,11 @@ export function EngagementForm({ locale }: { locale: string }) {
       {error && <p className="text-sm text-burgundy-600" role="alert">{error}</p>}
       <button
         type="submit" disabled={status === 'sending'}
-        className="h-14 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-60 text-white text-base font-bold"
+        className="h-14 rounded-lg bg-forest-500 hover:bg-forest-600 disabled:opacity-60 text-white text-base font-bold"
       >
         {status === 'sending' ? (he ? 'שולחים...' : 'Sending…') : he ? 'שליחה לאישור' : 'Send for approval'}
       </button>
-      <p className="text-xs text-navy-400 text-center">
+      <p className="text-xs text-forest-400 text-center">
         {he ? 'לפני הפרסום נבדוק עם בני הזוג, והמודעה מתפרסמת רק אחרי אישור מנהל האתר. פרטי השולח לא מתפרסמים.' : 'Before publishing we check with the couple, and an announcement is published only after the administrator approves it. The sender’s details are never published.'}
       </p>
     </form>

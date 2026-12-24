@@ -7,7 +7,7 @@ import { createClient } from '@/lib/supabase/client'
 import { useConfirm } from '@/components/ui/useConfirm'
 import { CHANNEL_EDIT_WINDOW_MINUTES } from '@/constants/channel'
 
-const AUTHOR_COLORS = ['text-burgundy-600', 'text-navy-600', 'text-emerald-700', 'text-orange-700', 'text-purple-700', 'text-sky-700']
+const AUTHOR_COLORS = ['text-forest-600', 'text-forest-600', 'text-emerald-700', 'text-orange-700', 'text-purple-700', 'text-sky-700']
 
 function authorColor(name: string) {
   let h = 0
@@ -176,11 +176,11 @@ export function SocialWall({
       {dialog}
 
       {/* Channel header */}
-      <div className="flex items-center gap-3 px-5 py-3.5 bg-navy-800 text-white">
+      <div className="flex items-center gap-3 px-5 py-3.5 bg-forest-800 text-white">
         <span className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center font-bold">#</span>
         <div className="flex-1 min-w-0">
           <p className="font-bold leading-tight">{isHe ? 'ערוץ השדכנים' : 'Matchmakers channel'}</p>
-          <p className="text-xs text-navy-200">{isHe ? 'פנימי: רק שדכנים ומנהל רואים' : 'Internal: matchmakers and admin only'}</p>
+          <p className="text-xs text-forest-200">{isHe ? 'פנימי: רק שדכנים ומנהל רואים' : 'Internal: matchmakers and admin only'}</p>
         </div>
         <span className="text-xs bg-white/10 rounded-md px-3 py-1 tabular-nums">{ordered.length}</span>
       </div>
@@ -226,9 +226,9 @@ export function SocialWall({
                       {menuId === post.id && (
                         <>
                           <button type="button" aria-label={isHe ? 'סגירה' : 'Close'} className="fixed inset-0 z-10 cursor-default" onClick={() => setMenuId(null)} />
-                          <div role="menu" className="absolute top-9 end-1 z-20 min-w-[11rem] rounded-xl border border-navy-100 bg-white py-1">
+                          <div role="menu" className="absolute top-9 end-1 z-20 min-w-[11rem] rounded-xl border border-forest-100 bg-white py-1">
                             {editable && (
-                              <button type="button" role="menuitem" onClick={() => startEdit(post)} className="w-full h-11 px-4 text-start text-sm font-semibold text-navy-800 hover:bg-navy-50 flex items-center justify-between gap-3">
+                              <button type="button" role="menuitem" onClick={() => startEdit(post)} className="w-full h-11 px-4 text-start text-sm font-semibold text-forest-800 hover:bg-forest-50 flex items-center justify-between gap-3">
                                 <span>{isHe ? 'עריכה' : 'Edit'}</span>
                                 <span className="text-[11px] font-normal text-gray-400">{isHe ? `עוד ${minutesLeft(post)} דק׳` : `${minutesLeft(post)} min left`}</span>
                               </button>
@@ -256,11 +256,11 @@ export function SocialWall({
                         }}
                         rows={Math.min(8, Math.max(2, editText.split('\n').length))}
                         maxLength={2000}
-                        className="w-full resize-none rounded-xl bg-white border border-navy-200 px-3 py-2 text-sm text-gray-800 outline-none focus:border-navy-500"
+                        className="w-full resize-none rounded-xl bg-white border border-forest-200 px-3 py-2 text-sm text-gray-800 outline-none focus:border-forest-500"
                       />
                       <div className="flex justify-end gap-2">
-                        <button type="button" onClick={() => setEditingId(null)} className="h-9 px-4 rounded-lg border border-navy-200 bg-white text-xs font-bold text-navy-700">{isHe ? 'ביטול' : 'Cancel'}</button>
-                        <button type="button" onClick={() => saveEdit(post)} disabled={!editText.trim() || busyId === post.id} className="h-9 px-4 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 text-white text-xs font-bold disabled:opacity-50">{isHe ? 'שמירה' : 'Save'}</button>
+                        <button type="button" onClick={() => setEditingId(null)} className="h-9 px-4 rounded-lg border border-forest-200 bg-white text-xs font-bold text-forest-700">{isHe ? 'ביטול' : 'Cancel'}</button>
+                        <button type="button" onClick={() => saveEdit(post)} disabled={!editText.trim() || busyId === post.id} className="h-9 px-4 rounded-lg bg-forest-500 hover:bg-forest-600 text-white text-xs font-bold disabled:opacity-50">{isHe ? 'שמירה' : 'Save'}</button>
                       </div>
                     </div>
                   ) : (
@@ -319,7 +319,7 @@ export function SocialWall({
               type="button"
               onClick={() => { setGenderFilter('all'); setTagSearch(''); setShowTagDropdown((v) => !v) }}
               title={isHe ? 'תייג מועמד או מועמדת' : 'Tag a candidate'}
-              className="w-11 h-11 rounded-full bg-white border border-navy-100 text-navy-600 font-bold hover:bg-navy-50 transition-colors"
+              className="w-11 h-11 rounded-full bg-white border border-forest-100 text-forest-600 font-bold hover:bg-forest-50 transition-colors"
             >
               @
             </button>
@@ -330,7 +330,7 @@ export function SocialWall({
                   value={tagSearch}
                   onChange={(e) => setTagSearch(e.target.value)}
                   placeholder={isHe ? 'חיפוש שם...' : 'Search name...'}
-                  className="w-full text-xs px-3 py-2 border border-gray-200 rounded-xl mb-2 outline-none focus:border-navy-400"
+                  className="w-full text-xs px-3 py-2 border border-gray-200 rounded-xl mb-2 outline-none focus:border-forest-400"
                 />
                 <div className="flex gap-1 mb-2">
                   {([
@@ -342,7 +342,7 @@ export function SocialWall({
                       key={tab.key}
                       type="button"
                       onClick={() => setGenderFilter(tab.key)}
-                      className={`flex-1 text-[11px] font-semibold py-1.5 rounded-lg transition-colors ${genderFilter === tab.key ? 'bg-navy-700 text-white' : 'bg-gray-100 text-gray-500 hover:bg-gray-200'}`}
+                      className={`flex-1 text-[11px] font-semibold py-1.5 rounded-lg transition-colors ${genderFilter === tab.key ? 'bg-forest-700 text-white' : 'bg-gray-100 text-gray-500 hover:bg-gray-200'}`}
                     >
                       {tab.label}
                     </button>
@@ -357,7 +357,7 @@ export function SocialWall({
                         key={p.id}
                         type="button"
                         onClick={() => { setTaggedProfiles((prev) => [...prev, p]); setShowTagDropdown(false); setTagSearch(''); textareaRef.current?.focus() }}
-                        className="w-full text-start text-xs px-2.5 py-2 rounded-lg hover:bg-navy-50 flex items-center gap-2 transition-colors"
+                        className="w-full text-start text-xs px-2.5 py-2 rounded-lg hover:bg-forest-50 flex items-center gap-2 transition-colors"
                       >
                         <span className={`w-2 h-2 rounded-full shrink-0 ${p.gender === 'female' ? 'bg-red-400' : 'bg-blue-400'}`} />
                         <span className="font-medium text-gray-800 flex-1">{p.name}</span>
@@ -378,7 +378,7 @@ export function SocialWall({
             placeholder={isHe ? 'כתבו הודעה לצוות...' : 'Write a message to the team...'}
             rows={1}
             maxLength={2000}
-            className="flex-1 resize-none rounded-3xl bg-white border border-gray-200 px-4 py-3 text-sm text-gray-800 placeholder-gray-400 outline-none focus:border-navy-400 max-h-32"
+            className="flex-1 resize-none rounded-3xl bg-white border border-gray-200 px-4 py-3 text-sm text-gray-800 placeholder-gray-400 outline-none focus:border-forest-400 max-h-32"
           />
 
           <button
@@ -386,7 +386,7 @@ export function SocialWall({
             onClick={handleSubmit}
             disabled={!content.trim() || posting}
             aria-label={isHe ? 'שליחה' : 'Send'}
-            className="w-11 h-11 rounded-full bg-burgundy-500 hover:bg-burgundy-600 text-white flex items-center justify-center transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            className="w-11 h-11 rounded-full bg-forest-500 hover:bg-forest-600 text-white flex items-center justify-center transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <svg className={`w-5 h-5 ${isHe ? '-scale-x-100' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6 6 6-6 6" />

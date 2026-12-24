@@ -16,19 +16,19 @@ export function FemaleStyleSection({ locale }: { locale: string }) {
     <FormSection title={T.sections.style}>
       <div className="flex flex-col gap-6">
         <div>
-          <label className="block mb-1.5 font-semibold text-navy-500 text-sm">{T.sections.styleQuestionFemale} <span className="text-burgundy-500">*</span></label>
+          <label className="block mb-1.5 font-semibold text-forest-500 text-sm">{T.sections.styleQuestionFemale} <span className="text-forest-500">*</span></label>
           <Controller name="style" control={control} render={({ field }) => (
             <RadioGroup name="style" options={FEMALE_STYLE_OPTIONS} value={field.value} onChange={field.onChange} error={errors.style?.message} locale={locale} />
           )} />
         </div>
         <div>
-          <label className="block mb-1.5 font-semibold text-navy-500 text-sm">{T.sections.partnerStyleQuestionFemale} <span className="text-burgundy-500">*</span></label>
+          <label className="block mb-1.5 font-semibold text-forest-500 text-sm">{T.sections.partnerStyleQuestionFemale} <span className="text-forest-500">*</span></label>
           <Controller name="partnerStyle" control={control} render={({ field }) => (
             <RadioGroup name="partnerStyle" options={FEMALE_PARTNER_STYLE_OPTIONS} value={field.value} onChange={field.onChange} error={errors.partnerStyle?.message} locale={locale} />
           )} />
         </div>
         <div>
-          <label className="block mb-1.5 font-semibold text-navy-500 text-sm">{T.sections.preferredStream}</label>
+          <label className="block mb-1.5 font-semibold text-forest-500 text-sm">{T.sections.preferredStream}</label>
           <Textarea id="preferredStream" placeholder={T.sections.preferredStreamPlaceholderFemale} rows={2} {...register('preferredStream')} />
         </div>
       </div>

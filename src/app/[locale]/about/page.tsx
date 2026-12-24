@@ -80,7 +80,7 @@ export default function AboutPage({ params: { locale } }: { params: { locale: st
 
         {/* ── Mission ───────────────────────────────────────────── */}
         <section>
-          <h2 className="text-2xl font-serif font-bold text-navy-800 mb-5">
+          <h2 className="text-2xl font-serif font-bold text-forest-800 mb-5">
             {isHe ? 'מי אנחנו' : 'Who We Are'}
           </h2>
           <div className="bg-white rounded-2xl border border-gray-100 p-6 sm:p-8 leading-relaxed text-gray-700 text-[15px] flex flex-col gap-4">
@@ -104,7 +104,7 @@ export default function AboutPage({ params: { locale } }: { params: { locale: st
 
         {/* ── Values ────────────────────────────────────────────── */}
         <section>
-          <h2 className="text-2xl font-serif font-bold text-navy-800 mb-5">
+          <h2 className="text-2xl font-serif font-bold text-forest-800 mb-5">
             {isHe ? 'הערכים שלנו' : 'Our Values'}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
@@ -112,8 +112,8 @@ export default function AboutPage({ params: { locale } }: { params: { locale: st
               <div key={v.title}
                 className="bg-white rounded-2xl border border-gray-100 p-6 flex flex-col gap-3">
                 <div>
-                  <h3 className="text-base font-bold text-navy-700">{v.title}</h3>
-                  <p className="text-xs text-navy-400 font-medium mt-0.5">{v.subtitle}</p>
+                  <h3 className="text-base font-bold text-forest-700">{v.title}</h3>
+                  <p className="text-xs text-forest-400 font-medium mt-0.5">{v.subtitle}</p>
                 </div>
                 <p className="text-sm text-gray-500 leading-relaxed">{v.desc}</p>
               </div>
@@ -123,19 +123,19 @@ export default function AboutPage({ params: { locale } }: { params: { locale: st
 
         {/* ── How it works ──────────────────────────────────────── */}
         <section>
-          <h2 className="text-2xl font-serif font-bold text-navy-800 mb-5">
+          <h2 className="text-2xl font-serif font-bold text-forest-800 mb-5">
             {isHe ? 'איך זה עובד' : 'How It Works'}
           </h2>
           <div className="flex flex-col gap-4">
             {steps.map((s) => (
               <div key={s.n}
                 className="bg-white rounded-2xl border border-gray-100 p-5 sm:p-6 flex gap-5 items-start">
-                <span className="shrink-0 w-10 h-10 rounded-xl bg-navy-700 text-white flex items-center
+                <span className="shrink-0 w-10 h-10 rounded-xl bg-forest-700 text-white flex items-center
                   justify-center text-xs font-bold font-mono">
                   {s.n}
                 </span>
                 <div>
-                  <h3 className="text-sm font-bold text-navy-700 mb-1">{s.title}</h3>
+                  <h3 className="text-sm font-bold text-forest-700 mb-1">{s.title}</h3>
                   <p className="text-sm text-gray-500 leading-relaxed">{s.desc}</p>
                 </div>
               </div>
@@ -144,24 +144,24 @@ export default function AboutPage({ params: { locale } }: { params: { locale: st
         </section>
 
         {/* ── CTA ───────────────────────────────────────────────── */}
-        <section className="bg-navy-800 text-white rounded-3xl p-8 sm:p-12 text-center flex flex-col gap-4">
+        <section className="bg-forest-800 text-white rounded-3xl p-8 sm:p-12 text-center flex flex-col gap-4">
           <h2 className="text-xl sm:text-2xl font-serif font-bold">
             {isHe ? 'מוכנים להתחיל?' : 'Ready to Begin?'}
           </h2>
-          <p className="text-navy-200 text-sm sm:text-base max-w-lg mx-auto leading-relaxed">
+          <p className="text-forest-200 text-sm sm:text-base max-w-lg mx-auto leading-relaxed">
             {isHe
               ? FREE_START_HE
               : FREE_START_EN}
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center mt-2">
             <Link href={`/${locale}/register/female`}
-              className="px-7 py-3.5 bg-white text-navy-800 rounded-lg font-semibold text-sm
-                hover:bg-navy-50 transition-colors">
+              className="px-7 py-3.5 bg-white text-forest-800 rounded-lg font-semibold text-sm
+                hover:bg-forest-50 transition-colors">
               {isHe ? 'הרשמה למיועדת' : 'Register – Female'}
             </Link>
             <Link href={`/${locale}/register/male`}
-              className="px-7 py-3.5 bg-burgundy-500 text-white rounded-lg font-semibold text-sm
-                hover:bg-burgundy-400 transition-colors">
+              className="px-7 py-3.5 bg-ember-400 text-forest-900 rounded-lg font-semibold text-sm
+                hover:bg-ember-300 transition-colors">
               {isHe ? 'הרשמה למיועד' : 'Register – Male'}
             </Link>
           </div>
@@ -172,7 +172,7 @@ export default function AboutPage({ params: { locale } }: { params: { locale: st
       {/* Back link */}
       <div className="text-center pb-12">
         <Link href={`/${locale}`}
-          className="text-sm text-gray-400 hover:text-navy-500 transition-colors">
+          className="text-sm text-gray-400 hover:text-forest-500 transition-colors">
           {isHe ? '← חזרה לדף הבית' : '← Back to home'}
         </Link>
       </div>

@@ -55,7 +55,7 @@ export function CandidateMessages({ profileId, name }: { profileId: string; name
   return (
     <div className="bg-white rounded-2xl border border-gray-100 px-6 py-5 flex flex-col gap-3">
       <div>
-        <h2 className="font-semibold text-navy-500 text-base">הודעות ל{name || 'מועמד או מועמדת'}</h2>
+        <h2 className="font-semibold text-forest-500 text-base">הודעות ל{name || 'מועמד או מועמדת'}</h2>
         <p className="text-xs text-gray-400">
           ההודעה מופיעה באזור האישי של המועמד או המועמדת, ונשלח גם מייל. אפשר לקבל תשובה כאן. שדכן רואה רק את השיחה שלו, והמנהל רואה את הכל.
         </p>
@@ -65,12 +65,12 @@ export function CandidateMessages({ profileId, name }: { profileId: string; name
       {messages && messages.length > 0 && (
         <ul className="flex flex-col gap-2 max-h-72 overflow-y-auto">
           {messages.map((m) => (
-            <li key={m.id} className={`max-w-[88%] rounded-2xl px-4 py-2 text-sm ${m.fromCandidate ? 'self-start bg-sand text-navy-800' : 'self-end bg-navy-800 text-white'}`}>
-              <p className={`text-[10px] mb-0.5 ${m.fromCandidate ? 'text-navy-400' : 'text-white/70'}`}>
+            <li key={m.id} className={`max-w-[88%] rounded-2xl px-4 py-2 text-sm ${m.fromCandidate ? 'self-start bg-sand text-forest-800' : 'self-end bg-forest-800 text-white'}`}>
+              <p className={`text-[10px] mb-0.5 ${m.fromCandidate ? 'text-forest-400' : 'text-white/70'}`}>
                 {m.fromCandidate ? name || 'המועמד או המועמדת' : m.mine ? 'אני' : m.matchmaker || 'שדכן או שדכנית'}
               </p>
               <p className="whitespace-pre-wrap break-words">{m.body}</p>
-              <p className={`text-[10px] mt-1 ${m.fromCandidate ? 'text-navy-400' : 'text-white/70'}`}>{new Date(m.at).toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' })}</p>
+              <p className={`text-[10px] mt-1 ${m.fromCandidate ? 'text-forest-400' : 'text-white/70'}`}>{new Date(m.at).toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' })}</p>
             </li>
           ))}
         </ul>
@@ -83,13 +83,13 @@ export function CandidateMessages({ profileId, name }: { profileId: string; name
           <textarea
             value={text} onChange={(e) => setText(e.target.value)} rows={3} maxLength={2000}
             placeholder="כתבו הודעה..."
-            className="rounded-2xl border border-navy-100 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-navy-300"
+            className="rounded-2xl border border-forest-100 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-forest-300"
           />
           <div className="flex items-center gap-3">
-            <button type="button" disabled={busy || !text.trim()} onClick={send} className="h-11 px-6 rounded-lg bg-burgundy-500 hover:bg-burgundy-600 disabled:opacity-40 text-white text-base font-bold">
+            <button type="button" disabled={busy || !text.trim()} onClick={send} className="h-11 px-6 rounded-lg bg-forest-500 hover:bg-forest-600 disabled:opacity-40 text-white text-base font-bold">
               שליחה
             </button>
-            {notice && <p className="text-sm text-navy-500" role="status">{notice}</p>}
+            {notice && <p className="text-sm text-forest-500" role="status">{notice}</p>}
           </div>
         </div>
       )}

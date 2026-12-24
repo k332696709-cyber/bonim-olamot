@@ -71,25 +71,25 @@ export function Faq({ he }: { he: boolean }) {
     <section className="px-4 py-20 sm:py-28 bg-white" dir={he ? 'rtl' : 'ltr'}>
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-5xl text-navy-800 leading-tight">
+          <h2 className="text-3xl sm:text-5xl text-forest-800 leading-tight">
             <span className="font-light">{he ? 'שאלות' : 'Common'}</span>{' '}
             <span className="font-bold">{he ? 'נפוצות' : 'questions'}</span>
           </h2>
-          <p className="text-navy-500 mt-3">{he ? 'תשובות קצרות לדברים שהכי שואלים.' : 'Short answers to what people ask most.'}</p>
+          <p className="text-forest-500 mt-3">{he ? 'תשובות קצרות לדברים שהכי שואלים.' : 'Short answers to what people ask most.'}</p>
         </div>
 
         <Reveal className="flex flex-col gap-3">
           {ITEMS.map((it, n) => {
             const on = open === n
             return (
-              <div key={n} className={`rounded-2xl border transition-colors ${on ? 'bg-sand border-navy-100' : 'bg-white border-navy-100 hover:border-navy-300'}`}>
+              <div key={n} className={`rounded-2xl border transition-colors ${on ? 'bg-sand border-forest-100' : 'bg-white border-forest-100 hover:border-forest-300'}`}>
                 <button
                   type="button" aria-expanded={on} onClick={() => setOpen(on ? null : n)}
                   className="w-full flex items-center justify-between gap-4 px-5 py-4 text-start"
                 >
-                  <span className="font-semibold text-navy-800">{it.q[i]}</span>
+                  <span className="font-semibold text-forest-800">{it.q[i]}</span>
                   <span
-                    className="shrink-0 w-8 h-8 rounded-full bg-navy-800 text-white flex items-center justify-center text-lg leading-none transition-transform duration-300"
+                    className="shrink-0 w-8 h-8 rounded-full bg-forest-800 text-white flex items-center justify-center text-lg leading-none transition-transform duration-300"
                     style={{ transform: on ? 'rotate(45deg)' : 'rotate(0deg)' }}
                     aria-hidden="true"
                   >+</span>
@@ -99,7 +99,7 @@ export function Faq({ he }: { he: boolean }) {
                   style={{ gridTemplateRows: on ? '1fr' : '0fr', opacity: on ? 1 : 0 }}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-5 pb-5 text-navy-600 leading-relaxed">{it.a[i]}</p>
+                    <p className="px-5 pb-5 text-forest-600 leading-relaxed">{it.a[i]}</p>
                   </div>
                 </div>
               </div>

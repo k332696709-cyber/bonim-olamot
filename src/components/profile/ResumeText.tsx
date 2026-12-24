@@ -52,7 +52,7 @@ function Value({ label, value }: Row) {
           return (
             <li key={i}>
               {phone ? p.replace(phone, '').trim() : p}{' '}
-              {phone && <a href={`tel:${phone.replace(/-/g, '')}`} dir="ltr" className="font-semibold text-burgundy-600">{phone}</a>}
+              {phone && <a href={`tel:${phone.replace(/-/g, '')}`} dir="ltr" className="font-semibold text-forest-600">{phone}</a>}
             </li>
           )
         })}
@@ -80,7 +80,7 @@ export function ResumeText({ text }: { text: string | undefined | null }) {
       {intro && <p className="text-sm text-gray-700 leading-relaxed whitespace-pre-wrap">{intro}</p>}
       {sections.map((s) => (
         <section key={s.title}>
-          <h4 className="text-xs font-bold text-navy-500 mb-1.5">{s.title}</h4>
+          <h4 className="text-xs font-bold text-forest-500 mb-1.5">{s.title}</h4>
           <dl className="rounded-xl bg-[#f7f7f7] divide-y divide-white">
             {s.rows.map((r, i) => (
               <div key={`${r.label}-${i}`} className="grid grid-cols-[8.5rem_1fr] gap-3 px-3 py-2 text-sm">
