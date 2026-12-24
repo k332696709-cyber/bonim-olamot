@@ -14,8 +14,8 @@ interface Msg {
 const LIMIT = 400
 
 /**
- * Real chatbot for the home hero. Answers automatically (Claude when configured,
- * rule-based otherwise) and sends the registration form for men / women / matchmakers.
+ * Real chatbot for the home hero. Answers automatically (the site's AI model when configured,
+ * prepared answers otherwise; tips and advice are pointed to the personal-area assistant) and sends the registration form for men / women / matchmakers.
  */
 export function BotChat({ locale, onClose, fullPage = false }: { locale: string; onClose?: () => void; fullPage?: boolean }) {
   const he = locale === 'he'
@@ -26,8 +26,8 @@ export function BotChat({ locale, onClose, fullPage = false }: { locale: string;
   const boxRef = useRef<HTMLDivElement>(null)
 
   const greeting = he
-    ? 'שלום! אני העוזר של בונים עולמות. אפשר לשאול אותי על התהליך והפרטיות, ואפשר לשלוח לך ישר את טופס ההרשמה. איזה טופס לשלוח, למיועד או למיועדת?'
-    : 'Hello! I’m the Bonim Olamot assistant. Ask me about the process and privacy, and I can send you the registration form right here. Who is looking for a match?'
+    ? 'שלום! אני העוזר של בונים עולמות. אפשר לשאול אותי על התהליך, הפרטיות, החבילות ומקומות לדייט, ואפשר לשלוח לך ישר את טופס ההרשמה. איזה טופס לשלוח, למיועד או למיועדת?'
+    : 'Hello! I’m the Bonim Olamot assistant. Ask me about the process, privacy, the packages and date places, and I can send you the registration form right here. Who is looking for a match?'
 
   const chips = he
     ? ['אני מיועד', 'אני מיועדת', 'איך זה עובד?', 'מה לגבי פרטיות?', 'אני שדכנית']
@@ -90,12 +90,14 @@ export function BotChat({ locale, onClose, fullPage = false }: { locale: string;
       form_male:       { href: `/${locale}/register/male`,       title: he ? 'טופס הרשמה – מיועדים' : 'Registration form – men',       cta: he ? 'למילוי הטופס' : 'Open the form' },
       form_female:     { href: `/${locale}/register/female`,     title: he ? 'טופס הרשמה – מיועדות' : 'Registration form – women',     cta: he ? 'למילוי הטופס' : 'Open the form' },
       form_matchmaker: { href: `/${locale}/register/matchmaker`, title: he ? 'הרשמת שדכנים' : 'Matchmaker registration',              cta: he ? 'למילוי הטופס' : 'Open the form' },
+      personal:        { href: `/${locale}/personal`,        title: he ? 'העוזר החכם באזור האישי' : 'The smart assistant in the personal area', cta: he ? 'לאזור האישי' : 'Go to the personal area' },
+      date_spots:      { href: `/${locale}/date-spots`,      title: he ? 'מקומות לדייט' : 'Date places',                                cta: he ? 'לחיפוש מקומות' : 'Search places' },
       contact:         { href: `/${locale}/contact`,             title: he ? 'יצירת קשר' : 'Contact us',                              cta: he ? 'לעמוד צור קשר' : 'Go to Contact' },
     }[a]
     return (
       <div className="flex items-center gap-3">
         <span className="w-11 h-11 rounded-xl bg-burgundy-500 flex items-center justify-center text-[10px] font-bold shrink-0">
-          {a === 'contact' ? '' : 'FORM'}
+          {a.startsWith('form_') ? 'FORM' : ''}
         </span>
         <div className="leading-tight flex-1 min-w-0">
           <p className="font-semibold truncate">{map.title}</p>
@@ -197,6 +199,7 @@ export function BotChat({ locale, onClose, fullPage = false }: { locale: string;
             {he ? 'שליחה' : 'Send'}
           </button>
         </form>
+        <p className="px-4 pb-3 text-[11px] text-navy-400">{he ? 'העוזר מבוסס בינה מלאכותית, וייתכנו טעויות.' : 'The assistant is AI-based and may make mistakes.'}</p>
       </div>
     </div>
   )

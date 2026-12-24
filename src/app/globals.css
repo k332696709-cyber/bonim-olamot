@@ -44,17 +44,18 @@
 @layer components {
   /* Dark fields keep the site's original colours: deep navy with a soft blue light and a hint of red.
      No grid and no moving orbs. */
+  /* Straight bottom edge: a rounded one left grey notches in the corners wherever a red band follows. */
   .hero-dark {
     background-color: #001529;
     background-image:
       radial-gradient(ellipse at 15% 0%, rgba(51, 108, 175, 0.35), transparent 55%),
       radial-gradient(ellipse at 90% 100%, rgba(220, 38, 38, 0.28), transparent 55%);
-    border-radius: 0 0 24px 24px;
+    border-radius: 0;
   }
   .hero-burgundy {
     background-color: #4d0013;
     background-image: radial-gradient(ellipse at 85% 0%, rgba(220, 38, 38, 0.45), transparent 55%);
-    border-radius: 0 0 24px 24px;
+    border-radius: 0;
   }
   .panel-dark {
     background-color: #001529;

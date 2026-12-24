@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { SITE_INDEXABLE } from '@/constants/site'
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://bonim-olamot-zoco.vercel.app').replace(/\/$/, '')
 
@@ -9,6 +10,8 @@ const PAGES = [
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  // Before the launch the sitemap is empty (see constants/site.ts).
+  if (!SITE_INDEXABLE) return []
   const lastModified = new Date()
   return PAGES.map((p) => ({
     url: `${SITE}/he${p}`,

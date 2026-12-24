@@ -3,45 +3,55 @@
 import { useEffect, useState } from 'react'
 import { prefersReducedMotion, useInView } from './useInView'
 
+const SLIDE = 'transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]'
+
 /**
- * The red strip under the hero. The moment it scrolls into view the words pop in one after
- * another, then a highlight keeps hopping from word to word.
+ * The red strip under the hero: one big word at a time. The word on screen slides up and out while the next one
+ * rises into its place. The big letters use their own serif (see --font-band in the layout).
+ * For people who asked their device to reduce motion, the words stand still, side by side.
  */
 export function WordBand({ words }: { words: string[] }) {
-  const [active, setActive] = useState(-1)
+  const [active, setActive] = useState(0)
+  const [still, setStill] = useState(false)
   const { ref, inView } = useInView<HTMLDivElement>(0.4)
 
   useEffect(() => {
-    if (!inView || prefersReducedMotion()) return
-    let i = 0
-    const start = setTimeout(() => setActive(0), 700)
-    const tick = setInterval(() => {
-      i = (i + 1) % words.length
-      setActive(i)
-    }, 1300)
-    return () => { clearTimeout(start); clearInterval(tick) }
-  }, [words.length, inView])
+    setStill(prefersReducedMotion())
+  }, [])
+
+  useEffect(() => {
+    if (!inView || still || words.length < 3) return
+    const tick = setInterval(() => setActive((i) => (i + 1) % words.length), 2400)
+    return () => clearInterval(tick)
+  }, [inView, still, words.length])
+
+  const band = '[font-family:var(--font-band),var(--font-display),serif] font-black'
+
+  if (still) {
+    return (
+      <div ref={ref} className="bg-burgundy-500 text-white py-6 sm:py-8 select-none overflow-hidden" aria-hidden="true">
+        <div className={`max-w-5xl mx-auto px-4 flex flex-wrap items-center justify-center gap-x-10 gap-y-2 text-3xl sm:text-5xl ${band}`}>
+          {words.map((w) => <span key={w}>{w}</span>)}
+        </div>
+      </div>
+    )
+  }
+
+  const previous = (active - 1 + words.length) % words.length
 
   return (
-    <div ref={ref} className="bg-burgundy-500 text-white py-5 sm:py-7 select-none overflow-hidden" aria-hidden="true">
-      <div className="max-w-5xl mx-auto px-4 flex flex-wrap items-center justify-center gap-x-8 sm:gap-x-16 gap-y-3">
+    <div ref={ref} className="bg-burgundy-500 text-white py-5 sm:py-8 select-none overflow-hidden" aria-hidden="true">
+      <div className={`relative max-w-5xl mx-auto px-4 h-[1.35em] overflow-hidden text-center text-5xl max-[340px]:text-4xl sm:text-7xl leading-[1.35] ${band}`}>
         {words.map((w, i) => {
-          const on = active === i
+          const state = i === active ? 'on' : i === previous ? 'out' : 'wait'
           return (
-            <span key={w} className={`flex items-center gap-5 sm:gap-10 ${inView ? 'animate-fade-up' : 'opacity-0'}`} style={{ animationDelay: `${i * 110}ms`, animationDuration: '0.6s' }}>
-              <span
-                className="relative text-lg sm:text-3xl font-light transition-all duration-500 ease-out"
-                style={{
-                  opacity: active === -1 || on ? 1 : 0.55,
-                  transform: on ? 'translateY(-3px) scale(1.12)' : 'translateY(0) scale(1)',
-                }}
-              >
-                {w}
-                <span
-                  className="absolute -bottom-1.5 inset-x-0 h-0.5 rounded-full bg-white origin-center transition-transform duration-500"
-                  style={{ transform: on ? 'scaleX(1)' : 'scaleX(0)' }}
-                />
-              </span>
+            <span
+              key={w}
+              className={`absolute inset-x-0 top-0 ${SLIDE} ${
+                state === 'on' ? 'translate-y-0 opacity-100' : state === 'out' ? '-translate-y-full opacity-0' : 'translate-y-full opacity-0'
+              }`}
+            >
+              {w}
             </span>
           )
         })}
