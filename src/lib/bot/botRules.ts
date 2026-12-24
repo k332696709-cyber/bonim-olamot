@@ -40,7 +40,8 @@ export const BOT_FACTS_HE = `בונים עולמות הוא ארגון שידו�
 פרטיות: ${OTHER_SIDE_SEES_HE} ${CONTACT_DETAILS_HE}
 הרשמה: יש טופס נפרד למיועדים ולמיועדות, וגם הרשמה לשדכנים ולשדכניות.
 מחיר: ${FREE_START_HE} ליווי אישי הוא חבילות בתשלום שבוחרים בהרשמה. ${PAYMENT_NOT_CONNECTED_HE}
-חבילות הליווי (כל חבילה כוללת את הקודמת): ${PACKAGES.map((p) => { const l = packagePriceLines(p, true); return `${p.nameHe}: ${l.main}${l.sub ? ` (${l.sub})` : ''}` }).join('; ')}.
+חבילות הליווי (כל חבילה כוללת את הקודמת). אלה שמות החבילות בדיוק, ואסור להמציא שם אחר:
+${PACKAGES.map((p) => { const l = packagePriceLines(p, true); return `- ${p.nameHe}: ${l.main}${l.sub ? ` (${l.sub})` : ''}. מה שנוסף: ${p.shortHe.join(', ')}.` }).join('\n')}
 מקומות לדייט: בדף "מקומות לדייט" אפשר לחפש מקומות לפגישה ראשונה (לוביות מלון, פארקים, מקומות שקטים) לפי עיר וסוג. הרשימה היא לדוגמה והמקומות לא נבדקו אחד-אחד, ולכן צריך לוודא כתובת, שעות פתיחה וכשרות מול המקום. אין לנקוב בשמות מקומות שלא מופיעים כאן.
 מאורסים: בדף המאורסים אפשר לשלוח הודעת אירוסין. היא מתפרסמת באתר רק בהסכמת בני הזוג, אחרי בדיקה ואישור של מנהל האתר.
 תרומות: ${DONATION_PURPOSE_HE}
@@ -52,7 +53,8 @@ Process: 1) Register and create a profile via a detailed questionnaire. 2) A mat
 Privacy: ${OTHER_SIDE_SEES_EN} ${CONTACT_DETAILS_EN}
 Registration: separate forms for men and for women, plus matchmaker registration.
 Price: ${FREE_START_EN} Personal guidance is paid packages chosen at registration. ${PAYMENT_NOT_CONNECTED_EN}
-Guidance packages (each includes the one before): ${PACKAGES.map((p) => { const l = packagePriceLines(p, false); return `${p.nameEn}: ${l.main}${l.sub ? ` (${l.sub})` : ''}` }).join('; ')}.
+Guidance packages (each includes the one before). These are the exact package names; never invent another name:
+${PACKAGES.map((p) => { const l = packagePriceLines(p, false); return `- ${p.nameEn}: ${l.main}${l.sub ? ` (${l.sub})` : ''}. What it adds: ${p.shortEn.join(', ')}.` }).join('\n')}
 Date places: the "Date places" page lets you search places for a first meeting (hotel lobbies, parks, quiet places) by city and type. The list is a sample and the places were not checked one by one, so address, opening hours and kashrut must be confirmed with the place. Never name places that are not listed here.
 Engagements: the engagements page lets you send an engagement announcement. It is published on the site only with the couple's consent, after a check and approval by the site administrator.
 Donations: ${DONATION_PURPOSE_EN}
