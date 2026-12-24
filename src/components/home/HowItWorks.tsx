@@ -85,7 +85,7 @@ function SupportVisual({ he, live }: { he: boolean; live: boolean }) {
           </div>
         ))}
       </div>
-      <p className="text-center text-sm text-navy-700 mt-5">{he ? 'מלווים בכל שלב, עד סגירת הווארט' : 'Supported at every stage, until the engagement'}</p>
+      <p className="text-center text-sm text-navy-700 mt-5">{he ? 'ליווי עד תום החבילה או הווארט, המוקדם מביניהם' : 'Support until the end of the package or the vort, whichever comes first'}</p>
     </div>
   )
 }

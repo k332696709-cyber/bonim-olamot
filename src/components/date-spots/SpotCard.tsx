@@ -107,6 +107,14 @@ interface SpotCardProps {
   locale?: string
 }
 
+/** "City, address", without repeating the city when the address already ends with it. */
+function placeLine(city: string, address?: string | null): string {
+  if (!address) return city
+  const tail = address.split(',').pop()?.trim() ?? ''
+  const repeats = tail !== '' && (city.includes(tail) || tail.includes(city))
+  return repeats ? address : `${city}, ${address}`
+}
+
 export function SpotCard({ spot, locale = 'he' }: SpotCardProps) {
   const isHe = locale === 'he'
   const [expanded,     setExpanded]     = useState(false)
@@ -164,7 +172,7 @@ export function SpotCard({ spot, locale = 'he' }: SpotCardProps) {
       <div className="bg-navy-100 px-5 py-3 flex items-center justify-between gap-2">
         <span className="text-xs font-semibold text-navy-600 bg-white/70 rounded-md px-2.5 py-0.5">
           {isHe ? cat.he : cat.en}
-        </span>
+        </span>{' '}
         {spot.sponsored && (
           <span className="text-[10px] font-bold rounded-md px-2 py-0.5 bg-burgundy-500 text-white">
             {isHe ? 'שותף' : 'Partner'}
@@ -178,33 +186,40 @@ export function SpotCard({ spot, locale = 'he' }: SpotCardProps) {
         )}
       </div>
 
+      {' '}
       {/* ── Body ── */}
       <div className="flex flex-col gap-3 px-5 py-4 flex-1">
         <div>
           <h3 className="text-base font-bold text-navy-800 leading-snug">{spot.name}</h3>
-          <p className="text-xs text-gray-500 mt-0.5">{spot.address ? `${spot.city}, ${spot.address}` : spot.city}</p>
+          {' '}
+          <p className="text-xs text-gray-500 mt-0.5">{placeLine(spot.city, spot.address)}</p>
         </div>
 
+        {' '}
         {kashrutLine && (
           <p className={`text-xs ${kashrutLine.verified ? 'text-green-700 font-semibold' : 'text-gray-500'}`}>{kashrutLine.text}</p>
         )}
 
+        {' '}
         {localReviews.length > 0 && <StarDisplay rating={localRating} reviewCount={localReviews.length} size="sm" />}
 
+        {' '}
         {spot.suitableDates && spot.suitableDates.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] font-semibold text-gray-400">{isHe ? 'מתאים ל:' : 'Suits:'}</span>
+            <span className="text-[11px] font-semibold text-gray-400">{isHe ? 'מתאים ל:' : 'Suits:'}</span>{' '}
             {DATE_STAGES.filter((d) => spot.suitableDates!.includes(d)).map((d) => (
               <span key={d} className="rounded-md bg-burgundy-50 text-burgundy-600 border border-burgundy-100 text-[11px] font-semibold px-2.5 py-0.5">
                 {isHe ? DATE_STAGE_LABELS[d].he : DATE_STAGE_LABELS[d].en}
               </span>
-            ))}
+            )).flatMap((el, i) => (i === 0 ? [el] : [' ', el]))}
           </div>
         )}
 
+        {' '}
         {/* Vibe — user-generated content, keep in original language */}
         <p className="text-sm text-gray-600 leading-relaxed line-clamp-3">{spot.vibe}</p>
 
+        {' '}
         {/* Actions */}
         <div className="flex items-center gap-2 mt-auto pt-2 flex-wrap">
           {spot.googleMapsUrl && isHttpUrl(spot.googleMapsUrl) && (
