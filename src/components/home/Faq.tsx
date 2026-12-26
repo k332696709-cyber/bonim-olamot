@@ -3,14 +3,13 @@
 import { useState } from 'react'
 import { Reveal } from './Reveal'
 import { CONTACT_DETAILS_EN, CONTACT_DETAILS_HE, DELETE_ACCOUNT_EN, DELETE_ACCOUNT_HE, OTHER_SIDE_SEES_EN, OTHER_SIDE_SEES_HE } from '@/constants/privacy'
-import { FREE_START_EN, FREE_START_HE, PACKAGES, PACKAGE_PERIOD_MONTHS, packageMonthlyTotal } from '@/constants/packages'
+import { FREE_START_EN, FREE_START_HE, PACKAGES, PACKAGE_PERIOD_MONTHS, packagePriceParts } from '@/constants/packages'
 import { FEE_SHORT_EN, FEE_SHORT_HE, FREEZE_EN, FREEZE_HE, CLOSING_EN, CLOSING_HE } from '@/constants/policies'
 
 // The paid packages, written from the single source of prices (constants/packages.ts), with the total for the period.
 const [, P2, P3, P4] = PACKAGES
-const fmt = (n: number) => n.toLocaleString('en-US')
-const priceHe = (p: typeof P2) => `${fmt(p.price.oneTime ?? 0)} ₪ חד-פעמי או ${p.price.monthly} ₪ לחודש (סה״כ ${fmt(packageMonthlyTotal(p))} ₪)`
-const priceEn = (p: typeof P2) => `${fmt(p.price.oneTime ?? 0)} ₪ one-time or ${p.price.monthly} ₪ a month (${fmt(packageMonthlyTotal(p))} ₪ in total)`
+const priceHe = (p: typeof P2) => { const x = packagePriceParts(p, true); return `${x.monthly} ${x.unit} בהתחייבות לחצי שנה (סה״כ ${x.total}), או ${x.oneTimeAmount} חד-פעמי לחצי שנה` }
+const priceEn = (p: typeof P2) => { const x = packagePriceParts(p, false); return `${x.monthly} ${x.unit} with a half-year commitment (${x.total} in total), or ${x.oneTimeAmount} one-time for half a year` }
 
 const ITEMS: { q: [string, string]; a: [string, string] }[] = [
   {
@@ -20,8 +19,8 @@ const ITEMS: { q: [string, string]; a: [string, string] }[] = [
   {
     q: ['כמה עולה ההרשמה?', 'How much does registration cost?'],
     a: [
-      `${FREE_START_HE} מי שרוצה ליווי אישי בוחר חבילה בתשלום בזמן ההרשמה, לתקופה של ${PACKAGE_PERIOD_MONTHS} חודשים: ליווי אישי ${priceHe(P2)}, ליווי מורחב וקהילה ${priceHe(P3)}, יהלום ${priceHe(P4)}. התשלום עדיין לא מחובר באתר, ולכן בחירה בחבילה בתשלום נשלחת כבקשה ולא מחייבים אותך.`,
-      `${FREE_START_EN} Anyone who wants personal guidance picks a paid package when registering, for a period of ${PACKAGE_PERIOD_MONTHS} months: personal guidance ${priceEn(P2)}, extended guidance and community ${priceEn(P3)}, Diamond ${priceEn(P4)}. Online payment is not connected yet, so choosing a paid package sends a request and you are not charged.`,
+      `${FREE_START_HE} מי שרוצה ליווי אישי בוחר חבילה בתשלום בזמן ההרשמה, לתקופה של ${PACKAGE_PERIOD_MONTHS} חודשים: ליווי אישי ${priceHe(P2)}; ליווי מורחב וקהילה ${priceHe(P3)}; יהלום ${priceHe(P4)}. התשלום עדיין לא מחובר באתר, ולכן בחירה בחבילה בתשלום נשלחת כבקשה ולא מחייבים אותך.`,
+      `${FREE_START_EN} Anyone who wants personal guidance picks a paid package when registering, for a period of ${PACKAGE_PERIOD_MONTHS} months: personal guidance ${priceEn(P2)}; extended guidance and community ${priceEn(P3)}; Diamond ${priceEn(P4)}. Online payment is not connected yet, so choosing a paid package sends a request and you are not charged.`,
     ],
   },
   {

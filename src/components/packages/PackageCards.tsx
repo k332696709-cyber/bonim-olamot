@@ -3,7 +3,7 @@
 import { cn } from '@/lib/utils'
 import { VipBadge } from '@/components/ui/VipBadge'
 import {
-  PACKAGES, packagePriceLines, PAYMENT_NOT_CONNECTED_EN, PAYMENT_NOT_CONNECTED_HE, PAYMENT_PURPOSE_EN, PAYMENT_PURPOSE_HE,
+  PACKAGES, packagePriceParts, PAYMENT_NOT_CONNECTED_EN, PAYMENT_NOT_CONNECTED_HE, PAYMENT_PURPOSE_EN, PAYMENT_PURPOSE_HE,
   SERVICE_LIMITS_EN, SERVICE_LIMITS_HE, SERVICE_PROMISE_EN, SERVICE_PROMISE_HE, PACKAGE_PERIOD_MONTHS, type PackageLevel,
 } from '@/constants/packages'
 
@@ -44,7 +44,7 @@ export function PackageCards({
         const included = current !== undefined && pkg.level < current
         const isRequested = requested === pkg.level
         const canPick = !!onSelect && !isCurrent && !included
-        const price = packagePriceLines(pkg, he)
+        const price = packagePriceParts(pkg, he)
         const name = (he ? pkg.nameHe : pkg.nameEn).split(' · ')[1] ?? (he ? pkg.nameHe : pkg.nameEn)
         return (
           <article
@@ -85,8 +85,22 @@ export function PackageCards({
 
             <div className="flex md:flex-col items-center md:items-stretch justify-between gap-3">
               <div>
-                <p className="font-display text-3xl">{price.main}</p>
-                {price.sub && <p className="mt-1 text-xs leading-snug opacity-80">{price.sub}</p>}
+                {price.free ? (
+                  <>
+                    <p className="font-display text-3xl">{price.free.main}</p>
+                    <p className="mt-1 text-xs leading-snug opacity-80">{price.free.sub}</p>
+                  </>
+                ) : (
+                  <>
+                    {/* The monthly price is the headline; the half-year commitment stays right next to it, small but readable. */}
+                    <p className="flex flex-wrap items-baseline gap-x-2 leading-none">
+                      <span className="font-display text-4xl tabular-nums">{price.monthly}</span>
+                      <span className="text-base font-semibold">{price.unit}</span>
+                    </p>
+                    <p className="mt-1.5 text-sm font-semibold leading-snug">{price.commitment}</p>
+                    <p className="mt-2 text-sm leading-snug opacity-90">{price.oneTime}</p>
+                  </>
+                )}
               </div>
               {(onSelect || current !== undefined) && (
                 isCurrent ? (

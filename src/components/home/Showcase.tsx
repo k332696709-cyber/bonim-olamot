@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useInView } from './useInView'
 import { useCycle, useStackScale, useTyping } from './motion'
 import { SmartAssistantMockup } from './SmartAssistantMockup'
-import { FREE_START_EN, FREE_START_HE, PACKAGES, PAYMENT_NOT_CONNECTED_EN, PAYMENT_NOT_CONNECTED_HE, packagePriceLines } from '@/constants/packages'
+import { FREE_START_EN, FREE_START_HE, PACKAGES, PAYMENT_NOT_CONNECTED_EN, PAYMENT_NOT_CONNECTED_HE, packagePriceParts } from '@/constants/packages'
 
 /* ── helpers ─────────────────────────────────────────────────────────────── */
 
@@ -121,7 +121,7 @@ function SpotsMockup({ he, live }: { he: boolean; live: boolean }) {
 function PackagesMockup({ he, live }: { he: boolean; live: boolean }) {
   const step = useCycle(live, PACKAGES.length, 2800)
   const active = PACKAGES[step]
-  const activePrice = packagePriceLines(active, he)
+  const activePrice = packagePriceParts(active, he)
   const activeLines = he ? active.shortHe : active.shortEn
   return (
     <div className="rounded-3xl bg-forest-900/70 ring-1 ring-white/10 p-4 w-full">
@@ -135,6 +135,7 @@ function PackagesMockup({ he, live }: { he: boolean; live: boolean }) {
         {PACKAGES.map((p, i) => {
           const on = i === step
           const name = (he ? p.nameHe : p.nameEn).split(' · ')[1] ?? (he ? p.nameHe : p.nameEn)
+          const price = packagePriceParts(p, he)
           return (
             <div
               key={p.level}
@@ -147,7 +148,18 @@ function PackagesMockup({ he, live }: { he: boolean; live: boolean }) {
                   <span key={n} className={`h-1.5 w-4 rounded-full transition-colors duration-700 ${n <= p.level ? (on ? 'bg-forest-500' : 'bg-ember-400') : (on ? 'bg-forest-100' : 'bg-white/15')}`} />
                 ))}
               </span>
-              <span className="text-sm font-bold tabular-nums whitespace-nowrap">{packagePriceLines(p, he).main}</span>
+              {price.free ? (
+                <span className="text-sm font-bold whitespace-nowrap">{price.free.main}</span>
+              ) : (
+                // The monthly price is the headline; the half-year commitment stays right next to it.
+                <span className="text-end leading-tight whitespace-nowrap">
+                  <span className="block">
+                    <span className="text-base font-bold tabular-nums">{price.monthly}</span>{' '}
+                    <span className="text-xs font-semibold">{price.unit}</span>
+                  </span>
+                  <span className="block text-xs font-semibold opacity-90">{price.commitment}</span>
+                </span>
+              )}
             </div>
           )
         })}
@@ -155,7 +167,9 @@ function PackagesMockup({ he, live }: { he: boolean; live: boolean }) {
 
       <div className="mt-3 rounded-2xl bg-white/5 p-3.5 min-h-[10.5rem]">
         <div key={step} style={{ animation: 'pkgIn 0.6s ease both' }}>
-          <p className="text-xs text-forest-200 leading-snug mb-2">{activePrice.sub}</p>
+          {activePrice.free
+            ? <p className="text-xs text-forest-200 leading-snug mb-2">{activePrice.free.sub}</p>
+            : <p className="text-sm text-forest-100 leading-snug mb-2">{activePrice.oneTime}</p>}
           <ul className="flex flex-col gap-1.5">
             {activeLines.map((l) => (
               <li key={l} className="flex items-start gap-2 text-sm text-white leading-snug">

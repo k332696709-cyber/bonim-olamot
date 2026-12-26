@@ -182,21 +182,57 @@ export const PACKAGES: PackageInfo[] = [
   },
 ]
 
-/** The price of a package as short lines for a card: a main line, and a second line with the other way to pay. */
-export function packagePriceLines(pkg: PackageInfo, he: boolean): { main: string; sub?: string } {
+/**
+ * The pieces of a package's price, worded once for the whole site. For a paid package the monthly price is the
+ * headline (shown big), the half-year commitment always sits right next to it (small but readable, never hidden),
+ * and the one-time price is the smaller alternative below. "Half a year" is PACKAGE_PERIOD_MONTHS (6) in words.
+ */
+export interface PackagePriceParts {
+  /** Package 1 only: registration is free, and the file activation fee is the second line. */
+  free?: { main: string; sub: string }
+  /** The monthly price, e.g. "99 ₪" (shown big). */
+  monthly?: string
+  /** "a month", shown next to the monthly price. */
+  unit?: string
+  /** "Half-year commitment": always shown next to the monthly price. */
+  commitment?: string
+  /** The one-time amount on its own, e.g. "540 ₪". */
+  oneTimeAmount?: string
+  /** The one-time alternative as a line, e.g. "or 540 ₪ one-time for half a year". */
+  oneTime?: string
+  /** What the monthly track adds up to over the whole period, e.g. "594 ₪". */
+  total?: string
+}
+
+export function packagePriceParts(pkg: PackageInfo, he: boolean): PackagePriceParts {
   const { oneTime, monthly, activation } = pkg.price
-  const months = PACKAGE_PERIOD_MONTHS
-  const fmt = (n?: number) => (n ?? 0).toLocaleString('en-US')
+  const fmt = (n?: number) => `${(n ?? 0).toLocaleString('en-US')} ₪`
   if (activation !== undefined) {
     return he
-      ? { main: 'הרשמה וכרטיס חינם', sub: `הפעלת תיק: ${activation} ₪ חד-פעמי, מזוכה במלואו בשדרוג תוך חצי שנה` }
-      : { main: 'Registration and card: free', sub: `File activation: ${activation} ₪ one-time, credited in full when you upgrade within half a year` }
+      ? { free: { main: 'הרשמה וכרטיס חינם', sub: `הפעלת תיק: ${activation} ₪ חד-פעמי, מזוכה במלואו בשדרוג תוך חצי שנה` } }
+      : { free: { main: 'Registration and card: free', sub: `File activation: ${activation} ₪ one-time, credited in full when you upgrade within half a year` } }
   }
-  // The monthly track is a commitment for the whole period, so its real price is the total for the period.
-  const total = fmt((monthly ?? 0) * months)
+  return {
+    monthly: fmt(monthly),
+    unit: he ? 'לחודש' : 'a month',
+    commitment: he ? 'התחייבות לחצי שנה' : 'Half-year commitment',
+    oneTimeAmount: fmt(oneTime),
+    oneTime: he ? `או ${fmt(oneTime)} חד-פעמי לחצי שנה` : `or ${fmt(oneTime)} one-time for half a year`,
+    // The monthly track is a commitment for the whole period, so its real price is the total for the period.
+    total: fmt((monthly ?? 0) * PACKAGE_PERIOD_MONTHS),
+  }
+}
+
+/**
+ * The price of a package as plain text (terms, the FAQ, the assistant): a main line, and a second line with the
+ * commitment, the total for the period and the one-time alternative. Cards use packagePriceParts instead.
+ */
+export function packagePriceLines(pkg: PackageInfo, he: boolean): { main: string; sub?: string } {
+  const p = packagePriceParts(pkg, he)
+  if (p.free) return p.free
   return he
-    ? { main: `${fmt(oneTime)} ₪`, sub: `חד-פעמי ל-${months} חודשים, או ${monthly} ₪ לחודש בהתחייבות ל-${months} חודשים (סה״כ ${total} ₪)` }
-    : { main: `${fmt(oneTime)} ₪`, sub: `One-time for ${months} months, or ${monthly} ₪ a month with a ${months}-month commitment (${total} ₪ in total)` }
+    ? { main: `${p.monthly} ${p.unit}`, sub: `${p.commitment} (סה״כ ${p.total}), ${p.oneTime}` }
+    : { main: `${p.monthly} ${p.unit}`, sub: `${p.commitment} (${p.total} in total), ${p.oneTime}` }
 }
 
 /** What the monthly track adds up to over the whole period, in shekels. */
