@@ -5,6 +5,7 @@ import { Showcase } from '@/components/home/Showcase'
 import { HowItWorks } from '@/components/home/HowItWorks'
 import { Reveal } from '@/components/home/Reveal'
 import { WordBand } from '@/components/home/WordBand'
+import { HeroBackdrop } from '@/components/home/HeroBackdrop'
 import { ContactRise } from '@/components/home/ContactRise'
 import { Faq } from '@/components/home/Faq'
 import { getT } from '@/lib/i18n/translations'
@@ -30,8 +31,9 @@ export default async function HomePage({ params: { locale } }: { params: { local
 
   return (
     <div className="flex flex-col" dir={isHe ? 'rtl' : 'ltr'}>
-            {/* ══ 1. Hero: one flat field in the brand blue ═══════════════════════════ */}
-      <section className="relative overflow-hidden hero-dark text-white px-4 pt-16 pb-20 sm:pt-24 sm:pb-28">
+      {/* ══ 1. Hero: deep forest green with a slow living light behind the words ═══════════════ */}
+      <section className="relative overflow-hidden hero-dark hero-live text-white px-4 pt-16 pb-20 sm:pt-24 sm:pb-28">
+        <HeroBackdrop />
         <div className="relative max-w-6xl mx-auto">
           <p className="font-bold text-sm sm:text-sm text-white/70 border-b border-white/25 pb-3 mb-10 sm:mb-14">
             {isHe ? 'אתר שידוכים מתקדם לקהילה החרדית' : 'ADVANCED MATCHMAKING FOR THE HAREDI COMMUNITY'}

@@ -116,6 +116,109 @@
   }
 }
 
+/* ── Home hero: living background (see components/home/HeroBackdrop.tsx) ─────────────────────────
+   Flat forest green #143d1e underneath; the lights are soft radial gradients moved with transform
+   and opacity only. Outside any @layer on purpose: it must beat ".hero-dark" and never be purged. */
+.hero-live {
+  background-image: none;
+}
+
+.hero-live-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: paint;
+  animation: hero-bg-in 1.6s ease-out both;
+}
+
+.hero-cloud-x,
+.hero-cloud-y {
+  will-change: transform;
+}
+.hero-cloud-x {
+  position: absolute;
+  animation: hero-x var(--tx, 10s) ease-in-out infinite alternate;
+  animation-delay: var(--ph, 0s);
+}
+.hero-cloud-y {
+  width: 100%;
+  height: 100%;
+  animation: hero-y var(--ty, 13s) ease-in-out infinite alternate;
+  animation-delay: var(--ph, 0s);
+}
+.hero-cloud {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  /* a smooth fall-off from the centre to nothing at the edge: soft light, no hard rim, no blur filter needed */
+  background: radial-gradient(
+    closest-side,
+    rgb(var(--c) / var(--a)) 0%,
+    rgb(var(--c) / calc(var(--a) * 0.78)) 22%,
+    rgb(var(--c) / calc(var(--a) * 0.42)) 48%,
+    rgb(var(--c) / calc(var(--a) * 0.14)) 74%,
+    rgb(var(--c) / 0) 100%
+  );
+  animation: hero-breathe var(--tb, 9s) ease-in-out infinite alternate;
+  animation-delay: var(--ph, 0s);
+}
+
+.hero-mote {
+  position: absolute;
+  bottom: -6px;
+  border-radius: 50%;
+  background: #fff1d0;
+  box-shadow: 0 0 6px 1px rgba(255, 226, 160, 0.45);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: hero-rise var(--dur, 28s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* darkening behind the words (centre) and softly at the edges */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 100% 95% at 50% 50%, rgba(7, 24, 12, 0.54) 0%, rgba(7, 24, 12, 0.44) 55%, rgba(7, 24, 12, 0) 100%),
+    radial-gradient(ellipse at 50% 50%, rgba(5, 18, 9, 0) 50%, rgba(5, 18, 9, 0.35) 100%);
+}
+
+.hero-live-bg[data-paused='true'] * {
+  animation-play-state: paused;
+}
+
+@keyframes hero-bg-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes hero-x {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(var(--dx, 40%), 0, 0); }
+}
+@keyframes hero-y {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, var(--dy, 30%), 0); }
+}
+@keyframes hero-breathe {
+  from { transform: scale(0.9); opacity: 0.72; }
+  to   { transform: scale(1.14); opacity: 1; }
+}
+@keyframes hero-rise {
+  0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+  12%  { opacity: var(--o, 0.4); }
+  78%  { opacity: var(--o, 0.4); }
+  100% { transform: translate3d(var(--sway, 20px), -125vh, 0); opacity: 0; }
+}
+
+/* Reduced motion: the clouds stand still in their starting places, the dust is not shown. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-live-bg { animation: none; }
+  .hero-cloud-x, .hero-cloud-y, .hero-cloud { animation: none; }
+  .hero-mote { display: none; }
+}
+
 /* Hebrew letters are easy to confuse when thin (ג/מ, ו/ב, ה/ח), so no light weights in the Hebrew site. */
 html[lang="he"] .font-thin,
 html[lang="he"] .font-extralight,
