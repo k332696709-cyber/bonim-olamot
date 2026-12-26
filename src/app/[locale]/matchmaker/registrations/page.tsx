@@ -5,9 +5,7 @@ import Link from 'next/link'
 import { restoreSession } from '@/lib/auth/session'
 import { createClient } from '@/lib/supabase/client'
 import { allPhotoPaths } from '@/lib/registration/photos'
-import { useConfirm } from '@/components/ui/useConfirm'
 import { FEMALE_FORM, MALE_FORM, allFields, prettyChoices, type RegistrationForm } from '@/constants/registrationForms'
-import { registrationToProfileRow } from '@/lib/registration/toProfile'
 import { birthDateDisplay } from '@/lib/registration/birthDate'
 import { questionnaireProgress } from '@/lib/registration/completion'
 import { PhotoViewer } from '@/components/ui/PhotoViewer'
@@ -29,7 +27,6 @@ const FORMS: Record<Gender, RegistrationForm> = { male: MALE_FORM, female: FEMAL
 /** Administrator view of the registration questionnaires submitted through the site. */
 export default function RegistrationsPage({ params: { locale } }: { params: { locale: string } }) {
   const he = locale === 'he'
-  const { confirm, dialog } = useConfirm(he)
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null)
   const [gender, setGender] = useState<Gender>('male')
   const [rows, setRows] = useState<Row[]>([])
@@ -77,31 +74,6 @@ export default function RegistrationsPage({ params: { locale } }: { params: { lo
       }
       setPhotos((p) => ({ ...p, [r.id]: urls }))
     }
-  }
-
-  const addToProfiles = async (r: Row) => {
-    if (r.profile_id) return
-    const name = `${r.answers.fullName ?? ''} ${r.answers.lastName ?? ''}`.trim()
-    const ask = he
-      ? `להוסיף את ${name} לפרופילים של השדכנים? הם יראו את הפרטים והטלפון.`
-      : `Add ${name} to the matchmakers' profiles? They will see the details and phone.`
-    if (!(await confirm(ask, { confirmLabel: he ? 'הוספה לפרופילים' : 'Add' }))) return
-    setBusyId(r.id)
-    setError('')
-    setNotice('')
-    const db = createClient() as any
-    const row = { ...registrationToProfileRow(gender, r.answers, allPhotoPaths(r)), matchmaker_status: 'bright_red' }
-    const { data, error: insErr } = await db.from('profiles').insert(row).select('id').single()
-    if (insErr || !data) {
-      setError((he ? 'ההוספה נכשלה: ' : 'Adding failed: ') + (insErr?.message ?? ''))
-      setBusyId(null)
-      return
-    }
-    const { error: updErr } = await db.from(`${gender}_registrations`).update({ profile_id: data.id }).eq('id', r.id)
-    if (updErr) setError(he ? 'הפרופיל נוצר, אבל לא הצלחנו לסמן את ההרשמה.' : 'Profile created, but the registration could not be marked.')
-    else setNotice(he ? 'נוסף לפרופילים של השדכנים.' : 'Added to the matchmakers’ profiles.')
-    setRows((list) => list.map((x) => (x.id === r.id ? { ...x, profile_id: data.id } : x)))
-    setBusyId(null)
   }
 
   const [delRow, setDelRow] = useState<Row | null>(null)
@@ -165,7 +137,6 @@ export default function RegistrationsPage({ params: { locale } }: { params: { lo
 
   return (
     <div className="min-h-screen bg-sand" dir={he ? 'rtl' : 'ltr'}>
-      {dialog}
       {delRow && (
         <div className="fixed inset-0 z-[90] bg-black/50 flex items-center justify-center px-4" onClick={() => setDelRow(null)} dir={he ? 'rtl' : 'ltr'}>
           <div role="dialog" aria-modal="true" className="bg-white rounded-2xl w-full max-w-md p-6 flex flex-col gap-4" onClick={(e) => e.stopPropagation()}>
@@ -208,6 +179,11 @@ export default function RegistrationsPage({ params: { locale } }: { params: { lo
             <Link href={`/${locale}/matchmaker`} className="text-sm text-forest-100 hover:text-white">{he ? '← לוח הבקרה' : '← Dashboard'}</Link>
             <h1 className="text-3xl sm:text-4xl font-bold text-white mt-3">{he ? 'הרשמות מהאתר' : 'Website registrations'}</h1>
             <p className="text-sm text-forest-100 mt-2">{he ? `${rows.length} הרשמות` : `${rows.length} registrations`}</p>
+            <p className="text-sm text-forest-100 mt-1 max-w-xl">
+              {he
+                ? 'אין צורך לאשר כלום: כל מי שמסיים את שאלון ההיכרות עד 100% מצטרף לפרופילים של השדכנים אוטומטית.'
+                : 'Nothing to approve: everyone who finishes the questionnaire (100%) joins the matchmakers’ profiles automatically.'}
+            </p>
           </div>
           <div className="flex gap-2">
             {(['male', 'female'] as const).map((g) => (
@@ -262,13 +238,10 @@ export default function RegistrationsPage({ params: { locale } }: { params: { lo
                       ✓ {he ? 'נוסף לפרופילים · לפתיחה' : 'In profiles · open'}
                     </Link>
                   ) : (
-                    <button
-                      onClick={() => addToProfiles(r)}
-                      disabled={busyId === r.id}
-                      className="h-10 px-5 rounded-lg bg-forest-500 hover:bg-forest-600 disabled:opacity-60 text-white text-base font-bold"
-                    >
-                      {he ? 'הוסף לפרופילים' : 'Add to profiles'}
-                    </button>
+                    // No approval step: the profile is created by itself when the questionnaire reaches 100%.
+                    <span className="h-10 inline-flex items-center text-sm text-forest-500">
+                      {he ? 'יצטרף לפרופילים לבד כשישלים את השאלון' : 'Joins the profiles by itself once the questionnaire is done'}
+                    </span>
                   )}
                   <button
                     onClick={() => { setDelReason(''); setDelRow(r) }}
