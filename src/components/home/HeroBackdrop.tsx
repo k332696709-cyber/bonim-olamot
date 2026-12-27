@@ -36,13 +36,13 @@ type Cloud = {
 
 const CLOUDS: Cloud[] = [
   // main amber cloud, upper side: a full cycle takes about 20s
-  { c: '232 163 61', a: 0.74, size: 'clamp(340px, 52vw, 760px)', at: { left: '-6%', top: '-14%' }, dx: '55%', dy: '38%', tx: 10, ty: 13.5, tb: 8, phase: 0 },
+  { c: '232 163 61', a: 0.76, size: 'clamp(420px, 68vw, 980px)', at: { left: '-14%', top: '-22%' }, dx: '62%', dy: '44%', tx: 10, ty: 13.5, tb: 8, phase: 0 },
   // warm cream cloud, lower side
-  { c: '243 226 188', a: 0.6, size: 'clamp(320px, 46vw, 700px)', at: { right: '-10%', bottom: '-18%' }, dx: '-48%', dy: '-34%', tx: 12, ty: 11, tb: 9, phase: -5 },
-  // second amber, middle, lower strength
-  { c: '245 158 11', a: 0.44, size: 'clamp(260px, 36vw, 560px)', at: { left: '34%', top: '32%' }, dx: '60%', dy: '-38%', tx: 15, ty: 12.5, tb: 10, phase: -9 },
+  { c: '243 226 188', a: 0.46, size: 'clamp(380px, 60vw, 900px)', at: { right: '-16%', bottom: '-26%' }, dx: '-54%', dy: '-40%', tx: 12, ty: 11, tb: 9, phase: -5 },
+  // second amber, middle
+  { c: '245 158 11', a: 0.4, size: 'clamp(320px, 46vw, 720px)', at: { left: '28%', top: '26%' }, dx: '66%', dy: '-42%', tx: 15, ty: 12.5, tb: 10, phase: -9 },
   // far amber, top corner, desktop only
-  { c: '232 163 61', a: 0.34, size: 'clamp(220px, 30vw, 480px)', at: { right: '2%', top: '-20%' }, dx: '-70%', dy: '45%', tx: 17, ty: 14, tb: 11, phase: -3, desktopOnly: true },
+  { c: '232 163 61', a: 0.4, size: 'clamp(280px, 38vw, 600px)', at: { right: '-2%', top: '-28%' }, dx: '-74%', dy: '50%', tx: 17, ty: 14, tb: 11, phase: -3, desktopOnly: true },
 ]
 
 type Mote = {
@@ -58,20 +58,20 @@ type Mote = {
 
 // fixed list (no Math.random) so the server and the browser render the same thing
 const MOTES: Mote[] = [
-  { x: '8%',  dur: 26, delay: -4,  size: 3, o: 0.42, sway: 24 },
-  { x: '19%', dur: 32, delay: -19, size: 2, o: 0.34, sway: -18 },
-  { x: '28%', dur: 24, delay: -11, size: 3, o: 0.5,  sway: 30 },
-  { x: '41%', dur: 30, delay: -26, size: 2, o: 0.32, sway: -26 },
-  { x: '52%', dur: 27, delay: -7,  size: 3, o: 0.44, sway: 16 },
-  { x: '64%', dur: 34, delay: -22, size: 2, o: 0.3,  sway: -22 },
-  { x: '76%', dur: 25, delay: -14, size: 3, o: 0.46, sway: 28 },
-  { x: '88%', dur: 29, delay: -2,  size: 2, o: 0.36, sway: -20 },
-  { x: '14%', dur: 31, delay: -28, size: 2, o: 0.3,  sway: 20, desktopOnly: true },
-  { x: '34%', dur: 28, delay: -16, size: 4, o: 0.36, sway: -30, desktopOnly: true },
-  { x: '47%', dur: 33, delay: -9,  size: 2, o: 0.3,  sway: 22, desktopOnly: true },
-  { x: '70%', dur: 26, delay: -24, size: 3, o: 0.4,  sway: -16, desktopOnly: true },
-  { x: '82%', dur: 30, delay: -12, size: 2, o: 0.32, sway: 26, desktopOnly: true },
-  { x: '94%', dur: 27, delay: -20, size: 3, o: 0.38, sway: -24, desktopOnly: true },
+  { x: '8%',  dur: 26, delay: -4,  size: 3, o: 0.71, sway: 24 },
+  { x: '19%', dur: 32, delay: -19, size: 2, o: 0.58, sway: -18 },
+  { x: '28%', dur: 24, delay: -11, size: 3, o: 0.85,  sway: 30 },
+  { x: '41%', dur: 30, delay: -26, size: 2, o: 0.54, sway: -26 },
+  { x: '52%', dur: 27, delay: -7,  size: 3, o: 0.75, sway: 16 },
+  { x: '64%', dur: 34, delay: -22, size: 2, o: 0.51,  sway: -22 },
+  { x: '76%', dur: 25, delay: -14, size: 3, o: 0.78, sway: 28 },
+  { x: '88%', dur: 29, delay: -2,  size: 2, o: 0.61, sway: -20 },
+  { x: '14%', dur: 31, delay: -28, size: 2, o: 0.51,  sway: 20, desktopOnly: true },
+  { x: '34%', dur: 28, delay: -16, size: 4, o: 0.61, sway: -30, desktopOnly: true },
+  { x: '47%', dur: 33, delay: -9,  size: 2, o: 0.51,  sway: 22, desktopOnly: true },
+  { x: '70%', dur: 26, delay: -24, size: 3, o: 0.68,  sway: -16, desktopOnly: true },
+  { x: '82%', dur: 30, delay: -12, size: 2, o: 0.54, sway: 26, desktopOnly: true },
+  { x: '94%', dur: 27, delay: -20, size: 3, o: 0.65, sway: -24, desktopOnly: true },
 ]
 
 export function HeroBackdrop() {
